@@ -52,13 +52,14 @@ jobs:
           A_BALANCE: ${{ inputs.balance }}
           A_NONCE: ${{ inputs.nonce }}
         working-directory: vsphone
-        run: >
-          python -u roblox.py --action "$A_ACTION" --order "$A_ORDER" --pad "$A_PAD" --account "$A_ACCOUNT"
-          --user "$A_USER" --display "$A_DISPLAY" --amount "$A_AMOUNT" --balance "$A_BALANCE" --nonce "$A_NONCE"
+        run: |
+          set -o pipefail
+          python -u roblox.py --action "$A_ACTION" --order "$A_ORDER" --pad "$A_PAD" --account "$A_ACCOUNT" \
+            --user "$A_USER" --display "$A_DISPLAY" --amount "$A_AMOUNT" --balance "$A_BALANCE" --nonce "$A_NONCE" 2>&1 | tee run.log
       - name: Simpan status ke branch robux-status
         if: always()
         run: |
-          [ -d vsphone/out/status ] || exit 0
+          mkdir -p vsphone/out/status/_log && cp vsphone/run.log vsphone/out/status/_log/last.log 2>/dev/null || true
           git config user.name "robux-bot"; git config user.email "robux-bot@users.noreply.github.com"
           if git fetch -q --depth 1 origin robux-status; then git worktree add -q /tmp/wt FETCH_HEAD; cd /tmp/wt; git switch -q -c robux-status;
           else git worktree add -q --orphan -b robux-status /tmp/wt; cd /tmp/wt; fi
