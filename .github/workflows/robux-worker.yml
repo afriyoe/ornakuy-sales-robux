@@ -1,0 +1,37 @@
+name: Robot kirim Robux (worker)
+run-name: worker ${{ inputs.pad }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pad: { description: "padCode HP VSPhone", required: true }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robux-worker-${{ inputs.pad }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: vsphone
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq tesseract-ocr >/dev/null && pip install -q requests pillow pytesseract numpy
+      - name: Jalankan worker
+        env:
+          VSPHONE_AK: ${{ secrets.VSPHONE_AK }}
+          VSPHONE_SK: ${{ secrets.VSPHONE_SK }}
+          VSPHONE_HOST: ${{ vars.VSPHONE_HOST }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_ROBUX }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          A_PAD: ${{ inputs.pad }}
+        working-directory: vsphone
+        run: python -u worker.py "$A_PAD"

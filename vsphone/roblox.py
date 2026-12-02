@@ -178,18 +178,24 @@ class Robux:
     # ---------- langkah ----------
     # ---------- akun & saldo lewat menu ☰ ----------
     def restart_app(self):
-        """Tutup paksa Roblox lalu buka lagi → selalu mulai dari beranda (panel lama tertutup)."""
+        """Tutup paksa Roblox lalu buka lagi lewat API VSPhone → selalu mulai dari beranda (panel lama tertutup)."""
         self.sh(f"am force-stop {PKG}")
-        time.sleep(1.5)
-        self.sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
-        time.sleep(6)
-        end = time.time() + 45
-        while time.time() < end:
+        time.sleep(1)
+        self.vs.start_app(self.pad, PKG)
+        t0 = time.time()
+        retried = False
+        while time.time() - t0 < 40:
+            time.sleep(2)
             img, _ = self.screen()
             ls = self.lines(img)
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
+                self.log(f"beranda terbuka ({time.time() - t0:.0f} dtk)")
                 return
-            time.sleep(2)
+            if not retried and time.time() - t0 > 12 and not self.find(ls, ["ROBLOX", "Loading", "Memuat"]):
+                retried = True  # aplikasi belum terbuka (masih layar HP) → buka sekali lagi
+                self.log("Roblox belum terbuka, buka ulang")
+                self.sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+                self.vs.start_app(self.pad, PKG)
         self.screen("gagal_beranda")
         raise Fail("gagal", "Beranda Roblox tidak terbuka")
 
@@ -467,33 +473,32 @@ def notify(st, files):
         print("discord gagal:", e)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    for a in ("action", "order", "pad", "account", "user", "display", "amount", "balance", "nonce", "provider", "known"):
-        ap.add_argument("--" + a, default="")
-    a = ap.parse_args()
-    a.order = re.sub(r"[^\w-]", "", a.order)[:80] or "tanpa-id"
-    amount = int(re.sub(r"\D", "", a.amount) or 0)
-    st = {"order": a.order, "action": a.action, "nonce": a.nonce, "pad": a.pad, "account": a.account,
-          "robux": amount, "user": a.user, "display": a.display}
+def run_job(job, vs=None):
+    """Jalankan satu pekerjaan (dict: action, order, pad, account, user, display, amount, balance, nonce, known)
+    → (status dict, daftar path file). Dipakai workflow sekali-jalan dan worker."""
+    g = lambda k: str(job.get(k) or "")
+    order = re.sub(r"[^\w-]", "", g("order"))[:80] or "tanpa-id"
+    amount = int(re.sub(r"\D", "", g("amount")) or 0)
+    action = g("action")
+    st = {"order": order, "action": action, "nonce": g("nonce"), "pad": g("pad"), "account": g("account"),
+          "robux": amount, "user": g("user"), "display": g("display")}
     rb = None
     try:
         if amount <= 0:
             raise Fail("gagal", "Jumlah Robux tidak valid")
-        vs = VSPhone(provider=a.provider or "vsphone")
-        rb = Robux(vs, a.pad, a.order, prefix=a.action + '_')
-        rb.known = [k.strip() for k in a.known.split(',') if k.strip()]
-        if a.action == "prepare":
-            st.update(rb.prepare(a.account, a.user, a.display, amount))
-        elif a.action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)
-            st.update(rb.prepare(a.account, a.user, a.display, amount))
+        vs = vs or VSPhone(provider=g("provider") or "vsphone")
+        rb = Robux(vs, g("pad"), order, prefix=action + "_")
+        rb.known = [k.strip() for k in g("known").split(",") if k.strip()]
+        if action == "prepare":
+            st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
+        elif action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)
+            st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
             if st["state"] == "siap":
                 st.update(rb.send(amount, st.get("balance")))
-        elif a.action == "send":
-            bal = int(a.balance) if a.balance.strip().isdigit() else None
-            st.update(rb.send(amount, bal))
+        elif action == "send":
+            st.update(rb.send(amount, int(g("balance")) if g("balance").isdigit() else None))
         else:
-            raise Fail("gagal", f"Aksi tidak dikenal: {a.action}")
+            raise Fail("gagal", f"Aksi tidak dikenal: {action}")
     except Fail as e:
         st.update(state=e.state, msg=e.msg)
         if rb is not None and getattr(rb, "account", ""):
@@ -504,12 +509,21 @@ def main():
         st.update(state="gagal", msg=f"Error: {e}")
     st["shots"] = rb.shots if rb else []
     st["at"] = datetime.now(timezone.utc).isoformat()
-    d = os.path.join("out", "status", a.order)
+    d = os.path.join("out", "status", order)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "status.json"), "w") as f:
         json.dump(st, f, ensure_ascii=False, indent=1)
-    print(json.dumps(st, ensure_ascii=False))
-    notify(st, [os.path.join(d, s) for s in st["shots"]])
+    print(json.dumps(st, ensure_ascii=False), flush=True)
+    files = [os.path.join(d, x) for x in st["shots"]]
+    notify(st, files)
+    return st, files + [os.path.join(d, "status.json")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for a in ("action", "order", "pad", "account", "user", "display", "amount", "balance", "nonce", "provider", "known"):
+        ap.add_argument("--" + a, default="")
+    run_job(vars(ap.parse_args()))
 
 
 if __name__ == "__main__":
