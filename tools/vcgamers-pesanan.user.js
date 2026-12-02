@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.5
+// @version      1.6
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -72,10 +72,11 @@
   }
   const visible = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
   // Baris pesanan = elemen terkecil yang memuat ID pesanan (boleh terpotong ke beberapa baris) + tombol aksi
-  function rowOf(order) {
+  const isProses = b => /proses|kirim/i.test(b.textContent) && !/hubungi/i.test(b.textContent);
+  function rowOf(order, want = isProses) {
     const cand = [...document.querySelectorAll('div,tr,li,section,article')].filter(e => {
       const t = (e.textContent || '').replace(/\s/g, '');
-      return t.includes(order) && /UsernameRoblox/i.test(t) && [...e.querySelectorAll('button,a')].some(b => /proses|kirim/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
+      return t.includes(order) && /UsernameRoblox/i.test(t) && [...e.querySelectorAll('button,a')].some(want);
     });
     // buang kandidat yang memuat ID pesanan lain (berarti itu daftar, bukan satu baris)
     const one = cand.filter(e => ((e.textContent || '').replace(/\s/g, '').match(/TRX[A-Z]*-\d{6,}/g) || []).length === 1);
@@ -107,51 +108,40 @@
     }
     return null;
   };
-  // Nama pembeli = baris teks tepat sebelum tanggal ("02 Desember 2026") di baris pesanan
-  function buyerOf(order) {
-    const row = rowOf(order); if (!row) return '';
-    const ls = row.innerText.split('\n').map(x => x.trim()).filter(Boolean);
-    const i = ls.findIndex(x => /^\d{1,2} [A-Za-z]+ \d{4}$/.test(x));
-    return i > 0 ? ls[i - 1] : '';
-  }
   const clickable = e => e.closest('a,button,[role="button"],li') || e;
-  // Chat lewat panel "Percakapan": pilih pembeli → cek kartu pesanan → kirim gambar bukti → kirim pesan
-  async function chatSend(order, blob, buyer, text) {
-    if (!buyer) throw new Error('nama pembeli tidak terbaca');
-    const panelOpen = () => [...document.querySelectorAll('input,textarea')].some(e => visible(e) && /tulis pesan/i.test(e.placeholder || ''));
-    const findBuyer = () => [...document.querySelectorAll('a,li,div')].filter(visible).find(e => e.children.length <= 3 && (e.textContent || '').trim() === buyer);
-    if (!findBuyer()) {
-      const btn = [...document.querySelectorAll('button,div,a,span')].filter(visible).find(e => (e.textContent || '').trim() === 'Percakapan' && e.closest('button,[role="button"]'));
-      if (!btn) throw new Error('tombol Percakapan tidak ketemu');
-      clickable(btn).click(); await sleep(2500);
-    }
-    const item = findBuyer();
-    if (!item) throw new Error(`chat pembeli "${buyer}" tidak ada di daftar Percakapan`);
-    clickable(item).click(); await sleep(3000);
-    const box = [...document.querySelectorAll('input,textarea')].filter(visible).find(e => /tulis pesan/i.test(e.placeholder || ''));
-    if (!box) throw new Error('kolom Tulis pesan tidak ketemu');
-    // pastikan chat yang terbuka memang untuk pesanan ini (kartu pesanan memuat ID)
-    let comp = box; for (let i = 0; i < 12 && comp && !comp.textContent.replace(/\s/g, '').includes(order); i++) comp = comp.parentElement;
+  const waitFor = async (fn, ms = 8000) => { for (let t = 0; t < ms; t += 300) { const v = fn(); if (v) return v; await sleep(300); } return null; };
+  const tabBtn = name => [...document.querySelectorAll('button')].find(b => new RegExp('^' + name).test((b.textContent || '').trim()));
+  async function openTab(name) { const b = tabBtn(name); if (b) { b.click(); await sleep(2500); } }
+  // Chat lewat tombol "Hubungi" di tab Dikirim (pesanan yang sudah diproses) → chat pembeli + kartu pesanan terbuka
+  async function chatSend(order, blob, text) {
+    await openTab('Dikirim');
+    const isHub = b => /hubungi/i.test(b.textContent);
+    const row = await waitFor(() => rowOf(order, isHub), 8000);
+    if (!row) throw new Error('pesanan tidak ketemu di tab Dikirim');
+    [...row.querySelectorAll('button,a')].find(isHub).click();
+    const box = await waitFor(() => [...document.querySelectorAll('input,textarea')].filter(visible).find(e => /tulis pesan/i.test(e.placeholder || '')), 8000);
+    if (!box) throw new Error('kolom Tulis pesan tidak muncul');
+    // pastikan chat yang terbuka memuat ID pesanan ini
+    const comp = await waitFor(() => { let c = box; for (let i = 0; i < 12 && c && !c.textContent.replace(/\s/g, '').includes(order); i++) c = c.parentElement; return c; }, 5000);
     if (!comp) throw new Error('chat yang terbuka tidak memuat ID pesanan ini — dibatalkan');
-    const bar = (() => { let p = box; for (let i = 0; i < 6 && p; i++, p = p.parentElement) { const bs = [...p.querySelectorAll('button,[role="button"],svg')].filter(visible); if (bs.length >= 3) return { p, bs }; } return null; })();
+    const bar = (() => { let p = box; for (let i = 0; i < 6 && p; i++, p = p.parentElement) { const bs = [...p.querySelectorAll('button,[role="button"]')].filter(visible); if (bs.length >= 3) return { p, bs }; } return null; })();
     if (!bar) throw new Error('ikon lampiran tidak ketemu');
-    const sendBtn = () => { const bs = [...bar.p.querySelectorAll('button,[role="button"],svg')].filter(visible); return clickable(bs[bs.length - 1]); };
+    const sendBtn = () => { const bs = [...bar.p.querySelectorAll('button,[role="button"]')].filter(visible); return bs[bs.length - 1]; };
     if (blob) {
       const orig = HTMLInputElement.prototype.click; let hit = false;
-      HTMLInputElement.prototype.click = function () {
-        if (this.type === 'file') { const dt = new DataTransfer(); dt.items.add(new File([blob], 'bukti.jpg', { type: 'image/jpeg' })); this.files = dt.files; this.dispatchEvent(new Event('change', { bubbles: true })); hit = true; HTMLInputElement.prototype.click = orig; return; }
-        return orig.call(this);
-      };
-      clickable(bar.bs[0]).click(); await sleep(2500);
+      const put = inp => { const dt = new DataTransfer(); dt.items.add(new File([blob], 'bukti.jpg', { type: 'image/jpeg' })); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); hit = true; };
+      HTMLInputElement.prototype.click = function () { if (this.type === 'file') { put(this); HTMLInputElement.prototype.click = orig; return; } return orig.call(this); };
+      bar.bs[0].click(); await sleep(1200);
       HTMLInputElement.prototype.click = orig;
-      if (!hit) { const inp = [...document.querySelectorAll('input[type="file"]')].pop(); if (inp) { const dt = new DataTransfer(); dt.items.add(new File([blob], 'bukti.jpg', { type: 'image/jpeg' })); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); hit = true; await sleep(2500); } }
+      if (!hit) { const inp = [...document.querySelectorAll('input[type="file"]')].pop(); if (inp) { put(inp); await sleep(1200); } }
       if (!hit) throw new Error('gagal melampirkan gambar bukti');
-      sendBtn().click(); await sleep(3500);   // gambar terkirim sendiri dulu
+      await sleep(1000);
+      sendBtn().click(); await sleep(2500);   // gambar terkirim dulu
     }
-    setText(box, text); await sleep(600);
+    setText(box, text); await sleep(400);
     box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
-    await sleep(1500);
-    if ((box.value || '').trim()) { sendBtn().click(); await sleep(1500); }
+    await sleep(1200);
+    if ((box.value || '').trim()) { sendBtn().click(); await sleep(1200); }
     if ((box.value || '').trim()) throw new Error('pesan teks tidak terkirim');
     return true;
   }
@@ -167,49 +157,57 @@
     if (ok) { ok.click(); await sleep(3000); }
     return ok ? 'klik ' + btn.textContent.trim() + ' → ' + ok.textContent.trim() : 'klik ' + btn.textContent.trim() + ' (tombol terlihat: ' + btns.map(b => b.textContent.trim()).filter(t => t && t.length < 25).slice(-8).join(' | ') + ')';
   }
+  const LOAD = Date.now();
   async function tick() {
     try {
-      const tab = [...document.querySelectorAll('button,a,div,span')].find(e => /^Perlu Diproses/.test((e.textContent || '').trim()) && e.children.length <= 2);
-      if (tab) { tab.click(); await sleep(4000); }
-      const orders = parse(document.body.innerText);
-      // pesanan yang Robux-nya sudah terkirim (status dari robot VSPhone) → tandai di VCGamers
-      let done = GM_getValue('marked2', {});
-      let marked = 0;
-      for (const o of orders) {
-        if (marked >= 3) continue;
-        const d = done[o.order];
-        // sudah diklik tapi masih ada di "Perlu Diproses" → coba ulang (maks 3x, jeda 2 menit)
-        if (d && (d.n >= 3 || Date.now() - d.t < 2 * 60000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi pesanan masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
-        const st = await statusOf(o.order).catch(e => { note(o.order, 'status', false, e.message); return null; });
-        if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
-        const chatted = GM_getValue('chatted', []);
-        if (!chatted.includes(o.order) && !GM_getValue('chatOff', false)) {
-          try {
-            const blob = st.bukti ? await shotBlob(o.order, st.bukti) : null;
-            await chatSend(o.order, blob, buyerOf(o.order), st.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF));
-            chatted.push(o.order); GM_setValue('chatted', chatted.slice(-300));
-            note(o.order, 'chat', true, `ke ${o.display || o.user}${blob ? ' + bukti' : ' (tanpa bukti)'}`);
-          } catch (e) { note(o.order, 'chat', false, e.message); }
-          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(1500);
+      if (!document.querySelector('[data-orna-busy]')) {
+        await openTab('Perlu Diproses');
+        const orders = parse(document.body.innerText);
+        let done = GM_getValue('marked2', {});
+        const chatQ = GM_getValue('chatQ', {});   // pesanan yang sudah diproses & menunggu chat: {order: {state, bukti, n}}
+        for (const o of orders.slice(0, 5)) {
+          const d = done[o.order];
+          if (d && (d.n >= 3 || Date.now() - d.t < 90000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
+          const st = await statusOf(o.order).catch(e => { note(o.order, 'status', false, e.message); return null; });
+          if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
+          // 1) proses dulu (menjaga kecepatan kirim toko), juga untuk yang tertahan/limit
+          try { const m = await markShipped(o.order); note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); }
+          catch (e) { note(o.order, 'proses', false, e.message); }
+          done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
+          if (!GM_getValue('chatted', []).includes(o.order)) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0 };
         }
-        // pesanan tetap diproses/dikirim di VCGamers walau Robux tertahan (pembeli diminta komplain batal),
-        // supaya kecepatan kirim toko terjaga
-        try { const m = await markShipped(o.order); note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 }; marked++; }
-        catch (e) { note(o.order, 'proses', false, e.message); done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 }; }
+        done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
+        GM_setValue('marked2', done);
+        // 2) chat pembeli dari tab Dikirim (tombol Hubungi)
+        if (!GM_getValue('chatOff', false)) {
+          for (const [order, q] of Object.entries(chatQ).slice(0, 3)) {
+            try {
+              const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
+              await chatSend(order, blob, q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF));
+              const c = GM_getValue('chatted', []); c.push(order); GM_setValue('chatted', c.slice(-300));
+              delete chatQ[order];
+              note(order, 'chat', true, blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)');
+            } catch (e) {
+              q.n++; note(order, 'chat', false, e.message + (q.n >= 3 ? ' — berhenti mencoba, kirim manual' : ''));
+              if (q.n >= 3) delete chatQ[order];
+            }
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+          }
+        }
+        GM_setValue('chatQ', chatQ);
+        if (Object.keys(chatQ).length === 0) await openTab('Perlu Diproses');
+        await flushLog().catch(() => {});
+        const sig = JSON.stringify(orders.map(o => o.order).sort());
+        if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
+          await write(orders);
+          GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
+        }
+        say(`${orders.length} pesanan perlu diproses · dicek ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`);
       }
-      done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
-      GM_setValue('marked2', done);
-      await flushLog().catch(() => {});
-      if (marked) say(`${marked} pesanan ditandai terkirim di VCGamers`);
-      const sig = JSON.stringify(orders.map(o => o.order).sort());
-      if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
-        await write(orders);
-        GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
-      }
-      say(`${orders.length} pesanan perlu diproses · dicek ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`);
     } catch (e) { say('gagal: ' + e.message); }
-    setTimeout(() => location.reload(), EVERY);   // muat ulang supaya pesanan baru ikut terbaca
+    if (Date.now() - LOAD > 10 * 60000) location.reload();   // muat ulang penuh tiap 10 menit
+    else setTimeout(tick, 15000);                             // cek tiap 15 detik tanpa reload
   }
   say('menunggu halaman…');
-  setTimeout(tick, 8000);
+  setTimeout(tick, 5000);
 })();
