@@ -2078,8 +2078,22 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // dan kalau mode Mulai aktif, kirim otomatis pesanan yang siap (maks. batas Robux per pesanan).
   let lastOrdersAt = '';
   const KQ_WAIT = 'Menunggu — mode Stop (klik Mulai, atau Siapkan manual)';
+  // Hanya 1 dashboard yang boleh menjadi pengendali otomatis (kalau dibuka di laptop & VPS sekaligus)
+  const DASH_ID = (() => { try { return sessionStorage.kqDash || (sessionStorage.kqDash = Math.random().toString(36).slice(2)); } catch(e){ return 'x'; } })();
+  let leaderAt = 0, isLeader = false;
+  async function checkLeader(){
+    if (Date.now() - leaderAt < 60000) return isLeader;
+    leaderAt = Date.now();
+    const cur = await ghFile('leader.json').catch(() => null);
+    if (!cur || cur.id === DASH_ID || Date.now() - (+cur.at || 0) > 180000){
+      isLeader = await ghPutJson('leader.json', { id: DASH_ID, at: Date.now(), ua: navigator.userAgent.slice(0, 80) }, 'pengendali dashboard').catch(() => false);
+    } else isLeader = false;
+    $('#kqFeed') && !isLeader && ($('#kqFeed').textContent = 'Dashboard lain (perangkat lain) sedang menjadi pengendali otomatis — di sini hanya memantau');
+    return isLeader;
+  }
   async function kqAuto(){
     if (!kcfg.token || $('#app').hidden) return;
+    if (!(await checkLeader())) return;
     try {
       const lg = await ghFile('vcg-log.json').catch(() => null);
       if (Array.isArray(lg)){

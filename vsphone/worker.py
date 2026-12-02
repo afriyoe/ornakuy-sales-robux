@@ -105,8 +105,15 @@ def main():
                 order_id = "".join(ch for ch in str(job.get("order", "")) if ch.isalnum() or ch in "_-")[:80]
                 try:
                     old, _ = get(f"{order_id}/status.json")
-                    if old and old.get("content") and json.loads(base64.b64decode(old["content"])).get("nonce") == n:
-                        continue
+                    if old and old.get("content"):
+                        o = json.loads(base64.b64decode(old["content"]))
+                        if o.get("nonce") == n:
+                            continue
+                        # pesanan ini sudah pernah terkirim/tertahan/perlu dicek → JANGAN pernah diproses lagi
+                        # (mis. dashboard terbuka di 2 perangkat dan sama-sama mengantrikan pesanan yang sama)
+                        if o.get("state") in ("terkirim", "tertahan", "periksa") and job.get("action") in ("auto", "send", "prepare"):
+                            print("dilewati, sudah", o.get("state"), job.get("order"), flush=True)
+                            continue
                 except Exception:
                     pass
                 if not job.get("manual") and not auto_on():
