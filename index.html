@@ -1947,7 +1947,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const b64e = t => btoa(unescape(encodeURIComponent(t)));
   const b64d = t => decodeURIComponent(escape(atob(String(t).replace(/\n/g, ''))));
   async function enqueue(pad, job){
-    const path = `queue/${encodeURIComponent(pad)}.json`, url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`;
+    const path = `queue2/${encodeURIComponent(pad)}.json`, url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`;
     const H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
     for (let i = 0; i < 4; i++){
       const cur = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
@@ -1967,7 +1967,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/robux-worker.yml/runs?per_page=20&t=${Date.now()}`, { headers: H, cache: 'no-store' });
     if (r.ok){
       const j = await r.json();
-      if ((j.workflow_runs || []).some(x => x.status !== 'completed' && x.display_title === 'worker ' + pad)) return false;
+      if ((j.workflow_runs || []).some(x => x.status !== 'completed' && x.display_title === 'worker2 ' + pad)) return false;
     }
     const d = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/robux-worker.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main', inputs: { pad } }) });
     if (d.status !== 204) throw new Error(`GitHub ${d.status}: ${(await d.text()).slice(0, 140)}`);

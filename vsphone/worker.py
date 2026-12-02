@@ -56,7 +56,7 @@ def main():
     print("worker siap untuk", PAD, flush=True)
     while time.time() < END and time.time() - last < IDLE:
         try:
-            q, etag = get(f"queue/{PAD}.json", etag)
+            q, etag = get(f"queue2/{PAD}.json", etag)
         except Exception as e:
             print("cek antrian gagal:", e, flush=True)
             time.sleep(10)

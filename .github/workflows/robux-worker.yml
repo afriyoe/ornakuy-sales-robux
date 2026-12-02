@@ -1,5 +1,5 @@
 name: Robot kirim Robux (worker)
-run-name: worker ${{ inputs.pad }}
+run-name: worker2 ${{ inputs.pad }}
 
 on:
   workflow_dispatch:
