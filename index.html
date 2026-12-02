@@ -2071,6 +2071,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   async function kqAuto(){
     if (!kcfg.token || $('#app').hidden) return;
     try {
+      const lg = await ghFile('vcg-log.json').catch(() => null);
+      if (Array.isArray(lg)){
+        let ch = false;
+        for (const it of kq){
+          const mine = lg.filter(x => x.order === it.order);
+          if (!mine.length) continue;
+          const last = s => [...mine].reverse().find(x => x.step === s);
+          const t = ['chat', 'proses'].map(s => last(s)).filter(Boolean).map(x => `${x.step === 'chat' ? 'Chat' : 'Proses VCG'} ${x.ok ? '✓' : '✗ ' + x.msg}`).join(' · ');
+          if (t !== it.vcg){ it.vcg = t; ch = true; }
+        }
+        if (ch){ kqSave(); renderKirim(); }
+      }
       const f = await ghFile('vcg-orders.json');
       if (f && f.at !== lastOrdersAt){
         lastOrdersAt = f.at;
@@ -2146,7 +2158,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td>${it.akun ? `<b>${esc(it.akun)}</b><br>` : ''}<select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-kqakun="${esc(it.id)}" ${busy || it.status === 'siap' || it.status === 'terkirim' ? 'disabled' : ''}>
             <option value="">HP otomatis</option>${padList().map(p => `<option value="${esc(p)}" ${p === (it.padFixed || '') ? 'selected' : ''}>${esc((phoneOf(p) || {}).account || p.slice(-6))}</option>`).join('')}</select></td>
           <td style="white-space:nowrap">${thumbsOf(it).map(n => `<img class="kthumb" alt="" data-kshot="${esc(it.order)}|${esc(n)}">`).join('') || '<span class="muted">—</span>'}</td>
-          <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div></td>
+          <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div>${(it.status === 'terkirim' || it.status === 'tertahan') ? `<div style="font-size:12px;margin-top:3px;color:${/✗/.test(it.vcg || '') ? 'var(--red,#f87171)' : 'var(--green,#4ade80)'}">${esc(it.vcg || 'VCGamers: menunggu tab VCGamers (chat + Proses)…')}</div>` : ''}</td>
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :

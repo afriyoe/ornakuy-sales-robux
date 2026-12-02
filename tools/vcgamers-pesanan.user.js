@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.2
+// @version      1.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -71,11 +71,26 @@
     return r.ok ? r.blob() : null;
   }
   const visible = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  // Baris pesanan = elemen terkecil yang memuat ID pesanan (boleh terpotong ke beberapa baris) + tombol aksi
   function rowOf(order) {
-    const cell = [...document.querySelectorAll('a,div,span,p,td')].find(e => e.children.length === 0 && (e.textContent || '').replace(/\s/g, '') === order);
-    let row = cell;
-    while (row && !(row.querySelectorAll('button').length && /Username Roblox/i.test(row.textContent))) row = row.parentElement;
-    return row;
+    const cand = [...document.querySelectorAll('div,tr,li,section,article')].filter(e => {
+      const t = (e.textContent || '').replace(/\s/g, '');
+      return t.includes(order) && /UsernameRoblox/i.test(t) && [...e.querySelectorAll('button,a')].some(b => /proses|kirim/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
+    });
+    // buang kandidat yang memuat ID pesanan lain (berarti itu daftar, bukan satu baris)
+    const one = cand.filter(e => ((e.textContent || '').replace(/\s/g, '').match(/TRX[A-Z]*-\d{6,}/g) || []).length === 1);
+    return (one.length ? one : cand).sort((a, b) => a.textContent.length - b.textContent.length)[0] || null;
+  }
+  // Catatan kerja ke GitHub (vcg-log.json) supaya kelihatan di dashboard kalau ada yang gagal
+  const logs = [];
+  const note = (order, step, ok, msg) => { logs.push({ at: new Date().toISOString(), order, step, ok, msg: String(msg || '').slice(0, 200) }); say(`${step} ${ok ? '✓' : '✗'} ${msg || ''}`); };
+  async function flushLog() {
+    if (!logs.length) return;
+    const cur = await gh(`vcg-log.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
+    let old = [], sha;
+    if (cur.ok) { const j = await cur.json(); sha = j.sha; try { old = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))); } catch (e) {} }
+    await gh('vcg-log.json', { method: 'PUT', body: JSON.stringify({ message: 'log VCGamers', content: b64(JSON.stringify(old.concat(logs).slice(-60), null, 1)), branch: BRANCH, sha }) });
+    logs.length = 0;
   }
   function setText(el, text) {
     el.focus();
@@ -95,8 +110,9 @@
   // Buka chat pesanan → kirim screenshot bukti + pesan
   async function chatSend(order, blob, text) {
     const row = rowOf(order);
-    const hub = row && [...row.querySelectorAll('button,a')].find(b => /hubungi|chat/i.test(b.textContent));
-    if (!hub) throw new Error('tombol Hubungi tidak ketemu');
+    if (!row) throw new Error('baris pesanan tidak ketemu di halaman');
+    const hub = [...row.querySelectorAll('button,a')].find(b => /hubungi|chat/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')));
+    if (!hub) throw new Error('tombol Hubungi tidak ketemu (tombol: ' + [...row.querySelectorAll('button,a')].map(b => b.textContent.trim()).filter(Boolean).join(' | ') + ')');
     hub.click(); await sleep(3500);
     const box = [...document.querySelectorAll('textarea,[contenteditable="true"],input[type="text"]')].filter(visible).filter(e => !/cari|search|TRXOD/i.test(e.placeholder || '')).pop();
     if (!box) throw new Error('kolom chat tidak ketemu');
@@ -119,13 +135,13 @@
   // Klik tombol kirim pesanan di baris pesanan itu, lalu tombol konfirmasi di jendela yang muncul
   async function markShipped(order) {
     const row = rowOf(order);
-    if (!row) return false;
-    const btn = [...row.querySelectorAll('button')].find(b => /kirim|proses/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
-    if (!btn) return false;
+    if (!row) throw new Error('baris pesanan tidak ketemu di halaman');
+    const btn = [...row.querySelectorAll('button,a')].find(b => /kirim|proses/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
+    if (!btn) throw new Error('tombol Proses/Kirim tidak ketemu');
     btn.click(); await sleep(2500);
-    const ok = [...document.querySelectorAll('button')].filter(b => visible(b) && /^(kirim|ya|konfirmasi|proses|selesai|lanjut)/i.test(b.textContent.trim())).pop();
-    if (ok && ok !== btn) { ok.click(); await sleep(2500); }
-    return true;
+    const ok = [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn && /^(kirim|ya|konfirmasi|proses|selesai|lanjut)/i.test(b.textContent.trim())).pop();
+    if (ok) { ok.click(); await sleep(3000); }
+    return ok ? 'klik ' + btn.textContent.trim() + ' → ' + ok.textContent.trim() : 'klik ' + btn.textContent.trim() + ' (tanpa jendela konfirmasi)';
   }
   async function tick() {
     try {
@@ -145,15 +161,17 @@
             const blob = st.bukti ? await shotBlob(o.order, st.bukti) : null;
             await chatSend(o.order, blob, st.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF));
             chatted.push(o.order); GM_setValue('chatted', chatted.slice(-300));
-            say(`chat terkirim ke pembeli ${o.display || o.user}`);
-          } catch (e) { say(`chat ${o.order} gagal: ${e.message}`); }
+            note(o.order, 'chat', true, `ke ${o.display || o.user}${blob ? ' + bukti' : ' (tanpa bukti)'}`);
+          } catch (e) { note(o.order, 'chat', false, e.message); }
           document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(1500);
         }
         // pesanan tetap diproses/dikirim di VCGamers walau Robux tertahan (pembeli diminta komplain batal),
         // supaya kecepatan kirim toko terjaga
-        if (await markShipped(o.order)) { done.push(o.order); marked++; }
+        try { note(o.order, 'proses', true, await markShipped(o.order)); done.push(o.order); marked++; }
+        catch (e) { note(o.order, 'proses', false, e.message); }
       }
       GM_setValue('marked', done.slice(-300));
+      await flushLog().catch(() => {});
       if (marked) say(`${marked} pesanan ditandai terkirim di VCGamers`);
       const sig = JSON.stringify(orders.map(o => o.order).sort());
       if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
