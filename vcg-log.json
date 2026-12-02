@@ -12,5 +12,19 @@
   "step": "proses",
   "ok": true,
   "msg": "klik Proses → Kirim Pesanan"
+ },
+ {
+  "at": "2026-12-02T17:12:46.403Z",
+  "order": "TRXOD-1796231093-5F1ED896-1DAAE82F",
+  "step": "chat",
+  "ok": false,
+  "msg": "chat pembeli \"Banci BarBar\" tidak ada di daftar Percakapan"
+ },
+ {
+  "at": "2026-12-02T17:12:53.432Z",
+  "order": "TRXOD-1796231093-5F1ED896-1DAAE82F",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan"
  }
 ]
