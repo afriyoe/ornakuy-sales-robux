@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: robux-worker-${{ inputs.pad }}
+  group: robux-worker3-${{ inputs.pad }}
   cancel-in-progress: false
 
 jobs:

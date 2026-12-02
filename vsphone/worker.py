@@ -47,11 +47,33 @@ def put(path, data, msg):
     return False
 
 
+RUN = os.environ.get("GITHUB_RUN_ID", "lokal")
+
+
+def heartbeat():
+    put(f"worker/{PAD}.json", json.dumps({"at": int(time.time()), "run": RUN}).encode(), "worker hidup")
+
+
+def other_alive():
+    """Worker lain untuk HP yang sama masih hidup (detak < 150 dtk) → jangan jalan berdua di satu HP."""
+    try:
+        cur, _ = get(f"worker/{PAD}.json")
+        if cur and cur.get("content"):
+            w = json.loads(base64.b64decode(cur["content"]))
+            return w.get("run") not in (None, RUN) and time.time() - float(w.get("at", 0)) < 150
+    except Exception:
+        pass
+    return False
+
+
 def main():
+    if other_alive():
+        print("worker lain masih jalan untuk HP ini, keluar", flush=True)
+        return
     vs = VSPhone(provider="vsphone")
     done, etag, last = set(), None, time.time()
     # tandai worker hidup (dashboard memakai ini untuk tahu worker sudah jalan)
-    put(f"worker/{PAD}.json", f'{{"at": {int(time.time())}}}'.encode(), "worker hidup")
+    heartbeat()
     beat = chk = time.time()
     print("worker siap untuk", PAD, flush=True)
     while time.time() < END and time.time() - last < IDLE:
@@ -97,11 +119,14 @@ def main():
                     break
             except Exception:
                 pass
-        if time.time() - beat > 300:
-            put(f"worker/{PAD}.json", f'{{"at": {int(time.time())}}}'.encode(), "worker hidup")
+        if time.time() - beat > 60:
+            if other_alive():
+                print("worker lain mengambil alih, keluar", flush=True)
+                return
+            heartbeat()
             beat = time.time()
         time.sleep(4)
-    put(f"worker/{PAD}.json", b'{"at": 0}', "worker berhenti")
+    put(f"worker/{PAD}.json", json.dumps({"at": 0, "run": RUN}).encode(), "worker berhenti")
     print("worker berhenti", flush=True)
 
 

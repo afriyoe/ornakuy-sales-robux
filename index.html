@@ -1967,7 +1967,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/robux-worker.yml/runs?per_page=20&t=${Date.now()}`, { headers: H, cache: 'no-store' });
     if (r.ok){
       const j = await r.json();
-      if ((j.workflow_runs || []).some(x => x.status !== 'completed' && x.display_title === 'worker2 ' + pad)) return false;
+      // worker yang sedang jalan, atau baru diantrikan < 2 menit lalu, dianggap aktif (yang lama tertahan tidak dihitung)
+      if ((j.workflow_runs || []).some(x => x.display_title === 'worker2 ' + pad && (x.status === 'in_progress'
+        || (x.status !== 'completed' && Date.now() - new Date(x.created_at).getTime() < 120000)))) return false;
     }
     const d = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/robux-worker.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main', inputs: { pad } }) });
     if (d.status !== 204) throw new Error(`GitHub ${d.status}: ${(await d.text()).slice(0, 140)}`);
