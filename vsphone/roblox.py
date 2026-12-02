@@ -26,16 +26,15 @@ from client import VSPhone
 PKG = "com.roblox.client"
 # posisi relatif (0..1) dari layar HP, hasil pemetaan HP 2
 REL = {
+    "menu": (0.067, 0.065),         # tombol ☰ di beranda
     "robux_icon": (0.802, 0.067),   # ikon Robux (segi enam) di beranda
     "kirim_btn": (0.861, 0.067),    # tombol "Kirim" di halaman Paket Robux
     "search": (0.498, 0.216),       # kolom Cari di panel Kirim Robux
-    "close_panel": (0.923, 0.149),  # tombol X panel Kirim Robux
 }
-CONFIRM_WORDS = ["kirim", "konfirmasi", "send", "confirm", "ya", "lanjutkan", "continue"]
-# layar hasil (contoh asli: "You sent 1,000 Robux" / "This user can't receive this amount right now…")
-SUCCESS_WORDS = ["you sent", "kamu mengirim", "anda mengirim", "terkirim", "berhasil mengirim", "sent"]
+# dialog hasil (contoh asli: "You sent 1,000 Robux" / "Pengguna ini tidak dapat menerima jumlah ini saat ini…")
+SUCCESS_WORDS = ["you sent", "kamu mengirim", "anda mengirim", "kamu telah mengirim", "berhasil dikirim", "telah dikirim", "berhasil mengirim"]
 HOLD_WORDS = ["can't receive", "cant receive", "cannot receive", "try sending less", "try again later", "tidak dapat menerima",
-              "tidak bisa menerima", "coba kirim lebih sedikit", "coba lagi nanti", "tertunda", "ditahan", "pending"]
+              "tidak bisa menerima", "coba kirim lebih sedikit", "coba lagi nanti", "tertunda", "ditahan"]
 
 
 class Fail(Exception):
@@ -177,84 +176,118 @@ class Robux:
         raise Fail("gagal", f"Layar '{words[0]}' tidak muncul ({name})")
 
     # ---------- langkah ----------
-    def open_home(self, account):
-        self.log("buka Roblox dari awal")
-        self.vs.stop_app(self.pad, PKG)
-        time.sleep(2)
-        self.vs.start_app(self.pad, PKG)
-        time.sleep(8)
+    # ---------- akun & saldo lewat menu ☰ ----------
+    def restart_app(self):
+        """Tutup paksa Roblox lalu buka lagi → selalu mulai dari beranda (panel lama tertutup)."""
+        self.sh(f"am force-stop {PKG}")
+        time.sleep(1.5)
+        self.sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+        time.sleep(6)
         end = time.time() + 45
         while time.time() < end:
             img, _ = self.screen()
             ls = self.lines(img)
-            top = [l for l in ls if l[2] < self.h * 0.3]
-            # nama akun dibaca ulang dari potongan atas layar yang diperbesar (OCR lebih akurat)
-            crop = img.crop((0, 0, img.width, int(img.height * 0.3)))
-            top += [l for l in self.lines_scaled(crop, 0.3)]
-            if account and any(similar(account, w) for l in top for w in l[0].split()):
-                self.log(f"akun di HP: {account}")
-                return account
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
-                if not account:  # akun tidak ditentukan → baca akun yang sedang login
-                    self.img = img
-                    found = self.detect_account(ls, crop)
-                    if found:
-                        self.log(f"akun terdeteksi: {found}")
-                        return found
-                    self.screen("akun_tidak_terbaca")
-                    raise Fail("gagal", "Nama akun yang login di HP tidak terbaca")
-                names = ", ".join(l[0] for l in top[:6])
-                self.screen("akun_salah")
-                raise Fail("akun_salah", f"HP ini bukan login akun {account} (terbaca: {names})")
-            time.sleep(3)
+                return
+            time.sleep(2)
         self.screen("gagal_beranda")
         raise Fail("gagal", "Beranda Roblox tidak terbuka")
 
-    SKIP_NAMES = {"roblox", "teman", "friends", "beranda", "home", "singtel", "telkomsel", "indosat", "xl", "tambah", "bagikan"}
+    def read_user_line(self, img, ln):
+        """Baca ulang baris '@username' dengan perbesaran 4x (angka 3/6/1 sering tertukar)."""
+        sx, sy = img.width / self.w, img.height / self.h
+        part = img.crop((max(0, int((ln[1] - 10) * sx)), max(0, int((ln[2] - 8) * sy)), int((ln[3] + 10) * sx), int((ln[4] + 8) * sy)))
+        part = part.convert("L").resize((part.width * 4, part.height * 4))
+        t = pytesseract.image_to_string(part, lang="eng", config="--psm 7 -c tessedit_char_whitelist=@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip()
+        return t.lstrip("@") or ln[0].strip().lstrip("@")
 
-    def detect_account(self, ls, crop):
-        """Nama akun di beranda: baris di atas tulisan 'Teman' (di samping foto profil)."""
-        teman = self.find(ls, ["Teman", "Friends"])
-        band = [l for l in ls if self.h * 0.05 < l[2] < (teman[2] if teman else self.h * 0.2)]
-        texts = []
-        for l in band[::-1][:3]:  # baca ulang baris nama dengan perbesaran 4x (angka 6/1/3 sering tertukar)
-            x1, y1, x2, y2 = [int(v) for v in (l[1] - 8, l[2] - 8, l[3] + 8, l[4] + 8)]
-            sx, sy = self.img.width / self.w, self.img.height / self.h
-            part = self.img.crop((max(0, int(x1 * sx)), max(0, int(y1 * sy)), int(x2 * sx), int(y2 * sy)))
-            part = part.convert("L").resize((part.width * 4, part.height * 4))
-            texts.append(pytesseract.image_to_string(part, lang="eng", config="--psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip())
-            texts.append(l[0])
-        texts += [x[0] for x in self.lines_scaled(crop, 0.3)]
-        cands = []
-        for t in texts:
-            for w in re.findall(r"[A-Za-z0-9_]{3,20}", t):
-                if w.lower() not in self.SKIP_NAMES and not w.isdigit() and re.search(r"[A-Za-z]", w):
-                    cands.append(w)
-        # utamakan yang mirip username (ada angka/underscore), lalu cocokkan dengan daftar akun kalau ada
-        cands.sort(key=lambda w: 0 if re.search(r"\d|_", w) else 1)
-        for c in cands:  # samakan dengan nama di tab Akun dashboard (OCR bisa salah 1 huruf)
-            k = next((k for k in self.known if similar(k, c)), None)
-            if k:
-                return k
-        return cands[0] if cands else ""
+    def menu_info(self):
+        """Buka menu ☰ → (@username, saldo). Menu menampilkan nama, @username dan saldo dengan jelas."""
+        self.tap_rel("menu", 2.5)
+        img, _ = self.screen()
+        ls = self.lines(img)
+        user = next((l for l in ls if l[2] < self.h * 0.2 and l[0].strip().startswith("@")), None)
+        uname = self.read_user_line(img, user) if user else ""
+        bal = None
+        for l in ls:
+            if self.h * 0.1 < l[2] < self.h * 0.3 and l[1] < self.w * 0.5:
+                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
+                if m and not re.search(r"[a-z]{3}", l[0], re.I):
+                    bal = int(re.sub(r"[.,]", "", m.group(1)))
+                    break
+        self.log(f"menu: @{uname} saldo {bal}")
+        return uname, bal, img, ls
 
-    def read_balance(self):
-        """Buka halaman Paket Robux dan baca saldo di kiri atas."""
+    def same_account(self, a, b):
+        return bool(a) and norm(a) == norm(b)
+
+    def switch_account(self, target):
+        """Menu ☰ (sudah terbuka) → Beralih Akun → pilih akun target (akun yang pernah login di HP ini)."""
+        self.log(f"beralih ke akun {target}")
+        for _ in range(3):
+            img, _ = self.screen()
+            b = self.find(self.lines(img), ["Beralih Akun", "Switch Accounts", "Switch Account", "Ganti Akun"])
+            if b:
+                break
+            self.sh(f"input swipe {int(self.w * 0.3)} {int(self.h * 0.8)} {int(self.w * 0.3)} {int(self.h * 0.3)} 300")
+            time.sleep(1.5)
+        else:
+            self.screen("gagal_beralih")
+            raise Fail("akun_salah", "Tombol Beralih Akun tidak ketemu")
+        self.tap((b[1] + b[3]) / 2, (b[2] + b[4]) / 2, 3)
+        img, _ = self.screen("daftar_akun")
+        ls = self.lines(img)
+        hit = next((l for l in ls if any(norm(w.lstrip("@")) == norm(target) for w in re.findall(r"[@\w.]+", l[0]))), None)
+        if not hit:
+            raise Fail("akun_salah", f"Akun {target} tidak ada di daftar Beralih Akun HP ini (terbaca: {', '.join(l[0] for l in ls[:8])})")
+        self.tap((hit[1] + hit[3]) / 2, (hit[2] + hit[4]) / 2, 4)
+        img, _ = self.screen()
+        c = self.find(self.lines(img), ["Beralih", "Switch", "Lanjutkan", "Continue", "Masuk", "Log In"], region=(0.4, 1))
+        if c:
+            self.tap((c[1] + c[3]) / 2, (c[2] + c[4]) / 2, 4)
+        time.sleep(4)
+        self.restart_app()
+
+    def ensure_account(self, account):
+        uname, bal, img, ls = self.menu_info()
+        if account and not self.same_account(uname, account):
+            # nama lain yang terbaca persis = akun lain → beralih; kalau samar (beda 1 huruf) baca sekali lagi
+            if similar(account, uname) and not any(self.same_account(uname, k) for k in self.known):
+                self.sh("input keyevent KEYCODE_BACK"); time.sleep(1.5)
+                uname, bal, img, ls = self.menu_info()
+            if not self.same_account(uname, account):
+                self.switch_account(account)
+                uname, bal, img, ls = self.menu_info()
+                if not self.same_account(uname, account):
+                    self.screen("akun_salah")
+                    raise Fail("akun_salah", f"HP ini login sebagai @{uname}, bukan {account}")
+        self.sh("input keyevent KEYCODE_BACK")
+        time.sleep(1.5)
+        return (account or uname), bal
+
+    # ---------- panel Kirim Robux ----------
+    def panel_balance(self, ls):
+        """Saldo di kanan judul panel 'Kirim Robux' (◎ 2.000)."""
+        t = self.find(ls, ["Kirim Robux", "Send Robux"])
+        if not t:
+            return None
+        for l in ls:
+            if abs(l[2] - t[2]) < self.h * 0.025 and l[1] > self.w * 0.55:
+                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
+                if m:
+                    return int(re.sub(r"[.,]", "", m.group(1)))
+        return None
+
+    def open_send_panel(self):
         self.tap_rel("robux_icon", 3)
         self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0.1, 0.35))
         img, _ = self.screen()
-        for ln in self.lines(img):
-            if self.h * 0.035 < ln[2] < self.h * 0.1 and ln[1] < self.w * 0.6:  # lewati status bar (jam)
-                t = ln[0]
-                if len(t) <= 12:  # "◎ 0" sering terbaca "@o"
-                    t = re.sub(r"(?<=[\s@©®])[oO]\b|^[oO]$", "0", t)
-                m = re.search(r"(\d[\d.,]*)", t)
-                if m:
-                    bal = int(re.sub(r"[.,]", "", m.group(1)))
-                    self.log(f"saldo: {bal}")
-                    return bal
-        self.screen("gagal_saldo")
-        raise Fail("gagal", "Saldo Robux tidak terbaca")
+        btn = next((l for l in self.lines(img) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5 and re.search(r"kirim|send", l[0], re.I)), None)
+        if btn:
+            self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 2.5)
+        else:
+            self.tap_rel("kirim_btn", 2.5)
+        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0.05, 0.4))
 
     def search_rows(self, q):
         self.tap_rel("search", 1.2)
@@ -284,54 +317,74 @@ class Robux:
         self.log(f"hasil cari '{q}': " + "; ".join(f"{r['nick']} @{r['user']}" for r in rows[:6]))
         return rows
 
-    def prepare(self, account, uname, disp, amount):
-        account = self.open_home(account)
-        self.account = account
-        bal = self.read_balance()
-        if bal < amount:
-            self.screen("saldo")
-            self.balance = bal
-            raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
+    def confirm_screen(self, amount, user=None):
+        """Layar konfirmasi setelah Lanjutkan: nickname, @username, jumlah, tombol Kirim & Edit."""
         img, _ = self.screen()
-        btn = next((l for l in self.lines(img) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5
-                    and re.search(r"kirim|send", l[0], re.I)), None)
-        if btn:
-            self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 3)
-        else:
-            self.tap_rel("kirim_btn", 3)
-        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0.05, 0.4))
-        tried = []
+        ls = self.lines(img)
+        pen = self.find(ls, ["Penerima akan", "Recipient will", "The recipient"], region=(0.3, 1))
+        if not pen or not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
+            return None, img, ls
+        if user:
+            at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
+            if not any(norm(u) == norm(user) for u in at):
+                raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{user} (terbaca: {', '.join(at) or '-'})")
+        return pen, img, ls
+
+    def prepare(self, account, uname, disp, amount):
+        self.restart_app()
+        account, bal = self.ensure_account(account)
+        self.account = account
+        if bal is not None and bal < amount:
+            self.balance = bal
+            self.screen("saldo")
+            raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
+        self.open_send_panel()
+        hit = None
         for u, d in ((uname, disp), (disp, uname)):  # coba juga kalau pembeli menulis kebalik
-            if not u or (u, d) in tried:
+            if not u:
                 continue
-            tried.append((u, d))
             rows = self.search_rows(u)
             hit = next((r for r in rows if norm(r["user"]) == norm(u) and (not d or norm(r["nick"]) == norm(d))), None)
             if hit:
                 self.screen("hasil_cari")
-                self.tap(hit["x"], hit["y"], 3)
-                swapped = u != uname
+                self.tap(hit["x"], hit["y"], 2.5)
                 break
-        else:
+        if not hit:
             self.screen("tidak_ketemu")
             raise Fail("tidak_ketemu", f"Tidak ada pengguna yang @username & nickname-nya cocok ({uname} / {disp})")
+        swapped = norm(hit["user"]) != norm(uname)
         self.vs.input_text(self.pad, str(amount))
-        time.sleep(2)
+        time.sleep(1.5)
         self.sh("input keyevent KEYCODE_BACK")  # tutup keyboard
-        time.sleep(2)
-        img, _ = self.screen("jumlah")
+        time.sleep(1.5)
+        img, _ = self.screen()
         ls = self.lines(img)
-        amt_ok = any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls)
-        if not amt_ok:
+        if not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
+            self.screen("jumlah")
             raise Fail("gagal", f"Jumlah {amount} tidak terlihat di layar")
-        if not (self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1)) or self.blue_button(img, 0.6)):
+        b = self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1))
+        bb = (b[1], b[2], b[3], b[4]) if b else self.blue_button(img, 0.6)
+        if not bb:
+            self.screen("jumlah")
             raise Fail("gagal", "Tombol Lanjutkan tidak terlihat")
+        self.tap((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 2.5)   # Lanjutkan → layar konfirmasi (belum mengirim)
+        pen = None
+        for _ in range(5):
+            pen, img, ls = self.confirm_screen(amount, hit["user"])
+            if pen:
+                break
+            time.sleep(1.5)
+        if not pen:
+            self.screen("gagal_konfirmasi")
+            raise Fail("gagal", "Layar konfirmasi kirim tidak muncul")
+        self.screen("konfirmasi")
+        pb = self.panel_balance(ls)
         note = " (username & display name di pesanan tertukar)" if swapped else ""
         return {"state": "siap", "msg": f"Siap kirim {amount} Robux ke {hit['nick']} (@{hit['user']}){note}",
-                "balance": bal, "account": account, "nick": hit["nick"], "user": hit["user"]}
+                "balance": pb if pb is not None else bal, "account": account, "nick": hit["nick"], "user": hit["user"]}
 
     def bukti(self, img, lines, key_line):
-        """Potong dialog hasil (judul Send/Kirim Robux sampai tombol OK) seperti screenshot untuk pembeli."""
+        """Potong dialog hasil (judul Kirim Robux sampai tombol OK) seperti screenshot untuk pembeli."""
         sx, sy = img.width / self.w, img.height / self.h
         top = [l for l in lines if l[2] < key_line[2] and norm("robux") in norm(l[0])]
         ok = [l for l in lines if l[2] > key_line[2] and norm(l[0]) in ("ok", "oke")]
@@ -348,57 +401,58 @@ class Robux:
         return os.path.basename(path), ok[0] if ok else None
 
     def result_screen(self, timeout=20):
-        """Tunggu dialog hasil kirim → ('sukses'|'tertahan'|None, img, lines, baris kunci)."""
+        """Tunggu dialog hasil kirim → ('sukses'|'tertahan'|None, img, lines, baris kunci). Tidak menekan apa pun."""
         end = time.time() + timeout
+        img = ls = None
         while time.time() < end:
             img, _ = self.screen()
             ls = self.lines(img)
             for kind, words in (("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
-                hit = next((l for l in ls for w in words if norm(w) in norm(l[0])), None)
+                hit = next((l for l in ls for w in words if norm(w) in norm(l[0]) and (kind == "tertahan" or re.search(r"\d", l[0]))), None)
                 if hit:
                     return kind, img, ls, hit
-            c = self.find(ls, CONFIRM_WORDS, region=(0.45, 1))
-            if c:  # tombol konfirmasi tambahan
-                self.tap((c[1] + c[3]) / 2, (c[2] + c[4]) / 2, 3)
-            else:
-                time.sleep(2)
-        return None, None, None, None
+            time.sleep(1.5)
+        return None, img, ls, None
 
     def send(self, amount, balance_before):
-        img, _ = self.screen()
-        ls = self.lines(img)
-        btn = self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1))
-        if not btn:
-            bb = self.blue_button(img, 0.6)
-            btn = ("Lanjutkan", *bb) if bb else None
-        if not btn or not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
+        pen, img, ls = self.confirm_screen(amount)
+        if not pen:
             self.screen("layar_berubah")
-            raise Fail("gagal", "Layar kirim sudah berubah — siapkan ulang pesanan ini")
-        self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 3)
+            raise Fail("gagal", "Layar konfirmasi kirim sudah berubah — siapkan ulang pesanan ini")
+        before = self.panel_balance(ls)
+        if before is None:
+            before = balance_before
+        k = next((l for l in ls if l[2] > pen[2] and self.has_words(l[0], "Kirim") and not self.has_words(l[0], "Kirim Robux")), None)
+        if not k:
+            bb = self.blue_button(img, pen[4] / self.h) if hasattr(self, "blue_button") else None
+            k = ("Kirim", *bb) if bb else None
+        if not k:
+            self.screen("gagal_tombol_kirim")
+            raise Fail("gagal", "Tombol Kirim di layar konfirmasi tidak terlihat")
+        # tombol Kirim ada di kiri, Edit di kanan → tekan sisi kiri tombol biru
+        x = k[1] + (k[3] - k[1]) * (0.5 if k[0] == "Kirim" and (k[3] - k[1]) < self.w * 0.6 else 0.25)
+        self.tap(x, (k[2] + k[4]) / 2, 2.5)
         kind, img, ls, key = self.result_screen()
         self.screen("setelah_kirim")
-        if kind:
+        after = self.panel_balance(ls) if ls else None
+        name = None
+        if key:
             name, ok = self.bukti(img, ls, key)
-            if ok:  # tutup dialog
-                self.tap((ok[1] + ok[3]) / 2, (ok[2] + ok[4]) / 2, 2)
+            if ok:
+                self.tap((ok[1] + ok[3]) / 2, (ok[2] + ok[4]) / 2, 1.5)
             else:
                 self.sh("input keyevent KEYCODE_BACK")
-            if kind == "tertahan":
-                return {"state": "tertahan", "msg": f"Penerima tidak bisa menerima: {key[0]}", "bukti": name, "balance": balance_before}
-            return {"state": "terkirim", "msg": f"Terkirim — {key[0]}", "bukti": name,
-                    "balance": balance_before - amount if balance_before is not None else None}
-        # dialog hasil tidak terbaca → cek lewat saldo
-        self.vs.stop_app(self.pad, PKG)
-        time.sleep(2)
-        self.vs.start_app(self.pad, PKG)
-        time.sleep(10)
-        bal = self.read_balance()
-        self.screen("saldo_akhir")
-        if balance_before is not None and bal == balance_before - amount:
-            return {"state": "terkirim", "msg": f"Terkirim {amount} Robux · saldo {balance_before} → {bal} (tanpa screenshot hasil)", "balance": bal}
-        if balance_before is not None and bal == balance_before:
-            raise Fail("gagal", f"Saldo tidak berubah ({bal}) — Robux belum terkirim")
-        return {"state": "periksa", "msg": f"Saldo sekarang {bal} (sebelumnya {balance_before}) — cek manual", "balance": bal}
+        bal_txt = f" · saldo {before} → {after}" if before is not None and after is not None else ""
+        if kind == "tertahan":
+            return {"state": "tertahan", "msg": f"Penerima tidak bisa menerima: {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else before}
+        dropped = before is not None and after is not None and after == before - amount
+        if kind == "sukses" and (after is None or dropped):
+            return {"state": "terkirim", "msg": f"Terkirim — {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else (before - amount if before is not None else None)}
+        if dropped:
+            return {"state": "terkirim", "msg": f"Terkirim (saldo berkurang {amount}){bal_txt}", "bukti": name, "balance": after}
+        if before is not None and after is not None and after == before:
+            raise Fail("gagal", f"Saldo tidak berubah ({after}) — Robux belum terkirim")
+        return {"state": "periksa", "msg": f"Hasil kirim tidak terbaca jelas{bal_txt} — cek manual", "bukti": name, "balance": after}
 
 def notify(st, files):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
@@ -431,6 +485,10 @@ def main():
         rb.known = [k.strip() for k in a.known.split(',') if k.strip()]
         if a.action == "prepare":
             st.update(rb.prepare(a.account, a.user, a.display, amount))
+        elif a.action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)
+            st.update(rb.prepare(a.account, a.user, a.display, amount))
+            if st["state"] == "siap":
+                st.update(rb.send(amount, st.get("balance")))
         elif a.action == "send":
             bal = int(a.balance) if a.balance.strip().isdigit() else None
             st.update(rb.send(amount, bal))

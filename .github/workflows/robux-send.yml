@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "prepare = siapkan layar kirim, send = tekan kirim"
+        description: "prepare = siapkan sampai layar konfirmasi, send = tekan Kirim, auto = siapkan lalu kirim"
         required: true
         default: prepare
       order: { description: "ID pesanan", required: true }

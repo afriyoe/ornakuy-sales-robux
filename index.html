@@ -1958,14 +1958,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   async function kqRun(it, action){
     if (!kcfg.token){ openKirimCfg(); toast('Isi token GitHub dulu'); return; }
-    if (action === 'prepare'){
+    if (action === 'prepare' || action === 'auto'){
       const row = it.padFixed ? (padBusy(it.padFixed, it) ? null : phoneOf(it.padFixed)) : pickRow(it.robux, it.skip);
       const pad = row ? row.pad : '';
       if (!pad){ if (it.auto){ it.msg = 'Menunggu HP yang kosong…'; kqSave(); renderKirim(); return; } Object.assign(it, { status: 'gagal', msg: 'Semua HP sedang dipakai atau saldo/limit akunnya kurang' }); kqSave(); renderKirim(); return; }
       it.pad = pad; it.akun = row.account || '';
     }
-    it.nonce = uid(); it.started = Date.now(); it.status = action === 'prepare' ? 'menyiapkan' : 'mengirim';
-    it.msg = action === 'prepare' ? `Menyiapkan di HP ${it.pad}…` : 'Menekan kirim di HP…';
+    it.nonce = uid(); it.started = Date.now(); it.status = action === 'send' ? 'mengirim' : 'menyiapkan';
+    it.msg = action === 'auto' ? `Menyiapkan & mengirim otomatis dari ${it.akun || it.pad}…` : action === 'prepare' ? `Menyiapkan di ${it.akun || it.pad}…` : 'Menekan Kirim di HP…';
     kqSave(); renderKirim();
     try {
       await ghDispatch({ action, order: safeId(it.order), pad: it.pad, account: it.akun, user: it.user, display: it.display || '',
@@ -2008,7 +2008,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     kqSave(); renderKirim();
   }
-  setInterval(kqPoll, 8000);
+  setInterval(kqPoll, 6000);
   // Otomatis: baca pesanan dari skrip VCGamers (vcg-orders.json), siapkan satu per satu,
   // dan kalau mode Mulai aktif, kirim otomatis pesanan yang siap (maks. batas Robux per pesanan).
   let lastOrdersAt = '';
@@ -2027,14 +2027,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const ready = kAuto && kq.find(x => x.status === 'siap' && !x.test && +x.robux <= autoMax());
     if (ready){ kqRun(ready, 'send'); return; }
     const next = kq.find(x => x.status === 'baru' && x.auto && !x.test);
-    if (next) kqRun(next, 'prepare');
+    if (next) kqRun(next, kAuto && +next.robux <= autoMax() ? 'auto' : 'prepare');
   }
-  setInterval(kqAuto, 20000);
+  setInterval(kqAuto, 10000);
 
   // screenshot kecil per baris; diarahkan kursor → balon besar
   function thumbsOf(it){
     const s = it.shots || [], pick = re => s.filter(n => re.test(n));
-    const want = it.status === 'siap' ? pick(/hasil_cari|jumlah/) : ['terkirim', 'tertahan'].includes(it.status) ? pick(/bukti/).concat(pick(/hasil_cari/)) : s.slice(-1);
+    const want = it.status === 'siap' ? pick(/konfirmasi|hasil_cari/) : ['terkirim', 'tertahan'].includes(it.status) ? pick(/bukti/).concat(pick(/hasil_cari/)) : s.slice(-1);
     return (want.length ? want : s.slice(-2)).slice(-3);
   }
   async function loadThumbs(){
@@ -2114,7 +2114,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         `<button class="btn" data-close>Batal</button><button class="btn primary" id="kqYakin">Yakin, kirim</button>`);
       $('#kqYakin').onclick = () => { closeModal(); kqRun(it, 'send'); };
     };
-    const want = shots.filter(s => /bukti|hasil_cari|jumlah|setelah_kirim|saldo_akhir|tidak_ketemu|akun_salah|gagal|saldo|layar_berubah/.test(s));
+    const want = shots.filter(s => /bukti|konfirmasi|hasil_cari|jumlah|setelah_kirim|saldo_akhir|tidak_ketemu|akun_salah|gagal|saldo|layar_berubah/.test(s));
     const urls = await Promise.all(want.map(s => shotUrl(it, s).catch(() => '')));
     const el = $('#kqShots'); if (!el) return;
     el.innerHTML = urls.filter(Boolean).map((u, i) => `<a href="${u}" target="_blank" style="flex:1;min-width:140px"><img src="${u}" style="width:100%;border-radius:8px;border:1px solid var(--line)"><div class="muted" style="font-size:11px">${esc(want[i].replace(/^\w+?_\d+_|\.jpg$/g, ''))}</div></a>`).join('') || '<span class="muted">Belum ada screenshot.</span>';
