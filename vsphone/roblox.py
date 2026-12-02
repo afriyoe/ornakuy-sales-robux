@@ -101,7 +101,9 @@ class Robux:
     def lines(self, img):
         """OCR → daftar baris (teks, x1, y1, x2, y2) dalam koordinat layar HP."""
         sx, sy = self.w / img.width, self.h / img.height
-        big = img.resize((img.width * 2, img.height * 2))
+        # skala asli: layar 1080px sudah cukup tajam; diperbesar justru membuat angka besar (◎1.000) tidak terbaca
+        sc = 1 if img.width >= 900 else 2
+        big = img.resize((img.width * sc, img.height * sc)) if sc > 1 else img
         d = pytesseract.image_to_data(big, lang="eng", config="--psm 11", output_type=pytesseract.Output.DICT)
         groups = {}
         for i, t in enumerate(d["text"]):
@@ -109,7 +111,7 @@ class Robux:
             if not t or float(d["conf"][i]) < 30:
                 continue
             k = (d["block_num"][i], d["par_num"][i], d["line_num"][i])
-            x, y, w, h = d["left"][i] / 2, d["top"][i] / 2, d["width"][i] / 2, d["height"][i] / 2
+            x, y, w, h = d["left"][i] / sc, d["top"][i] / sc, d["width"][i] / sc, d["height"][i] / sc
             g = groups.setdefault(k, [[], x, y, x + w, y + h])
             g[0].append(t)
             g[1], g[2] = min(g[1], x), min(g[2], y)

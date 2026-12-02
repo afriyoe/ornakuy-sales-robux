@@ -87,6 +87,15 @@ def main():
                         put(f"{order}/{os.path.basename(f)}", fh.read(), f"status {order}")
                 print(f"selesai {st['state']} dalam {time.time() - t0:.0f} dtk", flush=True)
                 last = time.time()
+        # kode robot diperbarui → berhenti supaya dashboard menyalakan worker baru dengan kode terbaru
+        if time.time() - beat > 60 or time.time() - last < 5:
+            try:
+                head = requests.get(f"https://api.github.com/repos/{REPO}/commits/main", headers=H, timeout=20).json().get("sha")
+                if head and os.environ.get("GITHUB_SHA") and head != os.environ["GITHUB_SHA"]:
+                    print("ada kode baru, worker berhenti", flush=True)
+                    break
+            except Exception:
+                pass
         if time.time() - beat > 300:
             put(f"worker/{PAD}.json", f'{{"at": {int(time.time())}}}'.encode(), "worker hidup")
             beat = time.time()
