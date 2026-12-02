@@ -1,16 +1,19 @@
 {
  "order": "TRXOD-1796231832-E71E6E84-2DD6490E",
- "action": "send",
- "nonce": "mx6ec5gut77ov",
+ "action": "prepare",
+ "nonce": "mx6egoz9owngx",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 400,
  "user": "salsarava",
  "display": "caa",
- "state": "gagal",
- "msg": "Layar konfirmasi kirim sudah berubah — siapkan ulang pesanan ini",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke caa (@salsarava)",
+ "balance": 4600,
+ "nick": "caa",
  "shots": [
-  "send_01_layar_berubah.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-02T17:25:23.969687+00:00"
+ "at": "2026-12-02T17:30:04.080877+00:00"
 }
