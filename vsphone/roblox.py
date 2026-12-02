@@ -504,7 +504,7 @@ def run_job(job, vs=None):
             if st["state"] == "siap":
                 st.update(rb.send(amount, st.get("balance")))
         elif action == "dump":  # bantu pemetaan: simpan struktur UI (uiautomator) + screenshot
-            xml = rb.sh("uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml", 90)
+            xml = rb.sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1; echo NODES $(grep -o \'<node\' /sdcard/u.xml | wc -l); grep -o \'text="[^"]*[^"]"\' /sdcard/u.xml | head -40; grep -o \'content-desc="[^"]*[^"]"\' /sdcard/u.xml | head -40; grep -o \'class="[^"]*"\' /sdcard/u.xml | sort | uniq -c', 90)
             with open(os.path.join(rb.dir, "ui.xml"), "w") as f:
                 f.write(xml)
             rb.shots.append("ui.xml")
