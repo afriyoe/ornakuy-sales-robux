@@ -124,10 +124,22 @@ class Robux:
         txt = pytesseract.image_to_string(big, lang="eng", config="--psm 6")
         return [(t, 0, 0, 0, 0) for t in txt.splitlines() if t.strip()]
 
+    @staticmethod
+    def has_words(text, target):
+        """target (1+ kata) muncul berurutan di teks; kata terakhir boleh awalan. Simbol/ikon di depan diabaikan."""
+        lw = [norm(x) for x in re.findall(r"[\w@'.,]+", text or "")]
+        tw = [norm(x) for x in re.findall(r"[\w@'.,]+", target or "")]
+        if not tw:
+            return False
+        for i in range(len(lw) - len(tw) + 1):
+            if lw[i:i + len(tw) - 1] == tw[:-1] and lw[i + len(tw) - 1].startswith(tw[-1]):
+                return True
+        return False
+
     def find(self, lines, words, region=(0, 1)):
         for w in words:
             for ln in lines:
-                if region[0] * self.h <= ln[2] <= region[1] * self.h and norm(ln[0]).startswith(norm(w)):
+                if region[0] * self.h <= ln[2] <= region[1] * self.h and self.has_words(ln[0], w):
                     return ln
         return None
 
