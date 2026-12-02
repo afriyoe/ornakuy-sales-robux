@@ -539,6 +539,28 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const isDirty = () => dirty.ver > 0;
   function markDirty(delId){ dirty.ver++; if (delId) dirty.del.push(delId); try { localStorage.setItem(DIRTY_KEY, JSON.stringify(dirty)); } catch(e){} }
   function clearDirty(ver){ if (dirty.ver !== ver) return; dirty = { ver: 0, del: [] }; try { localStorage.removeItem(DIRTY_KEY); } catch(e){} }
+  // id yang terakhir terlihat di spreadsheet → untuk membedakan "baru dibuat di sini" dan "dihapus di perangkat lain"
+  let knownIds = null;
+  const MERGE_KEYS = ['sales','payouts','accounts'];
+  function rememberIds(d){ knownIds = new Set(MERGE_KEYS.flatMap(k => (d[k] || []).map(x => x.id))); }
+  function mergeRemote(d){
+    const del = new Set(dirty.del), m = { ...d };
+    MERGE_KEYS.forEach(k => {
+      const rem = new Set((d[k] || []).map(x => x.id)), mine = new Set(db[k].map(x => x.id));
+      m[k] = [...db[k].filter(x => rem.has(x.id) || !knownIds || !knownIds.has(x.id)),
+              ...(d[k] || []).filter(x => !mine.has(x.id) && !del.has(x.id))];
+    });
+    m.snapshots = db.snapshots;
+    return m;
+  }
+  // Cadangan otomatis di browser: dibuat sebelum data lokal diganti dan ada baris yang berkurang (maks. 10)
+  const AUTO_BK = 'ornakuy-auto-backup';
+  const autoBackups = () => { try { return JSON.parse(localStorage.getItem(AUTO_BK) || '[]'); } catch(e){ return []; } };
+  function autoBackup(next){
+    if (!MERGE_KEYS.some(k => (next[k] || []).length < db[k].length)) return;
+    const L = autoBackups(); L.unshift({ at: Date.now(), data: db });
+    try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 10))); } catch(e){ try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 3))); } catch(_){} }
+  }
   function save(delId){ persistLocal(); if (connected()) markDirty(delId); schedulePush(); }
 
   // ---------- Schemas ----------
@@ -965,6 +987,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       <p class="muted" style="margin:0 0 10px">Data tersimpan di browser ini saja. Simpan teks backup ini (mis. di Notes / Drive) supaya aman, atau pakai untuk pindah device.</p>
       <div class="field"><label>Backup (JSON)</label><textarea class="f num" id="bkOut" rows="6" readonly style="font-size:11.5px">${esc(json)}</textarea></div>
       <div class="row-gap" style="margin-bottom:16px"><button class="btn sm" id="bkCopy">Salin backup</button><button class="btn sm" id="bkDl">Unduh .json</button></div>
+      ${autoBackups().length ? `<div class="field"><label>Cadangan otomatis di browser ini</label><div class="row-gap">${autoBackups().map((b, i) => `<button class="btn sm" data-autobk="${i}">${new Date(b.at).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${b.data.accounts.length} akun · ${b.data.sales.length} sales</button>`).join('')}</div><p class="muted" style="font-size:12px;margin:4px 0 0">Klik untuk mengisi kotak Restore, lalu klik Restore.</p></div>` : ''}
       <div class="field"><label>Restore — tempel backup atau pilih file</label><textarea class="f num" id="bkIn" rows="4" placeholder='{"sales":[...], ...}' style="font-size:11.5px"></textarea></div>
       <input type="file" id="bkFile" accept=".json,application/json" class="f">
       <div class="err" id="bkErr" style="margin-top:6px"></div>`,
@@ -975,6 +998,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         a.download = `ornakuy-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); }
       catch(e){ toast('Unduhan diblokir — pakai Salin'); }
     };
+    document.querySelectorAll('[data-autobk]').forEach(b => b.onclick = () => { $('#bkIn').value = JSON.stringify(autoBackups()[+b.dataset.autobk].data); toast('Cadangan dimuat ke kotak Restore'); });
     $('#bkFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => $('#bkIn').value = rd.result; rd.readAsText(f); };
     $('#bkRestore').onclick = () => {
       try {
@@ -1509,6 +1533,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const tablesJson = d => JSON.stringify(TABLE_KEYS.map(k => d[k] || []));
 
   function applyRemote(d){
+    autoBackup(d);
     db = { ...blank(), ...db, sales: d.sales || [], payouts: d.payouts || [], accounts: d.accounts || [],
       snapshots: (d.snapshots && d.snapshots.length) ? d.snapshots : db.snapshots, settings: Object.assign({}, db.settings, d.settings || {}) };
     const cleaned = normalize(); persistLocal(); renderAll();
@@ -1525,21 +1550,20 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       st.trusted = true;
       if (isDirty()){
         // ada perubahan lokal yang belum terkirim → gabungkan (data lokal menang), lalu kirim
-        const del = new Set(dirty.del), m = { ...d };
-        ['sales','payouts','accounts'].forEach(k => { const mine = new Set(db[k].map(x => x.id));
-          m[k] = [...db[k], ...(d[k] || []).filter(x => !mine.has(x.id) && !del.has(x.id))]; });
-        m.snapshots = db.snapshots;
-        applyRemote(m); await push(); return;
+        applyRemote(mergeRemote(d)); rememberIds(d); await push(); return;
       }
       if (tablesJson(d) !== tablesJson(db)) applyRemote(d);
-      setSync('ok');
+      rememberIds(d); setSync('ok');
     } catch(e){ setSync('error', netErr(e)); }
   }
   async function push(){
     if (!connected()) return;
     clearTimeout(st.timer); st.pending = true; setSync('saving');
     const v = dirty.ver;
-    try { await apiSave(); st.at = new Date(); st.trusted = true; st.pending = false; clearDirty(v); setSync('ok'); if (isDirty()) schedulePush(); }
+    try {
+      const d = await apiGet();
+      if (!remoteEmpty(d)){ const m = mergeRemote(d); if (tablesJson(m) !== tablesJson(db)) applyRemote(m); }
+      await apiSave(); rememberIds(db); st.at = new Date(); st.trusted = true; st.pending = false; clearDirty(v); setSync('ok'); if (isDirty()) schedulePush(); }
     catch(e){ st.pending = false; setSync('error', netErr(e)); }
   }
   // setiap perubahan lokal → kirim otomatis (hanya setelah data spreadsheet pernah dimuat / dikirim di sesi ini)
