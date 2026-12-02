@@ -74,14 +74,17 @@ class Robux:
         self.log(f"layar {self.w}x{self.h}")
 
     # ---------- dasar ----------
-    def sh(self, cmd, timeout=120):
-        return self.vs.shell(self.pad, cmd, timeout)
+    def sh(self, cmd, timeout=60):
+        """Perintah shell di HP; status dicek tiap 0,3 dtk (bukan 3 dtk) supaya tiap ketukan cepat."""
+        d = self.vs.async_cmd([self.pad], cmd)
+        t = self.vs.wait_task(d[0]["taskId"], "pad", timeout, every=0.3)
+        return t.get("taskResult") or ""
 
-    def tap(self, x, y, wait=1.8):
+    def tap(self, x, y, wait=1.0):
         self.sh(f"input tap {int(x)} {int(y)}")
         time.sleep(wait)
 
-    def tap_rel(self, key, wait=1.8):
+    def tap_rel(self, key, wait=1.0):
         rx, ry = REL[key]
         self.tap(rx * self.w, ry * self.h, wait)
 
@@ -500,6 +503,13 @@ def run_job(job, vs=None):
             st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
             if st["state"] == "siap":
                 st.update(rb.send(amount, st.get("balance")))
+        elif action == "dump":  # bantu pemetaan: simpan struktur UI (uiautomator) + screenshot
+            xml = rb.sh("uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml", 90)
+            with open(os.path.join(rb.dir, "ui.xml"), "w") as f:
+                f.write(xml)
+            rb.shots.append("ui.xml")
+            rb.screen("layar")
+            st.update(state="dump", msg=f"UI dump {len(xml)} karakter, {xml.count('<node')} elemen")
         elif action == "send":
             st.update(rb.send(amount, int(g("balance")) if g("balance").isdigit() else None))
         else:
