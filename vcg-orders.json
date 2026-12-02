@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-02T15:12:30.896Z",
+ "orders": [
+  {
+   "order": "TRXOD-1796224191-A1862291-E3DCF423",
+   "user": "wassup_ant",
+   "display": "closure",
+   "robux": 400,
+   "pendapatan": 55104
+  },
+  {
+   "order": "TRXOD-1796223378-D832F3F1-1A27437B",
+   "user": "bbynvll",
+   "display": "Novell",
+   "robux": 800,
+   "pendapatan": 110400
+  }
+ ]
+}
