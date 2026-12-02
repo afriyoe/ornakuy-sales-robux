@@ -1,0 +1,16 @@
+{
+ "order": "TRXOD-1796229822-07C4150B-6850C325",
+ "action": "prepare",
+ "nonce": "mx6cxm79rwvd1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 400,
+ "user": "Cachuu072",
+ "display": "Cachuu072",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Cachuu072 / Cachuu072)",
+ "shots": [
+  "prepare_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-02T16:50:27.776347+00:00"
+}
