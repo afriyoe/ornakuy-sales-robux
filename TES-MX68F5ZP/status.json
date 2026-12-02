@@ -1,16 +1,17 @@
 {
  "order": "TES-MX68F5ZP",
  "action": "prepare",
- "nonce": "mx68f5zr33ka5",
+ "nonce": "mx68mgl27c3tf",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw211",
  "robux": 40,
  "user": "Heezstor",
  "display": "Dreamsky",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Heezstor / Dreamsky)",
+ "state": "gagal",
+ "msg": "Tombol Lanjutkan tidak terlihat",
  "shots": [
-  "prepare_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_jumlah.jpg"
  ],
- "at": "2026-12-02T14:43:21.774039+00:00"
+ "at": "2026-12-02T14:47:29.297858+00:00"
 }
