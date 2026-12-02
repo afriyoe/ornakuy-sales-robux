@@ -2101,8 +2101,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (ch){ kqSave(); renderKirim(); }
       return;
     }
-    // gagal sebelum tombol Kirim ditekan → ulang otomatis (maks. 2x), aman dari kirim dobel
-    for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test && (x.tries || 0) < 2){
+    // gagal sebelum tombol Kirim ditekan → ulang otomatis terus (tanpa batas), aman dari kirim dobel
+    for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
       x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false; x.msg = `Diulang otomatis (ke-${x.tries}) — sebelumnya: ${x.msg}`; x.skip = [];
     }
     const ready = kq.find(x => x.status === 'siap' && !x.test && +x.robux <= autoMax());
