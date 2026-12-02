@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.3
+// @version      1.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -111,8 +111,15 @@
   async function chatSend(order, blob, text) {
     const row = rowOf(order);
     if (!row) throw new Error('baris pesanan tidak ketemu di halaman');
-    const hub = [...row.querySelectorAll('button,a')].find(b => /hubungi|chat/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')));
-    if (!hub) throw new Error('tombol Hubungi tidak ketemu (tombol: ' + [...row.querySelectorAll('button,a')].map(b => b.textContent.trim()).filter(Boolean).join(' | ') + ')');
+    const isChat = b => /hubungi|chat|percakapan|pesan pembeli/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '') + ' ' + (b.title || ''));
+    let hub = [...row.querySelectorAll('button,a')].find(isChat);
+    if (!hub) {  // tombol "..." di baris pesanan → menu berisi chat pembeli
+      const more = [...row.querySelectorAll('button,a,[role="button"]')].filter(visible).find(b => /^(\.\.\.|…|⋯|⋮)?$/.test(b.textContent.trim()) && !/proses|kirim/i.test(b.textContent));
+      if (more) { more.click(); await sleep(1200); }
+      const menu = [...document.querySelectorAll('button,a,li,div,span,[role="menuitem"]')].filter(e => visible(e) && e.children.length <= 2 && !row.contains(e));
+      hub = menu.find(isChat);
+      if (!hub) throw new Error('menu chat tidak ketemu (isi menu: ' + menu.map(e => e.textContent.trim()).filter(t => t && t.length < 30).slice(-12).join(' | ') + ')');
+    }
     hub.click(); await sleep(3500);
     const box = [...document.querySelectorAll('textarea,[contenteditable="true"],input[type="text"]')].filter(visible).filter(e => !/cari|search|TRXOD/i.test(e.placeholder || '')).pop();
     if (!box) throw new Error('kolom chat tidak ketemu');
@@ -139,9 +146,10 @@
     const btn = [...row.querySelectorAll('button,a')].find(b => /kirim|proses/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
     if (!btn) throw new Error('tombol Proses/Kirim tidak ketemu');
     btn.click(); await sleep(2500);
-    const ok = [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn && /^(kirim|ya|konfirmasi|proses|selesai|lanjut)/i.test(b.textContent.trim())).pop();
+    const btns = [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn);
+    const ok = btns.filter(b => /^(kirim|ya|konfirmasi|proses|selesai|lanjut|oke|ok)/i.test(b.textContent.trim())).pop();
     if (ok) { ok.click(); await sleep(3000); }
-    return ok ? 'klik ' + btn.textContent.trim() + ' → ' + ok.textContent.trim() : 'klik ' + btn.textContent.trim() + ' (tanpa jendela konfirmasi)';
+    return ok ? 'klik ' + btn.textContent.trim() + ' → ' + ok.textContent.trim() : 'klik ' + btn.textContent.trim() + ' (tombol terlihat: ' + btns.map(b => b.textContent.trim()).filter(t => t && t.length < 25).slice(-8).join(' | ') + ')';
   }
   async function tick() {
     try {
@@ -149,11 +157,14 @@
       if (tab) { tab.click(); await sleep(4000); }
       const orders = parse(document.body.innerText);
       // pesanan yang Robux-nya sudah terkirim (status dari robot VSPhone) → tandai di VCGamers
-      const done = GM_getValue('marked', []);
+      let done = GM_getValue('marked2', {});
       let marked = 0;
       for (const o of orders) {
-        if (done.includes(o.order) || marked >= 3) continue;
-        const st = await statusOf(o.order).catch(() => null);
+        if (marked >= 3) continue;
+        const d = done[o.order];
+        // sudah diklik tapi masih ada di "Perlu Diproses" → coba ulang (maks 3x, jeda 2 menit)
+        if (d && (d.n >= 3 || Date.now() - d.t < 2 * 60000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi pesanan masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
+        const st = await statusOf(o.order).catch(e => { note(o.order, 'status', false, e.message); return null; });
         if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
         const chatted = GM_getValue('chatted', []);
         if (!chatted.includes(o.order) && !GM_getValue('chatOff', false)) {
@@ -167,10 +178,11 @@
         }
         // pesanan tetap diproses/dikirim di VCGamers walau Robux tertahan (pembeli diminta komplain batal),
         // supaya kecepatan kirim toko terjaga
-        try { note(o.order, 'proses', true, await markShipped(o.order)); done.push(o.order); marked++; }
-        catch (e) { note(o.order, 'proses', false, e.message); }
+        try { const m = await markShipped(o.order); note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 }; marked++; }
+        catch (e) { note(o.order, 'proses', false, e.message); done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 }; }
       }
-      GM_setValue('marked', done.slice(-300));
+      done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
+      GM_setValue('marked2', done);
       await flushLog().catch(() => {});
       if (marked) say(`${marked} pesanan ditandai terkirim di VCGamers`);
       const sig = JSON.stringify(orders.map(o => o.order).sort());
