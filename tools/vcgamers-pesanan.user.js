@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.6
+// @version      1.7
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -116,8 +116,16 @@
   async function chatSend(order, blob, text) {
     await openTab('Dikirim');
     const isHub = b => /hubungi/i.test(b.textContent);
-    const row = await waitFor(() => rowOf(order, isHub), 8000);
-    if (!row) throw new Error('pesanan tidak ketemu di tab Dikirim');
+    let row = await waitFor(() => rowOf(order, isHub), 6000);
+    if (!row) {  // daftar belum diperbarui → cari pakai kolom Pencarian (nomor TRXOD)
+      const inp = [...document.querySelectorAll('input')].find(i => /cari nomor/i.test(i.placeholder || ''));
+      if (inp) {
+        setText(inp, order);
+        inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+        row = await waitFor(() => rowOf(order, isHub), 8000);
+      }
+    }
+    if (!row) throw new Error('pesanan belum muncul di tab Dikirim');
     [...row.querySelectorAll('button,a')].find(isHub).click();
     const box = await waitFor(() => [...document.querySelectorAll('input,textarea')].filter(visible).find(e => /tulis pesan/i.test(e.placeholder || '')), 8000);
     if (!box) throw new Error('kolom Tulis pesan tidak muncul');
@@ -151,16 +159,22 @@
     if (!row) throw new Error('baris pesanan tidak ketemu di halaman');
     const btn = [...row.querySelectorAll('button,a')].find(b => /kirim|proses/i.test(b.textContent) && !/hubungi/i.test(b.textContent));
     if (!btn) throw new Error('tombol Proses/Kirim tidak ketemu');
-    btn.click(); await sleep(2500);
-    const btns = [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn);
-    const ok = btns.filter(b => /^(kirim|ya|konfirmasi|proses|selesai|lanjut|oke|ok)/i.test(b.textContent.trim())).pop();
-    if (ok) { ok.click(); await sleep(3000); }
-    return ok ? 'klik ' + btn.textContent.trim() + ' → ' + ok.textContent.trim() : 'klik ' + btn.textContent.trim() + ' (tombol terlihat: ' + btns.map(b => b.textContent.trim()).filter(t => t && t.length < 25).slice(-8).join(' | ') + ')';
+    btn.click();
+    // tunggu jendela Konfirmasi lalu klik "Kirim Pesanan" (bukan tombol Proses lain di halaman)
+    const ok = await waitFor(() => [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn && !row.contains(b)).find(b => /^kirim pesanan$/i.test(b.textContent.trim())), 6000);
+    if (!ok) throw new Error('jendela Konfirmasi / tombol Kirim Pesanan tidak muncul');
+    ok.click();
+    const gone = await waitFor(() => !document.body.innerText.replace(/\s/g, '').includes(order) || /berhasil diproses/i.test(document.body.innerText), 8000);
+    return gone ? 'klik Proses → Kirim Pesanan (berhasil)' : 'klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)';
   }
-  const LOAD = Date.now();
+  const LOAD = Date.now(), TAB = sessionStorage.ornaTab || (sessionStorage.ornaTab = Math.random().toString(36).slice(2));
   async function tick() {
     try {
-      if (!document.querySelector('[data-orna-busy]')) {
+      // hanya 1 tab VCGamers yang boleh bekerja (2 tab bersamaan saling mengganggu)
+      const lk = GM_getValue('lock', {});
+      if (lk.tab && lk.tab !== TAB && Date.now() - lk.at < 120000) { say('tab VCGamers lain sedang bekerja — tab ini diam'); setTimeout(tick, 15000); return; }
+      GM_setValue('lock', { tab: TAB, at: Date.now() });
+      {
         await openTab('Perlu Diproses');
         const orders = parse(document.body.innerText);
         let done = GM_getValue('marked2', {});
@@ -174,7 +188,7 @@
           try { const m = await markShipped(o.order); note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); }
           catch (e) { note(o.order, 'proses', false, e.message); }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
-          if (!GM_getValue('chatted', []).includes(o.order)) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0 };
+          if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order]) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0, t: Date.now() };
         }
         done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
         GM_setValue('marked2', done);
@@ -188,10 +202,16 @@
               delete chatQ[order];
               note(order, 'chat', true, blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)');
             } catch (e) {
-              q.n++; note(order, 'chat', false, e.message + (q.n >= 3 ? ' — berhenti mencoba, kirim manual' : ''));
-              if (q.n >= 3) delete chatQ[order];
+              q.n++; q.t = q.t || Date.now();
+              const tooLong = Date.now() - q.t > 2 * 3600e3;
+              if (q.n === 1 || q.n % 4 === 0 || tooLong) note(order, 'chat', false, `SS BELUM TERKIRIM (percobaan ${q.n}): ${e.message}` + (tooLong ? ' — sudah 2 jam, kirim manual!' : ' — dicoba lagi otomatis'));
+              if (tooLong) delete chatQ[order];
             }
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+            // kosongkan kolom Pencarian supaya pesanan baru tetap terlihat
+            const inp = [...document.querySelectorAll('input')].find(i => /cari nomor/i.test(i.placeholder || ''));
+            if (inp && inp.value) { setText(inp, ''); inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); await sleep(1500); }
+            GM_setValue('lock', { tab: TAB, at: Date.now() });
           }
         }
         GM_setValue('chatQ', chatQ);
