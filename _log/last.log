@@ -1,5 +1,9 @@
 layar 1080x2340
 buka Roblox dari awal
-akun di HP: Zodfiw216
+akun terdeteksi: Zodfiw211
 saldo: 200
-{"order": "TES-MANUAL5", "action": "prepare", "nonce": "tes5", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw216", "robux": 40, "user": "Heezstor", "display": "Dreamsky", "state": "gagal", "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)", "shots": ["prepare_01_gagal_panel_kirim.jpg"], "at": "2026-12-02T13:14:21.703017+00:00"}
+isi kolom cari tidak sesuai, ulangi
+hasil cari 'Heezstor': Dreamsky © @Heezstor
+isi kolom cari tidak sesuai, ulangi
+hasil cari 'Dreamsky': DreamSky @DreamSky; dreamsky @ogek_baimé;  @; dreamsky @vira20191
+{"order": "TES-MX68F5ZP", "action": "prepare", "nonce": "mx68f5zr33ka5", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw211", "robux": 40, "user": "Heezstor", "display": "Dreamsky", "state": "tidak_ketemu", "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Heezstor / Dreamsky)", "shots": ["prepare_01_tidak_ketemu.jpg"], "at": "2026-12-02T14:43:21.774039+00:00"}
