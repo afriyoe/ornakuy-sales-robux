@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.7
+// @version      1.8
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
-// @match        https://seller.vcgamers.com/seller/toko/daftar-penjualan*
+// @match        https://seller.vcgamers.com/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
@@ -13,6 +13,19 @@
 // ==/UserScript==
 (function () {
   'use strict';
+  // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
+  GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
+  const alertDc = (text, key, everyMin = 30) => {
+    const hook = GM_getValue('hook', ''); if (!hook) return;
+    const sent = GM_getValue('alerted', {}); if (key && Date.now() - (sent[key] || 0) < everyMin * 60000) return;
+    if (key) { sent[key] = Date.now(); GM_setValue('alerted', sent); }
+    fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🤖 ORNA KUY (VCGamers): ' + text }) }).catch(() => {});
+  };
+  // halaman login / bukan Daftar Penjualan: beri tahu kalau seller ter-logout, selain itu diam
+  if (!/\/seller\/toko\/daftar-penjualan/.test(location.pathname)) {
+    if (/login|masuk|signin|auth/i.test(location.href)) alertDc('⚠️ Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses', 'logout', 30);
+    return;
+  }
   const REPO = 'afriyoe/ornakuy-sales-robux', BRANCH = 'robux-status', FILE = 'vcg-orders.json';
   const EVERY = 60 * 1000;
   const askToken = () => { const t = prompt('Token GitHub (sama dengan di dashboard Sales Robux → Antrian kirim → Pengaturan):', GM_getValue('token', '')); if (t != null) GM_setValue('token', t.trim()); };
@@ -84,7 +97,7 @@
   }
   // Catatan kerja ke GitHub (vcg-log.json) supaya kelihatan di dashboard kalau ada yang gagal
   const logs = [];
-  const note = (order, step, ok, msg) => { logs.push({ at: new Date().toISOString(), order, step, ok, msg: String(msg || '').slice(0, 200) }); say(`${step} ${ok ? '✓' : '✗'} ${msg || ''}`); };
+  const note = (order, step, ok, msg) => { if (!ok) alertDc(`❌ ${step} ${order}: ${msg}`, step + order, 20); logs.push({ at: new Date().toISOString(), order, step, ok, msg: String(msg || '').slice(0, 200) }); say(`${step} ${ok ? '✓' : '✗'} ${msg || ''}`); };
   async function flushLog() {
     if (!logs.length) return;
     const cur = await gh(`vcg-log.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
