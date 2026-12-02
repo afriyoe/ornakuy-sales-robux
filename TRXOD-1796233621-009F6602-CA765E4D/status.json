@@ -1,16 +1,20 @@
 {
  "order": "TRXOD-1796233621-009F6602-CA765E4D",
  "action": "prepare",
- "nonce": "mx6fbt3l54a33",
+ "nonce": "mx6fh1jffv1py",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 1000,
  "user": "babyay282",
  "display": "babyHaya",
- "state": "gagal",
- "msg": "Error: cannot identify image file <_io.BytesIO object at 0x79c3cf630f40>",
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke babyHaya (@babyay282)",
+ "balance": 4200,
+ "nick": "babyHaya",
+ "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-02T17:54:29.981928+00:00"
+ "at": "2026-12-02T17:58:41.338600+00:00"
 }
