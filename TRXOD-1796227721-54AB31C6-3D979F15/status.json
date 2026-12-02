@@ -1,16 +1,17 @@
 {
  "order": "TRXOD-1796227721-54AB31C6-3D979F15",
  "action": "prepare",
- "nonce": "mx6btfa4p8vv4",
+ "nonce": "mx6bx5jf9k9cp",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
  "robux": 1000,
  "user": "imutz670",
  "display": "Imut",
  "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "msg": "Jumlah 1000 tidak terlihat di layar",
  "shots": [
-  "prepare_01_gagal_panel_kirim.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_jumlah.jpg"
  ],
- "at": "2026-12-02T16:16:22.496408+00:00"
+ "at": "2026-12-02T16:19:59.307462+00:00"
 }
