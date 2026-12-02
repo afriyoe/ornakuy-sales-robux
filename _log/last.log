@@ -1,4 +1,2 @@
 layar 1080x2340
-buka Roblox dari awal
-akun di HP: Zodfiw213
-{"order": "TRXOD-1796223378-D832F3F1-1A27437B", "action": "prepare", "nonce": "mx69yd2kaens3", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw213", "robux": 800, "user": "bbynvll", "display": "Novell", "state": "gagal", "msg": "Saldo Robux tidak terbaca", "shots": ["prepare_01_gagal_saldo.jpg"], "at": "2026-12-02T15:23:34.957503+00:00"}
+{"order": "TRXOD-1796227721-54AB31C6-3D979F15", "action": "prepare", "nonce": "mx6bo39wjp13m", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw216", "robux": 1000, "user": "imutz670", "display": "Imut", "state": "gagal", "msg": "Beranda Roblox tidak terbuka", "shots": ["prepare_01_gagal_beranda.jpg"], "at": "2026-12-02T16:11:53.924477+00:00"}

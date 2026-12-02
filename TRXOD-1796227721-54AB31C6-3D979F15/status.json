@@ -1,0 +1,16 @@
+{
+ "order": "TRXOD-1796227721-54AB31C6-3D979F15",
+ "action": "prepare",
+ "nonce": "mx6bo39wjp13m",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 1000,
+ "user": "imutz670",
+ "display": "Imut",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "shots": [
+  "prepare_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-02T16:11:53.924477+00:00"
+}
