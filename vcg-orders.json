@@ -1,13 +1,6 @@
 {
- "at": "2026-12-02T17:25:05.764Z",
+ "at": "2026-12-02T17:31:18.644Z",
  "orders": [
-  {
-   "order": "TRXOD-1796231972-3DA94AE1-22C58682",
-   "user": "agw03080",
-   "display": "MonCeL",
-   "robux": 400,
-   "pendapatan": 55104
-  },
   {
    "order": "TRXOD-1796231832-E71E6E84-2DD6490E",
    "user": "salsarava",
