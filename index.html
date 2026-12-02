@@ -531,7 +531,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     $('#storageBanner').style.display = storageOk ? 'none' : 'block';
   }
   // simpan lokal + kirim otomatis ke spreadsheet (kalau tersambung)
-  function save(){ persistLocal(); schedulePush(); }
+  // Perubahan lokal yang belum terkirim ke spreadsheet ditandai "dirty" (juga disimpan di browser),
+  // supaya tidak tertimpa data lama dari spreadsheet saat sinkron otomatis.
+  const DIRTY_KEY = 'ornakuy-dirty-v1';
+  let dirty = { ver: 0, del: [] };
+  try { dirty = Object.assign(dirty, JSON.parse(localStorage.getItem(DIRTY_KEY) || '{}')); } catch(e){}
+  const isDirty = () => dirty.ver > 0;
+  function markDirty(delId){ dirty.ver++; if (delId) dirty.del.push(delId); try { localStorage.setItem(DIRTY_KEY, JSON.stringify(dirty)); } catch(e){} }
+  function clearDirty(ver){ if (dirty.ver !== ver) return; dirty = { ver: 0, del: [] }; try { localStorage.removeItem(DIRTY_KEY); } catch(e){} }
+  function save(delId){ persistLocal(); if (connected()) markDirty(delId); schedulePush(); }
 
   // ---------- Schemas ----------
   const SCHEMA = {
@@ -674,7 +682,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     openModal('Hapus data?', `<p style="margin:0 0 8px">Data ini akan dihapus permanen.</p>`,
       `<button class="btn" data-close>Batal</button><button class="btn danger" id="btnDel">Hapus</button>`);
     $('#btnDel').addEventListener('click', () => {
-      db[coll] = db[coll].filter(r => r.id !== id); save(); closeModal(); renderAll(); toast('Data dihapus');
+      db[coll] = db[coll].filter(r => r.id !== id); save(id); closeModal(); renderAll(); toast('Data dihapus');
     });
   }
 
@@ -1515,6 +1523,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         setSync('ok', 'Spreadsheet masih kosong — klik "Kirim semua data" untuk mengisinya.'); return;
       }
       st.trusted = true;
+      if (isDirty()){
+        // ada perubahan lokal yang belum terkirim → gabungkan (data lokal menang), lalu kirim
+        const del = new Set(dirty.del), m = { ...d };
+        ['sales','payouts','accounts'].forEach(k => { const mine = new Set(db[k].map(x => x.id));
+          m[k] = [...db[k], ...(d[k] || []).filter(x => !mine.has(x.id) && !del.has(x.id))]; });
+        m.snapshots = db.snapshots;
+        applyRemote(m); await push(); return;
+      }
       if (tablesJson(d) !== tablesJson(db)) applyRemote(d);
       setSync('ok');
     } catch(e){ setSync('error', netErr(e)); }
@@ -1522,7 +1538,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   async function push(){
     if (!connected()) return;
     clearTimeout(st.timer); st.pending = true; setSync('saving');
-    try { await apiSave(); st.at = new Date(); st.trusted = true; st.pending = false; setSync('ok'); }
+    const v = dirty.ver;
+    try { await apiSave(); st.at = new Date(); st.trusted = true; st.pending = false; clearDirty(v); setSync('ok'); if (isDirty()) schedulePush(); }
     catch(e){ st.pending = false; setSync('error', netErr(e)); }
   }
   // setiap perubahan lokal → kirim otomatis (hanya setelah data spreadsheet pernah dimuat / dikirim di sesi ini)
@@ -1783,7 +1800,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       const id = b.dataset.snapdel;
       openModal('Hapus data saldo ini?', `<p style="margin:0">Data saldo ini akan dihapus permanen.</p>`, `<button class="btn" id="snBack">Batal</button><button class="btn danger" id="snGo">Yakin, hapus</button>`);
       $('#snBack').onclick = openSaldoHist;
-      $('#snGo').onclick = () => { db.snapshots = db.snapshots.filter(x => x.id !== id); save(); renderAll(); openSaldoHist(); ugcPush(); };
+      $('#snGo').onclick = () => { db.snapshots = db.snapshots.filter(x => x.id !== id); save(id); renderAll(); openSaldoHist(); ugcPush(); };
     });
   }
   document.addEventListener('click', e => {
