@@ -1,20 +1,20 @@
 {
  "order": "TRXOD-1796233621-009F6602-CA765E4D",
- "action": "prepare",
- "nonce": "mx6fh1jffv1py",
+ "action": "send",
+ "nonce": "mx6fjhpsu94fw",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 1000,
  "user": "babyay282",
  "display": "babyHaya",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke babyHaya (@babyay282)",
- "balance": 4200,
- "nick": "babyHaya",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4200 → 3200",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 3200,
  "retry": false,
  "shots": [
-  "prepare_01_hasil_cari.jpg",
-  "prepare_02_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-02T17:58:41.338600+00:00"
+ "at": "2026-12-02T18:01:58.110508+00:00"
 }
