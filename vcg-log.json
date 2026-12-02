@@ -54,5 +54,19 @@
   "step": "chat",
   "ok": false,
   "msg": "pesanan tidak ketemu di tab Dikirim — berhenti mencoba, kirim manual"
+ },
+ {
+  "at": "2026-12-02T17:31:02.514Z",
+  "order": "TRXOD-1796231832-E71E6E84-2DD6490E",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan"
+ },
+ {
+  "at": "2026-12-02T17:31:13.991Z",
+  "order": "TRXOD-1796231832-E71E6E84-2DD6490E",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
