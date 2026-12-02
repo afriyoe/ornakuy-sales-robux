@@ -11,7 +11,7 @@ import time
 import requests
 
 from client import VSPhone
-from roblox import run_job
+from roblox import run_job, Robux
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 H = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
@@ -112,11 +112,21 @@ def main():
                 print("kerjakan", job.get("order"), job.get("action"), flush=True)
                 t0 = time.time()
                 st, files = run_job(dict(job, pad=PAD), vs, allow_send=auto_on)
-                for f in files:  # screenshot dulu, status.json terakhir (dashboard menunggu status)
+                # bukti + status.json dulu (dashboard & bot VCGamers menunggu ini), screenshot lain sesudahnya
+                key = [f for f in files if f.endswith("_bukti.jpg") or f.endswith("status.json")]
+                key.sort(key=lambda f: f.endswith("status.json"))
+                rest = [f for f in files if f not in key]
+                for f in key + rest:
                     order = os.path.basename(os.path.dirname(f))
                     with open(f, "rb") as fh:
                         put(f"{order}/{os.path.basename(f)}", fh.read(), f"status {order}")
                 print(f"selesai {st['state']} dalam {time.time() - t0:.0f} dtk", flush=True)
+                # siapkan Roblox di beranda untuk pesanan berikutnya (kecuali sedang menunggu klik Kirim)
+                if st.get("state") != "siap":
+                    try:
+                        Robux(vs, PAD, "_siaga", log=lambda m: print(m, flush=True)).restart_app()
+                    except Exception as e:
+                        print("siaga gagal:", e, flush=True)
                 last = time.time()
         # kode robot diperbarui → berhenti supaya dashboard menyalakan worker baru dengan kode terbaru
         if time.time() - chk > 60:

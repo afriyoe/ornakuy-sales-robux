@@ -101,9 +101,15 @@ class Robux:
         from io import BytesIO
         return Image.open(BytesIO(raw)).convert("RGB"), path
 
-    def lines(self, img):
-        """OCR → daftar baris (teks, x1, y1, x2, y2) dalam koordinat layar HP."""
-        sx, sy = self.w / img.width, self.h / img.height
+    def lines(self, img, region=(0, 1)):
+        """OCR → daftar baris (teks, x1, y1, x2, y2) dalam koordinat layar HP. region = potongan tinggi layar
+        (mis. (0, 0.35)) supaya OCR hanya membaca bagian yang perlu → jauh lebih cepat."""
+        full_h = img.height
+        y_off = 0
+        if region != (0, 1):
+            y_off = int(full_h * region[0])
+            img = img.crop((0, y_off, img.width, int(full_h * region[1])))
+        sx, sy = self.w / img.width, self.h / full_h
         # skala asli: layar 1080px sudah cukup tajam; diperbesar justru membuat angka besar (◎1.000) tidak terbaca
         sc = 1 if img.width >= 900 else 2
         big = img.resize((img.width * sc, img.height * sc)) if sc > 1 else img
@@ -119,7 +125,8 @@ class Robux:
             g[0].append(t)
             g[1], g[2] = min(g[1], x), min(g[2], y)
             g[3], g[4] = max(g[3], x + w), max(g[4], y + h)
-        out = [(" ".join(g[0]), g[1] * sx, g[2] * sy, g[3] * sx, g[4] * sy) for g in groups.values()]
+        oy = y_off * sy
+        out = [(" ".join(g[0]), g[1] * sx, g[2] * sy + oy, g[3] * sx, g[4] * sy + oy) for g in groups.values()]
         out.sort(key=lambda r: (r[2], r[1]))
         return out
 
@@ -190,10 +197,10 @@ class Robux:
         end = time.time() + timeout
         while time.time() < end:
             img, _ = self.screen()
-            ln = self.find(self.lines(img), words, region)
+            ln = self.find(self.lines(img, region), words, region)
             if ln:
                 return ln
-            time.sleep(2)
+            time.sleep(0.6)
         self.screen(f"gagal_{name}")
         raise Fail("gagal", f"Layar '{words[0]}' tidak muncul ({name})")
 
@@ -202,12 +209,11 @@ class Robux:
     def restart_app(self):
         """Tutup paksa Roblox lalu buka lagi lewat API VSPhone → selalu mulai dari beranda (panel lama tertutup)."""
         self.sh(f"am force-stop {PKG}")
-        time.sleep(1)
         self.vs.start_app(self.pad, PKG)
         t0 = time.time()
         retried = False
         while time.time() - t0 < 40:
-            time.sleep(2)
+            time.sleep(1)
             img, _ = self.screen()
             ls = self.lines(img)
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
@@ -221,6 +227,16 @@ class Robux:
         self.screen("gagal_beranda")
         raise Fail("gagal", "Beranda Roblox tidak terbuka")
 
+    def ensure_home(self):
+        """Kalau Roblox sudah di beranda (disiapkan setelah pesanan sebelumnya) → langsung lanjut, tanpa tutup-buka."""
+        t0 = time.time()
+        img, _ = self.screen()
+        ls = self.lines(img)
+        if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]) and not self.find(ls, ["Kirim Robux", "Send Robux", "Paket Robux", "Robux Packages"]):
+            self.log(f"sudah di beranda ({time.time() - t0:.1f} dtk)")
+            return
+        self.restart_app()
+
     def read_user_line(self, img, ln):
         """Baca ulang baris '@username' dengan perbesaran 4x (angka 3/6/1 sering tertukar)."""
         sx, sy = img.width / self.w, img.height / self.h
@@ -231,9 +247,13 @@ class Robux:
 
     def menu_info(self):
         """Buka menu ☰ → (@username, saldo). Menu menampilkan nama, @username dan saldo dengan jelas."""
-        self.tap_rel("menu", 2.5)
+        self.tap_rel("menu", 1.2)
         img, _ = self.screen()
-        ls = self.lines(img)
+        ls = self.lines(img, (0, 0.35))
+        if not any(l[0].strip().startswith("@") for l in ls):   # menu belum terbuka penuh
+            time.sleep(1)
+            img, _ = self.screen()
+            ls = self.lines(img, (0, 0.35))
         user = next((l for l in ls if l[2] < self.h * 0.2 and l[0].strip().startswith("@")), None)
         uname = self.read_user_line(img, user) if user else ""
         bal = None
@@ -278,7 +298,7 @@ class Robux:
 
     def close_menu(self):
         """Menu ☰ tidak tertutup dengan tombol kembali → ketuk area gelap di kanan menu."""
-        self.tap(self.w * 0.93, self.h * 0.55, 1.5)
+        self.tap(self.w * 0.93, self.h * 0.55, 0.8)
 
     def ensure_account(self, account):
         uname, bal, img, ls = self.menu_info()
@@ -310,31 +330,36 @@ class Robux:
         return None
 
     def open_send_panel(self):
-        self.tap_rel("robux_icon", 3)
-        self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0.1, 0.35))
+        self.tap_rel("robux_icon", 1.2)
+        self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0, 0.35))
         img, _ = self.screen()
-        btn = next((l for l in self.lines(img) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5 and re.search(r"kirim|send", l[0], re.I)), None)
+        btn = next((l for l in self.lines(img, (0, 0.15)) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5 and re.search(r"kirim|send", l[0], re.I)), None)
         if btn:
-            self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 2.5)
+            self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 1.2)
         else:
-            self.tap_rel("kirim_btn", 2.5)
-        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0.05, 0.4))
+            self.tap_rel("kirim_btn", 1.2)
+        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0, 0.4))
 
     def search_rows(self, q):
-        self.tap_rel("search", 1.2)
+        self.tap_rel("search", 0.8)
         self.sh("input keyevent KEYCODE_MOVE_END; for i in $(seq 40); do input keyevent KEYCODE_DEL; done")
         self.vs.input_text(self.pad, q)
-        time.sleep(4)
-        img, _ = self.screen()
-        ls = self.lines(img)
-        box = self.find(ls, [q], region=(0.14, 0.3)) or any(l[0].strip().startswith("@") for l in ls if l[2] > self.h * 0.25)
+        box = None
+        for _ in range(6):   # tunggu hasil cari muncul (biasanya 1-3 dtk), bukan jeda tetap 4 dtk
+            time.sleep(1)
+            img, _ = self.screen()
+            ls = self.lines(img, (0, 0.75))
+            ats = [norm(l[0].strip()[1:]) for l in ls if l[0].strip().startswith("@") and l[2] > self.h * 0.25]
+            box = any(norm(q)[:5] in u for u in ats) or (_ >= 3 and ats)   # hasil untuk kata cari ini, bukan daftar lama
+            if box:
+                break
         if not box:  # ketikan tersendat → ulangi sekali
             self.log("isi kolom cari tidak sesuai, ulangi")
             self.sh("input keyevent KEYCODE_MOVE_END; for i in $(seq 40); do input keyevent KEYCODE_DEL; done")
             self.vs.input_text(self.pad, q)
-            time.sleep(4)
+            time.sleep(3)
             img, _ = self.screen()
-            ls = self.lines(img)
+            ls = self.lines(img, (0, 0.75))
         rows = []
         for i, ln in enumerate(ls):
             if ln[0].strip().startswith("@") and ln[2] > self.h * 0.25:
@@ -362,8 +387,10 @@ class Robux:
         return pen, img, ls
 
     def prepare(self, account, uname, disp, amount):
-        self.restart_app()
+        t0 = time.time()
+        self.ensure_home()
         account, bal = self.ensure_account(account)
+        self.log(f"akun siap ({time.time() - t0:.0f} dtk)")
         self.account = account
         if bal is not None and bal < amount:
             self.balance = bal
@@ -383,16 +410,16 @@ class Robux:
                 self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
             if hit:
                 self.screen("hasil_cari")
-                self.tap(hit["x"], hit["y"], 2.5)
+                self.tap(hit["x"], hit["y"], 1.5)
                 break
         if not hit:
             self.screen("tidak_ketemu")
             raise Fail("tidak_ketemu", f"Tidak ada pengguna yang @username & nickname-nya cocok ({uname} / {disp})")
         swapped = norm(hit["user"]) != norm(uname)
         self.vs.input_text(self.pad, str(amount))
-        time.sleep(1.5)
+        time.sleep(0.6)
         self.sh("input keyevent KEYCODE_BACK")  # tutup keyboard
-        time.sleep(1.5)
+        time.sleep(0.8)
         img, _ = self.screen()
         ls = self.lines(img)
         if not self.amount_visible(img, ls, amount):
@@ -403,13 +430,13 @@ class Robux:
         if not bb:
             self.screen("jumlah")
             raise Fail("gagal", "Tombol Lanjutkan tidak terlihat")
-        self.tap((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 2.5)   # Lanjutkan → layar konfirmasi (belum mengirim)
+        self.tap((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 1.2)   # Lanjutkan → layar konfirmasi (belum mengirim)
         pen = None
         for _ in range(5):
             pen, img, ls = self.confirm_screen(amount, hit["user"])
             if pen:
                 break
-            time.sleep(1.5)
+            time.sleep(0.8)
         if not pen:
             self.screen("gagal_konfirmasi")
             raise Fail("gagal", "Layar konfirmasi kirim tidak muncul")
@@ -447,7 +474,7 @@ class Robux:
                 hit = next((l for l in ls for w in words if norm(w) in norm(l[0]) and (kind == "tertahan" or re.search(r"\d", l[0]))), None)
                 if hit:
                     return kind, img, ls, hit
-            time.sleep(1.5)
+            time.sleep(0.6)
         return None, img, ls, None
 
     def send(self, amount, balance_before):
@@ -467,7 +494,7 @@ class Robux:
             raise Fail("gagal", "Tombol Kirim di layar konfirmasi tidak terlihat")
         # tombol Kirim ada di kiri, Edit di kanan → tekan sisi kiri tombol biru
         x = k[1] + (k[3] - k[1]) * (0.5 if k[0] == "Kirim" and (k[3] - k[1]) < self.w * 0.6 else 0.25)
-        self.tap(x, (k[2] + k[4]) / 2, 2.5)
+        self.tap(x, (k[2] + k[4]) / 2, 1.2)
         kind, img, ls, key = self.result_screen()
         self.screen("setelah_kirim")
         after = self.panel_balance(ls) if ls else None
