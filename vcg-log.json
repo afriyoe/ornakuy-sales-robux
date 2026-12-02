@@ -82,5 +82,19 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-02T18:02:16.209Z",
+  "order": "TRXOD-1796233621-009F6602-CA765E4D",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan"
+ },
+ {
+  "at": "2026-12-02T18:02:27.343Z",
+  "order": "TRXOD-1796233621-009F6602-CA765E4D",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
