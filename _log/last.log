@@ -1,4 +1,2 @@
 layar 1080x2340
-beranda terbuka (12 dtk)
-menu: @Zodfiw216 saldo 2200
-{"order": "TRXOD-1796227721-54AB31C6-3D979F15", "action": "prepare", "nonce": "mx6btfa4p8vv4", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw216", "robux": 1000, "user": "imutz670", "display": "Imut", "state": "gagal", "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)", "shots": ["prepare_01_gagal_panel_kirim.jpg"], "at": "2026-12-02T16:16:22.496408+00:00"}
+{"order": "DUMP1", "action": "dump", "nonce": "dump1", "pad": "ACP67P8509ZGNTDE", "account": "", "robux": 1, "user": "x", "display": "", "state": "dump", "msg": "UI dump 2000 karakter, 6 elemen", "shots": ["ui.xml", "dump_02_layar.jpg"], "at": "2026-12-02T16:26:46.586562+00:00"}
