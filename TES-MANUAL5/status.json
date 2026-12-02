@@ -1,0 +1,16 @@
+{
+ "order": "TES-MANUAL5",
+ "action": "prepare",
+ "nonce": "tes5",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 40,
+ "user": "Heezstor",
+ "display": "Dreamsky",
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "shots": [
+  "prepare_01_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-02T13:14:21.703017+00:00"
+}
