@@ -56,13 +56,21 @@ jobs:
           set -o pipefail
           python -u roblox.py --action "$A_ACTION" --order "$A_ORDER" --pad "$A_PAD" --account "$A_ACCOUNT" \
             --user "$A_USER" --display "$A_DISPLAY" --amount "$A_AMOUNT" --balance "$A_BALANCE" --nonce "$A_NONCE" 2>&1 | tee run.log
+      - name: Ringkasan
+        if: always()
+        run: |
+          { echo '```'; tail -n 40 vsphone/run.log 2>/dev/null || echo "run.log tidak ada"; ls -R vsphone/out 2>/dev/null | head -30; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Simpan status ke branch robux-status
         if: always()
         run: |
           mkdir -p vsphone/out/status/_log && cp vsphone/run.log vsphone/out/status/_log/last.log 2>/dev/null || true
-          git config user.name "robux-bot"; git config user.email "robux-bot@users.noreply.github.com"
-          if git fetch -q --depth 1 origin robux-status; then git worktree add -q /tmp/wt FETCH_HEAD; cd /tmp/wt; git switch -q -c robux-status;
-          else git worktree add -q --orphan -b robux-status /tmp/wt; cd /tmp/wt; fi
+          git config --global user.name "robux-bot"; git config --global user.email "robux-bot@users.noreply.github.com"
+          if git fetch --depth 1 origin robux-status; then git worktree add /tmp/wt FETCH_HEAD; cd /tmp/wt; git switch -c robux-status;
+          else git worktree add --orphan -b robux-status /tmp/wt; cd /tmp/wt; fi
           cp -r "$GITHUB_WORKSPACE"/vsphone/out/status/. .
-          git add -A && git commit -q -m "status robux" || exit 0
-          for i in 1 2 3; do git push -q origin HEAD:robux-status && break; git pull -q --rebase origin robux-status; done
+          git add -A -f .
+          git status --short | head -20
+          git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
+          git commit -q -m "status robux"
+          for i in 1 2 3; do git push origin HEAD:robux-status && exit 0; git pull --rebase origin robux-status || true; done
+          exit 1
