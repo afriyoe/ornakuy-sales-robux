@@ -47,5 +47,12 @@
   "step": "chat",
   "ok": false,
   "msg": "pesanan tidak ketemu di tab Dikirim"
+ },
+ {
+  "at": "2026-12-02T17:29:55.722Z",
+  "order": "TRXOD-1796231972-3DA94AE1-22C58682",
+  "step": "chat",
+  "ok": false,
+  "msg": "pesanan tidak ketemu di tab Dikirim — berhenti mencoba, kirim manual"
  }
 ]
