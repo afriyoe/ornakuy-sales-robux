@@ -1,17 +1,19 @@
 {
  "order": "TRXOD-1796227721-54AB31C6-3D979F15",
  "action": "prepare",
- "nonce": "mx6cffidytvjp",
+ "nonce": "mx6cii4sanytw",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
  "robux": 1000,
  "user": "imutz670",
  "display": "Imut",
- "state": "gagal",
- "msg": "Jumlah 1000 tidak terlihat di layar",
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke imut (@imutz670)",
+ "balance": 2200,
+ "nick": "imut",
  "shots": [
   "prepare_01_hasil_cari.jpg",
-  "prepare_02_jumlah.jpg"
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-02T16:33:40.739853+00:00"
+ "at": "2026-12-02T16:40:27.616270+00:00"
 }
