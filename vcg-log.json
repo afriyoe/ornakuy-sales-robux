@@ -26,5 +26,19 @@
   "step": "proses",
   "ok": true,
   "msg": "klik Proses → Kirim Pesanan"
+ },
+ {
+  "at": "2026-12-02T17:28:38.529Z",
+  "order": "TRXOD-1796231972-3DA94AE1-22C58682",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Proses"
+ },
+ {
+  "at": "2026-12-02T17:28:53.970Z",
+  "order": "TRXOD-1796231972-3DA94AE1-22C58682",
+  "step": "chat",
+  "ok": false,
+  "msg": "pesanan tidak ketemu di tab Dikirim"
  }
 ]
