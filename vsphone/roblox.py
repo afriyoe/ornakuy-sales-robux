@@ -217,8 +217,14 @@ class Robux:
         if bal < amount:
             self.screen("saldo")
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
-        self.tap_rel("kirim_btn", 3)
-        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0.08, 0.2))
+        img, _ = self.screen()
+        btn = next((l for l in self.lines(img) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5
+                    and re.search(r"kirim|send", l[0], re.I)), None)
+        if btn:
+            self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 3)
+        else:
+            self.tap_rel("kirim_btn", 3)
+        self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0.05, 0.4))
         tried = []
         for u, d in ((uname, disp), (disp, uname)):  # coba juga kalau pembeli menulis kebalik
             if not u or (u, d) in tried:
