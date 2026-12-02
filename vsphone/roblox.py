@@ -175,6 +175,7 @@ class Robux:
                 return account
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
                 if not account:  # akun tidak ditentukan → baca akun yang sedang login
+                    self.img = img
                     found = self.detect_account(ls, crop)
                     if found:
                         self.log(f"akun terdeteksi: {found}")
@@ -194,7 +195,15 @@ class Robux:
         """Nama akun di beranda: baris di atas tulisan 'Teman' (di samping foto profil)."""
         teman = self.find(ls, ["Teman", "Friends"])
         band = [l for l in ls if self.h * 0.05 < l[2] < (teman[2] if teman else self.h * 0.2)]
-        texts = [l[0] for l in band[::-1]] + [x[0] for x in self.lines_scaled(crop, 0.3)]
+        texts = []
+        for l in band[::-1][:3]:  # baca ulang baris nama dengan perbesaran 4x (angka 6/1/3 sering tertukar)
+            x1, y1, x2, y2 = [int(v) for v in (l[1] - 8, l[2] - 8, l[3] + 8, l[4] + 8)]
+            sx, sy = self.img.width / self.w, self.img.height / self.h
+            part = self.img.crop((max(0, int(x1 * sx)), max(0, int(y1 * sy)), int(x2 * sx), int(y2 * sy)))
+            part = part.convert("L").resize((part.width * 4, part.height * 4))
+            texts.append(pytesseract.image_to_string(part, lang="eng", config="--psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip())
+            texts.append(l[0])
+        texts += [x[0] for x in self.lines_scaled(crop, 0.3)]
         cands = []
         for t in texts:
             for w in re.findall(r"[A-Za-z0-9_]{3,20}", t):
@@ -233,7 +242,7 @@ class Robux:
         time.sleep(4)
         img, _ = self.screen()
         ls = self.lines(img)
-        box = self.find(ls, [q], region=(0.17, 0.26))
+        box = self.find(ls, [q], region=(0.14, 0.3)) or any(l[0].strip().startswith("@") for l in ls if l[2] > self.h * 0.25)
         if not box:  # ketikan tersendat → ulangi sekali
             self.log("isi kolom cari tidak sesuai, ulangi")
             self.sh("input keyevent KEYCODE_MOVE_END; for i in $(seq 40); do input keyevent KEYCODE_DEL; done")
@@ -246,7 +255,10 @@ class Robux:
             if ln[0].strip().startswith("@") and ln[2] > self.h * 0.25:
                 above = [p for p in ls[:i] if 0 < ln[2] - p[2] < self.h * 0.05 and abs(p[1] - ln[1]) < self.w * 0.08]
                 nick = above[-1] if above else None
-                rows.append({"nick": nick[0] if nick else "", "user": ln[0].strip()[1:],
+                clean = lambda t: re.sub(r"[^\w. ]", " ", t or "").split()
+                nw = clean(nick[0]) if nick else []
+                uw = clean(ln[0].strip()[1:])
+                rows.append({"nick": " ".join(w for w in nw if len(w) > 1 or w.isalnum()), "user": uw[0] if uw else "",
                              "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2})
         self.log(f"hasil cari '{q}': " + "; ".join(f"{r['nick']} @{r['user']}" for r in rows[:6]))
         return rows
