@@ -1,0 +1,16 @@
+[
+ {
+  "at": "2026-12-02T17:10:05.517Z",
+  "order": "TRXOD-1796231131-FD72F746-2A36EF47",
+  "step": "chat",
+  "ok": false,
+  "msg": "chat pembeli \"wahyujuliawan14\" tidak ada di daftar Percakapan"
+ },
+ {
+  "at": "2026-12-02T17:10:13.039Z",
+  "order": "TRXOD-1796231131-FD72F746-2A36EF47",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan"
+ }
+]
