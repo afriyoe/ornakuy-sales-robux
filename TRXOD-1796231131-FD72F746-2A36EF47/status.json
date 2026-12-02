@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1796231131-FD72F746-2A36EF47",
+ "action": "auto",
+ "nonce": "mx6dnwzxxp7ty",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 1000,
+ "user": "Thekintonboi",
+ "display": "SNSxGegev",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1800 → 800",
+ "balance": 800,
+ "nick": "SNSxGegev",
+ "bukti": "auto_04_bukti.jpg",
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-02T17:09:10.763750+00:00"
+}
