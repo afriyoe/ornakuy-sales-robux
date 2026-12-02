@@ -31,8 +31,11 @@ REL = {
     "search": (0.498, 0.216),       # kolom Cari di panel Kirim Robux
     "close_panel": (0.923, 0.149),  # tombol X panel Kirim Robux
 }
-CONFIRM_WORDS = ["kirim", "konfirmasi", "send", "confirm", "ya", "lanjutkan"]
-SUCCESS_WORDS = ["terkirim", "berhasil", "dikirim", "sent", "success"]
+CONFIRM_WORDS = ["kirim", "konfirmasi", "send", "confirm", "ya", "lanjutkan", "continue"]
+# layar hasil (contoh asli: "You sent 1,000 Robux" / "This user can't receive this amount right now…")
+SUCCESS_WORDS = ["you sent", "kamu mengirim", "anda mengirim", "terkirim", "berhasil mengirim", "sent"]
+HOLD_WORDS = ["can't receive", "cant receive", "cannot receive", "try sending less", "try again later", "tidak dapat menerima",
+              "tidak bisa menerima", "coba kirim lebih sedikit", "coba lagi nanti", "tertunda", "ditahan", "pending"]
 
 
 class Fail(Exception):
@@ -148,7 +151,7 @@ class Robux:
     def read_balance(self):
         """Buka halaman Paket Robux dan baca saldo di kiri atas."""
         self.tap_rel("robux_icon", 3)
-        self.wait_for(["Paket Robux", "Robux"], "paket_robux", region=(0.1, 0.35))
+        self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0.1, 0.35))
         img, _ = self.screen()
         for ln in self.lines(img):
             if self.h * 0.035 < ln[2] < self.h * 0.1 and ln[1] < self.w * 0.6:  # lewati status bar (jam)
@@ -226,6 +229,36 @@ class Robux:
         return {"state": "siap", "msg": f"Siap kirim {amount} Robux ke {hit['nick']} (@{hit['user']}){note}",
                 "balance": bal, "nick": hit["nick"], "user": hit["user"]}
 
+    def bukti(self, img, lines, key_line):
+        """Potong dialog hasil (judul Send/Kirim Robux sampai tombol OK) seperti screenshot untuk pembeli."""
+        sx, sy = img.width / self.w, img.height / self.h
+        top = [l for l in lines if l[2] < key_line[2] and norm("robux") in norm(l[0])]
+        ok = [l for l in lines if l[2] > key_line[2] and norm(l[0]) in ("ok", "oke")]
+        y1 = (top[-1][2] - 30) if top else key_line[2] - self.h * 0.15
+        y2 = (ok[0][4] + 30) if ok else key_line[4] + self.h * 0.12
+        crop = img.crop((0, max(0, int(y1 * sy)), img.width, min(img.height, int(y2 * sy))))
+        path = os.path.join(self.dir, f"{self.prefix}{len(self.shots) + 1:02d}_bukti.jpg")
+        crop.save(path, quality=88)
+        self.shots.append(os.path.basename(path))
+        return os.path.basename(path), ok[0] if ok else None
+
+    def result_screen(self, timeout=20):
+        """Tunggu dialog hasil kirim → ('sukses'|'tertahan'|None, img, lines, baris kunci)."""
+        end = time.time() + timeout
+        while time.time() < end:
+            img, _ = self.screen()
+            ls = self.lines(img)
+            for kind, words in (("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
+                hit = next((l for l in ls for w in words if norm(w) in norm(l[0])), None)
+                if hit:
+                    return kind, img, ls, hit
+            c = self.find(ls, CONFIRM_WORDS, region=(0.45, 1))
+            if c:  # tombol konfirmasi tambahan
+                self.tap((c[1] + c[3]) / 2, (c[2] + c[4]) / 2, 3)
+            else:
+                time.sleep(2)
+        return None, None, None, None
+
     def send(self, amount, balance_before):
         img, _ = self.screen()
         ls = self.lines(img)
@@ -233,18 +266,20 @@ class Robux:
         if not btn or not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
             self.screen("layar_berubah")
             raise Fail("gagal", "Layar kirim sudah berubah — siapkan ulang pesanan ini")
-        self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 4)
-        for _ in range(2):  # tombol konfirmasi tambahan kalau ada
-            img, _ = self.screen()
-            ls = self.lines(img)
-            if any(norm(w) in norm(l[0]) for l in ls for w in SUCCESS_WORDS):
-                break
-            c = self.find(ls, CONFIRM_WORDS, region=(0.45, 1))
-            if not c:
-                break
-            self.tap((c[1] + c[3]) / 2, (c[2] + c[4]) / 2, 4)
+        self.tap((btn[1] + btn[3]) / 2, (btn[2] + btn[4]) / 2, 3)
+        kind, img, ls, key = self.result_screen()
         self.screen("setelah_kirim")
-        # bukti paling kuat: saldo berkurang sesuai jumlah
+        if kind:
+            name, ok = self.bukti(img, ls, key)
+            if ok:  # tutup dialog
+                self.tap((ok[1] + ok[3]) / 2, (ok[2] + ok[4]) / 2, 2)
+            else:
+                self.sh("input keyevent KEYCODE_BACK")
+            if kind == "tertahan":
+                return {"state": "tertahan", "msg": f"Penerima tidak bisa menerima: {key[0]}", "bukti": name, "balance": balance_before}
+            return {"state": "terkirim", "msg": f"Terkirim — {key[0]}", "bukti": name,
+                    "balance": balance_before - amount if balance_before is not None else None}
+        # dialog hasil tidak terbaca → cek lewat saldo
         self.vs.stop_app(self.pad, PKG)
         time.sleep(2)
         self.vs.start_app(self.pad, PKG)
@@ -252,17 +287,16 @@ class Robux:
         bal = self.read_balance()
         self.screen("saldo_akhir")
         if balance_before is not None and bal == balance_before - amount:
-            return {"state": "terkirim", "msg": f"Terkirim {amount} Robux · saldo {balance_before} → {bal}", "balance": bal}
+            return {"state": "terkirim", "msg": f"Terkirim {amount} Robux · saldo {balance_before} → {bal} (tanpa screenshot hasil)", "balance": bal}
         if balance_before is not None and bal == balance_before:
             raise Fail("gagal", f"Saldo tidak berubah ({bal}) — Robux belum terkirim")
         return {"state": "periksa", "msg": f"Saldo sekarang {bal} (sebelumnya {balance_before}) — cek manual", "balance": bal}
-
 
 def notify(st, files):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
     if not hook:
         return
-    icon = {"siap": "🟡", "terkirim": "✅", "periksa": "⚠️"}.get(st["state"], "❌")
+    icon = {"siap": "🟡", "terkirim": "✅", "periksa": "⚠️", "tertahan": "⏸️"}.get(st["state"], "❌")
     content = f"{icon} **{st['order']}** · {st.get('robux')} Robux · akun {st.get('account')}\n{st['msg']}"
     try:
         fs = {f"f{i}": (os.path.basename(p), open(p, "rb"), "image/jpeg") for i, p in enumerate(files[-3:])}
