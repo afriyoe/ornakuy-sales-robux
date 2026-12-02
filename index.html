@@ -1891,13 +1891,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     return db.settings.vsPhones;
   }
-  const phoneOf = pad => phones().find(p => p.pad === pad);
+  // satu HP bisa punya beberapa baris (beberapa akun); baris dicari dari HP + akun
+  const phoneOf = (pad, acc) => phones().find(p => p.pad === pad && (!acc || ukey(p.account) === ukey(acc))) || phones().find(p => p.pad === pad);
   const padList = () => phones().map(p => p.pad);
   // urutan daftar = urutan pakai: HP pertama yang saldo & sisa limit akunnya cukup
-  function pickPad(robux, skip){
-    return (phones().find(p => !padBusy(p.pad) && !(skip || []).includes(p.pad) && p.account
-      && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux)) || {}).pad || '';
+  const rowKey = p => p.pad + '|' + ukey(p.account);
+  function pickRow(robux, skip){
+    return phones().find(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account
+      && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux)) || null;
   }
+  const pickPad = (robux, skip) => (pickRow(robux, skip) || {}).pad || '';
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
   const KQ_ST = { baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
     terkirim: ['Terkirim', 'st-lp'], periksa: ['Cek manual', 'wait'], gagal: ['Gagal', 'empty'], tidak_ketemu: ['Username tidak cocok', 'empty'],
@@ -1956,15 +1959,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   async function kqRun(it, action){
     if (!kcfg.token){ openKirimCfg(); toast('Isi token GitHub dulu'); return; }
     if (action === 'prepare'){
-      const pad = (it.padFixed && !padBusy(it.padFixed, it)) ? it.padFixed : pickPad(it.robux, it.skip);
+      const row = it.padFixed ? (padBusy(it.padFixed, it) ? null : phoneOf(it.padFixed)) : pickRow(it.robux, it.skip);
+      const pad = row ? row.pad : '';
       if (!pad){ if (it.auto){ it.msg = 'Menunggu HP yang kosong…'; kqSave(); renderKirim(); return; } Object.assign(it, { status: 'gagal', msg: 'Semua HP sedang dipakai atau saldo/limit akunnya kurang' }); kqSave(); renderKirim(); return; }
-      it.pad = pad; it.akun = '';
+      it.pad = pad; it.akun = row.account || '';
     }
     it.nonce = uid(); it.started = Date.now(); it.status = action === 'prepare' ? 'menyiapkan' : 'mengirim';
     it.msg = action === 'prepare' ? `Menyiapkan di HP ${it.pad}…` : 'Menekan kirim di HP…';
     kqSave(); renderKirim();
     try {
-      if (action === 'prepare') it.akun = (phoneOf(it.pad) || {}).account || '';
       await ghDispatch({ action, order: safeId(it.order), pad: it.pad, account: it.akun, user: it.user, display: it.display || '',
         amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce,
         known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
@@ -1984,7 +1987,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (st && st.nonce === it.nonce){
           const prev = it.status;
           Object.assign(it, { status: st.state, msg: st.msg, shots: st.shots || [] });
-          const ph = phoneOf(it.pad);
+          const ph = phoneOf(it.pad, it.akun);
           if (!it.akun && st.account) it.akun = st.account;
           if (st.balance != null && prev === 'menyiapkan') it.balance = st.balance;
           // saldo di daftar HP diperbarui dari layar (dibaca robot) dan dikurangi setelah terkirim
@@ -1992,12 +1995,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           // limit bulanan akun (aturan 10.000 / 31 hari) dicek setelah robot tahu akun mana yang login
           const acc = it.akun && findAcc(it.akun);
           if (st.state === 'siap' && acc && calcSisa(acc) < +it.robux){
-            Object.assign(it, { status: 'gagal', msg: `Sisa limit ${acc.username} tinggal ${fmtInt(calcSisa(acc))}` }); it.skip.push(it.pad);
+            Object.assign(it, { status: 'gagal', msg: `Sisa limit ${acc.username} tinggal ${fmtInt(calcSisa(acc))}` }); it.skip.push(it.pad + '|' + ukey(it.akun));
             if (pickPad(it.robux, it.skip)){ kqSave(); kqRun(it, 'prepare'); continue; }
           }
           if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
           if (st.state === 'siap') toast(`🟡 Pesanan ${it.display || it.user} siap dikirim — cek screenshot lalu klik Kirim`);
-          if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare'); continue; } }
+          if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare'); continue; } }
         } else if (Date.now() - it.started > 9 * 60000){
           Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         }
