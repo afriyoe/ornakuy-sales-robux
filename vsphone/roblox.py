@@ -68,6 +68,7 @@ class Robux:
         self.dir = os.path.join("out", "status", order)
         os.makedirs(self.dir, exist_ok=True)
         self.shots = []
+        self.known = []
         size = self.sh("wm size")
         m = re.search(r"Override size: (\d+)x(\d+)", size) or re.search(r"(\d+)x(\d+)", size)
         self.w, self.h = (int(m.group(1)), int(m.group(2))) if m else (720, 1560)
@@ -169,16 +170,43 @@ class Robux:
             # nama akun dibaca ulang dari potongan atas layar yang diperbesar (OCR lebih akurat)
             crop = img.crop((0, 0, img.width, int(img.height * 0.3)))
             top += [l for l in self.lines_scaled(crop, 0.3)]
-            if any(similar(account, w) for l in top for w in l[0].split()):
+            if account and any(similar(account, w) for l in top for w in l[0].split()):
                 self.log(f"akun di HP: {account}")
-                return
+                return account
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
+                if not account:  # akun tidak ditentukan → baca akun yang sedang login
+                    found = self.detect_account(ls, crop)
+                    if found:
+                        self.log(f"akun terdeteksi: {found}")
+                        return found
+                    self.screen("akun_tidak_terbaca")
+                    raise Fail("gagal", "Nama akun yang login di HP tidak terbaca")
                 names = ", ".join(l[0] for l in top[:6])
                 self.screen("akun_salah")
                 raise Fail("akun_salah", f"HP ini bukan login akun {account} (terbaca: {names})")
             time.sleep(3)
         self.screen("gagal_beranda")
         raise Fail("gagal", "Beranda Roblox tidak terbuka")
+
+    SKIP_NAMES = {"roblox", "teman", "friends", "beranda", "home", "singtel", "telkomsel", "indosat", "xl", "tambah", "bagikan"}
+
+    def detect_account(self, ls, crop):
+        """Nama akun di beranda: baris di atas tulisan 'Teman' (di samping foto profil)."""
+        teman = self.find(ls, ["Teman", "Friends"])
+        band = [l for l in ls if self.h * 0.05 < l[2] < (teman[2] if teman else self.h * 0.2)]
+        texts = [l[0] for l in band[::-1]] + [x[0] for x in self.lines_scaled(crop, 0.3)]
+        cands = []
+        for t in texts:
+            for w in re.findall(r"[A-Za-z0-9_]{3,20}", t):
+                if w.lower() not in self.SKIP_NAMES and not w.isdigit() and re.search(r"[A-Za-z]", w):
+                    cands.append(w)
+        # utamakan yang mirip username (ada angka/underscore), lalu cocokkan dengan daftar akun kalau ada
+        cands.sort(key=lambda w: 0 if re.search(r"\d|_", w) else 1)
+        for c in cands:  # samakan dengan nama di tab Akun dashboard (OCR bisa salah 1 huruf)
+            k = next((k for k in self.known if similar(k, c)), None)
+            if k:
+                return k
+        return cands[0] if cands else ""
 
     def read_balance(self):
         """Buka halaman Paket Robux dan baca saldo di kiri atas."""
@@ -224,10 +252,12 @@ class Robux:
         return rows
 
     def prepare(self, account, uname, disp, amount):
-        self.open_home(account)
+        account = self.open_home(account)
+        self.account = account
         bal = self.read_balance()
         if bal < amount:
             self.screen("saldo")
+            self.balance = bal
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
         img, _ = self.screen()
         btn = next((l for l in self.lines(img) if l[2] < self.h * 0.12 and l[1] > self.w * 0.5
@@ -265,7 +295,7 @@ class Robux:
             raise Fail("gagal", "Tombol Lanjutkan tidak terlihat")
         note = " (username & display name di pesanan tertukar)" if swapped else ""
         return {"state": "siap", "msg": f"Siap kirim {amount} Robux ke {hit['nick']} (@{hit['user']}){note}",
-                "balance": bal, "nick": hit["nick"], "user": hit["user"]}
+                "balance": bal, "account": account, "nick": hit["nick"], "user": hit["user"]}
 
     def bukti(self, img, lines, key_line):
         """Potong dialog hasil (judul Send/Kirim Robux sampai tombol OK) seperti screenshot untuk pembeli."""
@@ -345,7 +375,7 @@ def notify(st, files):
 
 def main():
     ap = argparse.ArgumentParser()
-    for a in ("action", "order", "pad", "account", "user", "display", "amount", "balance", "nonce", "provider"):
+    for a in ("action", "order", "pad", "account", "user", "display", "amount", "balance", "nonce", "provider", "known"):
         ap.add_argument("--" + a, default="")
     a = ap.parse_args()
     a.order = re.sub(r"[^\w-]", "", a.order)[:80] or "tanpa-id"
@@ -358,6 +388,7 @@ def main():
             raise Fail("gagal", "Jumlah Robux tidak valid")
         vs = VSPhone(provider=a.provider or "vsphone")
         rb = Robux(vs, a.pad, a.order, prefix=a.action + '_')
+        rb.known = [k.strip() for k in a.known.split(',') if k.strip()]
         if a.action == "prepare":
             st.update(rb.prepare(a.account, a.user, a.display, amount))
         elif a.action == "send":
@@ -367,6 +398,10 @@ def main():
             raise Fail("gagal", f"Aksi tidak dikenal: {a.action}")
     except Fail as e:
         st.update(state=e.state, msg=e.msg)
+        if rb is not None and getattr(rb, "account", ""):
+            st["account"] = rb.account
+        if rb is not None and getattr(rb, "balance", None) is not None:
+            st["balance"] = rb.balance
     except Exception as e:  # error API / jaringan
         st.update(state="gagal", msg=f"Error: {e}")
     st["shots"] = rb.shots if rb else []

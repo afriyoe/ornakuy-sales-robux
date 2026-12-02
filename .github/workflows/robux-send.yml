@@ -9,12 +9,13 @@ on:
         default: prepare
       order: { description: "ID pesanan", required: true }
       pad: { description: "padCode HP VSPhone", required: true }
-      account: { description: "username akun Roblox pengirim", required: true }
+      account: { description: "username akun Roblox pengirim (kosong = pakai akun yang login di HP)", required: false }
       user: { description: "Username Roblox pembeli", required: true }
       display: { description: "Display name pembeli", required: false }
       amount: { description: "Jumlah Robux", required: true }
       balance: { description: "Saldo sebelum kirim (dari tahap prepare)", required: false }
       nonce: { description: "penanda dari dashboard", required: false }
+      known: { description: "daftar username akun (pisah koma) untuk mencocokkan nama akun di HP", required: false }
 
 permissions:
   contents: write   # status & screenshot disimpan di branch robux-status
@@ -51,11 +52,12 @@ jobs:
           A_AMOUNT: ${{ inputs.amount }}
           A_BALANCE: ${{ inputs.balance }}
           A_NONCE: ${{ inputs.nonce }}
+          A_KNOWN: ${{ inputs.known }}
         working-directory: vsphone
         run: |
           set -o pipefail
           python -u roblox.py --action "$A_ACTION" --order "$A_ORDER" --pad "$A_PAD" --account "$A_ACCOUNT" \
-            --user "$A_USER" --display "$A_DISPLAY" --amount "$A_AMOUNT" --balance "$A_BALANCE" --nonce "$A_NONCE" 2>&1 | tee run.log
+            --user "$A_USER" --display "$A_DISPLAY" --amount "$A_AMOUNT" --balance "$A_BALANCE" --nonce "$A_NONCE" --known "$A_KNOWN" 2>&1 | tee run.log
       - name: Ringkasan
         if: always()
         run: |
