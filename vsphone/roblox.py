@@ -254,12 +254,16 @@ class Robux:
         time.sleep(4)
         self.restart_app()
 
+    def close_menu(self):
+        """Menu ☰ tidak tertutup dengan tombol kembali → ketuk area gelap di kanan menu."""
+        self.tap(self.w * 0.93, self.h * 0.55, 1.5)
+
     def ensure_account(self, account):
         uname, bal, img, ls = self.menu_info()
         if account and not self.same_account(uname, account):
             # nama lain yang terbaca persis = akun lain → beralih; kalau samar (beda 1 huruf) baca sekali lagi
             if similar(account, uname) and not any(self.same_account(uname, k) for k in self.known):
-                self.sh("input keyevent KEYCODE_BACK"); time.sleep(1.5)
+                self.close_menu()
                 uname, bal, img, ls = self.menu_info()
             if not self.same_account(uname, account):
                 self.switch_account(account)
@@ -267,8 +271,7 @@ class Robux:
                 if not self.same_account(uname, account):
                     self.screen("akun_salah")
                     raise Fail("akun_salah", f"HP ini login sebagai @{uname}, bukan {account}")
-        self.sh("input keyevent KEYCODE_BACK")
-        time.sleep(1.5)
+        self.close_menu()
         return (account or uname), bal
 
     # ---------- panel Kirim Robux ----------
