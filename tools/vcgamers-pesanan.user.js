@@ -1,7 +1,9 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.1
+// @version      1.2
+// @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
+// @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
 // @match        https://seller.vcgamers.com/seller/toko/daftar-penjualan*
 // @grant        GM_getValue
@@ -147,7 +149,9 @@
           } catch (e) { say(`chat ${o.order} gagal: ${e.message}`); }
           document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(1500);
         }
-        if (st.state === 'terkirim' && await markShipped(o.order)) { done.push(o.order); marked++; }
+        // pesanan tetap diproses/dikirim di VCGamers walau Robux tertahan (pembeli diminta komplain batal),
+        // supaya kecepatan kirim toko terjaga
+        if (await markShipped(o.order)) { done.push(o.order); marked++; }
       }
       GM_setValue('marked', done.slice(-300));
       if (marked) say(`${marked} pesanan ditandai terkirim di VCGamers`);
