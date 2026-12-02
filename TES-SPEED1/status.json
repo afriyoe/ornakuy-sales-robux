@@ -1,0 +1,20 @@
+{
+ "order": "TES-SPEED1",
+ "action": "prepare",
+ "nonce": "speed11796231917685",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 40,
+ "user": "Heezstor",
+ "display": "Dreamsky",
+ "state": "siap",
+ "msg": "Siap kirim 40 Robux ke Dreamsky (@Heezstor)",
+ "balance": 300,
+ "nick": "Dreamsky",
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-02T17:23:09.243815+00:00"
+}
