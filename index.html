@@ -1988,7 +1988,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   async function ensureWorker(pad){
     const H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/robux-worker.yml/runs?per_page=20&t=${Date.now()}`, { headers: H, cache: 'no-store' });
-    if (r.ok){
+    // worker yang sudah menulis "berhenti" (at = 0) dianggap mati walau run-nya masih tercatat berjalan
+    const hb = await ghFile(`worker/${pad}.json`).catch(() => null);
+    const stopped = hb && !+hb.at;
+    if (r.ok && !stopped){
       const j = await r.json();
       // worker yang sedang jalan, atau baru diantrikan < 2 menit lalu, dianggap aktif (yang lama tertahan tidak dihitung)
       if ((j.workflow_runs || []).some(x => x.display_title === 'worker2 ' + pad && (x.status === 'in_progress'
@@ -2058,6 +2061,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
           if (st.state === 'siap') toast(`🟡 Pesanan ${it.display || it.user} siap dikirim — cek screenshot lalu klik Kirim`);
           if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare', it.manual); continue; } }
+        } else if (Date.now() - it.started > 45000 && Date.now() - (it.wcheck || 0) > 45000){
+          // belum ada kabar → pastikan robot hidup (mis. robot baru saja restart karena update kode)
+          it.wcheck = Date.now();
+          ensureWorker(it.pad).then(d => { if (d){ it.msg += ' (robot dinyalakan ulang)'; kqSave(); renderKirim(); } }).catch(() => {});
+          if (Date.now() - it.started > 9 * 60000) Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         } else if (Date.now() - it.started > 9 * 60000){
           Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         }
