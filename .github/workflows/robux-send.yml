@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get install -y -qq tesseract-ocr >/dev/null && pip install -q requests pillow pytesseract
+      - run: sudo apt-get install -y -qq tesseract-ocr >/dev/null && pip install -q requests pillow pytesseract numpy
       - name: Jalankan
         env:
           VSPHONE_AK: ${{ secrets.VSPHONE_AK }}

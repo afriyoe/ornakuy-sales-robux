@@ -125,6 +125,27 @@ class Robux:
         txt = pytesseract.image_to_string(big, lang="eng", config="--psm 6")
         return [(t, 0, 0, 0, 0) for t in txt.splitlines() if t.strip()]
 
+    def blue_button(self, img, top=0.4):
+        """Tombol biru lebar (Lanjutkan / OK) di bawah layar → (x1, y1, x2, y2) koordinat HP. Teks putih di
+        atas biru sering tidak terbaca OCR, jadi tombolnya dicari dari warnanya."""
+        import numpy as np
+        a = np.asarray(img).astype(int)
+        R, G, B = a[..., 0], a[..., 1], a[..., 2]
+        mask = (B > 200) & (R < 110) & (G < 140)
+        y0 = int(a.shape[0] * top)
+        rows = np.where(mask[y0:].sum(1) > a.shape[1] * 0.4)[0] + y0
+        if len(rows) < 10:
+            return None
+        # ambil pita pertama yang bersambung
+        end = rows[0]
+        for y in rows[1:]:
+            if y - end > 3:
+                break
+            end = y
+        cols = np.where(mask[rows[0]:end + 1].sum(0) > (end - rows[0]) * 0.5)[0]
+        sx, sy = self.w / img.width, self.h / img.height
+        return (cols.min() * sx, rows[0] * sy, cols.max() * sx, end * sy)
+
     @staticmethod
     def has_words(text, target):
         """target (1+ kata) muncul berurutan di teks; kata terakhir boleh awalan. Simbol/ikon di depan diabaikan."""
@@ -303,7 +324,7 @@ class Robux:
         amt_ok = any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls)
         if not amt_ok:
             raise Fail("gagal", f"Jumlah {amount} tidak terlihat di layar")
-        if not self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1)):
+        if not (self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1)) or self.blue_button(img, 0.6)):
             raise Fail("gagal", "Tombol Lanjutkan tidak terlihat")
         note = " (username & display name di pesanan tertukar)" if swapped else ""
         return {"state": "siap", "msg": f"Siap kirim {amount} Robux ke {hit['nick']} (@{hit['user']}){note}",
@@ -314,6 +335,10 @@ class Robux:
         sx, sy = img.width / self.w, img.height / self.h
         top = [l for l in lines if l[2] < key_line[2] and norm("robux") in norm(l[0])]
         ok = [l for l in lines if l[2] > key_line[2] and norm(l[0]) in ("ok", "oke")]
+        if not ok:
+            bb = self.blue_button(img, key_line[4] / self.h)
+            if bb:
+                ok = [("OK", *bb)]
         y1 = (top[-1][2] - 30) if top else key_line[2] - self.h * 0.15
         y2 = (ok[0][4] + 30) if ok else key_line[4] + self.h * 0.12
         crop = img.crop((0, max(0, int(y1 * sy)), img.width, min(img.height, int(y2 * sy))))
@@ -343,6 +368,9 @@ class Robux:
         img, _ = self.screen()
         ls = self.lines(img)
         btn = self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1))
+        if not btn:
+            bb = self.blue_button(img, 0.6)
+            btn = ("Lanjutkan", *bb) if bb else None
         if not btn or not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
             self.screen("layar_berubah")
             raise Fail("gagal", "Layar kirim sudah berubah — siapkan ulang pesanan ini")
