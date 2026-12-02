@@ -7,10 +7,10 @@
  "robux": 400,
  "user": "wassup_ant",
  "display": "closure",
- "state": "terkirim",
- "msg": "Terkirim — persetujuan orang tua untuk mengirim Robux. Setelah terkirim,",
+ "state": "tertahan",
+ "msg": "Dikoreksi manual: penerima tidak bisa menerima jumlah ini (limit) — Robux TIDAK terkirim",
  "bukti": "send_02_bukti.jpg",
- "balance": 1600,
+ "balance": 2000,
  "shots": [
   "send_01_setelah_kirim.jpg",
   "send_02_bukti.jpg"
