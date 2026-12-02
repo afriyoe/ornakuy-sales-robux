@@ -1,0 +1,16 @@
+{
+ "order": "TRXOD-1796233621-009F6602-CA765E4D",
+ "action": "prepare",
+ "nonce": "mx6f5iceriolq",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 1000,
+ "user": "babyay282",
+ "display": "babyHaya",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw217 tidak ada di daftar Beralih Akun HP ini (terbaca: Log in, x, Nama pengguna, alamat email, atau nomor, ponsel, Lanjutkan, Lupa nama pengguna?, ATAU, Ei)",
+ "shots": [
+  "prepare_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-02T17:49:09.970191+00:00"
+}
