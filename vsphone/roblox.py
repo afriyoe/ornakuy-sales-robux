@@ -340,6 +340,42 @@ class Robux:
                     return int(re.sub(r"[.,]", "", m.group(1)))
         return None
 
+    def robux_page_balance(self):
+        """Saldo terbaru: kembali ke beranda lalu buka logo Robux (kanan atas). Halaman Paket Robux selalu memuat
+        ulang saldo dari server (halaman profil tidak ter-update)."""
+        self.restart_app()
+        self.tap_rel("robux_icon", 1.5)
+        self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0, 0.35))
+        for i in range(4):
+            time.sleep(1 if i else 1.5)
+            img, _ = self.screen()
+            for l in self.lines(img, (0, 0.2)):
+                if re.search(r"[A-Za-z]{2}", l[0]):
+                    continue
+                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
+                if m:
+                    self.screen("cek_saldo")
+                    return int(re.sub(r"[.,]", "", m.group(1)))
+        self.screen("cek_saldo")
+        return None
+
+    def verify_sent(self, amount):
+        """Setelah tombol Kirim ditekan tapi hasilnya tidak jelas/error: bandingkan saldo sebelum & sesudah."""
+        before = getattr(self, "bal_before", None)
+        try:
+            after = self.robux_page_balance()
+        except Exception as e:
+            self.log(f"cek saldo gagal: {e}")
+            after = None
+        self.log(f"cek saldo: sebelum {before}, sekarang {after}")
+        if before is None or after is None:
+            return {"state": "periksa", "msg": f"Hasil kirim tidak jelas & saldo tidak terbaca (sebelum {before}, sekarang {after}) — cek manual"}
+        if after == before - amount:
+            return {"state": "terkirim", "msg": f"Terkirim (dicek dari saldo: {before} → {after})", "balance": after}
+        if after == before:
+            return {"state": "gagal", "msg": f"Belum terkirim — saldo tetap {after}", "balance": after, "retry": True}
+        return {"state": "periksa", "msg": f"Saldo berubah tidak sesuai ({before} → {after}, kirim {amount}) — cek manual", "balance": after}
+
     def open_send_panel(self):
         self.tap_rel("robux_icon", 1.2)
         self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0, 0.35))
@@ -496,6 +532,7 @@ class Robux:
         before = self.panel_balance(ls)
         if before is None:
             before = balance_before
+        self.bal_before = before
         k = next((l for l in ls if l[2] > pen[2] and self.has_words(l[0], "Kirim") and not self.has_words(l[0], "Kirim Robux")), None)
         if not k:
             bb = self.blue_button(img, pen[4] / self.h) if hasattr(self, "blue_button") else None
@@ -527,7 +564,10 @@ class Robux:
             return {"state": "terkirim", "msg": f"Terkirim (saldo berkurang {amount}){bal_txt}", "bukti": name, "balance": after}
         if before is not None and after is not None and after == before:
             raise Fail("gagal", f"Saldo tidak berubah ({after}) — Robux belum terkirim")
-        return {"state": "periksa", "msg": f"Hasil kirim tidak terbaca jelas{bal_txt} — cek manual", "bukti": name, "balance": after}
+        v = self.verify_sent(amount)
+        if name:
+            v["bukti"] = name
+        return v
 
 def notify(st, files):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
@@ -574,6 +614,9 @@ def run_job(job, vs=None, allow_send=None):
             rb.shots.append("ui.xml")
             rb.screen("layar")
             st.update(state="dump", msg=f"UI dump {len(xml)} karakter, {xml.count('<node')} elemen")
+        elif action == "saldo":  # tes: baca saldo lewat logo Robux di beranda
+            bal = rb.robux_page_balance()
+            st.update(state="dump", msg=f"Saldo terbaca dari halaman Robux: {bal}", balance=bal)
         elif action == "send":
             st.update(rb.send(amount, int(g("balance")) if g("balance").isdigit() else None))
         else:
@@ -586,8 +629,15 @@ def run_job(job, vs=None, allow_send=None):
             st["balance"] = rb.balance
     except Exception as e:  # error API / jaringan
         st.update(state="gagal", msg=f"Error: {e}")
-    # boleh diulang otomatis hanya kalau gagal SEBELUM tombol Kirim ditekan (tidak mungkin dobel kirim)
-    st["retry"] = st.get("state") == "gagal" and not (rb is not None and getattr(rb, "sent_tapped", False))
+    tapped = rb is not None and getattr(rb, "sent_tapped", False)
+    if tapped and st.get("state") not in ("terkirim", "tertahan", "periksa") and "retry" not in st:
+        # error setelah tombol Kirim ditekan → cek saldo terbaru: berkurang = terkirim, tetap = gagal (aman diulang)
+        try:
+            st.update(rb.verify_sent(amount))
+        except Exception as e:
+            st.update(state="periksa", msg=f"Error setelah Kirim & cek saldo gagal: {e} — cek manual")
+    # boleh diulang otomatis kalau gagal sebelum Kirim ditekan, atau saldo terbukti tidak berkurang
+    st["retry"] = st.get("state") == "gagal" and (not tapped or bool(st.get("retry")))
     st["shots"] = rb.shots if rb else []
     st["at"] = datetime.now(timezone.utc).isoformat()
     d = os.path.join("out", "status", order)
