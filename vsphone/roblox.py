@@ -150,6 +150,23 @@ class Robux:
         sx, sy = self.w / img.width, self.h / img.height
         return (cols.min() * sx, rows[0] * sy, cols.max() * sx, end * sy)
 
+    def amount_visible(self, img, ls, amount):
+        """Cek angka jumlah di layar dengan beberapa cara (baris OCR, lalu baca ulang potongan tengah
+        layar di beberapa ukuran) — angka besar seperti ◎1.000 kadang lolos dari pembacaan pertama."""
+        want = str(amount)
+        if any(re.sub(r"\D", "", l[0]).endswith(want) and len(re.sub(r"\D", "", l[0])) <= len(want) + 1 for l in ls):
+            return True
+        band = img.crop((0, int(img.height * 0.3), img.width, int(img.height * 0.85)))
+        for sc in (1.0, 0.6, 0.4):
+            im = band.resize((int(band.width * sc), int(band.height * sc))) if sc != 1.0 else band
+            for psm in ("11", "6"):
+                txt = pytesseract.image_to_string(im.convert("L"), lang="eng", config=f"--psm {psm}")
+                for t in txt.splitlines():
+                    d = re.sub(r"\D", "", t)
+                    if d == want or (d.endswith(want) and len(d) == len(want) + 1):  # ikon ◎ kadang terbaca 6/0
+                        return True
+        return False
+
     @staticmethod
     def has_words(text, target):
         """target (1+ kata) muncul berurutan di teks; kata terakhir boleh awalan. Simbol/ikon di depan diabaikan."""
@@ -336,7 +353,7 @@ class Robux:
         img, _ = self.screen()
         ls = self.lines(img)
         pen = self.find(ls, ["Penerima akan", "Recipient will", "The recipient"], region=(0.3, 1))
-        if not pen or not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
+        if not pen or not self.amount_visible(img, ls, amount):
             return None, img, ls
         if user:
             at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
@@ -373,7 +390,7 @@ class Robux:
         time.sleep(1.5)
         img, _ = self.screen()
         ls = self.lines(img)
-        if not any(re.sub(r"\D", "", l[0]) == str(amount) for l in ls):
+        if not self.amount_visible(img, ls, amount):
             self.screen("jumlah")
             raise Fail("gagal", f"Jumlah {amount} tidak terlihat di layar")
         b = self.find(ls, ["Lanjutkan", "Continue"], region=(0.5, 1))
