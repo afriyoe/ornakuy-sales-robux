@@ -173,6 +173,9 @@
   .donut-legend{display:grid;gap:6px;font-size:13px;flex:1;min-width:160px}
   .donut-legend div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
   .donut-legend i{width:12px;height:12px;border-radius:3px}
+  .kthumb{width:36px;height:64px;object-fit:cover;object-position:top;border-radius:5px;border:1px solid var(--line);cursor:zoom-in;margin-right:4px;background:var(--bg);vertical-align:middle}
+  #kpop{position:fixed;z-index:70;display:none;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  #kpop img{display:block;max-width:300px;max-height:70vh;border-radius:8px}
   .rule-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
 </style>
 </head>
@@ -2017,19 +2020,48 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   setInterval(kqAuto, 20000);
 
+  // screenshot kecil per baris; diarahkan kursor → balon besar
+  function thumbsOf(it){
+    const s = it.shots || [], pick = re => s.filter(n => re.test(n));
+    const want = it.status === 'siap' ? pick(/hasil_cari|jumlah/) : ['terkirim', 'tertahan'].includes(it.status) ? pick(/bukti/).concat(pick(/hasil_cari/)) : s.slice(-1);
+    return (want.length ? want : s.slice(-2)).slice(-3);
+  }
+  async function loadThumbs(){
+    for (const el of document.querySelectorAll('img[data-kshot]:not([src])')){
+      const [order, name] = el.dataset.kshot.split('|'), it = kq.find(x => x.order === order);
+      if (!it) continue;
+      try { const u = await shotUrl(it, name); if (u) el.src = u; } catch(e){}
+    }
+  }
+  const kpop = document.createElement('div'); kpop.id = 'kpop'; kpop.innerHTML = '<img alt="">'; document.body.appendChild(kpop);
+  document.addEventListener('mouseover', e => {
+    const t = e.target.closest('img[data-kshot]'); if (!t || !t.src) return;
+    kpop.firstChild.src = t.src; kpop.style.display = 'block';
+  });
+  document.addEventListener('mousemove', e => {
+    if (kpop.style.display !== 'block') return;
+    const w = kpop.offsetWidth, h = kpop.offsetHeight;
+    let x = e.clientX - w - 16; if (x < 8) x = e.clientX + 16;
+    let y = e.clientY - h / 2; y = Math.max(8, Math.min(y, innerHeight - h - 8));
+    kpop.style.left = x + 'px'; kpop.style.top = y + 'px';
+  });
+  document.addEventListener('mouseout', e => { if (e.target.closest('img[data-kshot]')) kpop.style.display = 'none'; });
+  document.addEventListener('click', e => { const t = e.target.closest('img[data-kshot]'); if (t && t.src) window.open(t.src, '_blank'); });
+
   function renderKirim(){
     const box = $('#kirimQ'); if (!box) return;
     const rows = kq.filter(x => x.status !== 'terkirim' || x.tanggal === today());
     box.innerHTML = `<div class="hd"><h3>🚚 Antrian kirim Robux <span class="muted" style="font-weight:500">· VSPhone</span></h3>
         <div class="row-gap"><button class="btn sm ${kAuto ? 'danger' : 'primary'}" data-kq="auto">${kAuto ? '■ Stop' : '▶ Mulai'}</button><button class="btn sm" data-kq="add">+ Pesanan</button><button class="btn sm" data-kq="test">🧪 Tes contoh</button><button class="btn sm" data-kq="cfg">⚙ Pengaturan</button></div></div>
       <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
-      `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Status</th><th></th></tr></thead><tbody>${
+      `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th>Status</th><th></th></tr></thead><tbody>${
       rows.map(it => { const [lbl, cls] = KQ_ST[it.status] || [it.status, 'Nonaktif'], busy = it.status === 'menyiapkan' || it.status === 'mengirim';
         return `<tr><td class="num" style="font-size:12px">${esc(it.order)}${it.test ? ' <span class="pill wait">TES</span>' : ''}</td>
           <td><b>${esc(it.display || '—')}</b><br><span class="muted">@${esc(it.user)}</span></td>
           <td class="r num">${fmtInt(it.robux)}</td>
           <td>${it.akun ? `<b>${esc(it.akun)}</b><br>` : ''}<select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-kqakun="${esc(it.id)}" ${busy || it.status === 'siap' || it.status === 'terkirim' ? 'disabled' : ''}>
             <option value="">HP otomatis</option>${padList().map(p => `<option value="${esc(p)}" ${p === (it.padFixed || '') ? 'selected' : ''}>${esc(p.slice(-6))}${padInfo()[p] && padInfo()[p].account ? ' · ' + esc(padInfo()[p].account) : ''}</option>`).join('')}</select></td>
+          <td style="white-space:nowrap">${thumbsOf(it).map(n => `<img class="kthumb" alt="" data-kshot="${esc(it.order)}|${esc(n)}">`).join('') || '<span class="muted">—</span>'}</td>
           <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div></td>
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
@@ -2038,6 +2070,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
             ${busy ? '' : `<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
+    loadThumbs();
   }
   async function openKirimView(it){
     const shots = (it.shots || []).filter(s => !/^send_/.test(s) || it.status !== 'siap');
