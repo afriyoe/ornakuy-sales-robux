@@ -1,16 +1,19 @@
 {
  "order": "TRXOD-1796229822-07C4150B-6850C325",
  "action": "prepare",
- "nonce": "mx6cxm79rwvd1",
+ "nonce": "mx6d5mtn079j8",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
  "robux": 400,
  "user": "Cachuu072",
  "display": "Cachuu072",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Cachuu072 / Cachuu072)",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Chellyn (@Cachuu072)",
+ "balance": 2200,
+ "nick": "Chellyn",
  "shots": [
-  "prepare_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-02T16:50:27.776347+00:00"
+ "at": "2026-12-02T16:54:09.706557+00:00"
 }
