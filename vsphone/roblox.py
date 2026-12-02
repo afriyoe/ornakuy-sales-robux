@@ -51,6 +51,17 @@ def norm(s):
     return s.translate(str.maketrans({"0": "o", "1": "l", "i": "l", "|": "l", "5": "s", "8": "b"}))
 
 
+def similar(a, b):
+    """Nama akun dianggap sama kalau beda paling banyak 1 karakter (OCR kadang salah baca 6/3, 1/l)."""
+    a, b = norm(a), norm(re.sub(r"[^\w.]", "", b or ""))
+    if not a or not b or abs(len(a) - len(b)) > 1:
+        return False
+    if a == b:
+        return True
+    import difflib
+    return len(a) >= 6 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.88
+
+
 class Robux:
     def __init__(self, vs, pad, order, prefix='', log=print):
         self.vs, self.pad, self.log, self.prefix = vs, pad, log, prefix
@@ -107,6 +118,12 @@ class Robux:
         out.sort(key=lambda r: (r[2], r[1]))
         return out
 
+    def lines_scaled(self, crop, frac_h):
+        """OCR potongan atas layar (lebar penuh, tinggi frac_h) diperbesar 3x."""
+        big = crop.resize((crop.width * 3, crop.height * 3))
+        txt = pytesseract.image_to_string(big, lang="eng", config="--psm 6")
+        return [(t, 0, 0, 0, 0) for t in txt.splitlines() if t.strip()]
+
     def find(self, lines, words, region=(0, 1)):
         for w in words:
             for ln in lines:
@@ -137,7 +154,10 @@ class Robux:
             img, _ = self.screen()
             ls = self.lines(img)
             top = [l for l in ls if l[2] < self.h * 0.3]
-            if any(norm(account) in norm(l[0]) for l in top):
+            # nama akun dibaca ulang dari potongan atas layar yang diperbesar (OCR lebih akurat)
+            crop = img.crop((0, 0, img.width, int(img.height * 0.3)))
+            top += [l for l in self.lines_scaled(crop, 0.3)]
+            if any(similar(account, w) for l in top for w in l[0].split()):
                 self.log(f"akun di HP: {account}")
                 return
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):

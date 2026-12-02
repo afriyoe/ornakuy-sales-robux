@@ -63,14 +63,20 @@ jobs:
       - name: Simpan status ke branch robux-status
         if: always()
         run: |
-          mkdir -p vsphone/out/status/_log && cp vsphone/run.log vsphone/out/status/_log/last.log 2>/dev/null || true
-          git config --global user.name "robux-bot"; git config --global user.email "robux-bot@users.noreply.github.com"
-          if git fetch --depth 1 origin robux-status; then git worktree add /tmp/wt FETCH_HEAD; cd /tmp/wt; git switch -c robux-status;
-          else git worktree add --orphan -b robux-status /tmp/wt; cd /tmp/wt; fi
-          cp -r "$GITHUB_WORKSPACE"/vsphone/out/status/. .
-          git add -A -f .
-          git status --short | head -20
-          git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
-          git commit -q -m "status robux"
-          for i in 1 2 3; do git push origin HEAD:robux-status && exit 0; git pull --rebase origin robux-status || true; done
-          exit 1
+          set +e
+          (
+            set -ex
+            mkdir -p vsphone/out/status/_log && cp vsphone/run.log vsphone/out/status/_log/last.log 2>/dev/null || true
+            git config --global user.name "robux-bot"; git config --global user.email "robux-bot@users.noreply.github.com"
+            if git fetch --depth 1 origin robux-status; then git worktree add /tmp/wt FETCH_HEAD; cd /tmp/wt; git switch -c robux-status;
+            else git worktree add --orphan -b robux-status /tmp/wt; cd /tmp/wt; fi
+            cp -r "$GITHUB_WORKSPACE"/vsphone/out/status/. .
+            git add -A -f .
+            git status --short | head -20
+            git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
+            git commit -q -m "status robux"
+            for i in 1 2 3; do git push origin HEAD:robux-status && exit 0; git pull --rebase origin robux-status || true; done
+            exit 1
+          ) > /tmp/st.log 2>&1; rc=$?
+          { echo '### simpan status'; echo '```'; tail -n 30 /tmp/st.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
