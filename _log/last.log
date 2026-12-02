@@ -1,2 +1,4 @@
 layar 1080x2340
-{"order": "TRXOD-1796224191-A1862291-E3DCF423", "action": "send", "nonce": "mx69wossii8hu", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw216", "robux": 400, "user": "wassup_ant", "display": "closure", "state": "terkirim", "msg": "Terkirim — persetujuan orang tua untuk mengirim Robux. Setelah terkirim,", "bukti": "send_02_bukti.jpg", "balance": 1600, "shots": ["send_01_setelah_kirim.jpg", "send_02_bukti.jpg"], "at": "2026-12-02T15:22:02.214892+00:00"}
+buka Roblox dari awal
+akun di HP: Zodfiw213
+{"order": "TRXOD-1796223378-D832F3F1-1A27437B", "action": "prepare", "nonce": "mx69yd2kaens3", "pad": "ACP67P8509ZGNTDE", "account": "Zodfiw213", "robux": 800, "user": "bbynvll", "display": "Novell", "state": "gagal", "msg": "Saldo Robux tidak terbaca", "shots": ["prepare_01_gagal_saldo.jpg"], "at": "2026-12-02T15:23:34.957503+00:00"}

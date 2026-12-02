@@ -1,0 +1,16 @@
+{
+ "order": "TRXOD-1796223378-D832F3F1-1A27437B",
+ "action": "prepare",
+ "nonce": "mx69yd2kaens3",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 800,
+ "user": "bbynvll",
+ "display": "Novell",
+ "state": "gagal",
+ "msg": "Saldo Robux tidak terbaca",
+ "shots": [
+  "prepare_01_gagal_saldo.jpg"
+ ],
+ "at": "2026-12-02T15:23:34.957503+00:00"
+}
