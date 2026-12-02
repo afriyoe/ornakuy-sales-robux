@@ -52,7 +52,7 @@ def main():
     done, etag, last = set(), None, time.time()
     # tandai worker hidup (dashboard memakai ini untuk tahu worker sudah jalan)
     put(f"worker/{PAD}.json", f'{{"at": {int(time.time())}}}'.encode(), "worker hidup")
-    beat = time.time()
+    beat = chk = time.time()
     print("worker siap untuk", PAD, flush=True)
     while time.time() < END and time.time() - last < IDLE:
         try:
@@ -88,7 +88,8 @@ def main():
                 print(f"selesai {st['state']} dalam {time.time() - t0:.0f} dtk", flush=True)
                 last = time.time()
         # kode robot diperbarui → berhenti supaya dashboard menyalakan worker baru dengan kode terbaru
-        if time.time() - beat > 60 or time.time() - last < 5:
+        if time.time() - chk > 60:
+            chk = time.time()
             try:
                 head = requests.get(f"https://api.github.com/repos/{REPO}/commits/main", headers=H, timeout=20).json().get("sha")
                 if head and os.environ.get("GITHUB_SHA") and head != os.environ["GITHUB_SHA"]:
