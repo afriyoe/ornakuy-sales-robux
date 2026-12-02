@@ -2011,7 +2011,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (!imgCache[k]){ const b = await ghFile(`${safeId(it.order)}/${name}`, true); imgCache[k] = b ? URL.createObjectURL(b) : ''; }
     return imgCache[k];
   }
-  async function kqRun(it, action){
+  async function kqRun(it, action, manual = true){
+    it.manual = manual;
     if (!kcfg.token){ openKirimCfg(); toast('Isi token GitHub dulu'); return; }
     if (action === 'prepare' || action === 'auto'){
       const row = it.padFixed ? (padBusy(it.padFixed, it) ? null : phoneOf(it.padFixed)) : pickRow(it.robux, it.skip);
@@ -2024,7 +2025,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     kqSave(); renderKirim();
     try {
       await enqueue(it.pad, { action, order: safeId(it.order), account: it.akun, user: it.user, display: it.display || '',
-        amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(),
+        amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(), manual: !!it.manual,
         known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
       if (await ensureWorker(it.pad)){ it.msg += ' (robot dinyalakan, ±40 dtk untuk pesanan pertama)'; kqSave(); renderKirim(); }
     } catch(e){ Object.assign(it, { status: 'gagal', msg: e.message }); kqSave(); renderKirim(); }
@@ -2052,11 +2053,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           const acc = it.akun && findAcc(it.akun);
           if (st.state === 'siap' && acc && calcSisa(acc) < +it.robux){
             Object.assign(it, { status: 'gagal', msg: `Sisa limit ${acc.username} tinggal ${fmtInt(calcSisa(acc))}` }); it.skip.push(it.pad + '|' + ukey(it.akun));
-            if (pickPad(it.robux, it.skip)){ kqSave(); kqRun(it, 'prepare'); continue; }
+            if (pickPad(it.robux, it.skip)){ kqSave(); kqRun(it, 'prepare', it.manual); continue; }
           }
           if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
           if (st.state === 'siap') toast(`🟡 Pesanan ${it.display || it.user} siap dikirim — cek screenshot lalu klik Kirim`);
-          if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare'); continue; } }
+          if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare', it.manual); continue; } }
         } else if (Date.now() - it.started > 9 * 60000){
           Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         }
@@ -2068,6 +2069,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // Otomatis: baca pesanan dari skrip VCGamers (vcg-orders.json), siapkan satu per satu,
   // dan kalau mode Mulai aktif, kirim otomatis pesanan yang siap (maks. batas Robux per pesanan).
   let lastOrdersAt = '';
+  const KQ_WAIT = 'Menunggu — mode Stop (klik Mulai, atau Siapkan manual)';
   async function kqAuto(){
     if (!kcfg.token || $('#app').hidden) return;
     try {
@@ -2092,10 +2094,17 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       }
     } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent = 'Gagal membaca pesanan VCGamers: ' + e.message); }
     if (kq.some(x => x.status === 'menyiapkan' || x.status === 'mengirim')) return;   // satu langkah per waktu
-    const ready = kAuto && kq.find(x => x.status === 'siap' && !x.test && +x.robux <= autoMax());
-    if (ready){ kqRun(ready, 'send'); return; }
+    // Mode Stop = robot diam total: pesanan baru hanya menunggu, HP bebas dipakai (tombol Siapkan/Kirim manual tetap bisa)
+    if (!kAuto){
+      let ch = false;
+      for (const x of kq) if (x.status === 'baru' && x.auto && !x.test && x.msg !== KQ_WAIT){ x.msg = KQ_WAIT; ch = true; }
+      if (ch){ kqSave(); renderKirim(); }
+      return;
+    }
+    const ready = kq.find(x => x.status === 'siap' && !x.test && +x.robux <= autoMax());
+    if (ready){ kqRun(ready, 'send', false); return; }
     const next = kq.find(x => x.status === 'baru' && x.auto && !x.test);
-    if (next) kqRun(next, kAuto && +next.robux <= autoMax() ? 'auto' : 'prepare');
+    if (next) kqRun(next, +next.robux <= autoMax() ? 'auto' : 'prepare', false);
   }
   setInterval(kqAuto, 10000);
   setTimeout(pushControl, 4000);   // samakan mode Mulai/Stop di robot saat dashboard dibuka

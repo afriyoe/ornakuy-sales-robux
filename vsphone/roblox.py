@@ -285,12 +285,23 @@ class Robux:
         self.tap((b[1] + b[3]) / 2, (b[2] + b[4]) / 2, 3)
         img, _ = self.screen("daftar_akun")
         ls = self.lines(img)
+        if self.find(ls, ["Nama pengguna, alamat email", "Username, email", "Lupa nama pengguna"]):
+            self.sh("input keyevent KEYCODE_BACK; input keyevent KEYCODE_BACK")
+            self.restart_app()
+            raise Fail("akun_salah", "Roblox membuka halaman Log in (bukan daftar akun) — cek akun di HP")
         hit = next((l for l in ls if any(norm(w.lstrip("@")) == norm(target) for w in re.findall(r"[@\w.]+", l[0]))), None)
         if not hit:
             raise Fail("akun_salah", f"Akun {target} tidak ada di daftar Beralih Akun HP ini (terbaca: {', '.join(l[0] for l in ls[:8])})")
         self.tap((hit[1] + hit[3]) / 2, (hit[2] + hit[4]) / 2, 4)
         img, _ = self.screen()
-        c = self.find(self.lines(img), ["Beralih", "Switch", "Lanjutkan", "Continue", "Masuk", "Log In"], region=(0.4, 1))
+        ls2 = self.lines(img)
+        if self.find(ls2, ["Nama pengguna, alamat email", "Username, email", "Lupa nama pengguna", "Forgot username"]):
+            # akun minta login ulang (sesi habis) → jangan isi apa pun, tutup halaman login
+            self.screen("minta_login")
+            self.sh("input keyevent KEYCODE_BACK; input keyevent KEYCODE_BACK")
+            self.restart_app()
+            raise Fail("akun_salah", f"Akun {target} minta login ulang di HP ini — login manual sekali di VSPhone")
+        c = self.find(ls2, ["Beralih", "Switch"], region=(0.4, 1))
         if c:
             self.tap((c[1] + c[3]) / 2, (c[2] + c[4]) / 2, 4)
         time.sleep(4)
