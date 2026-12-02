@@ -375,7 +375,12 @@ class Robux:
             if not u:
                 continue
             rows = self.search_rows(u)
-            hit = next((r for r in rows if norm(r["user"]) == norm(u) and (not d or norm(r["nick"]) == norm(d))), None)
+            same = [r for r in rows if norm(r["user"]) == norm(u)]
+            hit = next((r for r in same if not d or norm(r["nick"]) == norm(d)), None)
+            if not hit and len(same) == 1:
+                # @username sama persis & cuma 1 pengguna itu → benar (nickname boleh beda)
+                hit = same[0]
+                self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
             if hit:
                 self.screen("hasil_cari")
                 self.tap(hit["x"], hit["y"], 2.5)
