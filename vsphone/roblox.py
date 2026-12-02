@@ -505,6 +505,7 @@ class Robux:
             raise Fail("gagal", "Tombol Kirim di layar konfirmasi tidak terlihat")
         # tombol Kirim ada di kiri, Edit di kanan → tekan sisi kiri tombol biru
         x = k[1] + (k[3] - k[1]) * (0.5 if k[0] == "Kirim" and (k[3] - k[1]) < self.w * 0.6 else 0.25)
+        self.sent_tapped = True   # sejak titik ini Robux mungkin sudah terkirim → jangan diulang otomatis
         self.tap(x, (k[2] + k[4]) / 2, 1.2)
         kind, img, ls, key = self.result_screen()
         self.screen("setelah_kirim")
@@ -585,6 +586,8 @@ def run_job(job, vs=None, allow_send=None):
             st["balance"] = rb.balance
     except Exception as e:  # error API / jaringan
         st.update(state="gagal", msg=f"Error: {e}")
+    # boleh diulang otomatis hanya kalau gagal SEBELUM tombol Kirim ditekan (tidak mungkin dobel kirim)
+    st["retry"] = st.get("state") == "gagal" and not (rb is not None and getattr(rb, "sent_tapped", False))
     st["shots"] = rb.shots if rb else []
     st["at"] = datetime.now(timezone.utc).isoformat()
     d = os.path.join("out", "status", order)

@@ -113,7 +113,7 @@ def main():
                     # mode Stop: pekerjaan otomatis tidak dijalankan sama sekali (HP bebas dipakai)
                     st = {"order": order_id, "action": job.get("action"), "nonce": n, "pad": PAD, "account": job.get("account"),
                           "robux": job.get("amount"), "user": job.get("user"), "display": job.get("display"),
-                          "state": "gagal", "msg": "Dibatalkan: mode Stop aktif — klik Mulai atau Siapkan manual", "shots": [],
+                          "state": "gagal", "retry": True, "msg": "Dibatalkan: mode Stop aktif — klik Mulai atau Siapkan manual", "shots": [],
                           "at": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())}
                     put(f"{order_id}/status.json", json.dumps(st, indent=1).encode(), f"status {order_id}")
                     print("dilewati (mode Stop)", job.get("order"), flush=True)
