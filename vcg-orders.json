@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T17:08:45.691Z",
+ "at": "2026-12-02T17:11:28.236Z",
  "orders": [
   {
    "order": "TRXOD-1796231093-5F1ED896-1DAAE82F",
@@ -7,13 +7,6 @@
    "display": "Kenn",
    "robux": 500,
    "pendapatan": 65088
-  },
-  {
-   "order": "TRXOD-1796231131-FD72F746-2A36EF47",
-   "user": "thekintonboi",
-   "display": "SNSxGegev",
-   "robux": 1000,
-   "pendapatan": 135072
   }
  ]
 }
