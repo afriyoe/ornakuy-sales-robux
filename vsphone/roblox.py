@@ -498,7 +498,7 @@ def notify(st, files):
         print("discord gagal:", e)
 
 
-def run_job(job, vs=None):
+def run_job(job, vs=None, allow_send=None):
     """Jalankan satu pekerjaan (dict: action, order, pad, account, user, display, amount, balance, nonce, known)
     → (status dict, daftar path file). Dipakai workflow sekali-jalan dan worker."""
     g = lambda k: str(job.get(k) or "")
@@ -519,7 +519,10 @@ def run_job(job, vs=None):
         elif action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)
             st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
             if st["state"] == "siap":
-                st.update(rb.send(amount, st.get("balance")))
+                if allow_send is not None and not allow_send():
+                    st["msg"] += " · mode Stop: menunggu klik Kirim"
+                else:
+                    st.update(rb.send(amount, st.get("balance")))
         elif action == "dump":  # bantu pemetaan: simpan struktur UI (uiautomator) + screenshot
             xml = rb.sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1; echo NODES $(grep -o \'<node\' /sdcard/u.xml | wc -l); grep -o \'text="[^"]*[^"]"\' /sdcard/u.xml | head -40; grep -o \'content-desc="[^"]*[^"]"\' /sdcard/u.xml | head -40; grep -o \'class="[^"]*"\' /sdcard/u.xml | sort | uniq -c', 90)
             with open(os.path.join(rb.dir, "ui.xml"), "w") as f:

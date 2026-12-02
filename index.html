@@ -1954,13 +1954,36 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       let list = [], sha;
       if (cur.ok){ const j = await cur.json(); sha = j.sha; try { list = JSON.parse(b64d(j.content)); } catch(e){} }
       else if (cur.status !== 404) throw new Error('GitHub ' + cur.status);
-      list = list.filter(x => Date.now() - (+x.t || 0) < 30 * 60000).concat(job).slice(-30);
+      list = list.filter(x => Date.now() - (+x.t || 0) < 15 * 60000 && x.order !== job.order).concat(job).slice(-30);
       const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'antrian ' + job.order, content: b64e(JSON.stringify(list)), branch: 'robux-status', sha }) });
       if (r.ok) return;
       if (r.status === 401 || r.status === 403) throw new Error('Token GitHub ditolak (' + r.status + ') — cek izin Contents: Read and write');
       await new Promise(res => setTimeout(res, 1200));
     }
     throw new Error('Gagal menaruh pesanan di antrian robot');
+  }
+  async function ghPutJson(path, obj, msg){
+    const url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+    for (let i = 0; i < 4; i++){
+      const cur = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(obj)), branch: 'robux-status', sha }) });
+      if (r.ok) return true;
+      await new Promise(res => setTimeout(res, 1000));
+    }
+    return false;
+  }
+  // Mode Mulai/Stop juga dibaca robot sebelum menekan Kirim → Stop langsung berlaku untuk pesanan yang sedang jalan
+  const pushControl = () => kcfg.token && ghPutJson('control.json', { auto: kAuto, at: Date.now() }, kAuto ? 'mode Mulai' : 'mode Stop').catch(() => {});
+  // Hapus pesanan dari antrian robot (dipakai saat pesanan dihapus di dashboard)
+  async function dequeue(pad, order){
+    if (!kcfg.token || !pad) return;
+    const path = `queue2/${encodeURIComponent(pad)}.json`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+    const cur = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
+    if (!cur.ok) return;
+    let list = []; try { list = JSON.parse(b64d((await cur.json()).content)); } catch(e){}
+    const keep = list.filter(x => x.order !== safeId(order));
+    if (keep.length !== list.length) await ghPutJson(path, keep, 'hapus ' + order);
   }
   async function ensureWorker(pad){
     const H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
@@ -2063,6 +2086,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (next) kqRun(next, kAuto && +next.robux <= autoMax() ? 'auto' : 'prepare');
   }
   setInterval(kqAuto, 10000);
+  setTimeout(pushControl, 4000);   // samakan mode Mulai/Stop di robot saat dashboard dibuka
 
   // screenshot kecil per baris; diarahkan kursor → balon besar
   function thumbsOf(it){
@@ -2129,7 +2153,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
             busy ? '' : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
-            ${busy ? '' : `<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
+            ${`<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
     loadThumbs();
   }
   async function openKirimView(it){
@@ -2208,8 +2232,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (!kcfg.token){ openKirimCfg(); toast('Isi token GitHub dulu'); return; }
         openModal('Mulai kirim otomatis?', `<p style="margin:0">Pesanan VCGamers yang cocok persis (@username & nickname) akan <b>langsung dikirim tanpa klik</b>, maksimal <b>${fmtInt(autoMax())} Robux</b> per pesanan. Pesanan di atas batas, tidak cocok, atau tertahan tetap menunggu kamu. Dashboard ini harus tetap terbuka.</p>`,
           `<button class="btn" data-close>Batal</button><button class="btn primary" id="kqAutoGo">Mulai</button>`);
-        $('#kqAutoGo').onclick = () => { kAuto = true; try { localStorage.setItem(KQ_AUTO, '1'); } catch(e){} closeModal(); renderKirim(); kqAuto(); toast('Kirim otomatis berjalan'); };
-      } else { kAuto = false; try { localStorage.setItem(KQ_AUTO, '0'); } catch(e){} renderKirim(); toast('Kirim otomatis dihentikan — pesanan berhenti di Siap kirim'); }
+        $('#kqAutoGo').onclick = () => { kAuto = true; try { localStorage.setItem(KQ_AUTO, '1'); } catch(e){} pushControl(); closeModal(); renderKirim(); kqAuto(); toast('Kirim otomatis berjalan'); };
+      } else { kAuto = false; try { localStorage.setItem(KQ_AUTO, '0'); } catch(e){} pushControl(); renderKirim(); toast('Kirim otomatis dihentikan — pesanan berhenti di Siap kirim'); }
     }
     else if (k === 'test'){
       kq.push({ id: 'TES-' + Date.now().toString(36).toUpperCase(), order: 'TES-' + Date.now().toString(36).toUpperCase(), user: 'Heezstor', display: 'Dreamsky', robux: 40, pendapatan: 0,
@@ -2220,7 +2244,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
     else if (k === 'view' && it) openKirimView(it);
     else if (k === 'done' && it){ it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
-    else if (k === 'del' && it){ kq = kq.filter(x => x !== it); kqSave(); renderKirim(); }
+    else if (k === 'del' && it){ kq = kq.filter(x => x !== it); kqSave(); renderKirim(); dequeue(it.pad, it.order).catch(() => {}); }
   });
   document.addEventListener('change', e => {
     const f = e.target.closest('[data-ph]');

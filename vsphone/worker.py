@@ -50,6 +50,15 @@ def put(path, data, msg):
 RUN = os.environ.get("GITHUB_RUN_ID", "lokal")
 
 
+def auto_on():
+    """Mode Mulai/Stop dari dashboard (control.json). Tanpa file / gagal baca = Stop (lebih aman)."""
+    try:
+        c, _ = get("control.json")
+        return bool(c and c.get("content") and json.loads(base64.b64decode(c["content"])).get("auto"))
+    except Exception:
+        return False
+
+
 def heartbeat():
     put(f"worker/{PAD}.json", json.dumps({"at": int(time.time()), "run": RUN}).encode(), "worker hidup")
 
@@ -102,7 +111,7 @@ def main():
                     pass
                 print("kerjakan", job.get("order"), job.get("action"), flush=True)
                 t0 = time.time()
-                st, files = run_job(dict(job, pad=PAD), vs)
+                st, files = run_job(dict(job, pad=PAD), vs, allow_send=auto_on)
                 for f in files:  # screenshot dulu, status.json terakhir (dashboard menunggu status)
                     order = os.path.basename(os.path.dirname(f))
                     with open(f, "rb") as fh:
