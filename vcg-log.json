@@ -152,5 +152,19 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T03:10:11.866Z",
+  "order": "TRXOD-1796266772-C0FDEE28-D61F7053",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan (berhasil)"
+ },
+ {
+  "at": "2026-12-03T03:10:43.965Z",
+  "order": "TRXOD-1796266772-C0FDEE28-D61F7053",
+  "step": "chat",
+  "ok": false,
+  "msg": "SS BELUM TERKIRIM (percobaan 1): kolom Tulis pesan tidak muncul — dicoba lagi otomatis"
  }
 ]
