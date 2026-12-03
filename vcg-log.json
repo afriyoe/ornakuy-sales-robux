@@ -222,5 +222,33 @@
   "step": "chat",
   "ok": false,
   "msg": "SS BELUM TERKIRIM (percobaan 1): pesanan belum muncul di tab Dikirim — dicoba lagi otomatis"
+ },
+ {
+  "at": "2026-12-03T05:04:49.141Z",
+  "order": "TRXOD-1796272699-2592636A-9551F631",
+  "step": "proses",
+  "ok": false,
+  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
+ },
+ {
+  "at": "2026-12-03T05:04:49.757Z",
+  "order": "TRXOD-1796272443-B0DA3B3D-90703020",
+  "step": "proses",
+  "ok": false,
+  "msg": "baris pesanan tidak ketemu di halaman"
+ },
+ {
+  "at": "2026-12-03T05:04:51.028Z",
+  "order": "TRXOD-1796266772-C0FDEE28-D61F7053",
+  "step": "proses",
+  "ok": false,
+  "msg": "baris pesanan tidak ketemu di halaman"
+ },
+ {
+  "at": "2026-12-03T05:04:51.636Z",
+  "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
+  "step": "proses",
+  "ok": false,
+  "msg": "baris pesanan tidak ketemu di halaman"
  }
 ]
