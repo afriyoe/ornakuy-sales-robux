@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796300337-86F46248-77E96D98",
+ "action": "auto",
+ "nonce": "mx7j05plxyq9j",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 800,
+ "user": "noir2610",
+ "display": "Bebelacc",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1909 → 1109",
+ "balance": 1109,
+ "nick": "Bebelacc",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T12:26:11.558029+00:00"
+}
