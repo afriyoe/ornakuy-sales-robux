@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796300273-0A74D053-73689D63",
- "action": "prepare",
- "nonce": "mx7ivcho98vgb",
+ "action": "send",
+ "nonce": "mx7iz332k8ii9",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 400,
  "user": "yorapiepie64",
  "display": "Apantat",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Apantat (@yorapiepie64)",
- "balance": 1200,
- "nick": "Apantat",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1200 → 800",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 800,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-03T12:22:36.253234+00:00"
+ "at": "2026-12-03T12:23:13.046685+00:00"
 }
