@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-02T17:12:53.432Z",
-  "order": "TRXOD-1796231093-5F1ED896-1DAAE82F",
-  "step": "proses",
-  "ok": true,
-  "msg": "klik Proses → Kirim Pesanan"
- },
- {
-  "at": "2026-12-02T17:28:38.529Z",
-  "order": "TRXOD-1796231972-3DA94AE1-22C58682",
-  "step": "proses",
-  "ok": true,
-  "msg": "klik Proses → Proses"
- },
- {
   "at": "2026-12-02T17:28:53.970Z",
   "order": "TRXOD-1796231972-3DA94AE1-22C58682",
   "step": "chat",
@@ -418,5 +404,19 @@
   "step": "chat",
   "ok": false,
   "msg": "SS BELUM TERKIRIM (percobaan 1): kolom Tulis pesan tidak muncul — dicoba lagi otomatis"
+ },
+ {
+  "at": "2026-12-03T11:42:36.634Z",
+  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T11:42:43.085Z",
+  "order": "TRXOD-1796297808-006ACAB3-8F911F80",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
