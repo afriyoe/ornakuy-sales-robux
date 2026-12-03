@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796266772-C0FDEE28-D61F7053",
- "action": "prepare",
- "nonce": "mx6yyf0w9xgh7",
+ "action": "send",
+ "nonce": "mx6z2s2lycjps",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw213",
  "robux": 400,
  "user": "no_botadio",
  "display": "SZANN",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke SZANN (@no_botadio)",
- "balance": 3709,
- "nick": "SZANN",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3709 → 3309",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 3309,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-03T03:04:39.080027+00:00"
+ "at": "2026-12-03T03:06:02.846470+00:00"
 }
