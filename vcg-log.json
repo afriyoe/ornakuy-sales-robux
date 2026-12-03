@@ -208,5 +208,19 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T05:03:30.543Z",
+  "order": "TRXOD-1796273283-5E9BAC81-542EE872",
+  "step": "proses",
+  "ok": false,
+  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
+ },
+ {
+  "at": "2026-12-03T05:03:48.261Z",
+  "order": "TRXOD-1796273283-5E9BAC81-542EE872",
+  "step": "chat",
+  "ok": false,
+  "msg": "SS BELUM TERKIRIM (percobaan 1): pesanan belum muncul di tab Dikirim — dicoba lagi otomatis"
  }
 ]
