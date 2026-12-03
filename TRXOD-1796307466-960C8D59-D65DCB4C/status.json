@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796307466-960C8D59-D65DCB4C",
+ "action": "auto",
+ "nonce": "mx7n3vvv7n3at",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 1000,
+ "user": "jacksielll",
+ "display": "user",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4500 → 4500",
+ "balance": 4500,
+ "nick": "user",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T14:20:13.815275+00:00"
+}
