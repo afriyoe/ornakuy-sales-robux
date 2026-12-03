@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796289631-5A3B9461-997D87A3",
- "action": "prepare",
- "nonce": "mx7cl4cohn1yn",
+ "action": "send",
+ "nonce": "mx7cpaijwoe6i",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 1000,
  "user": "vinangeliq",
  "display": "Angelique",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke Angelique (@vinangeliq)",
- "balance": 3200,
- "nick": "Angelique",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3200 → 2200",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 2200,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-03T09:26:50.839929+00:00"
+ "at": "2026-12-03T09:27:30.456807+00:00"
 }
