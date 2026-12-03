@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796281876-EA9779A0-4CCDB101",
+ "action": "auto",
+ "nonce": "mx77xggeqx20m",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 500,
+ "user": "sad_etzhy24",
+ "display": "viraa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2009 → 1509",
+ "balance": 1509,
+ "nick": "viraa",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T07:15:54.423166+00:00"
+}
