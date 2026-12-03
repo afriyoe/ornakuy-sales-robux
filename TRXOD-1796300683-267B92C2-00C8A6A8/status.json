@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796300683-267B92C2-00C8A6A8",
+ "action": "auto",
+ "nonce": "mx7j70o3myyma",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 500,
+ "user": "es_api222",
+ "display": "rif_ganteng",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1109 → 609",
+ "balance": 609,
+ "nick": "es_api222",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T12:30:41.568969+00:00"
+}
