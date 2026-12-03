@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796264707-33D045FB-0055FC7B",
  "action": "prepare",
- "nonce": "mx6xw7x001jnn",
+ "nonce": "mx6y5dbg5czbm",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw213",
  "robux": 500,
@@ -11,5 +11,5 @@
  "msg": "Error: '>=' not supported between instances of 'NoneType' and 'int'",
  "retry": true,
  "shots": [],
- "at": "2026-12-03T02:33:59.932172+00:00"
+ "at": "2026-12-03T02:41:21.338005+00:00"
 }
