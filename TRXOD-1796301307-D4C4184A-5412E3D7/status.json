@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796301307-D4C4184A-5412E3D7",
+ "action": "auto",
+ "nonce": "mx7jjqne4yewr",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 500,
+ "user": "abyzar_g22",
+ "display": "Assassin_aby23",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 800 → 300",
+ "balance": 300,
+ "nick": "Assassin_aby23",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T12:41:20.459710+00:00"
+}
