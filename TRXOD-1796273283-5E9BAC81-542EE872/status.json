@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1796273283-5E9BAC81-542EE872",
- "action": "auto",
- "nonce": "mx72rgo1zl9lu",
+ "action": "prepare",
+ "nonce": "mx731xk58slof",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw213",
  "robux": 400,
- "user": "itsyourbabe_4",
+ "user": "itsyourbabe4",
  "display": "CeyyVandals",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (itsyourbabe_4 / CeyyVandals)",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke CeyyVandals (@itsyourbabe4)",
+ "balance": 2409,
+ "nick": "CeyyVandals",
  "retry": false,
  "shots": [
-  "auto_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-03T04:50:47.083548+00:00"
+ "at": "2026-12-03T04:58:27.057433+00:00"
 }
