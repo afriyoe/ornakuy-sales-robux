@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796290283-33133139-8E743919",
+ "action": "auto",
+ "nonce": "mx7cw18h5fbb9",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 500,
+ "user": "zeepeer8",
+ "display": "ZEEPEER8",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4409 → 3909",
+ "balance": 3909,
+ "nick": "zeepeer8",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T09:35:13.089382+00:00"
+}
