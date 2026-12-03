@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-02T17:32:31.500Z",
-  "order": "TRXOD-1796231972-3DA94AE1-22C58682",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-02T18:02:16.209Z",
   "order": "TRXOD-1796233621-009F6602-CA765E4D",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": false,
   "msg": "SS BELUM TERKIRIM (percobaan 1): pesanan belum muncul di tab Dikirim — dicoba lagi otomatis"
+ },
+ {
+  "at": "2026-12-03T12:28:29.280Z",
+  "order": "TRXOD-1796300273-0A74D053-73689D63",
+  "step": "proses",
+  "ok": true,
+  "msg": "ulang ke-2: klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)"
  }
 ]
