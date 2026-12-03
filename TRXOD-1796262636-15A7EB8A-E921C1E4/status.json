@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796262636-15A7EB8A-E921C1E4",
+ "action": "auto",
+ "nonce": "mx6wi6x4tu91v",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 1000,
+ "user": "Tessamida",
+ "display": "YAMI",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5209 → 4209",
+ "balance": 4209,
+ "nick": "YAMI",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T01:57:34.049212+00:00"
+}
