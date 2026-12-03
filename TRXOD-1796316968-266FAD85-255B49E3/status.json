@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796316968-266FAD85-255B49E3",
+ "action": "auto",
+ "nonce": "mx7srpk9ter0h",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 500,
+ "user": "roblox_user_9722052102",
+ "display": "NSCxEggs",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux",
+ "balance": 0,
+ "nick": "NSCxEggs",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T16:59:40.163090+00:00"
+}
