@@ -138,5 +138,19 @@
   "step": "proses",
   "ok": false,
   "msg": "baris pesanan tidak ketemu di halaman"
+ },
+ {
+  "at": "2026-12-03T03:00:41.504Z",
+  "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan (berhasil)"
+ },
+ {
+  "at": "2026-12-03T03:00:52.896Z",
+  "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
