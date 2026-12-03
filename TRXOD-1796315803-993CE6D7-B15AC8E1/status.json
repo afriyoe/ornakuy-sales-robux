@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796315803-993CE6D7-B15AC8E1",
+ "action": "auto",
+ "nonce": "mx7s3r832e98l",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "FrOstyrealt",
+ "display": "Fr0styreal1",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "FrOstyreal1",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T16:41:39.878338+00:00"
+}
