@@ -355,5 +355,12 @@
   "step": "proses",
   "ok": false,
   "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
+ },
+ {
+  "at": "2026-12-03T09:47:17.125Z",
+  "order": "TRXOD-1796290523-D991B3D6-1FD26F88",
+  "step": "proses",
+  "ok": false,
+  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
  }
 ]
