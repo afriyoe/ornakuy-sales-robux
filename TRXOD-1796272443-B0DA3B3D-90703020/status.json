@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796272443-B0DA3B3D-90703020",
- "action": "prepare",
- "nonce": "mx72cna9idmde",
+ "action": "send",
+ "nonce": "mx72gseidbo82",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
  "robux": 500,
  "user": "Thoriq_alrasid",
  "display": "NT_Thoriq",
- "state": "siap",
- "msg": "Siap kirim 500 Robux ke NT_Thoriq (@Thoriq_alrasid)",
- "balance": 4909,
- "nick": "NT_Thoriq",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4909 → 4409",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4409,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-03T04:39:52.498630+00:00"
+ "at": "2026-12-03T04:40:57.900531+00:00"
 }
