@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.8
+// @version      1.9
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -122,9 +122,9 @@
     return null;
   };
   const clickable = e => e.closest('a,button,[role="button"],li') || e;
-  const waitFor = async (fn, ms = 8000) => { for (let t = 0; t < ms; t += 300) { const v = fn(); if (v) return v; await sleep(300); } return null; };
+  const waitFor = async (fn, ms = 8000) => { for (let t = 0; t < ms; t += 150) { const v = fn(); if (v) return v; await sleep(150); } return null; };
   const tabBtn = name => [...document.querySelectorAll('button')].find(b => new RegExp('^' + name).test((b.textContent || '').trim()));
-  async function openTab(name) { const b = tabBtn(name); if (b) { b.click(); await sleep(2500); } }
+  async function openTab(name) { const b = tabBtn(name); if (b) { b.click(); await sleep(1200); } }
   // Chat lewat tombol "Hubungi" di tab Dikirim (pesanan yang sudah diproses) → chat pembeli + kartu pesanan terbuka
   async function chatSend(order, blob, text) {
     await openTab('Dikirim');
@@ -152,17 +152,17 @@
       const orig = HTMLInputElement.prototype.click; let hit = false;
       const put = inp => { const dt = new DataTransfer(); dt.items.add(new File([blob], 'bukti.jpg', { type: 'image/jpeg' })); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); hit = true; };
       HTMLInputElement.prototype.click = function () { if (this.type === 'file') { put(this); HTMLInputElement.prototype.click = orig; return; } return orig.call(this); };
-      bar.bs[0].click(); await sleep(1200);
+      bar.bs[0].click(); await sleep(700);
       HTMLInputElement.prototype.click = orig;
-      if (!hit) { const inp = [...document.querySelectorAll('input[type="file"]')].pop(); if (inp) { put(inp); await sleep(1200); } }
+      if (!hit) { const inp = [...document.querySelectorAll('input[type="file"]')].pop(); if (inp) { put(inp); await sleep(700); } }
       if (!hit) throw new Error('gagal melampirkan gambar bukti');
-      await sleep(1000);
-      sendBtn().click(); await sleep(2500);   // gambar terkirim dulu
+      await sleep(500);
+      sendBtn().click(); await sleep(1500);   // gambar terkirim dulu
     }
-    setText(box, text); await sleep(400);
+    setText(box, text); await sleep(250);
     box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
-    await sleep(1200);
-    if ((box.value || '').trim()) { sendBtn().click(); await sleep(1200); }
+    await sleep(700);
+    if ((box.value || '').trim()) { sendBtn().click(); await sleep(800); }
     if ((box.value || '').trim()) throw new Error('pesan teks tidak terkirim');
     return true;
   }
@@ -174,10 +174,15 @@
     if (!btn) throw new Error('tombol Proses/Kirim tidak ketemu');
     btn.click();
     // tunggu jendela Konfirmasi lalu klik "Kirim Pesanan" (bukan tombol Proses lain di halaman)
-    const ok = await waitFor(() => [...document.querySelectorAll('button')].filter(b => visible(b) && b !== btn && !row.contains(b)).find(b => /^kirim pesanan$/i.test(b.textContent.trim())), 6000);
+    const CONF = [/^kirim pesanan$/i, /^konfirmasi( pesanan)?$/i, /^ya,?\s*(kirim|proses|konfirmasi)/i, /^(kirim|proses)( sekarang)?$/i];
+    const ok = await waitFor(() => {
+      const bs = [...document.querySelectorAll('button,[role="button"]')].filter(b => visible(b) && b !== btn && !row.contains(b) && !/batal|hubungi|kembali|tutup/i.test(b.textContent));
+      for (const re of CONF) { const b = bs.find(b => re.test(b.textContent.trim())); if (b) return b; }
+      return null;
+    }, 8000);
     if (!ok) throw new Error('jendela Konfirmasi / tombol Kirim Pesanan tidak muncul');
     ok.click();
-    const gone = await waitFor(() => !document.body.innerText.replace(/\s/g, '').includes(order) || /berhasil diproses/i.test(document.body.innerText), 8000);
+    const gone = await waitFor(() => !document.body.innerText.replace(/\s/g, '').includes(order) || /berhasil/i.test(document.body.innerText), 8000);
     return gone ? 'klik Proses → Kirim Pesanan (berhasil)' : 'klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)';
   }
   const LOAD = Date.now(), TAB = sessionStorage.ornaTab || (sessionStorage.ornaTab = Math.random().toString(36).slice(2));
@@ -194,14 +199,16 @@
         const chatQ = GM_getValue('chatQ', {});   // pesanan yang sudah diproses & menunggu chat: {order: {state, bukti, n}}
         for (const o of orders.slice(0, 5)) {
           const d = done[o.order];
-          if (d && (d.n >= 3 || Date.now() - d.t < 90000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
+          if (d && (d.n >= 3 || Date.now() - d.t < 30000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
           const st = await statusOf(o.order).catch(e => { note(o.order, 'status', false, e.message); return null; });
           if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
           // 1) proses dulu (menjaga kecepatan kirim toko), juga untuk yang tertahan/limit
-          try { const m = await markShipped(o.order); note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); }
+          let okProses = false;
+          try { const m = await markShipped(o.order); okProses = true; note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); }
           catch (e) { note(o.order, 'proses', false, e.message); }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
-          if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order]) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0, t: Date.now() };
+          // SS & pesan baru dikirim setelah pesanan terkonfirmasi (pindah ke tab Dikirim)
+          if (okProses && !GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order]) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0, t: Date.now() };
         }
         done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
         GM_setValue('marked2', done);
@@ -223,7 +230,7 @@
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
             // kosongkan kolom Pencarian supaya pesanan baru tetap terlihat
             const inp = [...document.querySelectorAll('input')].find(i => /cari nomor/i.test(i.placeholder || ''));
-            if (inp && inp.value) { setText(inp, ''); inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); await sleep(1500); }
+            if (inp && inp.value) { setText(inp, ''); inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); await sleep(800); }
             GM_setValue('lock', { tab: TAB, at: Date.now() });
           }
         }
@@ -239,7 +246,7 @@
       }
     } catch (e) { say('gagal: ' + e.message); }
     if (Date.now() - LOAD > 10 * 60000) location.reload();   // muat ulang penuh tiap 10 menit
-    else setTimeout(tick, 15000);                             // cek tiap 15 detik tanpa reload
+    else setTimeout(tick, 8000);                              // cek tiap 8 detik tanpa reload
   }
   say('menunggu halaman…');
   setTimeout(tick, 5000);
