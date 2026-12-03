@@ -1,15 +1,17 @@
 {
  "order": "TRXOD-1796264707-33D045FB-0055FC7B",
  "action": "auto",
- "nonce": "mx6xqtbr55vid",
+ "nonce": "mx6xtb8uve9fc",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw213",
  "robux": 500,
  "user": "07SevenX",
  "display": "KRB_7SvenYSC",
- "state": "gagal",
- "msg": "Error: '>=' not supported between instances of 'NoneType' and 'int'",
- "retry": true,
- "shots": [],
- "at": "2026-12-03T02:30:11.821930+00:00"
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-03T02:31:29.301537+00:00"
 }
