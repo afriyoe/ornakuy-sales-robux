@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-03T04:45:02.865Z",
-  "order": "TRXOD-1796272699-2592636A-9551F631",
-  "step": "chat",
-  "ok": false,
-  "msg": "SS BELUM TERKIRIM (percobaan 1): kolom Tulis pesan tidak muncul — dicoba lagi otomatis"
- },
- {
   "at": "2026-12-03T04:45:39.995Z",
   "order": "TRXOD-1796272699-2592636A-9551F631",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": false,
   "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
+ },
+ {
+  "at": "2026-12-03T13:46:13.592Z",
+  "order": "TRXOD-1796304473-5646515E-2FB79D46",
+  "step": "proses",
+  "ok": false,
+  "msg": "sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual"
  }
 ]
