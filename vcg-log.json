@@ -376,5 +376,19 @@
   "step": "proses",
   "ok": false,
   "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
+ },
+ {
+  "at": "2026-12-03T11:03:00.411Z",
+  "order": "TRXOD-1796292790-7D97AE16-6623DC73",
+  "step": "proses",
+  "ok": true,
+  "msg": "ulang ke-2: klik Proses → Kirim Pesanan (berhasil)"
+ },
+ {
+  "at": "2026-12-03T11:03:07.598Z",
+  "order": "TRXOD-1796292790-7D97AE16-6623DC73",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
