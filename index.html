@@ -555,6 +555,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
               ...(d[k] || []).filter(x => !mine.has(x.id) && !del.has(x.id))];
     });
     m.snapshots = db.snapshots;
+    // ada perubahan lokal yang belum terkirim → pengaturan lokal (mis. saldo HP yang baru dibaca robot) menang atas versi lama di spreadsheet
+    m.settings = Object.assign({}, d.settings || {}, db.settings);
     return m;
   }
   // Cadangan otomatis di browser: dibuat sebelum data lokal diganti dan ada baris yang berkurang (maks. 10)
