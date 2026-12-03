@@ -436,7 +436,28 @@ class Robux:
         if user:
             at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
             want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
-            if not any(norm(u) == norm(w) or ukey(u) == ukey(w) or similar(w, u) for u in at for w in want):
+            ok = any(norm(u) == norm(w) or ukey(u) == ukey(w) or similar(w, u) for u in at for w in want)
+            if not ok:
+                # OCR kadang menggabung/memotong baris "@username · Bergabung pada ..." → cek seluruh teks di atas,
+                # lalu baca ulang bagian itu dengan gambar diperbesar 2x
+                def seen(lines_):
+                    txt = ukey("".join(l[0] for l in lines_ if l[2] < pen[2]))
+                    toks = [re.sub(r"[^\w.]", "", t) for l in lines_ if l[2] < pen[2] for t in l[0].replace("@", " @").split()]
+                    return any(ukey(w) and (ukey(w) in txt or any(similar(w, t) for t in toks)) for w in want)
+                ok = seen(ls)
+                if not ok:
+                    try:
+                        big = img.resize((img.width * 2, img.height * 2))
+                        ls2 = self.lines(big, (0.08, min(0.95, pen[2] / self.h + 0.01)))
+                        ok = seen(ls2)
+                        if ok:
+                            self.log("username terbaca setelah dibaca ulang 2x")
+                        else:
+                            at += [l[0] for l in ls2][:4]
+                    except Exception as e:
+                        self.log(f"baca ulang 2x gagal: {e}")
+            if not ok:
+                self.screen("cek_username")
                 raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{want[0]} (terbaca: {', '.join(at) or '-'})")
         return pen, img, ls
 
