@@ -392,12 +392,12 @@ class Robux:
         self.sh("input keyevent KEYCODE_MOVE_END; for i in $(seq 40); do input keyevent KEYCODE_DEL; done")
         self.vs.input_text(self.pad, q)
         box = None
-        for _ in range(6):   # tunggu hasil cari muncul (biasanya 1-3 dtk), bukan jeda tetap 4 dtk
+        for tries in range(6):   # tunggu hasil cari muncul (biasanya 1-3 dtk), bukan jeda tetap 4 dtk
             time.sleep(1)
             img, _ = self.screen()
             ls = self.lines(img, (0, 0.75))
             ats = [norm(l[0].strip()[1:]) for l in ls if l[0].strip().startswith("@") and l[2] > self.h * 0.25]
-            box = any(norm(q)[:5] in u for u in ats) or (_ >= 3 and ats)   # hasil untuk kata cari ini, bukan daftar lama
+            box = any(norm(q)[:5] in u for u in ats) or (tries >= 3 and ats)   # hasil untuk kata cari ini, bukan daftar lama
             if box:
                 break
         if not box:  # ketikan tersendat → ulangi sekali
@@ -429,9 +429,32 @@ class Robux:
             return None, img, ls
         if user:
             at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
-            if not any(norm(u) == norm(user) for u in at):
-                raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{user} (terbaca: {', '.join(at) or '-'})")
+            want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
+            if not any(norm(u) == norm(w) or similar(w, u) for u in at for w in want):
+                raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{want[0]} (terbaca: {', '.join(at) or '-'})")
         return pen, img, ls
+
+    def pick_row(self, rows, u, d):
+        """Pilih baris hasil cari untuk @u (username) + d (display name). Urutan aturan, dari yang paling pasti:
+        1) @username persis & display name cocok
+        2) @username persis & hanya 1 baris seperti itu (display name boleh beda)
+        3) display name persis & @username beda tipis karena salah baca OCR (mis. 07SevenX terbaca 07SevenxX)
+           — hanya kalau tepat 1 baris, jadi tetap dua bukti (nama tampilan + username hampir sama)."""
+        if not u:
+            return None
+        nick_ok = lambda r: bool(d) and (norm(r["nick"]) == norm(d) or similar(d, r["nick"]))
+        same = [r for r in rows if norm(r["user"]) == norm(u)]
+        hit = next((r for r in same if not d or nick_ok(r)), None)
+        if hit:
+            return hit
+        if len(same) == 1:
+            self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
+            return same[0]
+        fuzzy = [r for r in rows if d and norm(r["nick"]) == norm(d) and similar(u, r["user"])]
+        if len(fuzzy) == 1:
+            self.log(f"display name {d} cocok persis & @{fuzzy[0]['user']} ≈ @{u} (beda baca OCR) → dipakai")
+            return fuzzy[0]
+        return None
 
     def prepare(self, account, uname, disp, amount):
         t0 = time.time()
@@ -445,16 +468,12 @@ class Robux:
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
         self.open_send_panel()
         hit = None
-        for u, d in ((uname, disp), (disp, uname)):  # coba juga kalau pembeli menulis kebalik
-            if not u:
+        for q in (uname, disp):  # cari pakai username dulu, lalu display name
+            if not q:
                 continue
-            rows = self.search_rows(u)
-            same = [r for r in rows if norm(r["user"]) == norm(u)]
-            hit = next((r for r in same if not d or norm(r["nick"]) == norm(d)), None)
-            if not hit and len(same) == 1:
-                # @username sama persis & cuma 1 pengguna itu → benar (nickname boleh beda)
-                hit = same[0]
-                self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
+            rows = self.search_rows(q)
+            # coba juga kalau pembeli menulis username & display name kebalik
+            hit = self.pick_row(rows, uname, disp) or (self.pick_row(rows, disp, uname) if disp else None)
             if hit:
                 self.screen("hasil_cari")
                 self.tap(hit["x"], hit["y"], 1.5)
@@ -462,7 +481,7 @@ class Robux:
         if not hit:
             self.screen("tidak_ketemu")
             raise Fail("tidak_ketemu", f"Tidak ada pengguna yang @username & nickname-nya cocok ({uname} / {disp})")
-        swapped = norm(hit["user"]) != norm(uname)
+        swapped = not (norm(hit["user"]) == norm(uname) or similar(uname, hit["user"]))
         self.vs.input_text(self.pad, str(amount))
         time.sleep(0.6)
         self.sh("input keyevent KEYCODE_BACK")  # tutup keyboard
@@ -480,7 +499,7 @@ class Robux:
         self.tap((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 1.2)   # Lanjutkan → layar konfirmasi (belum mengirim)
         pen = None
         for _ in range(5):
-            pen, img, ls = self.confirm_screen(amount, hit["user"])
+            pen, img, ls = self.confirm_screen(amount, [hit["user"], uname, disp])
             if pen:
                 break
             time.sleep(0.8)
