@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
+ "action": "prepare",
+ "nonce": "mx6ykwld86vf4",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 400,
+ "user": "sad_etzhy24",
+ "display": "viraa",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw213 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel, Q 6, ROBLOX, Untukmu, © Zodfiw204 ®, Ayo main Mulailah, dengan, O00)",
+ "retry": false,
+ "shots": [
+  "prepare_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-03T02:52:20.169003+00:00"
+}
