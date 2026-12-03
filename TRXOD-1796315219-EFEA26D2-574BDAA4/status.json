@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796315219-EFEA26D2-574BDAA4",
+ "action": "auto",
+ "nonce": "mx7rqf0tmqot4",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 800,
+ "user": "keenangt123",
+ "display": "Rip_ZENS",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1300 → 500",
+ "balance": 500,
+ "nick": "Rip_ZENS",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T16:30:02.825107+00:00"
+}
