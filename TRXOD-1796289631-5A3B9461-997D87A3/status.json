@@ -1,15 +1,17 @@
 {
  "order": "TRXOD-1796289631-5A3B9461-997D87A3",
  "action": "auto",
- "nonce": "mx7cjpxeuicik",
+ "nonce": "mx7ck73npnu6d",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
- "robux": "1000",
+ "robux": 1000,
  "user": "vinangeliq",
  "display": "Angelique",
- "state": "gagal",
- "retry": true,
- "msg": "Dibatalkan: mode Stop aktif \u2014 klik Mulai atau Siapkan manual",
- "shots": [],
- "at": "2026-12-03T09:22:51+00:00"
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-03T09:23:47.836799+00:00"
 }
