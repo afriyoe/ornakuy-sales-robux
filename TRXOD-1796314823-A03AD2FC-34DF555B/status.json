@@ -1,15 +1,23 @@
 {
  "order": "TRXOD-1796314823-A03AD2FC-34DF555B",
  "action": "auto",
- "nonce": "mx7ri8nyr2dlq",
+ "nonce": "mx7rifztkpf5x",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw204",
- "robux": "400",
+ "robux": 400,
  "user": "Tukangmwbel",
  "display": "Dreyxs",
- "state": "gagal",
- "retry": true,
- "msg": "Dibatalkan: mode Stop aktif \u2014 klik Mulai atau Siapkan manual",
- "shots": [],
- "at": "2026-12-03T16:21:34+00:00"
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1700 → 1300",
+ "balance": 1300,
+ "nick": "Dreyxs",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T16:23:54.471678+00:00"
 }
