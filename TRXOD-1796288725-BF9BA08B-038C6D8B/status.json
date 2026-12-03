@@ -1,22 +1,20 @@
 {
  "order": "TRXOD-1796288725-BF9BA08B-038C6D8B",
  "action": "auto",
- "nonce": "mx7byaat15quk",
+ "nonce": "mx7c2cvg64agm",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw213",
  "robux": 400,
  "user": "Sturidge_5E",
  "display": "Livinia",
- "state": "gagal",
- "msg": "Belum terkirim — saldo tetap 509",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Livinia (@Sturidge_5E) · mode Stop: menunggu klik Kirim",
  "balance": 509,
  "nick": "Livinia",
- "retry": true,
+ "retry": false,
  "shots": [
   "auto_01_hasil_cari.jpg",
-  "auto_02_konfirmasi.jpg",
-  "auto_03_setelah_kirim.jpg",
-  "auto_04_cek_saldo.jpg"
+  "auto_02_konfirmasi.jpg"
  ],
- "at": "2026-12-03T09:09:05.091876+00:00"
+ "at": "2026-12-03T09:11:06.990317+00:00"
 }
