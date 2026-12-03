@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      1.9
+// @version      2.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -185,68 +185,114 @@
     const gone = await waitFor(() => !document.body.innerText.replace(/\s/g, '').includes(order) || /berhasil/i.test(document.body.innerText), 8000);
     return gone ? 'klik Proses → Kirim Pesanan (berhasil)' : 'klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)';
   }
+  // ===== Jalur API VCGamers (cepat & tidak bergantung tampilan halaman) =====
+  const VAPI = 'https://apis.vcgamers.com';
+  async function vreq(path, opt = {}) {
+    const r = await fetch(VAPI + path, { credentials: 'include', cache: 'no-store', ...opt });
+    if (r.status === 401) throw new Error('sesi seller VCGamers habis — login ulang');
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || (j.code && +j.code >= 400)) throw new Error(`VCGamers ${r.status}: ${(j && (j.message || j.msg)) || ''}`.trim());
+    return j;
+  }
+  async function apiOrders() {
+    const j = await vreq('/seller/transaction/transaction?page=1&limit=50&status=2&search=&search_by=code&date_start=&date_end=&sort=-date');
+    return ((j.data && j.data.data) || []).map(x => {
+      const n = x.notes || '', rb = (x.product_name || '').match(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*Robux/i), q = +x.qty || 1;
+      return { order: x.code, user: ((n.match(/Username Roblox\s*:\s*([^;]+)/i) || [])[1] || '').trim().split(/\s+/)[0],
+        display: ((n.match(/Display Name\s*:\s*([^;]+)/i) || [])[1] || '').trim(),
+        robux: rb ? toNum(rb[1]) * q : 0, pendapatan: Math.round((+x.price || 0) * q * 0.96),
+        tdid: x.transaction_detail_id, member: x.member_id, buyer: x.member_name };
+    }).filter(o => o.user && o.robux);
+  }
+  // Proses pesanan (sama dengan klik Proses → Kirim Pesanan)
+  const apiProcess = o => vreq(`/seller/transaction/transaction/process?transaction_detail_id=${encodeURIComponent(o.tdid)}`,
+    { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delivery_data: [''] }) });
+  // Chat ke pembeli: room → upload gambar bukti → kirim gambar → kirim teks
+  async function apiChat(member, blob, text) {
+    const room = ((await vreq('/api/chat/seller/rooms/get-id/' + encodeURIComponent(member))).data || {}).id;
+    if (!room) throw new Error('room chat pembeli tidak ditemukan');
+    const send = b => vreq('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, requester: 'SELLER', room_id: room, receiver: member }) });
+    if (blob) {
+      const fd = new FormData(); fd.append('file', new File([blob], 'bukti.jpg', { type: blob.type || 'image/jpeg' })); fd.append('module', 'chat');
+      const key = ((await vreq('/api/storage/upload', { method: 'POST', body: fd })).data || {}).key;
+      if (!key) throw new Error('upload gambar bukti gagal');
+      await send({ type: 'IMAGE', message: '', attachment: key });
+    }
+    await send({ type: 'TEXT', message: text });
+  }
+  async function ghHead() {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.sha' }, cache: 'no-store' });
+    return r.ok ? r.text() : '';
+  }
+
   const LOAD = Date.now(), TAB = sessionStorage.ornaTab || (sessionStorage.ornaTab = Math.random().toString(36).slice(2));
+  let lastHead = '', lastFull = 0;
   async function tick() {
     try {
-      // hanya 1 tab VCGamers yang boleh bekerja (2 tab bersamaan saling mengganggu)
+      // hanya 1 tab VCGamers yang boleh bekerja
       const lk = GM_getValue('lock', {});
-      if (lk.tab && lk.tab !== TAB && Date.now() - lk.at < 120000) { say('tab VCGamers lain sedang bekerja — tab ini diam'); setTimeout(tick, 15000); return; }
+      if (lk.tab && lk.tab !== TAB && Date.now() - lk.at < 60000) { say('tab VCGamers lain sedang bekerja — tab ini diam'); setTimeout(tick, 10000); return; }
       GM_setValue('lock', { tab: TAB, at: Date.now() });
-      {
-        await openTab('Perlu Diproses');
-        const orders = parse(document.body.innerText);
-        let done = GM_getValue('marked2', {});
-        const chatQ = GM_getValue('chatQ', {});   // pesanan yang sudah diproses & menunggu chat: {order: {state, bukti, n}}
-        for (const o of orders.slice(0, 5)) {
+
+      const orders = await apiOrders();
+      const sig = JSON.stringify(orders.map(o => o.order).sort());
+      if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
+        await write(orders.map(({ tdid, member, buyer, ...o }) => o));
+        GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
+      }
+      const chatQ = GM_getValue('chatQ', {});
+      let done = GM_getValue('marked2', {});
+      // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
+      const head = await ghHead().catch(() => '');
+      if (orders.length && (head !== lastHead || Date.now() - lastFull > 30000)) {
+        lastHead = head; lastFull = Date.now();
+        for (const o of orders.slice(0, 10)) {
           const d = done[o.order];
-          if (d && (d.n >= 3 || Date.now() - d.t < 30000)) { if (d.n >= 3 && !d.warned) { note(o.order, 'proses', false, 'sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual'); d.warned = 1; } continue; }
-          const st = await statusOf(o.order).catch(e => { note(o.order, 'status', false, e.message); return null; });
+          if (d && Date.now() - d.t < 20000) continue;
+          const st = await statusOf(o.order).catch(() => null);
           if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
-          // 1) proses dulu (menjaga kecepatan kirim toko), juga untuk yang tertahan/limit
-          let okProses = false;
-          try { const m = await markShipped(o.order); okProses = true; note(o.order, 'proses', true, (d ? `ulang ke-${d.n + 1}: ` : '') + m); }
-          catch (e) { note(o.order, 'proses', false, e.message); }
+          // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
+          try { await apiProcess(o); note(o.order, 'proses', true, 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
+          catch (e) {
+            note(o.order, 'proses', false, `API: ${e.message} — coba lewat tombol`);
+            try { note(o.order, 'proses', true, await markShipped(o.order)); } catch (e2) { note(o.order, 'proses', false, e2.message); }
+          }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
-          // SS & pesan baru dikirim setelah pesanan terkonfirmasi (pindah ke tab Dikirim)
-          if (okProses && !GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order]) chatQ[o.order] = { state: st.state, bukti: st.bukti || '', n: 0, t: Date.now() };
+          if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order])
+            chatQ[o.order] = { state: st.state, bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
         }
         done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
         GM_setValue('marked2', done);
-        // 2) chat pembeli dari tab Dikirim (tombol Hubungi)
-        if (!GM_getValue('chatOff', false)) {
-          for (const [order, q] of Object.entries(chatQ).slice(0, 3)) {
-            try {
-              const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
-              await chatSend(order, blob, q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF));
-              const c = GM_getValue('chatted', []); c.push(order); GM_setValue('chatted', c.slice(-300));
-              delete chatQ[order];
-              note(order, 'chat', true, blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)');
-            } catch (e) {
-              q.n++; q.t = q.t || Date.now();
-              const tooLong = Date.now() - q.t > 2 * 3600e3;
-              if (q.n === 1 || q.n % 4 === 0 || tooLong) note(order, 'chat', false, `SS BELUM TERKIRIM (percobaan ${q.n}): ${e.message}` + (tooLong ? ' — sudah 2 jam, kirim manual!' : ' — dicoba lagi otomatis'));
-              if (tooLong) delete chatQ[order];
-            }
-            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-            // kosongkan kolom Pencarian supaya pesanan baru tetap terlihat
-            const inp = [...document.querySelectorAll('input')].find(i => /cari nomor/i.test(i.placeholder || ''));
-            if (inp && inp.value) { setText(inp, ''); inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); await sleep(800); }
-            GM_setValue('lock', { tab: TAB, at: Date.now() });
+      }
+      // 2) SS bukti + pesan ke pembeli (wajib, dicoba terus)
+      if (!GM_getValue('chatOff', false)) {
+        for (const [order, q] of Object.entries(chatQ)) {
+          if (q.next && Date.now() < q.next) continue;
+          try {
+            const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
+            const text = q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF);
+            if (q.member) await apiChat(q.member, blob, text);
+            else await chatSend(order, blob, text);
+            const c = GM_getValue('chatted', []); c.push(order); GM_setValue('chatted', c.slice(-300));
+            delete chatQ[order];
+            note(order, 'chat', true, blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)');
+          } catch (e) {
+            q.n++; q.next = Date.now() + Math.min(60000, 5000 * q.n);
+            const tooLong = Date.now() - q.t > 2 * 3600e3;
+            if (q.n === 1 || q.n % 5 === 0 || tooLong) note(order, 'chat', false, `SS BELUM TERKIRIM (percobaan ${q.n}): ${e.message}` + (tooLong ? ' — sudah 2 jam, kirim manual!' : ' — dicoba lagi otomatis'));
+            if (tooLong) delete chatQ[order];
           }
         }
-        GM_setValue('chatQ', chatQ);
-        if (Object.keys(chatQ).length === 0) await openTab('Perlu Diproses');
-        await flushLog().catch(() => {});
-        const sig = JSON.stringify(orders.map(o => o.order).sort());
-        if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
-          await write(orders);
-          GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
-        }
-        say(`${orders.length} pesanan perlu diproses · dicek ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`);
       }
-    } catch (e) { say('gagal: ' + e.message); }
-    if (Date.now() - LOAD > 10 * 60000) location.reload();   // muat ulang penuh tiap 10 menit
-    else setTimeout(tick, 8000);                              // cek tiap 8 detik tanpa reload
+      GM_setValue('chatQ', chatQ);
+      await flushLog().catch(() => {});
+      say(`${orders.length} perlu diproses · ${Object.keys(chatQ).length} chat antre · ${new Date().toLocaleTimeString('id-ID')}`);
+    } catch (e) {
+      say('gagal: ' + e.message);
+      if (/sesi seller/.test(e.message)) alertDc('⚠️ ' + e.message, 'logout', 30);
+    }
+    if (Date.now() - LOAD > 30 * 60000) location.reload();   // segarkan halaman tiap 30 menit (sesi tetap hidup)
+    else setTimeout(tick, 5000);                             // cek tiap 5 detik
   }
   say('menunggu halaman…');
   setTimeout(tick, 5000);
