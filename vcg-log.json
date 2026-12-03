@@ -299,5 +299,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T09:28:14.153Z",
+  "order": "TRXOD-1796289631-5A3B9461-997D87A3",
+  "step": "proses",
+  "ok": false,
+  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
  }
 ]
