@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796273283-5E9BAC81-542EE872",
+ "action": "auto",
+ "nonce": "mx72rgo1zl9lu",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 400,
+ "user": "itsyourbabe_4",
+ "display": "CeyyVandals",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (itsyourbabe_4 / CeyyVandals)",
+ "retry": false,
+ "shots": [
+  "auto_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-03T04:50:47.083548+00:00"
+}
