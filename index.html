@@ -1875,7 +1875,56 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const KQ_KEY = 'ornakuy-kirim-q', KQ_CFG = 'ornakuy-kirim-cfg';
   let kq = []; try { kq = JSON.parse(localStorage.getItem(KQ_KEY) || '[]'); } catch(e){}
   let kcfg = { token: '' }; try { kcfg = Object.assign(kcfg, JSON.parse(localStorage.getItem(KQ_CFG) || '{}')); } catch(e){}
-  const kqSave = () => { try { localStorage.setItem(KQ_KEY, JSON.stringify(kq)); } catch(e){} };
+  // Antrian dibagi lewat GitHub (robux-status/kq.json) supaya semua browser/perangkat melihat riwayat yang sama.
+  // Tiap pesanan punya cap waktu u (diperbarui otomatis saat isinya berubah); versi terbaru yang menang.
+  let kqDel = {}; try { kqDel = JSON.parse(localStorage.getItem(KQ_KEY + '-del') || '{}'); } catch(e){}
+  const kqRank = x => ['terkirim', 'tertahan', 'periksa'].includes(x.status) ? 3 : ['siap', 'mengirim', 'menyiapkan'].includes(x.status) ? 2 : 1;
+  const kqHash = x => JSON.stringify({ ...x, u: 0 });
+  const kqSnap = {}; kq.forEach(x => { kqSnap[x.order] = kqHash(x); });
+  let kqT = null;
+  const kqSave = () => {
+    const now = Date.now();
+    for (const x of kq){ const h = kqHash(x); if (kqSnap[x.order] !== h){ x.u = now; kqSnap[x.order] = h; } }
+    try { localStorage.setItem(KQ_KEY, JSON.stringify(kq)); localStorage.setItem(KQ_KEY + '-del', JSON.stringify(kqDel)); } catch(e){}
+    clearTimeout(kqT); kqT = setTimeout(() => kqSync(), 1500);
+  };
+  const kqRemove = it => { kq = kq.filter(x => x !== it); kqDel[it.order] = Date.now(); delete kqSnap[it.order]; kqSave(); };
+  let kqSyncing = false;
+  async function kqSync(){
+    if (!kcfg.token || kqSyncing) return;
+    kqSyncing = true;
+    try {
+      const url = `https://api.github.com/repos/${GH_REPO}/contents/kq.json`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+      for (let i = 0; i < 3; i++){
+        const g = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
+        let remote = { items: [], del: {} }, sha, rawRemote = '';
+        if (g.ok){ const j = await g.json(); sha = j.sha; rawRemote = b64d(j.content); try { remote = JSON.parse(rawRemote); } catch(e){} }
+        else if (g.status !== 404) return;
+        const del = { ...(remote.del || {}) };
+        for (const [k, v] of Object.entries(kqDel)) del[k] = Math.max(del[k] || 0, v);
+        for (const k of Object.keys(del)) if (Date.now() - del[k] > 3 * 864e5) delete del[k];
+        // gabung: objek lokal dipertahankan (dipakai proses yang sedang berjalan), diisi versi server kalau lebih baru
+        const local = Object.fromEntries(kq.map(x => [x.order, x]));
+        for (const x of (remote.items || [])){
+          const l = local[x.order];
+          if (!l){ local[x.order] = { ...x }; kq.push(local[x.order]); }
+          else if ((+x.u || 0) > (+l.u || 0) || ((+x.u || 0) === (+l.u || 0) && kqRank(x) > kqRank(l))) Object.assign(l, x);
+        }
+        kq = kq.filter(x => !(del[x.order] && del[x.order] >= (+x.u || 0)));
+        kqDel = del;
+        kq.forEach(x => { kqSnap[x.order] = kqHash(x); });
+        try { localStorage.setItem(KQ_KEY, JSON.stringify(kq)); localStorage.setItem(KQ_KEY + '-del', JSON.stringify(kqDel)); } catch(e){}
+        renderKirim();
+        const out = JSON.stringify({ items: kq.map(x => ({ ...x, vcg: x.vcg })), del: kqDel });
+        if (out === rawRemote) break;
+        const p = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'antrian kirim', content: b64e(out), branch: 'robux-status', sha }) });
+        if (p.ok) break;
+        await new Promise(res => setTimeout(res, 800));
+      }
+    } catch(e){} finally { kqSyncing = false; }
+  }
+  setInterval(() => kqSync(), 15000);
+  setTimeout(() => kqSync(), 2500);
   const pads = () => db.settings.vsPads || {};
   const KQ_AUTO = 'ornakuy-kirim-auto';
   let kAuto = false; try { kAuto = localStorage.getItem(KQ_AUTO) === '1'; } catch(e){}
@@ -2039,6 +2088,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     save(); renderAll();
   }
   async function kqPoll(){
+    if (!isLeader) return;   // hanya dashboard pengendali yang membaca hasil & mencatat penjualan (cegah catat dobel)
     const busy = kq.filter(x => x.status === 'menyiapkan' || x.status === 'mengirim');
     if (!busy.length || !kcfg.token) return;
     for (const it of busy){
@@ -2111,7 +2161,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (f && f.at !== lastOrdersAt){
         lastOrdersAt = f.at;
         const fresh = (f.orders || []).filter(o => !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
-        if (fresh.length) kqAdd(fresh.map(o => ({ ...o, auto: true })));
+        if (fresh.length) kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
+        // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
+        const live = new Set((f.orders || []).map(o => o.order));
+        const stale = kq.filter(x => x.auto && !x.test && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah'].includes(x.status)
+          && !live.has(x.order) && f.at - (+x.added || +x.u || 0) > 120000);
+        if (stale.length){ stale.forEach(kqRemove); renderKirim(); toast(`${stale.length} pesanan lama dikeluarkan (sudah tidak ada di Perlu Diproses VCGamers)`); }
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
       }
     } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent = 'Gagal membaca pesanan VCGamers: ' + e.message); }
@@ -2291,7 +2346,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
     else if (k === 'view' && it) openKirimView(it);
     else if (k === 'done' && it){ it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
-    else if (k === 'del' && it){ kq = kq.filter(x => x !== it); kqSave(); renderKirim(); dequeue(it.pad, it.order).catch(() => {}); }
+    else if (k === 'del' && it){ kqRemove(it); renderKirim(); dequeue(it.pad, it.order).catch(() => {}); }
   });
   document.addEventListener('change', e => {
     const f = e.target.closest('[data-ph]');
