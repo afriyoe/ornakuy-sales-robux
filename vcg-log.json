@@ -250,5 +250,19 @@
   "step": "proses",
   "ok": false,
   "msg": "baris pesanan tidak ketemu di halaman"
+ },
+ {
+  "at": "2026-12-03T07:16:29.191Z",
+  "order": "TRXOD-1796281876-EA9779A0-4CCDB101",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)"
+ },
+ {
+  "at": "2026-12-03T07:16:48.126Z",
+  "order": "TRXOD-1796281876-EA9779A0-4CCDB101",
+  "step": "chat",
+  "ok": false,
+  "msg": "SS BELUM TERKIRIM (percobaan 1): pesanan belum muncul di tab Dikirim — dicoba lagi otomatis"
  }
 ]
