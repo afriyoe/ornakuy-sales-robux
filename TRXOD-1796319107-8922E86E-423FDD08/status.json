@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796319107-8922E86E-423FDD08",
+ "action": "auto",
+ "nonce": "mx7v9wk9ndqxl",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 500,
+ "user": "Leegunung",
+ "display": "Jekk",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4500 → 4000",
+ "balance": 4000,
+ "nick": "Jekk",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T18:09:25.693330+00:00"
+}
