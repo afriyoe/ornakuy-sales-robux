@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1796288725-BF9BA08B-038C6D8B",
+ "action": "auto",
+ "nonce": "mx7byaat15quk",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 400,
+ "user": "Sturidge_5E",
+ "display": "Livinia",
+ "state": "gagal",
+ "msg": "Belum terkirim — saldo tetap 509",
+ "balance": 509,
+ "nick": "Livinia",
+ "retry": true,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_cek_saldo.jpg"
+ ],
+ "at": "2026-12-03T09:09:05.091876+00:00"
+}
