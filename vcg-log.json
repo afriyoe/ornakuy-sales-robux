@@ -369,5 +369,12 @@
   "step": "proses",
   "ok": false,
   "msg": "sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual"
+ },
+ {
+  "at": "2026-12-03T10:58:43.679Z",
+  "order": "TRXOD-1796292790-7D97AE16-6623DC73",
+  "step": "proses",
+  "ok": false,
+  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
  }
 ]
