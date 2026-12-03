@@ -2195,7 +2195,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (next) kqRun(next, +next.robux <= autoMax() ? 'auto' : 'prepare', false);
   }
   setInterval(kqAuto, 10000);
-  setTimeout(pushControl, 4000);   // samakan mode Mulai/Stop di robot saat dashboard dibuka
+  // Mode Mulai/Stop satu untuk semua browser: dibaca dari control.json (GitHub), bukan dari browser masing-masing
+  async function pullControl(){
+    if (!kcfg.token) return;
+    const c = await ghFile('control.json').catch(() => null);
+    if (!c || typeof c.auto !== 'boolean') return;
+    if (c.auto !== kAuto){ kAuto = c.auto; try { localStorage.setItem(KQ_AUTO, kAuto ? '1' : '0'); } catch(e){} renderKirim(); }
+  }
+  setTimeout(pullControl, 1500);
+  setInterval(pullControl, 15000);
 
   // screenshot kecil per baris; diarahkan kursor → balon besar
   function thumbsOf(it){
