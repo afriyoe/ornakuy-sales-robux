@@ -1,17 +1,21 @@
 {
  "order": "TRXOD-1796292790-7D97AE16-6623DC73",
- "action": "auto",
- "nonce": "mx7frf36od90g",
+ "action": "prepare",
+ "nonce": "mx7ft51t9hp5k",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw216",
+ "account": "Zodfiw217",
  "robux": 1000,
  "user": "Czruczr",
  "display": "crsntzia",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke crsntzia (@Czruczr)",
+ "balance": 2200,
+ "nick": "crsntzia",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-03T10:53:58.835872+00:00"
+ "at": "2026-12-03T10:56:55.680666+00:00"
 }
