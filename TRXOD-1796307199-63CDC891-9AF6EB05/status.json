@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796307199-63CDC891-9AF6EB05",
+ "action": "auto",
+ "nonce": "mx7mzww02fj7u",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 800,
+ "user": "JamesStormylnferno30",
+ "display": "hiatus",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4500 → 4500",
+ "balance": 4500,
+ "nick": "HIATUS",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-03T14:17:21.008933+00:00"
+}
