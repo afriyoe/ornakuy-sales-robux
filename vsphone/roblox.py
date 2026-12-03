@@ -50,6 +50,11 @@ def norm(s):
     return s.translate(str.maketrans({"0": "o", "1": "l", "i": "l", "|": "l", "5": "s", "8": "b"}))
 
 
+def ukey(s):
+    """Username untuk dibandingkan: tanpa _ dan . (OCR sering membaca garis bawah sebagai spasi / menghilangkannya)."""
+    return re.sub(r"[_.]", "", norm(s))
+
+
 def similar(a, b):
     """Nama akun dianggap sama kalau beda paling banyak 1 karakter (OCR kadang salah baca 6/3, 1/l)."""
     a, b = norm(a), norm(re.sub(r"[^\w.]", "", b or ""))
@@ -415,7 +420,7 @@ class Robux:
                 clean = lambda t: re.sub(r"[^\w. ]", " ", t or "").split()
                 nw = clean(nick[0]) if nick else []
                 uw = clean(ln[0].strip()[1:])
-                rows.append({"nick": " ".join(w for w in nw if len(w) > 1 or w.isalnum()), "user": uw[0] if uw else "",
+                rows.append({"nick": " ".join(w for w in nw if len(w) > 1 or w.isalnum()), "user": "".join(uw[:3]) if uw else "",
                              "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2})
         self.log(f"hasil cari '{q}': " + "; ".join(f"{r['nick']} @{r['user']}" for r in rows[:6]))
         return rows
@@ -430,7 +435,7 @@ class Robux:
         if user:
             at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
             want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
-            if not any(norm(u) == norm(w) or similar(w, u) for u in at for w in want):
+            if not any(norm(u) == norm(w) or ukey(u) == ukey(w) or similar(w, u) for u in at for w in want):
                 raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{want[0]} (terbaca: {', '.join(at) or '-'})")
         return pen, img, ls
 
@@ -450,7 +455,10 @@ class Robux:
         if len(same) == 1:
             self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
             return same[0]
-        fuzzy = [r for r in rows if d and norm(r["nick"]) == norm(d) and similar(u, r["user"])]
+        def close(want, got):
+            w, g = ukey(want), ukey(got)
+            return bool(g) and (w == g or similar(w, g) or (len(g) >= 6 and (w.startswith(g) or g.startswith(w))))
+        fuzzy = [r for r in rows if d and norm(r["nick"]) == norm(d) and close(u, r["user"])]
         if len(fuzzy) == 1:
             self.log(f"display name {d} cocok persis & @{fuzzy[0]['user']} ≈ @{u} (beda baca OCR) → dipakai")
             return fuzzy[0]
@@ -481,7 +489,8 @@ class Robux:
         if not hit:
             self.screen("tidak_ketemu")
             raise Fail("tidak_ketemu", f"Tidak ada pengguna yang @username & nickname-nya cocok ({uname} / {disp})")
-        swapped = not (norm(hit["user"]) == norm(uname) or similar(uname, hit["user"]))
+        swapped = not (norm(hit["user"]) == norm(uname) or ukey(hit["user"]) == ukey(uname) or similar(uname, hit["user"])
+                       or (len(ukey(hit["user"])) >= 6 and ukey(uname).startswith(ukey(hit["user"]))))
         self.vs.input_text(self.pad, str(amount))
         time.sleep(0.6)
         self.sh("input keyevent KEYCODE_BACK")  # tutup keyboard
