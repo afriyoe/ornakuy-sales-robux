@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-03T05:04:49.757Z",
-  "order": "TRXOD-1796272443-B0DA3B3D-90703020",
-  "step": "proses",
-  "ok": false,
-  "msg": "baris pesanan tidak ketemu di halaman"
- },
- {
-  "at": "2026-12-03T05:04:51.028Z",
-  "order": "TRXOD-1796266772-C0FDEE28-D61F7053",
-  "step": "proses",
-  "ok": false,
-  "msg": "baris pesanan tidak ketemu di halaman"
- },
- {
   "at": "2026-12-03T05:04:51.636Z",
   "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
   "step": "proses",
@@ -415,6 +401,20 @@
  {
   "at": "2026-12-03T14:45:05.510Z",
   "order": "TRXOD-1796308902-6B6F8EE5-BAF995DA",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T14:58:12.513Z",
+  "order": "TRXOD-1796309698-9EC86B98-0E323640",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-03T14:58:14.950Z",
+  "order": "TRXOD-1796309698-9EC86B98-0E323640",
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
