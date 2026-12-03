@@ -1944,18 +1944,19 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // satu HP bisa punya beberapa baris (beberapa akun); baris dicari dari HP + akun
   const phoneOf = (pad, acc) => phones().find(p => p.pad === pad && (!acc || ukey(p.account) === ukey(acc))) || phones().find(p => p.pad === pad);
+  const phoneExact = (pad, acc) => acc ? phones().find(p => p.pad === pad && ukey(p.account) === ukey(acc)) : null;
   const padList = () => phones().map(p => p.pad);
   // urutan daftar = urutan pakai: HP pertama yang saldo & sisa limit akunnya cukup
   const rowKey = p => p.pad + '|' + ukey(p.account);
   function pickRow(robux, skip){
-    return phones().find(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account
+    return phones().find(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
       && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux)) || null;
   }
   const pickPad = (robux, skip) => (pickRow(robux, skip) || {}).pad || '';
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
   const KQ_ST = { baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
     terkirim: ['Terkirim', 'st-lp'], periksa: ['Cek manual', 'wait'], gagal: ['Gagal', 'empty'], tidak_ketemu: ['Username tidak cocok', 'empty'],
-    akun_salah: ['Akun HP salah', 'empty'], saldo_kurang: ['Saldo kurang', 'empty'], tertahan: ['Robux tertahan', 'empty'] };
+    akun_salah: ['Akun HP salah', 'empty'], akun_limit: ['Akun limit → ganti akun', 'wait'], saldo_kurang: ['Saldo kurang', 'empty'], tertahan: ['Robux tertahan', 'empty'] };
   function pickAkun(robux, skip){
     return db.accounts.filter(a => padOf(a.username) && !padBusy(padOf(a.username)) && aktifPada(a, today()) && calcSisa(a) >= robux && !(skip || []).includes(ukey(a.username)))
       .sort((x, y) => calcSisa(y) - calcSisa(x))[0];
@@ -2112,7 +2113,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           }
           if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
           if (st.state === 'siap') toast(`🟡 Pesanan ${it.display || it.user} siap dikirim — cek screenshot lalu klik Kirim`);
-          if (st.state === 'saldo_kurang' || st.state === 'akun_salah'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare', it.manual); continue; } }
+          const accNow = st.account || it.akun;
+          if (st.state === 'saldo_kurang') markAkun(it.pad, accNow, 'saldo_habis', st.msg);
+          if (st.state === 'akun_salah' && /login/i.test(st.msg || '')) markAkun(it.pad, (st.msg.match(/Akun (\S+) minta login/) || [])[1] || it.akun, 'login', st.msg);
+          if (st.state === 'akun_limit') markAkun(it.pad, accNow, 'limit', (st.msg || '').slice(0, 160));
+          if (st.state === 'saldo_kurang' || st.state === 'akun_salah' || st.state === 'akun_limit'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare', it.manual); continue; } }
         } else if (Date.now() - it.started > 45000 && Date.now() - (it.wcheck || 0) > 45000){
           // belum ada kabar → pastikan robot hidup (mis. robot baru saja restart karena update kode)
           it.wcheck = Date.now();
@@ -2220,18 +2225,26 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   document.addEventListener('mouseout', e => { if (e.target.closest('img[data-kshot]')) kpop.style.display = 'none'; });
   document.addEventListener('click', e => { const t = e.target.closest('img[data-kshot]'); if (t && t.src) window.open(t.src, '_blank'); });
 
+  const AKUN_ST = { aktif: ['Aktif', 'st-lp'], limit: ['Limit', 'empty'], saldo_habis: ['Saldo habis', 'empty'], login: ['Login ulang', 'empty'], nonaktif: ['Nonaktif', 'Nonaktif'] };
+  // tandai akun di daftar HP (dipanggil otomatis dari hasil robot) → akun selain "Aktif" tidak dipakai lagi
+  function markAkun(pad, akun, st, msg){
+    const p = phoneExact(pad, akun); if (!p || (p.st || 'aktif') === st) return;
+    p.st = st; p.stMsg = msg || ''; p.stAt = Date.now(); save();
+    toast(`⚠️ Akun ${akun} ditandai "${AKUN_ST[st][0]}" — tidak dipakai lagi sampai kamu ubah ke Aktif`);
+  }
   function phonesHtml(){
     return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px">
       <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:13px">📱 HP &amp; akun yang login</b>
         <button class="btn sm" data-kq="phadd">+ HP</button></div>
-      <table style="font-size:13px"><thead><tr><th>HP (padCode)</th><th>Akun yang login</th><th class="r">Saldo Robux</th><th class="r">Sisa limit</th><th></th></tr></thead><tbody>${
+      <table style="font-size:13px"><thead><tr><th>HP (padCode)</th><th>Akun yang login</th><th class="r">Saldo Robux</th><th>Status akun</th><th class="r">Sisa limit</th><th></th></tr></thead><tbody>${
       phones().map((p, i) => { const a = p.account && findAcc(p.account), busy = padBusy(p.pad);
         return `<tr><td><input class="f num" style="width:190px;padding:4px 8px" data-ph="${i}" data-phk="pad" value="${esc(p.pad)}"></td>
           <td><input class="f" style="width:150px;padding:4px 8px" list="dl-username" data-ph="${i}" data-phk="account" value="${esc(p.account)}" placeholder="username">${p.account && !a ? ' <span class="pill Pending" title="Belum ada di tab Akun">?</span>' : ''}</td>
           <td class="r"><input class="f num" type="number" min="0" style="width:100px;padding:4px 8px;text-align:right" data-ph="${i}" data-phk="saldo" value="${p.saldo ?? ''}" placeholder="0"></td>
+          <td><select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-ph="${i}" data-phk="st" title="${esc(p.stMsg || '')}">${Object.entries(AKUN_ST).map(([k, [l]]) => `<option value="${k}" ${(p.st || 'aktif') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.st && p.st !== 'aktif' ? `<div class="muted" style="font-size:11px;max-width:180px;white-space:normal">${esc(p.stMsg || '')}${p.stAt ? ' · ' + new Date(p.stAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : ''}</td>
           <td class="r num">${a ? fmtInt(calcSisa(a)) : '—'}</td>
           <td class="actions">${busy ? '<span class="pill wait">dipakai</span>' : `<button class="icon-btn del" data-kq="phdel" data-id="${i}" title="Hapus HP">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table>
-      <div class="muted" style="font-size:12px;margin-top:6px">Isi akun yang sedang login di tiap HP dan saldonya. Pesanan dikirim dari HP paling atas yang saldo &amp; sisa limitnya cukup. Saldo diperbarui robot tiap menyiapkan dan berkurang otomatis setelah terkirim.</div></div>`;
+      <div class="muted" style="font-size:12px;margin-top:6px">Isi akun yang sedang login di tiap HP dan saldonya. Pesanan dikirim dari akun paling atas yang <b>Aktif</b> dan saldo &amp; sisa limitnya cukup. Akun yang kena limit / saldo habis / minta login ditandai otomatis dan dilewati — ubah ke Aktif kalau sudah normal. Saldo diperbarui robot tiap menyiapkan dan berkurang otomatis setelah terkirim.</div></div>`;
   }
 
   function renderKirim(force){
@@ -2353,6 +2366,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   document.addEventListener('change', e => {
     const f = e.target.closest('[data-ph]');
     if (f){ const p = phones()[+f.dataset.ph]; if (!p) return; const k = f.dataset.phk, v = f.value.trim();
+      if (k === 'st'){ p.st = v; p.stMsg = v === 'aktif' ? '' : 'diubah manual'; p.stAt = Date.now(); save(); renderKirim(true); return; }
       p[k] = k === 'saldo' ? (v === '' ? null : Math.max(0, Math.round(+v) || 0)) : k === 'pad' ? v.toUpperCase() : noAt(v);
       save(); renderKirim(true); return; }
     const s = e.target.closest('[data-kqakun]'); if (!s) return;

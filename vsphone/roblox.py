@@ -378,7 +378,8 @@ class Robux:
         if after == before - amount:
             return {"state": "terkirim", "msg": f"Terkirim (dicek dari saldo: {before} → {after})", "balance": after}
         if after == before:
-            return {"state": "gagal", "msg": f"Belum terkirim — saldo tetap {after}", "balance": after, "retry": True}
+            # tombol Kirim sudah ditekan tapi saldo tidak berkurang → akun ini tidak bisa mengirim (limit) → ganti akun
+            return {"state": "akun_limit", "msg": f"Akun {self.account or ''} tidak bisa mengirim (saldo tetap {after}). Layar: {getattr(self, 'last_text', '')}"[:300], "balance": after}
         return {"state": "periksa", "msg": f"Saldo berubah tidak sesuai ({before} → {after}, kirim {amount}) — cek manual", "balance": after}
 
     def open_send_panel(self):
@@ -573,7 +574,11 @@ class Robux:
         self.sent_tapped = True   # sejak titik ini Robux mungkin sudah terkirim → jangan diulang otomatis
         self.tap(x, (k[2] + k[4]) / 2, 1.2)
         kind, img, ls, key = self.result_screen()
-        self.screen("setelah_kirim")
+        img2, _ = self.screen("setelah_kirim")
+        try:   # simpan teks yang tampil di layar (pesan error/limit dari Roblox) untuk dicatat
+            self.last_text = " · ".join(l[0] for l in self.lines(img2, (0.2, 0.85)) if len(l[0]) > 3)[:220]
+        except Exception:
+            self.last_text = ""
         after = self.panel_balance(ls) if ls else None
         name = None
         if key:
@@ -591,7 +596,7 @@ class Robux:
         if dropped:
             return {"state": "terkirim", "msg": f"Terkirim (saldo berkurang {amount}){bal_txt}", "bukti": name, "balance": after}
         if before is not None and after is not None and after == before:
-            raise Fail("gagal", f"Saldo tidak berubah ({after}) — Robux belum terkirim")
+            raise Fail("akun_limit", f"Akun {self.account or ''} tidak bisa mengirim (saldo tetap {after}). Layar: {getattr(self, 'last_text', '')}"[:300])
         v = self.verify_sent(amount)
         if name:
             v["bukti"] = name
