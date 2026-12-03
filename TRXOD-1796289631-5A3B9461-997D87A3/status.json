@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1796289631-5A3B9461-997D87A3",
+ "action": "auto",
+ "nonce": "mx7chfv6dkspa",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": "1000",
+ "user": "vinangeliq",
+ "display": "Angelique",
+ "state": "gagal",
+ "retry": true,
+ "msg": "Dibatalkan: mode Stop aktif \u2014 klik Mulai atau Siapkan manual",
+ "shots": [],
+ "at": "2026-12-03T09:21:05+00:00"
+}
