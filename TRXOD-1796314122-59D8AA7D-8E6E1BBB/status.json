@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796314122-59D8AA7D-8E6E1BBB",
+ "action": "auto",
+ "nonce": "mx7r2iu9u2box",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 500,
+ "user": "El_jonsonindo",
+ "display": "Elzy",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @El_jonsonindo (terbaca: Bergabungpada2025)",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg"
+ ],
+ "at": "2026-12-03T16:11:45.241820+00:00"
+}
