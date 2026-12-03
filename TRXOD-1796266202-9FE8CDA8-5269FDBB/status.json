@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796266202-9FE8CDA8-5269FDBB",
- "action": "prepare",
- "nonce": "mx6ylpwgc895v",
+ "action": "send",
+ "nonce": "mx6yvhlzk77s4",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw216",
  "robux": 400,
  "user": "sad_etzhy24",
  "display": "viraa",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke viraa (@sad_etzhy24)",
- "balance": 5309,
- "nick": "viraa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5309 → 4909",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4909,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-03T02:55:00.975826+00:00"
+ "at": "2026-12-03T03:00:23.624485+00:00"
 }
