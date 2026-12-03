@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1796264707-33D045FB-0055FC7B",
  "action": "prepare",
- "nonce": "mx6xuyxe3rjgo",
+ "nonce": "mx6xw7x001jnn",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw216",
- "robux": "500",
+ "account": "Zodfiw213",
+ "robux": 500,
  "user": "07SevenX",
  "display": "KRB_7SvenYSC",
  "state": "gagal",
+ "msg": "Error: '>=' not supported between instances of 'NoneType' and 'int'",
  "retry": true,
- "msg": "Dibatalkan: mode Stop aktif \u2014 klik Mulai atau Siapkan manual",
  "shots": [],
- "at": "2026-12-03T02:31:54+00:00"
+ "at": "2026-12-03T02:33:59.932172+00:00"
 }
