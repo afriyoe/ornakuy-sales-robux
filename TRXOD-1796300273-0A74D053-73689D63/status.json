@@ -1,17 +1,21 @@
 {
  "order": "TRXOD-1796300273-0A74D053-73689D63",
- "action": "auto",
- "nonce": "mx7iu5y7x1e3m",
+ "action": "prepare",
+ "nonce": "mx7ivcho98vgb",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw216",
+ "account": "Zodfiw217",
  "robux": 400,
  "user": "yorapiepie64",
  "display": "Apantat",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Apantat (@yorapiepie64)",
+ "balance": 1200,
+ "nick": "Apantat",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-03T12:19:40.615114+00:00"
+ "at": "2026-12-03T12:22:36.253234+00:00"
 }
