@@ -1,0 +1,20 @@
+{
+ "order": "TES-MX7XHAI1",
+ "action": "prepare",
+ "nonce": "mx7xhai371me8",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw216",
+ "robux": 40,
+ "user": "Heezstor",
+ "display": "Dreamsky",
+ "state": "siap",
+ "msg": "Siap kirim 40 Robux ke Dreamsky (@Heezstor)",
+ "balance": 609,
+ "nick": "Dreamsky",
+ "retry": false,
+ "shots": [
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
+ ],
+ "at": "2026-12-03T19:12:52.215908+00:00"
+}
