@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796320335-D1A23920-A5BE354C",
+ "action": "auto",
+ "nonce": "mx7v44g6kiybn",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 500,
+ "user": "iBRA121076",
+ "display": "OEQ",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5000 → 4500",
+ "balance": 4500,
+ "nick": "OEQ",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T18:06:53.084142+00:00"
+}
