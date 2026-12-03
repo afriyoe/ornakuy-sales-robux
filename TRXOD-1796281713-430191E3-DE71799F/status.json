@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796281713-430191E3-DE71799F",
+ "action": "auto",
+ "nonce": "mx780ua94tyzk",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 500,
+ "user": "Mamb0et",
+ "display": "NonaVee",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Mamb0et / NonaVee)",
+ "retry": false,
+ "shots": [
+  "auto_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-03T07:20:04.908931+00:00"
+}
