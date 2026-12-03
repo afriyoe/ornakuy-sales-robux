@@ -1,17 +1,21 @@
 {
  "order": "TRXOD-1796289631-5A3B9461-997D87A3",
- "action": "auto",
- "nonce": "mx7ck73npnu6d",
+ "action": "prepare",
+ "nonce": "mx7cl4cohn1yn",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw216",
+ "account": "Zodfiw217",
  "robux": 1000,
  "user": "vinangeliq",
  "display": "Angelique",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke Angelique (@vinangeliq)",
+ "balance": 3200,
+ "nick": "Angelique",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-03T09:23:47.836799+00:00"
+ "at": "2026-12-03T09:26:50.839929+00:00"
 }
