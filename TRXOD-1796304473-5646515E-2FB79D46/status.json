@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796304473-5646515E-2FB79D46",
+ "action": "auto",
+ "nonce": "mx7lcv8g9k8cc",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 500,
+ "user": "krystal7ung",
+ "display": "Krystal",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5000 → 4500",
+ "balance": 4500,
+ "nick": "krystal",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-03T13:32:16.101997+00:00"
+}
