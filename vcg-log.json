@@ -334,5 +334,19 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-03T09:45:22.021Z",
+  "order": "TRXOD-1796290523-D991B3D6-1FD26F88",
+  "step": "proses",
+  "ok": true,
+  "msg": "klik Proses → Kirim Pesanan (berhasil)"
+ },
+ {
+  "at": "2026-12-03T09:45:28.945Z",
+  "order": "TRXOD-1796290523-D991B3D6-1FD26F88",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
