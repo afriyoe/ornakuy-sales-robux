@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796267996-D622B9BC-012F5024",
+ "action": "auto",
+ "nonce": "mx707i8lt37c8",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw213",
+ "robux": 400,
+ "user": "Zezizee1",
+ "display": "Zezizee1",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Zezizee1 / Zezizee1)",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-03T03:41:16.485539+00:00"
+}
