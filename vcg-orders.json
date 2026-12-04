@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T01:39:15.239Z",
+ "at": "2026-12-04T01:39:40.277Z",
  "orders": [
   {
    "order": "TRXOD-1796347891-28071052-9ABF0024",
@@ -7,41 +7,6 @@
    "display": "Geee",
    "robux": 400,
    "pendapatan": 54240
-  },
-  {
-   "order": "TRXOD-1796334203-9CAB981F-2CC89F8C",
-   "user": "yungpaablo",
-   "display": "DinnxLeonn",
-   "robux": 400,
-   "pendapatan": 52800
-  },
-  {
-   "order": "TRXOD-1796329916-B96B9AD8-20B35C08",
-   "user": "Fr0styreal1",
-   "display": "frosty",
-   "robux": 400,
-   "pendapatan": 54528
-  },
-  {
-   "order": "TRXOD-1796329767-234CD949-3F6A0F47",
-   "user": "Miyuuu811",
-   "display": "LP_Ryuumi",
-   "robux": 400,
-   "pendapatan": 54528
-  },
-  {
-   "order": "TRXOD-1796328505-670FB359-BA04BD67",
-   "user": "pakhajinih",
-   "display": "Haji_Racing",
-   "robux": 500,
-   "pendapatan": 67104
-  },
-  {
-   "order": "TRXOD-1796326423-B1564ED6-737BE9B2",
-   "user": "Zero_DPO",
-   "display": "JESTER",
-   "robux": 500,
-   "pendapatan": 67968
   }
  ]
 }
