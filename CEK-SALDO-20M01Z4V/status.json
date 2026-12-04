@@ -1,7 +1,7 @@
 {
  "order": "CEK-SALDO-20M01Z4V",
  "action": "saldo_all",
- "nonce": "cekmx8gjllz",
+ "nonce": "cekmx8jz7ca",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 1,
@@ -9,14 +9,14 @@
  "display": "",
  "state": "saldo",
  "balances": {
-  "Zodfiw220": "gagal: Akun Zodfiw220 tidak ada di daftar Beralih Akun HP ini (terbaca: Q6 @, =, Untukmu, Q Zodfiw221 ©, Teman bikin Rob",
-  "Zodfiw221": 0
+  "Zodfiw220": 5000,
+  "Zodfiw221": "gagal: cannot identify image file <_io.BytesIO object at 0x7a3366763e20>"
  },
- "msg": "Cek saldo: Zodfiw220 gagal: Akun Zodfiw220 tidak ada di daftar Beralih Akun HP ini (terbaca: Q6 @, =, Untukmu, Q Zodfiw221 ©, Teman bikin Rob, Zodfiw221 0",
+ "msg": "Cek saldo: Zodfiw220 5000, Zodfiw221 gagal: cannot identify image file <_io.BytesIO object at 0x7a3366763e20>",
  "retry": false,
  "shots": [
-  "saldo_all_01_daftar_akun.jpg",
-  "saldo_all_02_cek_saldo.jpg"
+  "saldo_all_01_cek_saldo.jpg",
+  "saldo_all_02_daftar_akun.jpg"
  ],
- "at": "2026-12-04T04:03:54.274537+00:00"
+ "at": "2026-12-04T05:41:11.293888+00:00"
 }
