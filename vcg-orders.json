@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T13:23:01.871Z",
+ "at": "2026-12-04T13:26:29.616Z",
  "orders": [
   {
    "order": "TRXOD-1796390403-542BF39A-9EE88B2D",
@@ -7,13 +7,6 @@
    "display": "Zagg",
    "robux": 400,
    "pendapatan": 54432
-  },
-  {
-   "order": "TRXOD-1796390174-0087C587-B4E55A90",
-   "user": "DGMOPO4",
-   "display": "DGMOPO4",
-   "robux": 500,
-   "pendapatan": 68352
   }
  ]
 }
