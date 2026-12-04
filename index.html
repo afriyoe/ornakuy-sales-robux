@@ -1583,7 +1583,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     st.pending = true; setSync('saving'); clearTimeout(st.timer); st.timer = setTimeout(push, 1200);
   }
   setInterval(() => {
-    if (connected() && !st.pending && !$('#app').hidden && !overlay.classList.contains('open') && document.visibilityState === 'visible') pull(true);
+    // dashboard pengendali (mis. di VPS yang jendelanya tertutup) tetap mengambil perubahan dari spreadsheet,
+    // supaya status akun / saldo yang diubah di perangkat lain langsung dipakai
+    if (connected() && !st.pending && !$('#app').hidden && !overlay.classList.contains('open') && (document.visibilityState === 'visible' || (typeof isLeader !== 'undefined' && isLeader))) pull(true);
   }, 30000);
 
   function openSync(){

@@ -576,6 +576,7 @@ class Robux:
             # coba juga kalau pembeli menulis username & display name kebalik
             hit = self.pick_row(rows, uname, disp) or (self.pick_row(rows, disp, uname, strict=True) if disp else None)
             if hit:
+                self.to_user, self.to_nick = hit["user"], hit["nick"]
                 self.screen("hasil_cari")
                 self.tap(hit["x"], hit["y"], 1.5)
                 break
@@ -699,7 +700,10 @@ def notify(st, files):
     if not hook:
         return
     icon = {"siap": "🟡", "terkirim": "✅", "periksa": "⚠️", "tertahan": "⏸️", "saldo": "💰"}.get(st["state"], "❌")
-    content = f"{icon} **{st['order']}** · {st.get('robux')} Robux · akun {st.get('account')}\n{st['msg']}"
+    buyer = f"{st.get('display') or '-'} (@{st.get('user') or '-'})"
+    to = f"{st.get('to_nick') or '-'} (@{st.get('to_user')})" if st.get("to_user") else ""
+    who = f"\n👤 Pembeli: **{buyer}**" + (f" · dikirim ke: **{to}**" if to and to.lower() != buyer.lower() else "")
+    content = f"{icon} **{st['order']}** · {st.get('robux')} Robux · akun {st.get('account')}{who if st.get('user') else ''}\n{st['msg']}"
     try:
         fs = {f"f{i}": (os.path.basename(p), open(p, "rb"), "image/jpeg") for i, p in enumerate(files[-3:])}
         requests.post(hook, data={"content": content[:1900]}, files=fs or None, timeout=30)
@@ -800,6 +804,8 @@ def run_job(job, vs=None, allow_send=None):
             st.update(state="periksa", msg=f"Error setelah Kirim & cek saldo gagal: {e} — cek manual")
     # boleh diulang otomatis kalau gagal sebelum Kirim ditekan, atau saldo terbukti tidak berkurang
     st["retry"] = st.get("state") == "gagal" and (not tapped or bool(st.get("retry")))
+    if rb is not None and getattr(rb, "to_user", None):
+        st["to_user"], st["to_nick"] = rb.to_user, getattr(rb, "to_nick", "")
     st["shots"] = rb.shots if rb else []
     st["at"] = datetime.now(timezone.utc).isoformat()
     d = os.path.join("out", "status", order)
