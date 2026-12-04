@@ -1,0 +1,18 @@
+{
+ "order": "TES-HP3-SALDO",
+ "action": "saldo",
+ "nonce": "hp3b",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1,
+ "user": "-",
+ "display": "",
+ "state": "dump",
+ "msg": "Saldo terbaca dari halaman Robux: 5000",
+ "balance": 5000,
+ "retry": false,
+ "shots": [
+  "saldo_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-04T04:23:15.411503+00:00"
+}

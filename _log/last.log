@@ -1,6 +1,3 @@
 layar 720x1280
-sudah di beranda (2.8 dtk)
-menu: @Zodfiw221 saldo None
-akun siap (13 dtk)
-hasil cari 'Heezstor': Dreamsky @Heezstor
-{"order": "TES-HP3", "action": "prepare", "nonce": "hp3a", "pad": "ACP6B19K20M01Z4V", "account": "Zodfiw221", "robux": 40, "user": "Heezstor", "display": "Dreamsky", "state": "siap", "msg": "Siap kirim 40 Robux ke Dreamsky (@Heezstor)", "balance": 5000, "nick": "Dreamsky", "retry": false, "shots": ["prepare_01_hasil_cari.jpg", "prepare_02_konfirmasi.jpg"], "at": "2026-12-04T04:21:09.571862+00:00"}
+beranda terbuka (7 dtk)
+{"order": "TES-HP3-SALDO", "action": "saldo", "nonce": "hp3b", "pad": "ACP6B19K20M01Z4V", "account": "Zodfiw221", "robux": 1, "user": "-", "display": "", "state": "dump", "msg": "Saldo terbaca dari halaman Robux: 5000", "balance": 5000, "retry": false, "shots": ["saldo_01_cek_saldo.jpg"], "at": "2026-12-04T04:23:15.411503+00:00"}
