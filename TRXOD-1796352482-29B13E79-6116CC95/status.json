@@ -1,17 +1,23 @@
 {
  "order": "TRXOD-1796352482-29B13E79-6116CC95",
  "action": "auto",
- "nonce": "mx8ee7gpiplwt",
+ "nonce": "mx8ego2a7c6wi",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 500,
  "user": "EternalPega",
  "display": "Senlikedivine",
- "state": "gagal",
- "msg": "Error: cannot identify image file <_io.BytesIO object at 0x706b69753a60>",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1709 → 1209",
+ "balance": 1209,
+ "nick": "Senlikedivine",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
  "shots": [
-  "auto_01_hasil_cari.jpg"
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
  ],
- "at": "2026-12-04T03:03:58.718203+00:00"
+ "at": "2026-12-04T03:06:17.716909+00:00"
 }
