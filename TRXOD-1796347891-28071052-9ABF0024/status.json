@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1796347891-28071052-9ABF0024",
- "action": "auto",
- "nonce": "mx8bfjyepia9x",
+ "action": "prepare",
+ "nonce": "mx8cz2u69rrtt",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 400,
- "user": "geffi_10",
+ "user": "geffi10",
  "display": "Geee",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (geffi_10 / Geee)",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Geee (@geffi10)",
+ "balance": 2609,
+ "nick": "Geee",
  "retry": false,
  "shots": [
-  "auto_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-04T01:43:19.148599+00:00"
+ "at": "2026-12-04T02:24:03.002713+00:00"
 }
