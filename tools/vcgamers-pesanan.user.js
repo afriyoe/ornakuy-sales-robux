@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.0
+// @version      2.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -220,6 +220,31 @@
     }
     await send({ type: 'TEXT', message: text });
   }
+  const BOT_ID = GM_getValue('botId', '') || (() => { const v = Math.random().toString(36).slice(2); GM_setValue('botId', v); return v; })();
+  let leadAt = 0, leadOk = false;
+  async function vcgLeader() {
+    if (Date.now() - leadAt < 45000) return leadOk;
+    leadAt = Date.now();
+    try {
+      const g = await gh(`vcg-leader.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
+      let cur = null, sha;
+      if (g.ok) { const j = await g.json(); sha = j.sha; try { cur = JSON.parse(atob(j.content.replace(/\n/g, ''))); } catch (e) {} }
+      if (cur && cur.id !== BOT_ID && Date.now() - (+cur.at || 0) < 150000) return (leadOk = false);
+      const p = await gh('vcg-leader.json', { method: 'PUT', body: JSON.stringify({ message: 'bot VCGamers aktif', branch: BRANCH, sha, content: b64(JSON.stringify({ id: BOT_ID, at: Date.now(), ua: navigator.userAgent.slice(0, 60) })) }) });
+      leadOk = p.ok;
+    } catch (e) { leadOk = false; }
+    return leadOk;
+  }
+  // chat yang sudah pernah sukses (dari komputer mana pun) dibaca dari vcg-log.json → tidak dikirim dua kali
+  async function chattedShared() {
+    try {
+      const g = await gh(`vcg-log.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
+      if (!g.ok) return new Set();
+      const j = await g.json();
+      const arr = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
+      return new Set(arr.filter(x => x.step === 'chat' && x.ok).map(x => x.order));
+    } catch (e) { return new Set(); }
+  }
   async function ghHead() {
     const r = await fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.sha' }, cache: 'no-store' });
     return r.ok ? r.text() : '';
@@ -233,6 +258,8 @@
       const lk = GM_getValue('lock', {});
       if (lk.tab && lk.tab !== TAB && Date.now() - lk.at < 60000) { say('tab VCGamers lain sedang bekerja — tab ini diam'); setTimeout(tick, 10000); return; }
       GM_setValue('lock', { tab: TAB, at: Date.now() });
+      // antar komputer (VPS, laptop, Mac): hanya 1 bot yang bekerja — dikunci lewat GitHub (vcg-leader.json)
+      if (!(await vcgLeader())) { say('bot VCGamers di komputer lain sedang bekerja — di sini diam'); setTimeout(tick, 15000); return; }
 
       const orders = await apiOrders();
       const sig = JSON.stringify(orders.map(o => o.order).sort());
@@ -265,8 +292,10 @@
         GM_setValue('marked2', done);
       }
       // 2) SS bukti + pesan ke pembeli (wajib, dicoba terus)
-      if (!GM_getValue('chatOff', false)) {
+      if (!GM_getValue('chatOff', false) && Object.keys(chatQ).length) {
+        const shared = await chattedShared();
         for (const [order, q] of Object.entries(chatQ)) {
+          if (shared.has(order)) { delete chatQ[order]; continue; }   // sudah dikirim dari komputer lain
           if (q.next && Date.now() < q.next) continue;
           try {
             const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
