@@ -2299,6 +2299,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       return;
     }
     // gagal sebelum tombol Kirim ditekan → ulang otomatis terus (tanpa batas), aman dari kirim dobel
+    // username tidak cocok: bisa karena layar salah terbaca → coba lagi otomatis 2x (aman, belum ada yang dikirim).
+    // Setelah itu berhenti, karena kemungkinan besar pembeli salah menulis username (HP tidak terus terpakai).
+    for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 2){
+      x.nkTries = (x.nkTries || 0) + 1; x.status = 'baru'; x.msg = `Dicari ulang otomatis (ke-${x.nkTries}) — sebelumnya username tidak cocok`; x.skip = [];
+    }
     for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
       x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false; x.msg = `Diulang otomatis (ke-${x.tries}) — sebelumnya: ${x.msg}`; x.skip = [];
     }
