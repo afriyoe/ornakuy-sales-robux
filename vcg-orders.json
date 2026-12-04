@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T08:48:26.744Z",
+ "at": "2026-12-04T08:50:11.523Z",
  "orders": [
   {
    "order": "TRXOD-1796374103-73487FAE-0DC3F259",
@@ -12,13 +12,6 @@
    "order": "TRXOD-1796374041-CE2A6A89-E9811DF8",
    "user": "Rhea9839",
    "display": "Rhea9839",
-   "robux": 400,
-   "pendapatan": 53280
-  },
-  {
-   "order": "TRXOD-1796374021-5087C44D-4A98A7C9",
-   "user": "Anonymouss770",
-   "display": "Voll",
    "robux": 400,
    "pendapatan": 53280
   },
