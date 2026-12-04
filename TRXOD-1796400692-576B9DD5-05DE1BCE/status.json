@@ -1,17 +1,22 @@
 {
  "order": "TRXOD-1796400692-576B9DD5-05DE1BCE",
- "action": "auto",
- "nonce": "mx97oqovlsz3i",
+ "action": "prepare",
+ "nonce": "mx97zkjnpnh2u",
  "pad": "ACP67P8509XIQNMS",
  "account": "Zodfiw225",
  "robux": 2000,
  "user": "Nadila_Putry",
  "display": "Bella",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nadila_Putry / Bella)",
+ "state": "siap",
+ "msg": "Siap kirim 2000 Robux ke Bella (@Nadila_Putry)",
+ "balance": 5000,
+ "nick": "Bella",
  "retry": false,
+ "to_user": "Nadila_Putry",
+ "to_nick": "Bella",
  "shots": [
-  "auto_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-04T16:46:04.708979+00:00"
+ "at": "2026-12-04T16:52:43.529208+00:00"
 }
