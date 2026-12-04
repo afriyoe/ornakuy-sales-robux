@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-09XIQNMS-12042034",
+ "action": "saldo_all",
+ "nonce": "cekmx9fzpwy",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw225": 4600
+ },
+ "msg": "Cek saldo: Zodfiw225 4600",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-04T20:36:16.717111+00:00"
+}
