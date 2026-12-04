@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796384580-6A80CB1C-0746C429",
+ "action": "auto",
+ "nonce": "mx8x253llbaco",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 800,
+ "user": "AbidAlawi64",
+ "display": "developer_gtaVI",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4200 → 4200",
+ "balance": 4200,
+ "nick": "developer_gtaVl",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T11:46:22.004367+00:00"
+}
