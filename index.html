@@ -2216,8 +2216,19 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       else if (Date.now() - p.t > 15 * 60000) delete recon.pending[pad];
     }
     saveRecon();
-    // (3) tiap 30 menit tanpa pesanan (mode Mulai), minta robot cek saldo asli semua akun
     if (!kAuto) return;
+    // (2b) akun yang gagal 2x pada satu pesanan → cek saldonya lagi begitu HP-nya kosong
+    for (const [pad, accs] of Object.entries(recon.recheck || {})){
+      if (!accs.length || padBusy(pad) || recon.pending[pad]) continue;
+      const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-ULANG' + Date.now().toString(36).slice(-4);
+      try {
+        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), user: '', display: '', amount: '1', balance: '',
+          nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
+        ensureWorker(pad).catch(() => {});
+        recon.pending[pad] = { order, nonce, t: Date.now() }; delete recon.recheck[pad]; saveRecon();
+      } catch(e){}
+    }
+    // (3) tiap 30 menit tanpa pesanan (mode Mulai), minta robot cek saldo asli semua akun
     const lastAct = Math.max(0, ...kq.filter(x => !x.test).map(x => +x.u || 0));
     const busy = kq.some(x => !x.test && ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(x.status));
     if (busy || Date.now() - lastAct < 30 * 60000 || Date.now() - (recon.at || 0) < 30 * 60000) return;
@@ -2305,7 +2316,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       x.nkTries = (x.nkTries || 0) + 1; x.status = 'baru'; x.msg = `Dicari ulang otomatis (ke-${x.nkTries}) — sebelumnya username tidak cocok`; x.skip = [];
     }
     for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
-      x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false; x.msg = `Diulang otomatis (ke-${x.tries}) — sebelumnya: ${x.msg}`; x.skip = [];
+      x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false;
+      // gagal 2x di akun yang sama → pindah ke akun/HP lain yang saldonya cukup, dan akun tadi dicek saldonya lagi
+      const k = x.pad && x.akun ? x.pad + '|' + ukey(x.akun) : '';
+      x.failBy = x.failBy || {}; if (k) x.failBy[k] = (x.failBy[k] || 0) + 1;
+      x.skip = Object.keys(x.failBy).filter(key => x.failBy[key] >= 2);
+      if (k && x.failBy[k] === 2){ (recon.recheck = recon.recheck || {})[x.pad] = [...new Set([...(recon.recheck[x.pad] || []), noAt(x.akun)])]; saveRecon(); }
+      if (x.skip.length && !pickRow(x.robux, x.skip)) x.skip = [];   // tidak ada akun lain → tetap coba akun yang ada
+      x.msg = `Diulang otomatis (ke-${x.tries})${k && x.failBy[k] >= 2 && x.skip.length ? ' di akun lain' : ''} — sebelumnya: ${x.msg}`;
     }
     // Tiap HP bekerja sendiri-sendiri → pesanan dibagi ke semua HP yang kosong sekaligus (paralel).
     // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
