@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796400692-576B9DD5-05DE1BCE",
- "action": "prepare",
- "nonce": "mx974vpecknqv",
+ "action": "auto",
+ "nonce": "mx97jdrzep5jt",
  "pad": "ACP67P8509XIQNMS",
  "account": "Zodfiw225",
  "robux": 2000,
@@ -11,7 +11,7 @@
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nadila_Putry / Bella)",
  "retry": false,
  "shots": [
-  "prepare_01_tidak_ketemu.jpg"
+  "auto_01_tidak_ketemu.jpg"
  ],
- "at": "2026-12-04T16:29:28.290822+00:00"
+ "at": "2026-12-04T16:42:03.580314+00:00"
 }
