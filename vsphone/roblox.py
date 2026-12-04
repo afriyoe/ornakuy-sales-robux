@@ -569,7 +569,10 @@ class Robux:
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
         self.open_send_panel()
         hit = None
-        for q in (uname, disp):  # cari pakai username dulu, lalu display name
+        # cari pakai username dulu; kalau tidak muncul, username tanpa huruf pertama (trik: "adila_putry" memunculkan
+        # @Nadila_Putry di daftar), lalu display name. Pilihan akun tetap harus cocok aturan pick_row (username persis dsb.)
+        qs = [uname] + ([uname[1:]] if len(uname) > 4 else []) + [disp]
+        for q in dict.fromkeys(q for q in qs if q):
             if not q:
                 continue
             rows = self.search_rows(q)
