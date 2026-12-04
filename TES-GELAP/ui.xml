@@ -1,0 +1,4 @@
+NODES 15
+      1 class="android.view.View"
+     12 class="android.widget.FrameLayout"
+      2 class="android.widget.LinearLayout"

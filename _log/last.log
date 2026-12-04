@@ -1,2 +1,2 @@
-layar 1080x2340
-{"order": "DUMP2", "action": "dump", "nonce": "dump2", "pad": "ACP67P8509ZGNTDE", "account": "", "robux": 1, "user": "x", "display": "", "state": "dump", "msg": "UI dump 130 karakter, 0 elemen", "shots": ["ui.xml", "dump_02_layar.jpg"], "at": "2026-12-02T16:28:45.242859+00:00"}
+layar 720x1280
+{"order": "TES-GELAP", "action": "dump", "nonce": "gelap1", "pad": "ACP6B19K20M01Z4V", "account": "-", "robux": 1, "user": "-", "display": "", "state": "dump", "msg": "UI dump 130 karakter, 0 elemen", "retry": false, "shots": ["ui.xml", "dump_02_layar.jpg"], "at": "2026-12-04T04:13:41.367866+00:00"}
