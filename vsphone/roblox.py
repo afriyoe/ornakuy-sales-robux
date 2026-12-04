@@ -294,8 +294,37 @@ class Robux:
                 if m and not re.search(r"[a-z]{3}", l[0], re.I):
                     bal = int(re.sub(r"[.,]", "", m.group(1)))
                     break
+        bal2 = self.menu_balance_digits(img, ls)
+        if bal2 is not None and bal2 != bal:
+            self.log(f"saldo menu: baca umum {bal}, baca angka {bal2} → pakai baca angka")
+            bal = bal2
         self.log(f"menu: @{uname} saldo {bal}")
         return uname, bal, img, ls
+
+    def menu_balance_digits(self, img, ls):
+        """Baca ulang angka saldo di kotak saldo menu (sebaris dengan tombol Beli Robux / Buy Robux): potong,
+        perbesar 3x, OCR khusus angka di gambar biasa & dibalik. Mencegah 0 terbaca 9 dsb. → None kalau ragu."""
+        btn = self.find(ls, ["Beli Robux", "Buy Robux"])
+        if not btn:
+            return None
+        cy = (btn[2] + btn[4]) / 2
+        sx, sy = img.width / self.w, img.height / self.h
+        box = (int(self.w * 0.09 * sx), int((cy - self.h * 0.022) * sy), int(btn[1] * sx) - 5, int((cy + self.h * 0.022) * sy))
+        part = img.crop(box)
+        part = part.resize((part.width * 3, part.height * 3))
+        g = part.convert("L")
+        reads = []
+        for im in (g, ImageOps.invert(g)):
+            t = pytesseract.image_to_string(im, lang="eng", config="--psm 7 -c tessedit_char_whitelist=0123456789.,")
+            m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", t.replace(" ", ""))
+            if m:
+                reads.append(int(re.sub(r"[.,]", "", m.group(1))))
+        if not reads:
+            return None
+        if len(set(reads)) > 1:
+            self.log(f"saldo menu ragu: {reads}")
+            return None
+        return reads[0]
 
     def same_account(self, a, b):
         return bool(a) and norm(a) == norm(b)
