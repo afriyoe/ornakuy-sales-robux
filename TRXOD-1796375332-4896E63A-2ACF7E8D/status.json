@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796375332-4896E63A-2ACF7E8D",
+ "action": "auto",
+ "nonce": "mx8riaxb6si40",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 1000,
+ "user": "azelinvi",
+ "display": "Eryn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1700 → 700",
+ "balance": 700,
+ "nick": "eryn",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T09:11:09.090189+00:00"
+}
