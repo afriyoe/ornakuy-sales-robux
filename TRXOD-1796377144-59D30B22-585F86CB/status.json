@@ -1,17 +1,17 @@
 {
  "order": "TRXOD-1796377144-59D30B22-585F86CB",
  "action": "auto",
- "nonce": "mx8smdn9n33i4",
+ "nonce": "mx8so3n80xvaq",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 1000,
  "user": "mobymandh",
  "display": "Namexx",
  "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "msg": "Beranda Roblox tidak terbuka",
  "retry": true,
  "shots": [
-  "auto_01_gagal_panel_kirim.jpg"
+  "auto_01_gagal_beranda.jpg"
  ],
- "at": "2026-12-04T09:41:38.406081+00:00"
+ "at": "2026-12-04T09:42:59.731758+00:00"
 }
