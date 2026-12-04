@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1796352224-684FBD3D-A86998F4",
+ "action": "auto",
+ "nonce": "mx8ejrwn8clpa",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 1000,
+ "user": "ichaa4559",
+ "display": "Ichaa4559",
+ "state": "akun_limit",
+ "msg": "Akun Zodfiw217 tidak bisa mengirim (saldo tetap 1209). Layar: (P Kirim Robux · © 1.209 · Kamu telah melampaui batas harian untuk",
+ "balance": 1209,
+ "nick": "soon",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_cek_saldo.jpg"
+ ],
+ "at": "2026-12-04T03:10:35.771064+00:00"
+}
