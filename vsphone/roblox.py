@@ -336,22 +336,25 @@ class Robux:
             return None
         cy = (btn[2] + btn[4]) / 2
         sx, sy = img.width / self.w, img.height / self.h
-        box = (int(self.w * 0.09 * sx), int((cy - self.h * 0.022) * sy), int(btn[1] * sx) - 5, int((cy + self.h * 0.022) * sy))
+        box = (int(self.w * 0.15 * sx), int((cy - self.h * 0.022) * sy), int(btn[1] * sx) - 5, int((cy + self.h * 0.022) * sy))
         part = img.crop(box)
         part = part.resize((part.width * 3, part.height * 3))
         g = part.convert("L")
         reads = []
         for im in (g, ImageOps.invert(g)):
-            t = pytesseract.image_to_string(im, lang="eng", config="--psm 7 -c tessedit_char_whitelist=0123456789.,")
-            m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", t.replace(" ", ""))
-            if m:
-                reads.append(int(re.sub(r"[.,]", "", m.group(1))))
+            for psm in (7, 8):
+                t = pytesseract.image_to_string(im, lang="eng", config=f"--psm {psm} -c tessedit_char_whitelist=0123456789.,")
+                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", t.replace(" ", ""))
+                if m:
+                    reads.append(int(re.sub(r"[.,]", "", m.group(1))))
         if not reads:
             return None
-        if len(set(reads)) > 1:
-            self.log(f"saldo menu ragu: {reads}")
-            return None
-        return reads[0]
+        from collections import Counter
+        top = Counter(reads).most_common()
+        if len(top) == 1 or (top[0][1] >= 2 and top[0][1] > top[1][1]):
+            return top[0][0]
+        self.log(f"saldo menu ragu: {reads}")
+        return None
 
     def same_account(self, a, b):
         return bool(a) and norm(a) == norm(b)
@@ -875,7 +878,7 @@ def run_job(job, vs=None, allow_send=None):
                         rb.ensure_home()
                         uname, bal, img, ls = rb.menu_info()
                     if not rb.same_account(uname, acc):
-                        raise Fail("akun_salah", f"setelah beralih, HP login sebagai @{uname}")
+                        raise Fail("akun_salah", f"setelah beralih, HP login sebagai @{uname}" if uname else "beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)")
                     rb.screen(f"saldo_{acc}")
                     rb.close_menu()
                     if bal is None:
