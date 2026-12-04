@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796348348-96AE71C7-99720A90",
+ "action": "auto",
+ "nonce": "mx8bkw88lzwzw",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 500,
+ "user": "Elvino88e",
+ "display": "vinow639873",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Elvino88e / vinow639873)",
+ "retry": false,
+ "shots": [
+  "auto_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-04T01:47:15.539110+00:00"
+}
