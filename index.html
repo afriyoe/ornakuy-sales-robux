@@ -2188,7 +2188,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (padBusy(pad) || recon.pending[pad]) continue;
       const accs = phones().filter(p => p.pad === pad && p.account && !['nonaktif', 'login'].includes(p.st)).map(p => noAt(p.account));
       if (!accs.length) continue;
-      const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8);
+      const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-' + new Date().toISOString().slice(5, 16).replace(/[-:T]/g, '');
       try {
         await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), user: '', display: '', amount: '1', balance: '',
           nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });

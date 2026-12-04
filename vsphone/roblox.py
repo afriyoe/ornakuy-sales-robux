@@ -111,16 +111,24 @@ class Robux:
 
     def screen(self, name=None):
         """Screenshot → (PIL image, path). Disimpan kalau diberi nama."""
-        url = self.vs.screenshot_url(self.pad, quality=70)
-        raw = requests.get(url, timeout=60).content
+        from io import BytesIO
+        img = raw = None
+        for i in range(4):   # kadang VSPhone mengirim gambar rusak/kosong → minta ulang
+            try:
+                raw = requests.get(self.vs.screenshot_url(self.pad, quality=70), timeout=60).content
+                img = Image.open(BytesIO(raw)).convert("RGB")
+                break
+            except Exception as e:
+                if i == 3:
+                    raise Fail("gagal", f"Screenshot HP gagal diambil: {e}")
+                time.sleep(1.5)
         path = None
         if name:
             path = os.path.join(self.dir, f"{self.prefix}{len(self.shots) + 1:02d}_{name}.jpg")
             with open(path, "wb") as f:
                 f.write(raw)
             self.shots.append(os.path.basename(path))
-        from io import BytesIO
-        return Image.open(BytesIO(raw)).convert("RGB"), path
+        return img, path
 
     def lines(self, img, region=(0, 1)):
         """OCR → daftar baris (teks, x1, y1, x2, y2) dalam koordinat layar HP. region = potongan tinggi layar
@@ -698,15 +706,40 @@ def run_job(job, vs=None, allow_send=None):
             st.update(state="dump", msg=f"UI dump {len(xml)} karakter, {xml.count('<node')} elemen")
         elif action == "saldo_all":
             # cek saldo terbaru tiap akun di HP ini (beralih akun → beranda → logo Robux)
+            # Tiap akun: BERALIH dulu ke akun itu (data akun dimuat ulang) → baca saldo di menu ☰ + screenshot.
+            # Akun yang sedang aktif dicek paling akhir supaya juga dibaca tepat setelah beralih.
             res = {}
-            for acc in [a for a in g("accounts").split(",") if a.strip()]:
-                acc = acc.strip()
+            accs = [a.strip() for a in g("accounts").split(",") if a.strip()]
+            rb.ensure_home()
+            cur, _, _, _ = rb.menu_info()
+            rb.close_menu()
+            if len(accs) > 1:
+                accs = [a for a in accs if not rb.same_account(cur, a)] + [a for a in accs if rb.same_account(cur, a)]
+            for acc in accs:
                 try:
-                    rb.ensure_home()          # halaman Robux akun sebelumnya ditutup dulu → menu ☰ di beranda bisa dibuka
-                    rb.ensure_account(acc)
-                    res[acc] = rb.robux_page_balance()
+                    rb.ensure_home()
+                    uname, bal, img, ls = rb.menu_info()
+                    if not rb.same_account(uname, acc) or len(accs) == 1:
+                        if rb.same_account(uname, acc):      # cuma 1 akun: baca lewat halaman Robux (dimuat dari server)
+                            rb.close_menu()
+                            res[acc] = rb.robux_page_balance()
+                            continue
+                        rb.switch_account(acc)
+                        rb.ensure_home()
+                        uname, bal, img, ls = rb.menu_info()
+                    if not rb.same_account(uname, acc):
+                        raise Fail("akun_salah", f"setelah beralih, HP login sebagai @{uname}")
+                    rb.screen(f"saldo_{acc}")
+                    rb.close_menu()
+                    if bal is None:
+                        raise Fail("gagal", "saldo di menu tidak terbaca")
+                    res[acc] = bal
                 except Exception as e:
                     res[acc] = f"gagal: {e}"[:120]
+                    try:
+                        rb.close_menu()
+                    except Exception:
+                        pass
             st.update(state="saldo", balances=res, msg="Cek saldo: " + ", ".join(f"{k} {v}" for k, v in res.items()))
         elif action == "saldo":  # tes: baca saldo lewat logo Robux di beranda
             bal = rb.robux_page_balance()
