@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796390174-0087C587-B4E55A90",
+ "action": "auto",
+ "nonce": "mx90la05hhx6o",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 500,
+ "user": "DGMOPO4",
+ "display": "DGMOPO4",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3800 → 3300",
+ "balance": 3300,
+ "nick": "DGMOPO4",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T13:25:21.657280+00:00"
+}
