@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796393912-22301C50-E8D24E50",
+ "action": "auto",
+ "nonce": "mx92kuow7k3pj",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 400,
+ "user": "tiwayd",
+ "display": "Astro",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3100 → 2700",
+ "balance": 2700,
+ "nick": "Astro",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T14:20:53.298251+00:00"
+}
