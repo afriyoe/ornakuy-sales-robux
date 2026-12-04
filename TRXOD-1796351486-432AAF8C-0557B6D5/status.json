@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796351486-432AAF8C-0557B6D5",
+ "action": "auto",
+ "nonce": "mx8dbeknyyc26",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 800,
+ "user": "ELDURIAN4",
+ "display": "ELDURIAN4",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2209 → 2209",
+ "balance": 2209,
+ "nick": "ELDURIAN4",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T02:33:52.979452+00:00"
+}
