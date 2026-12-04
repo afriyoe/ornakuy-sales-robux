@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796378353-07E6DBFD-B7F449D3",
+ "action": "auto",
+ "nonce": "mx8tcheo45qj0",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 500,
+ "user": "reza_kalem",
+ "display": "reza_kalem",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1200 → 700",
+ "balance": 700,
+ "nick": "reza_kalem",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T10:03:22.270311+00:00"
+}
