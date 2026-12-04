@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796334203-9CAB981F-2CC89F8C",
+ "action": "auto",
+ "nonce": "mx8acrbhjoevc",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "yungpaablo",
+ "display": "DinnxLeonn",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4009 → 4009",
+ "balance": 4009,
+ "nick": "DinnxLeonn",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:11:19.760003+00:00"
+}
