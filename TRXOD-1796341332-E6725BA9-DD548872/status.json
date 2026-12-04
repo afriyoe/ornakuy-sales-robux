@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796341332-E6725BA9-DD548872",
+ "action": "auto",
+ "nonce": "mx8a3r8owfic8",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 500,
+ "user": "NichoAKGM",
+ "display": "Rickgrets",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5299 → 4799",
+ "balance": 4799,
+ "nick": "Rickgrets",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:04:15.525105+00:00"
+}
