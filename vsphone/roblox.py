@@ -96,9 +96,18 @@ class Robux:
         self.sh(f"input tap {int(x)} {int(y)}")
         time.sleep(wait)
 
+    def learn_top(self, ls):
+        """Ukuran layar tiap HP berbeda (mis. 1080x2340 vs 1440x2880) → tinggi baris ikon atas (☰, Robux)
+        diambil dari posisi logo ROBLOX yang terbaca, bukan angka tetap."""
+        for l in ls:
+            if l[2] < self.h * 0.15 and re.search(r"R.?BL[O0]X", l[0], re.I):
+                self.top_y = (l[2] + l[4]) / 2
+                return
+
     def tap_rel(self, key, wait=1.0):
         rx, ry = REL[key]
-        self.tap(rx * self.w, ry * self.h, wait)
+        y = getattr(self, "top_y", None) if key in ("menu", "robux_icon") else None
+        self.tap(rx * self.w, y or ry * self.h, wait)
 
     def screen(self, name=None):
         """Screenshot → (PIL image, path). Disimpan kalau diberi nama."""
@@ -229,6 +238,7 @@ class Robux:
             img, _ = self.screen()
             ls = self.lines(img)
             if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]):
+                self.learn_top(ls)
                 self.log(f"beranda terbuka ({time.time() - t0:.0f} dtk)")
                 return
             if not retried and time.time() - t0 > 12 and not self.find(ls, ["ROBLOX", "Loading", "Memuat"]):
@@ -245,6 +255,7 @@ class Robux:
         img, _ = self.screen()
         ls = self.lines(img)
         if self.find(ls, ["Teman", "Beranda", "Friends", "Home"]) and not self.find(ls, ["Kirim Robux", "Send Robux", "Paket Robux", "Robux Packages"]):
+            self.learn_top(ls)
             self.log(f"sudah di beranda ({time.time() - t0:.1f} dtk)")
             return
         self.restart_app()
