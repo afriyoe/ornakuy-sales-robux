@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796377159-7122CB56-76DFD27B",
+ "action": "auto",
+ "nonce": "mx8t0ot0n7zo8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 400,
+ "user": "messs12339",
+ "display": "Messs",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1600 → 1200",
+ "balance": 1200,
+ "nick": "Messs",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T09:53:38.435309+00:00"
+}
