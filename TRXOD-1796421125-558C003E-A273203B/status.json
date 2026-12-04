@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796421125-558C003E-A273203B",
+ "action": "auto",
+ "nonce": "mx9iryoc4ewnm",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 500,
+ "user": "Macallxn123",
+ "display": "macallxn",
+ "state": "gagal",
+ "msg": "Layar konfirmasi kirim tidak muncul",
+ "retry": true,
+ "to_user": "Macallxn123",
+ "to_nick": "macallxn",
+ "shots": [
+  "auto_01_cari_Macallxn123.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_gagal_konfirmasi.jpg"
+ ],
+ "at": "2026-12-04T21:54:39.265209+00:00"
+}
