@@ -1,20 +1,20 @@
 {
  "order": "TRXOD-1796347891-28071052-9ABF0024",
- "action": "prepare",
- "nonce": "mx8cz2u69rrtt",
+ "action": "send",
+ "nonce": "mx8d1bx6tw1nt",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 400,
- "user": "geffi10",
+ "user": "geffi_10",
  "display": "Geee",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Geee (@geffi10)",
- "balance": 2609,
- "nick": "Geee",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2609 → 2209",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 2209,
  "retry": false,
  "shots": [
-  "prepare_01_hasil_cari.jpg",
-  "prepare_02_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-04T02:24:03.002713+00:00"
+ "at": "2026-12-04T02:24:35.803059+00:00"
 }
