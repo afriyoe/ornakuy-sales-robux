@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796373629-125BD752-AD1A9AA7",
+ "action": "auto",
+ "nonce": "mx8qk085dx1qt",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "Yelar294",
+ "display": "Baby_chand",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2600 → 2600",
+ "balance": 2600,
+ "nick": "Baby_Chand",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T08:45:36.497140+00:00"
+}
