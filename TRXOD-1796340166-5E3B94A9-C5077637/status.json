@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796340166-5E3B94A9-C5077637",
+ "action": "auto",
+ "nonce": "mx8a6r8xhnbtf",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "SUMANTO_GTNG1",
+ "display": "JAMAL_BAGA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4799 → 4399",
+ "balance": 4399,
+ "nick": "JAMAL_BAGA",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:06:43.819310+00:00"
+}
