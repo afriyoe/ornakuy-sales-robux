@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796396806-E897CC58-B19DF2BD",
+ "action": "auto",
+ "nonce": "mx94bxtbx3dps",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 1000,
+ "user": "ladyleoow16",
+ "display": "ody",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2300 → 2300",
+ "balance": 2300,
+ "nick": "Ody",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T15:10:02.592622+00:00"
+}
