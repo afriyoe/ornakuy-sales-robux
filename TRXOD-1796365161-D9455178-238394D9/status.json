@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796365161-D9455178-238394D9",
+ "action": "auto",
+ "nonce": "mx8litdtohyyr",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "rezzaaa2132",
+ "display": "reza",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux",
+ "balance": 3100,
+ "nick": "reza",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T06:24:55.933563+00:00"
+}
