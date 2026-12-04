@@ -1,7 +1,7 @@
 {
  "order": "CEK-SALDO-09ZGNTDE",
  "action": "saldo_all",
- "nonce": "cekmx8gjjvh",
+ "nonce": "cekmx8jz5sa",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 1,
@@ -9,16 +9,14 @@
  "display": "",
  "state": "saldo",
  "balances": {
-  "Zodfiw217": 409,
-  "Zodfiw204": "gagal: Tombol Beralih Akun tidak ketemu",
-  "Zodfiw192": "gagal: Tombol Beralih Akun tidak ketemu"
+  "Zodfiw217": "gagal: cannot identify image file <_io.BytesIO object at 0x719947801260>",
+  "Zodfiw204": "gagal: cannot identify image file <_io.BytesIO object at 0x719947801260>",
+  "Zodfiw192": "gagal: cannot identify image file <_io.BytesIO object at 0x719947850d60>"
  },
- "msg": "Cek saldo: Zodfiw217 409, Zodfiw204 gagal: Tombol Beralih Akun tidak ketemu, Zodfiw192 gagal: Tombol Beralih Akun tidak ketemu",
+ "msg": "Cek saldo: Zodfiw217 gagal: cannot identify image file <_io.BytesIO object at 0x719947801260>, Zodfiw204 gagal: cannot identify image file <_io.BytesIO object at 0x719947801260>, Zodfiw192 gagal: cannot identify image file <_io.BytesIO object at 0x719947850d60>",
  "retry": false,
  "shots": [
-  "saldo_all_01_cek_saldo.jpg",
-  "saldo_all_02_gagal_beralih.jpg",
-  "saldo_all_03_gagal_beralih.jpg"
+  "saldo_all_01_daftar_akun.jpg"
  ],
- "at": "2026-12-04T04:04:24.581358+00:00"
+ "at": "2026-12-04T05:40:30.657076+00:00"
 }
