@@ -1948,9 +1948,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const padList = () => phones().map(p => p.pad);
   // urutan daftar = urutan pakai: HP pertama yang saldo & sisa limit akunnya cukup
   const rowKey = p => p.pad + '|' + ukey(p.account);
+  // Pilih akun dari HP yang kosong; kalau ada beberapa yang cocok, pakai yang SALDO-nya paling banyak
+  // (lalu sisa limit terbanyak) → beban terbagi rata ke semua HP & akun, bukan selalu HP paling atas.
   function pickRow(robux, skip){
-    return phones().find(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
-      && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux)) || null;
+    const ok = phones().filter(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
+      && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux));
+    const sal = p => p.saldo == null ? (findAcc(p.account) ? calcSaldo(findAcc(p.account)) : 0) : +p.saldo;
+    const sisa = p => findAcc(p.account) ? calcSisa(findAcc(p.account)) : 0;
+    return ok.sort((a, b) => sal(b) - sal(a) || sisa(b) - sisa(a))[0] || null;
   }
   const pickPad = (robux, skip) => (pickRow(robux, skip) || {}).pad || '';
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
