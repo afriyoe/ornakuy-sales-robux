@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796425471-CC3EE3DD-159AC737",
+ "action": "auto",
+ "nonce": "mx9lgbfqmin0e",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw223",
+ "robux": 400,
+ "user": "alifiannrmsf",
+ "display": "Lilbryn",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1100 → 700",
+ "balance": 700,
+ "nick": "Lilbryn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "alifiannrmsf",
+ "to_nick": "Lilbryn",
+ "shots": [
+  "auto_01_cari_alifiannrmsf.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T23:09:55.654313+00:00"
+}
