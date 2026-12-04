@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796366057-FADE5E98-9D50172E",
+ "action": "auto",
+ "nonce": "mx8m0b5twpy60",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "ipeengnumb",
+ "display": "ZellNocTrune",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah",
+ "balance": 3100,
+ "nick": "ZellNocTrune",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T06:37:22.033145+00:00"
+}
