@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796359340-6A777FA7-BAB31143",
- "action": "prepare",
- "nonce": "mx8i4o8mrlsp5",
+ "action": "send",
+ "nonce": "mx8i9kts4c9wa",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw204",
  "robux": 400,
- "user": "AGO8G5",
+ "user": "AG08G5",
  "display": "Darksistem08",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Darksistem08 (@AGO8G5)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4009 → 4009",
+ "bukti": "send_02_bukti.jpg",
  "balance": 4009,
- "nick": "Darksistem08",
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-04T04:49:42.476700+00:00"
+ "at": "2026-12-04T04:51:03.304435+00:00"
 }
