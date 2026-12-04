@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796370406-6E2ED98E-0FA9A4C0",
+ "action": "auto",
+ "nonce": "mx8qgxua8o1w7",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 500,
+ "user": "nasigorengcomplite",
+ "display": "Puding",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3100 → 2600",
+ "balance": 2600,
+ "nick": "Puding",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T08:42:19.948867+00:00"
+}
