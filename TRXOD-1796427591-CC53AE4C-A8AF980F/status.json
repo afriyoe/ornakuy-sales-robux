@@ -1,18 +1,23 @@
 {
  "order": "TRXOD-1796427591-CC53AE4C-A8AF980F",
- "action": "auto",
- "nonce": "mx9mx81h8ftnk",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw192",
+ "action": "prepare",
+ "nonce": "mx9mz06svuhkp",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
  "robux": 400,
  "user": "VILIXDDS",
  "display": "BOMBOM",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan Zodfiw192",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke BOMBOM (@VILIXDDS)",
+ "balance": 4600,
+ "nick": "BOMBOM",
  "retry": false,
+ "to_user": "VILIXDDS",
+ "to_nick": "BOMBOM",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "prepare_01_cari_VILIXDDS.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-04T23:50:03.905442+00:00"
+ "at": "2026-12-04T23:51:48.115737+00:00"
 }
