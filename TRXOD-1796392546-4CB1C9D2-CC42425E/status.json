@@ -1,18 +1,20 @@
 {
  "order": "TRXOD-1796392546-4CB1C9D2-CC42425E",
- "action": "auto",
- "nonce": "mx91ra35tnz1o",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw221",
+ "action": "prepare",
+ "nonce": "mx91rxpznxtqh",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
  "robux": 1000,
  "user": "scn_s28",
  "display": "scn_s28",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw221 3 Robux, kurang dari 1000",
- "balance": 3,
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke scn_s28 (@scn_s28)",
+ "balance": 5000,
+ "nick": "scn_s28",
  "retry": false,
  "shots": [
-  "auto_01_saldo.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-04T13:56:40.960757+00:00"
+ "at": "2026-12-04T13:59:08.388969+00:00"
 }
