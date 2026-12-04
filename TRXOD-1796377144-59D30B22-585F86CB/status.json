@@ -1,17 +1,24 @@
 {
  "order": "TRXOD-1796377144-59D30B22-585F86CB",
  "action": "auto",
- "nonce": "mx8so3n80xvaq",
+ "nonce": "mx8sxauigm636",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 1000,
  "user": "mobymandh",
  "display": "Namexx",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2600 → 1600",
+ "balance": 1600,
+ "nick": "Namexx",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "shots": [
-  "auto_01_gagal_beranda.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-04T09:42:59.731758+00:00"
+ "at": "2026-12-04T09:51:27.836467+00:00"
 }
