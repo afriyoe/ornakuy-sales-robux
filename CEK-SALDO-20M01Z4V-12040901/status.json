@@ -1,0 +1,22 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12040901",
+ "action": "saldo_all",
+ "nonce": "cekmx8r80w3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw221": "gagal: Akun Zodfiw221 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 17:02 + @, 94a, Xx)",
+  "Zodfiw220": 2600
+ },
+ "msg": "Cek saldo: Zodfiw221 gagal: Akun Zodfiw221 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 17:02 + @, 94a, Xx), Zodfiw220 2600",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Zodfiw220.jpg"
+ ],
+ "at": "2026-12-04T09:02:41.943256+00:00"
+}
