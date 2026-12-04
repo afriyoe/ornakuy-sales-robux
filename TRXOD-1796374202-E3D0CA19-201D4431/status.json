@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796374202-E3D0CA19-201D4431",
+ "action": "auto",
+ "nonce": "mx8qwfkicwgd2",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 500,
+ "user": "Alfweir1",
+ "display": "syududu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2200 → 1700",
+ "balance": 1700,
+ "nick": "syududu",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T08:54:37.592443+00:00"
+}
