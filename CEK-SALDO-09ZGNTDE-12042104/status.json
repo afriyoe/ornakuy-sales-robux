@@ -1,0 +1,25 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12042104",
+ "action": "saldo_all",
+ "nonce": "cekmx9h27if",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw217": "gagal: setelah beralih, HP login sebagai @",
+  "Zodfiw192": "gagal: setelah beralih, HP login sebagai @",
+  "Zodfiw218": 6100
+ },
+ "msg": "Cek saldo: Zodfiw217 gagal: setelah beralih, HP login sebagai @, Zodfiw192 gagal: setelah beralih, HP login sebagai @, Zodfiw218 6100",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Zodfiw218.jpg"
+ ],
+ "at": "2026-12-04T21:08:21.721866+00:00"
+}
