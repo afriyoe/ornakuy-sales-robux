@@ -458,8 +458,23 @@ class Robux:
             self.tap_rel("kirim_btn", 1.2)
         self.wait_for(["Kirim Robux", "Send Robux"], "panel_kirim", region=(0, 0.4))
 
-    def search_rows(self, q):
+    def tap_search_box(self):
+        """Ketuk kolom cari di panel Kirim/Send Robux. Posisinya beda antar HP/bahasa → dicari dari tulisan
+        'Cari'/'Search' (kolom masih kosong) atau dari judul panel; angka tetap hanya cadangan."""
+        img, _ = self.screen()
+        ls = self.lines(img, (0, 0.45))
+        ph = next((l for l in ls if self.h * 0.12 < l[2] < self.h * 0.42 and re.fullmatch(r"\W*(cari|search)\W*", l[0].strip(), re.I)), None)
+        if ph:
+            self.tap((ph[1] + ph[3]) / 2, (ph[2] + ph[4]) / 2, 0.8)
+            return
+        t = self.find(ls, ["Kirim Robux", "Send Robux"])
+        if t and t[2] > self.h * 0.1:
+            self.tap(self.w * 0.5, (t[2] + t[4]) / 2 + self.h * 0.081, 0.8)
+            return
         self.tap_rel("search", 0.8)
+
+    def search_rows(self, q):
+        self.tap_search_box()
         self.sh("input keyevent KEYCODE_MOVE_END; for i in $(seq 40); do input keyevent KEYCODE_DEL; done")
         self.vs.input_text(self.pad, q)
         box = None
