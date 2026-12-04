@@ -657,6 +657,14 @@ class Robux:
             self.log(f"server Roblox: @{self._api_user['name']} (display {self._api_user.get('displayName')}) ada")
             uname = self._api_user["name"]       # pakai ejaan username asli dari Roblox untuk mencari
         self.open_send_panel()
+        # saldo di menu profil bisa basi → cek saldo terbaru di judul panel Kirim Robux sebelum mencari
+        img0, _ = self.screen()
+        pb0 = self.panel_balance(self.lines(img0, (0, 0.45)))
+        if pb0 is not None:
+            self.balance = pb0
+            if pb0 < amount:
+                self.screen("saldo")
+                raise Fail("saldo_kurang", f"Saldo {account} {pb0} Robux (dari panel Kirim Robux), kurang dari {amount}")
         hit = None
         # cari pakai username dulu; kalau tidak muncul, username tanpa huruf pertama (trik: "adila_putry" memunculkan
         # @Nadila_Putry di daftar), lalu display name. Pilihan akun tetap harus cocok aturan pick_row (username persis dsb.)
@@ -699,7 +707,15 @@ class Robux:
                 break
             time.sleep(0.8)
         if not pen:
-            self.screen("gagal_konfirmasi")
+            img2, _ = self.screen("gagal_konfirmasi")
+            ls2 = self.lines(img2)
+            if self.find(ls2, ["untuk menyelesaikan transaksi", "to complete this transaction", "Beli Robux", "Buy Robux"]) or \
+               any(re.search(r"(beli|buy)\s+\d", l[0], re.I) for l in ls2):
+                # Roblox minta "Beli N Robux" = saldo akun tidak cukup → pindah akun lain (bukan diulang di akun ini)
+                pb = self.panel_balance(ls2)
+                if pb is not None:
+                    self.balance = pb
+                raise Fail("saldo_kurang", f"Saldo {account} tidak cukup untuk {amount} Robux (Roblox minta beli Robux)" + (f" — saldo {pb}" if pb is not None else ""))
             raise Fail("gagal", "Layar konfirmasi kirim tidak muncul")
         self.screen("konfirmasi")
         pb = self.panel_balance(ls)
