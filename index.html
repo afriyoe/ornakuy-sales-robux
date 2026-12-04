@@ -2150,6 +2150,32 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   recon.pending = recon.pending || {}; recon.result = recon.result || {};
   const saveRecon = () => { try { localStorage.setItem(RECON_KEY, JSON.stringify(recon)); } catch(e){} };
   const inSales = order => db.sales.some(s => (s.idPesanan || '').toUpperCase() === String(order).toUpperCase());
+  // Saldo HP > catatan = Robux masuk yang belum dicatat → otomatis jadi payout (saldo isi masuk ke data Payout).
+  // Ditunda kalau masih ada pesanan akun itu yang hasilnya belum pasti. "tertahan" = Robux tidak keluar (pasti), jadi tidak menunda.
+  const UNSURE = ['periksa', 'mengirim', 'menyiapkan', 'siap', 'akun_limit'];
+  function autoPayout(acc, a, diff, r, since){
+    if (!a || diff == null || diff <= RECON_TOL) return false;
+    const mine = kq.filter(x => !x.test && ukey(x.akun) === ukey(acc));
+    if (mine.some(x => UNSURE.includes(x.status))) return false;
+    if (since && mine.some(x => x.status === 'terkirim' && (+x.u || 0) > since)) return false;   // saldo sudah berubah sejak dicek
+    db.payouts.push({ id: uid(), tanggal: today(), username: '@' + noAt(acc), payout: diff });
+    if (r){ r.notes.push(`Payout ${fmtInt(diff)} dicatat otomatis (saldo HP lebih besar dari catatan)`); r.autoPay = diff; }
+    toast(`💰 Payout ${fmtInt(diff)} ke ${acc} dicatat otomatis — saldo disesuaikan dengan HP`);
+    return true;
+  }
+  // Sekali jalan: hasil cek saldo yang sudah tersimpan (< 6 jam) ikut diselaraskan
+  function reconAdjustSaved(){
+    if (!isLeader || recon.adjDone) return;
+    let n = 0;
+    for (const [acc, r] of Object.entries(recon.result || {})){
+      if (r.err || typeof r.real !== 'number' || r.autoPay || Date.now() - (r.at || 0) > 6 * 3600e3) continue;
+      const a = findAcc(acc); if (!a) continue;
+      const diff = r.real - calcSaldo(a);
+      if (autoPayout(acc, a, diff, r, r.at)){ n++; r.calc2 = calcSaldo(a); r.diff2 = r.real - r.calc2; }
+    }
+    recon.adjDone = Date.now(); saveRecon();
+    if (n){ save(); renderAll(); }
+  }
   function applyRecon(pad, balances){
     const lines = [];
     for (const [acc, val] of Object.entries(balances || {})){
@@ -2162,6 +2188,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const mine = kq.filter(x => !x.test && ukey(x.akun) === ukey(acc));
         mine.filter(x => x.status === 'terkirim' && !inSales(x.order)).forEach(x => { kqRecord(x); r.notes.push(`${x.order} (${x.robux}) terkirim tapi belum tercatat → sudah dicatat`); });
         mine.filter(x => ['periksa', 'tertahan', 'gagal', 'akun_limit'].includes(x.status)).slice(-5).forEach(x => r.notes.push(`${x.order} (${x.robux}) status ${x.status} — cek apakah sebenarnya terkirim`));
+        if (autoPayout(acc, a, diff, r)){ r.calc2 = calcSaldo(a); r.diff2 = val - r.calc2; recon.result[acc] = r; continue; }
         const PAY = 10009, k = Math.round(diff / PAY);
         if (k >= 1 && Math.abs(diff - k * PAY) <= RECON_TOL){ r.payFix = k * PAY; r.notes.push(`Selisih ≈ ${k} × payout 10.009 → kemungkinan besar payout ke ${acc} belum dicatat di tab Payout`); }
         if (diff < 0) r.notes.push(`Saldo di HP ${fmtInt(-diff)} lebih kecil dari catatan → ada pengiriman yang belum tercatat di Sales`);
@@ -2177,6 +2204,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   async function reconTick(){
     if (!isLeader || !kcfg.token) return;
+    reconAdjustSaved();
     // (1) pengiriman robot yang belum tercatat di Sales → catat sekarang
     for (const x of kq) if (x.status === 'terkirim' && !x.test && x.akun && !inSales(x.order)){ kqRecord(x); toast(`📝 Penjualan ${x.order} (${x.robux}) yang belum tercatat sudah dicatat`); }
     // (2) hasil cek saldo yang sedang ditunggu
