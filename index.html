@@ -2282,6 +2282,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (!c || typeof c.auto !== 'boolean') return;
     if (c.auto !== kAuto){ kAuto = c.auto; try { localStorage.setItem(KQ_AUTO, kAuto ? '1' : '0'); } catch(e){} renderKirim(); }
   }
+  // Dashboard yang dibiarkan terbuka (mis. di VPS) otomatis memuat versi terbaru setelah ada update di GitHub
+  let bootSha = '';
+  async function checkUpdate(){
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/commits/main?t=${Date.now()}`, { headers: { Accept: 'application/vnd.github.sha', ...(kcfg.token ? { Authorization: 'Bearer ' + kcfg.token } : {}) }, cache: 'no-store' });
+      if (!r.ok) return;
+      const sha = (await r.text()).trim();
+      if (!bootSha){ bootSha = sha; return; }
+      if (sha !== bootSha && !overlay.classList.contains('open') && !kq.some(x => x.status === 'mengirim')){
+        // tunggu 2 menit supaya GitHub Pages selesai menerbitkan versi baru, lalu muat ulang
+        setTimeout(() => location.reload(), 120000); bootSha = sha;
+        toast('Ada versi dashboard baru — halaman dimuat ulang otomatis dalam 2 menit');
+      }
+    } catch(e){}
+  }
+  setTimeout(checkUpdate, 5000);
+  setInterval(checkUpdate, 5 * 60000);
   setTimeout(pullControl, 1500);
   setInterval(pullControl, 15000);
 
