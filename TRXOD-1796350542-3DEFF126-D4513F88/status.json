@@ -1,17 +1,23 @@
 {
  "order": "TRXOD-1796350542-3DEFF126-D4513F88",
  "action": "auto",
- "nonce": "mx8crg8sbdlvb",
+ "nonce": "mx8cu42zcq4vd",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw217",
  "robux": 500,
- "user": "itsyourbabe_4",
+ "user": "itsyourbabe4",
  "display": "CeyyVandals",
- "state": "gagal",
- "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3109 → 2609",
+ "balance": 2609,
+ "nick": "CeyyVandals",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
  "shots": [
-  "auto_01_gagal_paket_robux.jpg"
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
  ],
- "at": "2026-12-04T02:17:54.811549+00:00"
+ "at": "2026-12-04T02:20:19.905361+00:00"
 }
