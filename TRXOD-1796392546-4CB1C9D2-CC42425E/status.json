@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796392546-4CB1C9D2-CC42425E",
+ "action": "auto",
+ "nonce": "mx91ra35tnz1o",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "scn_s28",
+ "display": "scn_s28",
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw221 3 Robux, kurang dari 1000",
+ "balance": 3,
+ "retry": false,
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-04T13:56:40.960757+00:00"
+}
