@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796398076-A8FD8275-C66241FF",
+ "action": "auto",
+ "nonce": "mx952k1eikxtt",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 1700,
+ "user": "barumaen39",
+ "display": "barumaen39",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.700 Robux · saldo 2300 → 600",
+ "balance": 600,
+ "nick": "barumaen39",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T15:31:38.947337+00:00"
+}
