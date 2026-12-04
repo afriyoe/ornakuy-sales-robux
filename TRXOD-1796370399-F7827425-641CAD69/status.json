@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796370399-F7827425-641CAD69",
+ "action": "auto",
+ "nonce": "mx8qgxujp3ly3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 1000,
+ "user": "Tjjobyyy",
+ "display": "Z-emxiretz",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Tjjobyyy / Z-emxiretz)",
+ "retry": false,
+ "shots": [
+  "auto_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-04T08:42:25.456745+00:00"
+}
