@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796406682-CE910303-831239DA",
+ "action": "auto",
+ "nonce": "mx9a68z92fexf",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 400,
+ "user": "usmilelikeaboo",
+ "display": "xmawww",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1400 → 1000",
+ "balance": 1000,
+ "nick": "xmawww",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "usmilelikeaboo",
+ "to_nick": "xmawww",
+ "shots": [
+  "auto_01_cari_usmilelikeaboo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T17:53:40.280811+00:00"
+}
