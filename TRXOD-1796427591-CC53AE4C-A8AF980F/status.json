@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796427591-CC53AE4C-A8AF980F",
+ "action": "auto",
+ "nonce": "mx9mx81h8ftnk",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "VILIXDDS",
+ "display": "BOMBOM",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan Zodfiw192",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-04T23:50:03.905442+00:00"
+}
