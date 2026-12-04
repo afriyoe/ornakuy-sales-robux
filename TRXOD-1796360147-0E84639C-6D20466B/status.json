@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796360147-0E84639C-6D20466B",
+ "action": "auto",
+ "nonce": "mx8iiidoujbe1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 800,
+ "user": "azelinvi",
+ "display": "Elin",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4009 → 4009",
+ "balance": 4009,
+ "nick": "eryn",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T04:59:18.246160+00:00"
+}
