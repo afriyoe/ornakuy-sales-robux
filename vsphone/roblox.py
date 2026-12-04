@@ -115,7 +115,7 @@ class Robux:
         img = raw = None
         for i in range(4):   # kadang VSPhone mengirim gambar rusak/kosong → minta ulang
             try:
-                raw = requests.get(self.vs.screenshot_url(self.pad, quality=70), timeout=60).content
+                raw = requests.get(self.vs.screenshot_url(self.pad, quality=90), timeout=60).content
                 img = Image.open(BytesIO(raw)).convert("RGB")
                 break
             except Exception as e:
@@ -275,6 +275,20 @@ class Robux:
         part = part.convert("L").resize((part.width * 4, part.height * 4))
         t = pytesseract.image_to_string(ocr_ready(part), lang="eng", config="--psm 7 -c tessedit_char_whitelist=@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip()
         return t.lstrip("@") or ln[0].strip().lstrip("@")
+
+    def user_line_variants(self, img, ln):
+        """Beberapa cara baca baris '@username' (perbesaran & mode Tesseract berbeda). Huruf seperti q/a, g/q, 1/l
+        sering tertukar di satu cara tapi benar di cara lain → dipakai untuk memastikan username SAMA PERSIS."""
+        sx, sy = img.width / self.w, img.height / self.h
+        part = img.crop((max(0, int((ln[1] - 10) * sx)), max(0, int((ln[2] - 8) * sy)), int((ln[3] + 10) * sx), int((ln[4] + 8) * sy)))
+        out = set()
+        for sc in (2, 4):
+            g = ocr_ready(part.resize((part.width * sc, part.height * sc), Image.LANCZOS))
+            for psm in (8, 7):
+                t = pytesseract.image_to_string(g, lang="eng", config=f"--psm {psm} -c tessedit_char_whitelist=@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.").strip()
+                if t:
+                    out.add(t.lstrip("@"))
+        return out
 
     def menu_info(self):
         """Buka menu ☰ → (@username, saldo). Menu menampilkan nama, @username dan saldo dengan jelas."""
@@ -531,6 +545,14 @@ class Robux:
             want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
             raw = lambda t: re.sub(r"[\s_@]", "", (t or "").lower())
             ok = any(raw(u) == raw(w) for u in at for w in want)
+            if not ok:   # baca ulang baris @username dengan beberapa cara (q/a, g/q, 1/l sering tertukar)
+                for l in [l for l in ls if "@" in l[0] and l[2] < pen[2]]:
+                    try:
+                        if any(raw(v.split("@")[-1].split()[0] if v else "") == raw(w) for v in self.user_line_variants(img, l) for w in want):
+                            ok = True
+                            break
+                    except Exception:
+                        pass
             if not ok:
                 # OCR kadang menggabung/memotong baris "@username · Bergabung pada ..." → cek seluruh teks di atas,
                 # lalu baca ulang bagian itu dengan gambar diperbesar 2x
@@ -561,7 +583,16 @@ class Robux:
         if not u:
             return None
         raw = lambda t: re.sub(r"[\s_@]", "", (t or "").lower())
-        cands = [r for r in rows if norm(r["user"]) == norm(u) or ukey(r["user"]) == ukey(u) or similar(u, r["user"])]
+        def dist(a, b):   # jarak edit (berapa huruf beda) — hanya untuk memilih baris yang perlu dibaca ulang
+            a, b = ukey(a), ukey(b)
+            prev = list(range(len(b) + 1))
+            for i, ca in enumerate(a, 1):
+                cur = [i]
+                for j, cb in enumerate(b, 1):
+                    cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+                prev = cur
+            return prev[-1]
+        cands = [r for r in rows if r["user"] and (norm(r["user"]) == norm(u) or dist(u, r["user"]) <= 2)]
         exact = []
         for r in cands:
             if raw(r["user"]) == raw(u):
@@ -569,10 +600,11 @@ class Robux:
                 continue
             img = getattr(self, "_rows_img", None)
             if img is not None and r.get("ln"):
-                r4 = self.read_user_line(img, r["ln"])
-                self.log(f"baca ulang @{r['user']} → @{r4}")
-                if raw(r4) == raw(u):
-                    r["user"] = r4
+                vs = self.user_line_variants(img, r["ln"])
+                self.log(f"baca ulang @{r['user']} → {sorted(vs)}")
+                hit_v = next((v for v in vs if raw(v) == raw(u)), None)
+                if hit_v:
+                    r["user"] = hit_v
                     exact.append(r)
         if not exact:
             if cands:
