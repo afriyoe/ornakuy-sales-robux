@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796405682-B9B1C402-E9789B39",
  "action": "auto",
- "nonce": "mx99kklgmup4b",
+ "nonce": "mx99ofi1btdh8",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw221",
  "robux": 400,
@@ -11,8 +11,7 @@
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Odreyqt / Ode)",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_tidak_ketemu.jpg"
+  "auto_01_tidak_ketemu.jpg"
  ],
- "at": "2026-12-04T17:37:46.637225+00:00"
+ "at": "2026-12-04T17:40:08.033146+00:00"
 }
