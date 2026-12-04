@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796381039-B1BB1A67-90404F41",
+ "action": "auto",
+ "nonce": "mx8ux2ome7zhd",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 800,
+ "user": "retto201",
+ "display": "A_R",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5000 → 4200",
+ "balance": 4200,
+ "nick": "A_R",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T10:47:16.626540+00:00"
+}
