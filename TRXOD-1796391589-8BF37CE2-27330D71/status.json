@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796391589-8BF37CE2-27330D71",
+ "action": "auto",
+ "nonce": "mx9174le03tts",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 800,
+ "user": "niastecus",
+ "display": "nea",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3300 → 3300",
+ "balance": 3300,
+ "nick": "nea",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T13:42:31.284639+00:00"
+}
