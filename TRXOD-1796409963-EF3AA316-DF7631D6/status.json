@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1796409963-EF3AA316-DF7631D6",
+ "action": "auto",
+ "nonce": "mx9c518z4nfa2",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 400,
+ "user": "aryinn61",
+ "display": "aryinn61",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (aryinn61 / aryinn61)",
+ "retry": false,
+ "shots": [
+  "auto_01_cari_aryinn61.jpg",
+  "auto_02_cari_ryinn61.jpg",
+  "auto_03_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-04T18:50:04.665449+00:00"
+}
