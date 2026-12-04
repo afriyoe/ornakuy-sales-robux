@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796400328-6AE1DA4B-8DC81E82",
+ "action": "auto",
+ "nonce": "mx96et8f9lgaj",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "SKYICE_190",
+ "display": "Burke",
+ "state": "gagal",
+ "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_paket_robux.jpg"
+ ],
+ "at": "2026-12-04T16:08:17.335819+00:00"
+}
