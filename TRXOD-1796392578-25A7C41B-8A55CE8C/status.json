@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796392578-25A7C41B-8A55CE8C",
+ "action": "auto",
+ "nonce": "mx91vxwq3hre1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 400,
+ "user": "Rein_zzz8",
+ "display": "Rein_zzz8",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4000 → 3600",
+ "balance": 3600,
+ "nick": "Rein_zzz8",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T14:01:53.799676+00:00"
+}
