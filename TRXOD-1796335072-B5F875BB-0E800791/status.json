@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796335072-B5F875BB-0E800791",
+ "action": "auto",
+ "nonce": "mx8a9rzqxzd26",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "Baby_Oppyy",
+ "display": "Baby_Oppyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4399 → 3999",
+ "balance": 3999,
+ "nick": "Sweety",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:08:58.574576+00:00"
+}
