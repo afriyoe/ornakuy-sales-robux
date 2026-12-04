@@ -493,6 +493,18 @@ class Robux:
             time.sleep(3)
             img, _ = self.screen()
             ls = self.lines(img, (0, 0.75))
+        # keyboard menutupi sebagian besar hasil cari (cuma 2 baris terlihat) → tutup keyboard dulu supaya
+        # lebih banyak akun terbaca (akun yang dicari sering ada di baris ke-3 dst.)
+        try:
+            kb = "mInputShown=true" in (self.sh("dumpsys input_method | grep -o 'mInputShown=[a-z]*'") or "")
+        except Exception:
+            kb = False
+        if kb:
+            self.sh("input keyevent KEYCODE_BACK")
+            time.sleep(0.9)
+            img, _ = self.screen()
+        ls = self.lines(img, (0, 0.97))
+        self.screen(f"cari_{re.sub(r'[^\w]', '', q)[:20]}")
         rows = []
         for i, ln in enumerate(ls):
             if ln[0].strip().startswith("@") and ln[2] > self.h * 0.25:
