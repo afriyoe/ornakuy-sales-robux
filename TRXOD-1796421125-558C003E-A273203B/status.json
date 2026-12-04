@@ -1,21 +1,27 @@
 {
  "order": "TRXOD-1796421125-558C003E-A273203B",
  "action": "auto",
- "nonce": "mx9m5a2q4jsd7",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "nonce": "mx9m8aerkkxt8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw223",
  "robux": 500,
  "user": "Macallxn123",
  "display": "macallxn",
- "state": "gagal",
- "msg": "Layar konfirmasi kirim tidak muncul",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 700 → 200",
+ "balance": 200,
+ "nick": "macallxn",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
  "to_user": "Macallxn123",
  "to_nick": "macallxn",
  "shots": [
   "auto_01_cari_Macallxn123.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_gagal_konfirmasi.jpg"
+  "auto_02_cari_acallxn123.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-04T23:29:09.773767+00:00"
+ "at": "2026-12-04T23:32:43.249827+00:00"
 }
