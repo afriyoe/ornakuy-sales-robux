@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796352482-29B13E79-6116CC95",
+ "action": "auto",
+ "nonce": "mx8ee7gpiplwt",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 500,
+ "user": "EternalPega",
+ "display": "Senlikedivine",
+ "state": "gagal",
+ "msg": "Error: cannot identify image file <_io.BytesIO object at 0x706b69753a60>",
+ "retry": true,
+ "shots": [
+  "auto_01_hasil_cari.jpg"
+ ],
+ "at": "2026-12-04T03:03:58.718203+00:00"
+}
