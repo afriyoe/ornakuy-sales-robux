@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796377144-59D30B22-585F86CB",
+ "action": "auto",
+ "nonce": "mx8smdn9n33i4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 1000,
+ "user": "mobymandh",
+ "display": "Namexx",
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-04T09:41:38.406081+00:00"
+}
