@@ -1,2 +1,6 @@
 layar 720x1280
-{"order": "TES-GELAP", "action": "dump", "nonce": "gelap1", "pad": "ACP6B19K20M01Z4V", "account": "-", "robux": 1, "user": "-", "display": "", "state": "dump", "msg": "UI dump 130 karakter, 0 elemen", "retry": false, "shots": ["ui.xml", "dump_02_layar.jpg"], "at": "2026-12-04T04:13:41.367866+00:00"}
+sudah di beranda (2.8 dtk)
+menu: @Zodfiw221 saldo None
+akun siap (13 dtk)
+hasil cari 'Heezstor': Dreamsky @Heezstor
+{"order": "TES-HP3", "action": "prepare", "nonce": "hp3a", "pad": "ACP6B19K20M01Z4V", "account": "Zodfiw221", "robux": 40, "user": "Heezstor", "display": "Dreamsky", "state": "siap", "msg": "Siap kirim 40 Robux ke Dreamsky (@Heezstor)", "balance": 5000, "nick": "Dreamsky", "retry": false, "shots": ["prepare_01_hasil_cari.jpg", "prepare_02_konfirmasi.jpg"], "at": "2026-12-04T04:21:09.571862+00:00"}
