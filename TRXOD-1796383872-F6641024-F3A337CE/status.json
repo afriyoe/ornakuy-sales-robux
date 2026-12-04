@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796383872-F6641024-F3A337CE",
+ "action": "auto",
+ "nonce": "mx8wlf96sf67g",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 2000,
+ "user": "Argapi44",
+ "display": "Anjaiselebbb",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4200 → 4200",
+ "balance": 4200,
+ "nick": "Anjaiselebbb",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T11:34:20.435530+00:00"
+}
