@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796413601-8F05F083-8260575F",
+ "action": "auto",
+ "nonce": "mx9ea4vvbflzt",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 500,
+ "user": "Miracle210197",
+ "display": "YanXilzu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux",
+ "balance": 0,
+ "nick": "YanxXilzu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Miracle210197",
+ "to_nick": "YanxXilzu",
+ "shots": [
+  "auto_01_cari_Miracle210197.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T19:48:49.801625+00:00"
+}
