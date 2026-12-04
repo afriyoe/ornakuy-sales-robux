@@ -1,20 +1,20 @@
 {
  "order": "TRXOD-1796348348-96AE71C7-99720A90",
- "action": "prepare",
- "nonce": "mx8f1terft2cj",
+ "action": "send",
+ "nonce": "mx8f4p93y31zt",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw204",
  "robux": 500,
- "user": "Elvino88E",
+ "user": "Elvino88e",
  "display": "vinow639873",
- "state": "siap",
- "msg": "Siap kirim 500 Robux ke vinow639873 (@Elvino88E)",
- "balance": 5009,
- "nick": "vinow639873",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5009 → 4509",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4509,
  "retry": false,
  "shots": [
-  "prepare_01_hasil_cari.jpg",
-  "prepare_02_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-04T03:22:35.872835+00:00"
+ "at": "2026-12-04T03:23:14.876732+00:00"
 }
