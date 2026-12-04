@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796377021-32DA6AC1-91818C2E",
+ "action": "auto",
+ "nonce": "mx8sib9azma4k",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 500,
+ "user": "embcbefu",
+ "display": "VIANGM",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 700 → 200",
+ "balance": 200,
+ "nick": "VIANGM",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T09:39:20.937058+00:00"
+}
