@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796384454-F76C292B-833FE1F4",
+ "action": "auto",
+ "nonce": "mx8x6fpa5h7v9",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1500,
+ "user": "inilapokoknya58",
+ "display": "rahmat88",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4200 → 4200",
+ "balance": 4200,
+ "nick": "rahmat88",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T11:49:45.849085+00:00"
+}
