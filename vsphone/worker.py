@@ -49,6 +49,57 @@ def put(path, data, msg):
 
 RUN = os.environ.get("GITHUB_RUN_ID", "lokal")
 
+LOCK_TTL = 20 * 60   # detik
+
+
+def claim(order_id, nonce):
+    """Kunci pesanan untuk HP ini (lock/<order>.json di branch status). Dibuat secara atomik: GitHub menolak
+    membuat file yang sudah ada tanpa sha, jadi dua HP tidak mungkin sama-sama mendapat kunci pesanan yang sama.
+    → True kalau HP ini boleh mengerjakan pesanan."""
+    path = f"lock/{order_id}.json"
+    body = lambda sha=None: dict({"message": f"kunci {order_id}", "branch": BR, "content": base64.b64encode(
+        json.dumps({"pad": PAD, "nonce": nonce, "at": int(time.time()), "run": RUN}).encode()).decode()}, **({"sha": sha} if sha else {}))
+    for _ in range(3):
+        r = requests.put(API + path, json=body(), headers=H, timeout=30)   # tanpa sha = hanya berhasil kalau belum ada
+        if r.ok:
+            return True
+        cur, _ = get(path)
+        if not cur or not cur.get("content"):
+            time.sleep(1)
+            continue
+        lk = json.loads(base64.b64decode(cur["content"]))
+        mine = lk.get("pad") == PAD
+        expired = time.time() - int(lk.get("at", 0)) > LOCK_TTL and not lk.get("final")
+        if lk.get("final"):
+            return False                      # pesanan sudah terkirim/tertahan → tidak boleh dikerjakan lagi
+        if mine or expired:
+            r = requests.put(API + path, json=body(cur["sha"]), headers=H, timeout=30)
+            if r.ok:
+                return True
+            time.sleep(1)
+            continue
+        return False                          # sedang dikerjakan HP lain
+    return False
+
+
+def release(order_id, final=False):
+    """Selesai: kalau terkirim/tertahan/perlu dicek → kunci permanen (final); kalau gagal → kunci dilepas
+    supaya bisa dipindah ke HP/akun lain."""
+    path = f"lock/{order_id}.json"
+    try:
+        cur, _ = get(path)
+        if not cur or not cur.get("sha"):
+            return
+        if final:
+            lk = json.loads(base64.b64decode(cur["content"]))
+            lk.update(final=True, at=int(time.time()))
+            requests.put(API + path, json={"message": f"final {order_id}", "branch": BR, "sha": cur["sha"],
+                         "content": base64.b64encode(json.dumps(lk).encode()).decode()}, headers=H, timeout=30)
+        else:
+            requests.delete(API + path, json={"message": f"lepas {order_id}", "branch": BR, "sha": cur["sha"]}, headers=H, timeout=30)
+    except Exception as e:
+        print("kunci gagal dilepas:", e, flush=True)
+
 
 def auto_on():
     """Mode Mulai/Stop dari dashboard (control.json). Tanpa file / gagal baca = Stop (lebih aman)."""
@@ -125,9 +176,16 @@ def main():
                     put(f"{order_id}/status.json", json.dumps(st, indent=1).encode(), f"status {order_id}")
                     print("dilewati (mode Stop)", job.get("order"), flush=True)
                     continue
+                lockable = job.get("action") in ("prepare", "auto", "send")
+                if lockable and not claim(order_id, n):
+                    # pesanan ini sedang/sudah dikerjakan HP lain → jangan sentuh (cegah kirim dobel)
+                    print("dilewati, dikunci HP lain / sudah final:", job.get("order"), flush=True)
+                    continue
                 print("kerjakan", job.get("order"), job.get("action"), flush=True)
                 t0 = time.time()
                 st, files = run_job(dict(job, pad=PAD), vs, allow_send=auto_on)
+                if lockable and st.get("state") != "siap":
+                    release(order_id, final=st.get("state") in ("terkirim", "tertahan", "periksa"))
                 # bukti + status.json dulu (dashboard & bot VCGamers menunggu ini), screenshot lain sesudahnya
                 key = [f for f in files if f.endswith("_bukti.jpg") or f.endswith("status.json")]
                 key.sort(key=lambda f: f.endswith("status.json"))
