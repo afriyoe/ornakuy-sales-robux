@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796387926-904E824E-1258E5FA",
+ "action": "auto",
+ "nonce": "mx8z0g3u3yp17",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "Arsen23619",
+ "display": "Upin",
+ "state": "akun_limit",
+ "msg": "Akun Zodfiw217 tidak bisa mengirim (saldo tetap 409). Layar: © 409 · Kirim Robux · Kamu telah melampaui batas harian untuk",
+ "balance": 409,
+ "nick": "upin",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_cek_saldo.jpg"
+ ],
+ "at": "2026-12-04T12:42:55.811399+00:00"
+}
