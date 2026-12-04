@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T08:40:31.162Z",
+ "at": "2026-12-04T08:42:44.075Z",
  "orders": [
   {
    "order": "TRXOD-1796373629-125BD752-AD1A9AA7",
@@ -14,13 +14,6 @@
    "display": "Rivera",
    "robux": 500,
    "pendapatan": 68448
-  },
-  {
-   "order": "TRXOD-1796370406-6E2ED98E-0FA9A4C0",
-   "user": "nasigorengcomplite",
-   "display": "Puding",
-   "robux": 500,
-   "pendapatan": 68160
   },
   {
    "order": "TRXOD-1796370399-F7827425-641CAD69",
