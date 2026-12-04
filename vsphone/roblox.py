@@ -497,7 +497,7 @@ class Robux:
                 raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{want[0]} (terbaca: {', '.join(at) or '-'})")
         return pen, img, ls
 
-    def pick_row(self, rows, u, d):
+    def pick_row(self, rows, u, d, strict=False):
         """Pilih baris hasil cari untuk @u (username) + d (display name). Urutan aturan, dari yang paling pasti:
         1) @username persis & display name cocok
         2) @username persis & hanya 1 baris seperti itu (display name boleh beda)
@@ -508,8 +508,14 @@ class Robux:
         nick_ok = lambda r: bool(d) and (norm(r["nick"]) == norm(d) or similar(d, r["nick"]))
         same = [r for r in rows if norm(r["user"]) == norm(u)]
         hit = next((r for r in same if not d or nick_ok(r)), None)
-        if hit:
-            return hit
+        if hit or strict:
+            # strict (dipakai saat menebak username & display name tertukar): WAJIB keduanya cocok persis,
+            # karena display name orang lain bisa sama dengan username pembeli (kasus reza_kalem)
+            return hit if (hit and d and norm(hit["nick"]) == norm(d)) or (hit and not strict) else None
+        if any(nick_ok(r) and norm(r["user"]) != norm(u) for r in rows) and len(same) == 1 and not nick_ok(same[0]):
+            # ada baris lain yang display name-nya cocok dengan pesanan → ragu, jangan pakai aturan longgar
+            self.log(f"@{u} ada tapi display name beda, dan ada pengguna lain bernama {d} → tidak dipakai (ragu)")
+            same = []
         if len(same) == 1:
             self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
             return same[0]
@@ -539,7 +545,7 @@ class Robux:
                 continue
             rows = self.search_rows(q)
             # coba juga kalau pembeli menulis username & display name kebalik
-            hit = self.pick_row(rows, uname, disp) or (self.pick_row(rows, disp, uname) if disp else None)
+            hit = self.pick_row(rows, uname, disp) or (self.pick_row(rows, disp, uname, strict=True) if disp else None)
             if hit:
                 self.screen("hasil_cari")
                 self.tap(hit["x"], hit["y"], 1.5)
