@@ -185,6 +185,7 @@
     <h2>ORNA KUY - Sales Robux</h2>
     <p class="muted" style="margin:4px 0 16px">Masukkan sandi untuk membuka</p>
     <input class="f num" type="password" inputmode="numeric" id="lockIn" style="text-align:center;font-size:18px;letter-spacing:4px">
+    <label class="muted" style="display:flex;gap:6px;align-items:center;justify-content:center;font-size:12.5px;margin:8px 0 0"><input type="checkbox" id="lockRemember"> Ingat di perangkat ini (mis. VPS bot)</label>
     <div class="err" id="lockErr" style="margin:6px 0"></div>
     <button class="btn primary" style="width:100%;justify-content:center">Buka</button>
   </form>
@@ -1459,11 +1460,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   let akunOpen = false;
 
   function setupLock(onOpen){
-    const form = $('#lockForm'), inp = $('#lockIn');
+    const form = $('#lockForm'), inp = $('#lockIn'), UNL = 'ornakuy-unlock';
+    // sudah dibuka di tab ini (muat ulang/auto-update) atau perangkat ini diingat → langsung terbuka, bot tetap jalan
+    let ok = false; try { ok = sessionStorage.getItem(UNL) === HASH_MAIN || localStorage.getItem(UNL) === HASH_MAIN; } catch(e){}
+    if (ok){ $('#lock').remove(); $('#app').hidden = false; onOpen(); return; }
     setTimeout(() => inp.focus(), 50);
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (checkPw(inp.value, HASH_MAIN)){
+        try { sessionStorage.setItem(UNL, HASH_MAIN); if ($('#lockRemember').checked) localStorage.setItem(UNL, HASH_MAIN); } catch(e){}
         $('#lock').remove(); $('#app').hidden = false; onOpen();
       } else {
         $('#lockErr').textContent = 'Sandi salah.'; inp.value = '';
