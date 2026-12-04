@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796329916-B96B9AD8-20B35C08",
+ "action": "auto",
+ "nonce": "mx8afrn2yqg60",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "FrOstyrealt",
+ "display": "frosty",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4009 → 3609",
+ "balance": 3609,
+ "nick": "frosty",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:13:34.473980+00:00"
+}
