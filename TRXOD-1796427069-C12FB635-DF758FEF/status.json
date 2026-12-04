@@ -1,17 +1,18 @@
 {
  "order": "TRXOD-1796427069-C12FB635-DF758FEF",
- "action": "auto",
- "nonce": "mx9mfnzoh7l6d",
- "pad": "ACP67P8509XIQNMS",
- "account": "Zodfiw225",
+ "action": "prepare",
+ "nonce": "mx9mhcp50y1d1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
  "robux": 400,
  "user": "GAME34FT",
  "display": "xionaver",
  "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "msg": "HP ini login sebagai @, bukan Zodfiw217",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_akun_salah.jpg"
  ],
- "at": "2026-12-04T23:36:14.281950+00:00"
+ "at": "2026-12-04T23:38:09.405648+00:00"
 }
