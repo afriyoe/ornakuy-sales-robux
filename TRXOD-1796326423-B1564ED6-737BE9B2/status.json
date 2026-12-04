@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796326423-B1564ED6-737BE9B2",
+ "action": "auto",
+ "nonce": "mx8aq0cfoauk2",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 500,
+ "user": "Zero_DPO",
+ "display": "JESTER",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3109 → 3109",
+ "balance": 3109,
+ "nick": "JESTER",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:21:23.295013+00:00"
+}
