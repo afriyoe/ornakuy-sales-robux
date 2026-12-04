@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796366985-22203131-356C9229",
+ "action": "auto",
+ "nonce": "mx8miyil289wj",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 1000,
+ "user": "KenziAseong",
+ "display": "Aseong",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah",
+ "balance": 3100,
+ "nick": "Aseong",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T06:51:43.426616+00:00"
+}
