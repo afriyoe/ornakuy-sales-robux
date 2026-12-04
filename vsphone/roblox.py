@@ -487,7 +487,8 @@ class Robux:
                 nw = clean(nick[0]) if nick else []
                 uw = clean(ln[0].strip()[1:])
                 rows.append({"nick": " ".join(w for w in nw if len(w) > 1 or w.isalnum()), "user": "".join(uw[:3]) if uw else "",
-                             "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2})
+                             "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2, "ln": ln})
+        self._rows_img = img
         self.log(f"hasil cari '{q}': " + "; ".join(f"{r['nick']} @{r['user']}" for r in rows[:6]))
         return rows
 
@@ -501,14 +502,14 @@ class Robux:
         if user:
             at = [re.sub(r"[^\w]", "", l[0].split("@", 1)[1]) for l in ls if "@" in l[0] and l[2] < pen[2]]
             want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
-            ok = any(norm(u) == norm(w) or ukey(u) == ukey(w) or similar(w, u) for u in at for w in want)
+            raw = lambda t: re.sub(r"[\s_@]", "", (t or "").lower())
+            ok = any(raw(u) == raw(w) for u in at for w in want)
             if not ok:
                 # OCR kadang menggabung/memotong baris "@username · Bergabung pada ..." → cek seluruh teks di atas,
                 # lalu baca ulang bagian itu dengan gambar diperbesar 2x
                 def seen(lines_):
-                    txt = ukey("".join(l[0] for l in lines_ if l[2] < pen[2]))
-                    toks = [re.sub(r"[^\w.]", "", t) for l in lines_ if l[2] < pen[2] for t in l[0].replace("@", " @").split()]
-                    return any(ukey(w) and (ukey(w) in txt or any(similar(w, t) for t in toks)) for w in want)
+                    txt = raw("".join(l[0] for l in lines_ if l[2] < pen[2]))
+                    return any(raw(w) and raw(w) in txt for w in want)   # username persis harus terlihat
                 ok = seen(ls)
                 if not ok:
                     try:
@@ -526,35 +527,36 @@ class Robux:
                 raise Fail("tidak_ketemu", f"Layar konfirmasi tidak menunjukkan @{want[0]} (terbaca: {', '.join(at) or '-'})")
         return pen, img, ls
 
-    def pick_row(self, rows, u, d, strict=False):
-        """Pilih baris hasil cari untuk @u (username) + d (display name). Urutan aturan, dari yang paling pasti:
-        1) @username persis & display name cocok
-        2) @username persis & hanya 1 baris seperti itu (display name boleh beda)
-        3) display name persis & @username beda tipis karena salah baca OCR (mis. 07SevenX terbaca 07SevenxX)
-           — hanya kalau tepat 1 baris, jadi tetap dua bukti (nama tampilan + username hampir sama)."""
+    def pick_row(self, rows, u, d):
+        """Pilih baris hasil cari. ATURAN KETAT: @username akun WAJIB sama persis dengan username di pesanan
+        (huruf besar/kecil & garis bawah yang hilang dibaca layar diabaikan). Kalau beda tipis (mis. 1/l/i, 0/O),
+        baris itu dibaca ulang 4x; tetap beda → tidak dipakai. Display name dipakai untuk memilih kalau ada >1 baris."""
         if not u:
             return None
-        nick_ok = lambda r: bool(d) and (norm(r["nick"]) == norm(d) or similar(d, r["nick"]))
-        same = [r for r in rows if norm(r["user"]) == norm(u)]
-        hit = next((r for r in same if not d or nick_ok(r)), None)
-        if hit or strict:
-            # strict (dipakai saat menebak username & display name tertukar): WAJIB keduanya cocok persis,
-            # karena display name orang lain bisa sama dengan username pembeli (kasus reza_kalem)
-            return hit if (hit and d and norm(hit["nick"]) == norm(d)) or (hit and not strict) else None
-        if any(nick_ok(r) and norm(r["user"]) != norm(u) for r in rows) and len(same) == 1 and not nick_ok(same[0]):
-            # ada baris lain yang display name-nya cocok dengan pesanan → ragu, jangan pakai aturan longgar
-            self.log(f"@{u} ada tapi display name beda, dan ada pengguna lain bernama {d} → tidak dipakai (ragu)")
-            same = []
-        if len(same) == 1:
-            self.log(f"nickname beda ({same[0]['nick']} ≠ {d}), tapi @{u} cocok & hanya 1 → dipakai")
-            return same[0]
-        def close(want, got):
-            w, g = ukey(want), ukey(got)
-            return bool(g) and (w == g or similar(w, g) or (len(g) >= 6 and (w.startswith(g) or g.startswith(w))))
-        fuzzy = [r for r in rows if d and norm(r["nick"]) == norm(d) and close(u, r["user"])]
-        if len(fuzzy) == 1:
-            self.log(f"display name {d} cocok persis & @{fuzzy[0]['user']} ≈ @{u} (beda baca OCR) → dipakai")
-            return fuzzy[0]
+        raw = lambda t: re.sub(r"[\s_@]", "", (t or "").lower())
+        cands = [r for r in rows if norm(r["user"]) == norm(u) or ukey(r["user"]) == ukey(u) or similar(u, r["user"])]
+        exact = []
+        for r in cands:
+            if raw(r["user"]) == raw(u):
+                exact.append(r)
+                continue
+            img = getattr(self, "_rows_img", None)
+            if img is not None and r.get("ln"):
+                r4 = self.read_user_line(img, r["ln"])
+                self.log(f"baca ulang @{r['user']} → @{r4}")
+                if raw(r4) == raw(u):
+                    r["user"] = r4
+                    exact.append(r)
+        if not exact:
+            if cands:
+                self.log(f"@{cands[0]['user']} mirip @{u} tapi TIDAK persis sama → tidak dipakai")
+            return None
+        hit = next((r for r in exact if not d or norm(r["nick"]) == norm(d)), None)
+        if hit:
+            return hit
+        if len(exact) == 1:
+            self.log(f"@{u} sama persis (display name {exact[0]['nick']} ≠ {d}) → dipakai, username Roblox unik")
+            return exact[0]
         return None
 
     def prepare(self, account, uname, disp, amount):
@@ -577,7 +579,7 @@ class Robux:
                 continue
             rows = self.search_rows(q)
             # coba juga kalau pembeli menulis username & display name kebalik
-            hit = self.pick_row(rows, uname, disp) or (self.pick_row(rows, disp, uname, strict=True) if disp else None)
+            hit = self.pick_row(rows, uname, disp)   # username wajib sama; tidak ada lagi tebakan "tertukar"
             if hit:
                 self.to_user, self.to_nick = hit["user"], hit["nick"]
                 self.screen("hasil_cari")
@@ -605,7 +607,7 @@ class Robux:
         self.tap((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 1.2)   # Lanjutkan → layar konfirmasi (belum mengirim)
         pen = None
         for _ in range(5):
-            pen, img, ls = self.confirm_screen(amount, [hit["user"], uname, disp])
+            pen, img, ls = self.confirm_screen(amount, [uname])
             if pen:
                 break
             time.sleep(0.8)
