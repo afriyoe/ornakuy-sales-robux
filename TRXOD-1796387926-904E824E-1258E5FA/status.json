@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796387926-904E824E-1258E5FA",
- "action": "prepare",
- "nonce": "mx8z55eytt0wu",
+ "action": "send",
+ "nonce": "mx8z85veeqgbd",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 400,
  "user": "Arsen23619",
  "display": "Upin",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke upin (@Arsen23619)",
- "balance": 700,
- "nick": "upin",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 700 → 300",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 300,
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-04T12:45:16.720124+00:00"
+ "at": "2026-12-04T12:45:50.864121+00:00"
 }
