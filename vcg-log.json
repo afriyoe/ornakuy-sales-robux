@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-03T09:47:17.125Z",
-  "order": "TRXOD-1796290523-D991B3D6-1FD26F88",
-  "step": "proses",
-  "ok": false,
-  "msg": "jendela Konfirmasi / tombol Kirim Pesanan tidak muncul"
- },
- {
-  "at": "2026-12-03T09:47:27.354Z",
-  "order": "TRXOD-1796290523-D991B3D6-1FD26F88",
-  "step": "proses",
-  "ok": false,
-  "msg": "sudah dicoba 3x tapi masih di Perlu Diproses — klik Proses manual"
- },
- {
   "at": "2026-12-03T10:58:43.679Z",
   "order": "TRXOD-1796292790-7D97AE16-6623DC73",
   "step": "proses",
@@ -415,6 +401,20 @@
  {
   "at": "2026-12-04T01:04:27.720Z",
   "order": "TRXOD-1796341332-E6725BA9-DD548872",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:06:52.553Z",
+  "order": "TRXOD-1796340166-5E3B94A9-C5077637",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:06:58.694Z",
+  "order": "TRXOD-1796340166-5E3B94A9-C5077637",
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
