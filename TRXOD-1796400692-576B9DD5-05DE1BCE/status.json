@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796400692-576B9DD5-05DE1BCE",
+ "action": "auto",
+ "nonce": "mx96m3mkm0tza",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 2000,
+ "user": "Nadila_Putry",
+ "display": "Bella",
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-04T16:14:11.872661+00:00"
+}
