@@ -1,75 +1,5 @@
 [
  {
-  "at": "2026-12-03T11:03:07.598Z",
-  "order": "TRXOD-1796292790-7D97AE16-6623DC73",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
-  "at": "2026-12-03T11:38:19.692Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "proses",
-  "ok": true,
-  "msg": "klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)"
- },
- {
-  "at": "2026-12-03T11:38:35.901Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "chat",
-  "ok": false,
-  "msg": "SS BELUM TERKIRIM (percobaan 1): pesanan belum muncul di tab Dikirim — dicoba lagi otomatis"
- },
- {
-  "at": "2026-12-03T11:39:05.687Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "proses",
-  "ok": true,
-  "msg": "ulang ke-2: klik Proses → Kirim Pesanan (belum terkonfirmasi, dicek lagi)"
- },
- {
-  "at": "2026-12-03T11:40:41.576Z",
-  "order": "TRXOD-1796297808-006ACAB3-8F911F80",
-  "step": "proses",
-  "ok": true,
-  "msg": "klik Proses → Kirim Pesanan (berhasil)"
- },
- {
-  "at": "2026-12-03T11:40:42.168Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "proses",
-  "ok": true,
-  "msg": "ulang ke-3: klik Proses → Kirim Pesanan (berhasil)"
- },
- {
-  "at": "2026-12-03T11:40:52.981Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "chat",
-  "ok": false,
-  "msg": "SS BELUM TERKIRIM (percobaan 4): kolom Tulis pesan tidak muncul — dicoba lagi otomatis"
- },
- {
-  "at": "2026-12-03T11:41:03.225Z",
-  "order": "TRXOD-1796297808-006ACAB3-8F911F80",
-  "step": "chat",
-  "ok": false,
-  "msg": "SS BELUM TERKIRIM (percobaan 1): kolom Tulis pesan tidak muncul — dicoba lagi otomatis"
- },
- {
-  "at": "2026-12-03T11:42:36.634Z",
-  "order": "TRXOD-1796297576-6CFE657C-08A3BE2F",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
-  "at": "2026-12-03T11:42:43.085Z",
-  "order": "TRXOD-1796297808-006ACAB3-8F911F80",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-03T11:42:58.350Z",
   "order": "TRXOD-1796297919-03345338-7C2A2920",
   "step": "proses",
@@ -415,6 +345,76 @@
  {
   "at": "2026-12-04T01:09:10.506Z",
   "order": "TRXOD-1796335072-B5F875BB-0E800791",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:39:19.355Z",
+  "order": "TRXOD-1796334203-9CAB981F-2CC89F8C",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:39:20.103Z",
+  "order": "TRXOD-1796329916-B96B9AD8-20B35C08",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:39:20.776Z",
+  "order": "TRXOD-1796329767-234CD949-3F6A0F47",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:39:21.428Z",
+  "order": "TRXOD-1796328505-670FB359-BA04BD67",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:39:22.079Z",
+  "order": "TRXOD-1796326423-B1564ED6-737BE9B2",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-04T01:39:24.220Z",
+  "order": "TRXOD-1796334203-9CAB981F-2CC89F8C",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:39:26.234Z",
+  "order": "TRXOD-1796329916-B96B9AD8-20B35C08",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:39:28.641Z",
+  "order": "TRXOD-1796329767-234CD949-3F6A0F47",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:39:30.636Z",
+  "order": "TRXOD-1796328505-670FB359-BA04BD67",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-04T01:39:32.896Z",
+  "order": "TRXOD-1796326423-B1564ED6-737BE9B2",
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
