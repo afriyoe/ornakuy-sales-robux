@@ -544,7 +544,18 @@ class Robux:
                 nw = clean(nick[0]) if nick else []
                 uw = clean(ln[0].strip()[1:])
                 rows.append({"nick": " ".join(w for w in nw if len(w) > 1 or w.isalnum()), "user": "".join(uw[:3]) if uw else "",
-                             "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2, "ln": ln})
+                             "x": (ln[1] + ln[3]) / 2, "y": ((nick[2] if nick else ln[2]) + ln[4]) / 2, "ln": ln, "nick_ln": nick})
+        if not rows:
+            # baris "@username" (abu-abu tipis) kadang tidak terbaca sama sekali, yang terbaca hanya nama tebalnya
+            # → buat baris dari nama itu; username di bawahnya dibaca ulang khusus (lihat pick_row)
+            hdr = self.find(ls, ["Pengguna (", "People ("])
+            top = (hdr[4] if hdr else self.h * 0.28)
+            for l in ls:
+                if top < l[2] < self.h * 0.9 and l[1] > self.w * 0.12 and re.search(r"[A-Za-z0-9]{2}", l[0]):
+                    hh = l[4] - l[2]
+                    box = ("", l[1] - 5, l[4] + hh * 0.15, l[1] + max(l[3] - l[1], self.w * 0.3), l[4] + hh * 1.4)
+                    rows.append({"nick": " ".join(re.sub(r"[^\w. ]", " ", l[0]).split()), "user": "", "x": (l[1] + l[3]) / 2,
+                                 "y": (l[2] + box[4]) / 2, "ln": box, "nick_ln": l})
         self._rows_img = img
         self.log(f"hasil cari '{q}': " + "; ".join(f"{r['nick']} @{r['user']}" for r in rows[:6]))
         return rows
@@ -561,6 +572,17 @@ class Robux:
             want = [x for x in (user if isinstance(user, (list, tuple)) else [user]) if x]
             raw = lambda t: re.sub(r"[\s_@]", "", (t or "").lower())
             ok = any(raw(u) == raw(w) for u in at for w in want)
+            api = getattr(self, "_api_user", None)
+            if not ok and isinstance(api, dict) and any(raw(w) == raw(api["name"]) for w in want):
+                # username sudah dipastikan ada di server Roblox → cukup terbaca sama (huruf mirip 1/l, 0/o diabaikan)
+                for l in [l for l in ls if l[2] < pen[2] and l[2] > self.h * 0.2]:
+                    try:
+                        vs = {re.sub(r"[^\w.]", "", v.split("@")[-1]) for v in self.user_line_variants(img, l)} | {re.sub(r"[^\w.]", "", l[0].split("@")[-1])}
+                        if any(norm(v) == norm(api["name"]) for v in vs if v):
+                            ok = True
+                            break
+                    except Exception:
+                        pass
             if not ok:   # baca ulang baris @username dengan beberapa cara (q/a, g/q, 1/l sering tertukar)
                 for l in [l for l in ls if "@" in l[0] and l[2] < pen[2]]:
                     try:
@@ -608,8 +630,25 @@ class Robux:
                     cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
                 prev = cur
             return prev[-1]
-        cands = [r for r in rows if r["user"] and (norm(r["user"]) == norm(u) or dist(u, r["user"]) <= 2)]
         api = getattr(self, "_api_user", None)
+        img = getattr(self, "_rows_img", None)
+        if isinstance(api, dict) and img is not None:
+            # Data server Roblox (username ADA, display name X) + layar: display name & username yang terbaca
+            # (dengan beberapa cara baca) harus sama dengan data server; beda hanya huruf mirip (1/l, 0/o) karena layar
+            for r in rows:
+                cl = lambda t: re.sub(r"[^\w. ]", "", t or "").strip()
+                nvs = {cl(r["nick"])} | ({cl(v) for v in self.user_line_variants(img, r["nick_ln"])} if r.get("nick_ln") else set())
+                uvs = {r["user"]} if r["user"] else set()
+                if r.get("ln") and (not r["user"] or raw(r["user"]) != raw(api["name"])):
+                    uvs |= self.user_line_variants(img, r["ln"])
+                    if not r["user"]:   # baris @username dibuat dari posisi nama → coba juga kotak sedikit lebih tinggi
+                        b = r["ln"]
+                        uvs |= self.user_line_variants(img, (b[0], b[1], b[2], b[3], b[4] + (b[4] - b[2]) * 0.4))
+                uvs = {cl(v) for v in uvs}
+                if any(norm(n) == norm(api.get("displayName") or "") for n in nvs) and any(raw(v) == raw(api["name"]) or norm(v) == norm(api["name"]) for v in uvs):
+                    self.log(f"cocok dengan data server Roblox: @{api['name']} / {api.get('displayName')} (terbaca {sorted(uvs)[:3]})")
+                    return dict(r, user=api["name"], nick=api.get("displayName") or r["nick"])
+        cands = [r for r in rows if r["user"] and (norm(r["user"]) == norm(u) or dist(u, r["user"]) <= 2)]
         exact = []
         for r in cands:
             # data asli dari server Roblox: username ini ADA dan display name-nya X → baris dengan display name X
