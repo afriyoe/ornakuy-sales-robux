@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1796348348-96AE71C7-99720A90",
- "action": "auto",
- "nonce": "mx8bkw88lzwzw",
+ "action": "prepare",
+ "nonce": "mx8f1terft2cj",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw217",
+ "account": "Zodfiw204",
  "robux": 500,
- "user": "Elvino88e",
+ "user": "Elvino88E",
  "display": "vinow639873",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Elvino88e / vinow639873)",
+ "state": "siap",
+ "msg": "Siap kirim 500 Robux ke vinow639873 (@Elvino88E)",
+ "balance": 5009,
+ "nick": "vinow639873",
  "retry": false,
  "shots": [
-  "auto_01_tidak_ketemu.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-04T01:47:15.539110+00:00"
+ "at": "2026-12-04T03:22:35.872835+00:00"
 }
