@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796405682-B9B1C402-E9789B39",
- "action": "auto",
- "nonce": "mx99rfiwqw8cg",
+ "action": "prepare",
+ "nonce": "mx99xhgc66tmo",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw221",
  "robux": 400,
@@ -11,7 +11,10 @@
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Odreyqt / Ode)",
  "retry": false,
  "shots": [
-  "auto_01_tidak_ketemu.jpg"
+  "prepare_01_cari_Odreyqt.jpg",
+  "prepare_02_cari_dreyqt.jpg",
+  "prepare_03_cari_Ode.jpg",
+  "prepare_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-04T17:42:17.956995+00:00"
+ "at": "2026-12-04T17:47:45.674083+00:00"
 }
