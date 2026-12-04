@@ -2100,8 +2100,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (st && st.nonce === it.nonce){
           const prev = it.status;
           Object.assign(it, { status: st.state, msg: st.msg, shots: st.shots || [], retryable: !!st.retry });
-          const ph = phoneOf(it.pad, it.akun);
-          if (!it.akun && st.account) it.akun = st.account;
+          // akun yang benar-benar dipakai = yang terbaca robot di HP (bukan tebakan baris HP) → penjualan dicatat ke akun yang tepat
+          if (st.account) it.akun = st.account;
+          const ph = phoneExact(it.pad, it.akun) || phoneOf(it.pad, it.akun);
           if (st.balance != null && prev === 'menyiapkan') it.balance = st.balance;
           // saldo di daftar HP diperbarui dari layar (dibaca robot) dan dikurangi setelah terkirim
           if (ph && st.balance != null && st.state !== 'akun_salah'){ ph.saldo = st.balance; save(); }
@@ -2131,6 +2132,78 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     kqSave(); renderKirim();
   }
   setInterval(kqPoll, 6000);
+
+  // ---------- Keseimbangan saldo & limit ----------
+  // Saldo akun dan sisa limit dihitung dari catatan Sales yang SAMA (pengirim = akun), jadi selalu seimbang
+  // selama tiap pengiriman tercatat. Pemeriksa ini: (1) mencatat pengiriman robot yang belum masuk Sales,
+  // (2) tiap 30 menit tanpa pesanan, robot mengecek saldo asli tiap akun di HP lalu dibandingkan dengan catatan.
+  const RECON_KEY = 'ornakuy-recon', RECON_TOL = 10;
+  let recon = {}; try { recon = JSON.parse(localStorage.getItem(RECON_KEY) || '{}'); } catch(e){}
+  recon.pending = recon.pending || {}; recon.result = recon.result || {};
+  const saveRecon = () => { try { localStorage.setItem(RECON_KEY, JSON.stringify(recon)); } catch(e){} };
+  const inSales = order => db.sales.some(s => (s.idPesanan || '').toUpperCase() === String(order).toUpperCase());
+  function applyRecon(pad, balances){
+    const lines = [];
+    for (const [acc, val] of Object.entries(balances || {})){
+      if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; continue; }
+      const ph = phoneExact(pad, acc); if (ph){ ph.saldo = val; }
+      const a = findAcc(acc), calc = a ? calcSaldo(a) : null, diff = calc == null ? null : val - calc;
+      const r = { at: Date.now(), real: val, calc, diff, notes: [] };
+      if (diff != null && Math.abs(diff) > RECON_TOL){
+        // cari penyebab: pengiriman dari akun ini yang statusnya belum pasti / belum tercatat
+        const mine = kq.filter(x => !x.test && ukey(x.akun) === ukey(acc));
+        mine.filter(x => x.status === 'terkirim' && !inSales(x.order)).forEach(x => { kqRecord(x); r.notes.push(`${x.order} (${x.robux}) terkirim tapi belum tercatat → sudah dicatat`); });
+        mine.filter(x => ['periksa', 'tertahan', 'gagal', 'akun_limit'].includes(x.status)).slice(-5).forEach(x => r.notes.push(`${x.order} (${x.robux}) status ${x.status} — cek apakah sebenarnya terkirim`));
+        if (diff < 0) r.notes.push(`Saldo di HP ${fmtInt(-diff)} lebih kecil dari catatan → ada pengiriman yang belum tercatat di Sales`);
+        else r.notes.push(`Saldo di HP ${fmtInt(diff)} lebih besar dari catatan → ada payout yang belum dicatat, atau penjualan tercatat dobel / salah akun`);
+        r.calc2 = a ? calcSaldo(a) : null; r.diff2 = r.calc2 == null ? null : val - r.calc2;
+        lines.push(`${acc}: HP ${fmtInt(val)} vs catatan ${fmtInt(calc)} (selisih ${diff > 0 ? '+' : ''}${fmtInt(diff)})`);
+      }
+      recon.result[acc] = r;
+    }
+    save(); saveRecon(); renderAll();
+    if (lines.length) toast('⚠️ Saldo tidak balance — ' + lines.join(' · '));
+    else toast('💰 Cek saldo selesai: semua akun balance');
+  }
+  async function reconTick(){
+    if (!isLeader || !kcfg.token) return;
+    // (1) pengiriman robot yang belum tercatat di Sales → catat sekarang
+    for (const x of kq) if (x.status === 'terkirim' && !x.test && x.akun && !inSales(x.order)){ kqRecord(x); toast(`📝 Penjualan ${x.order} (${x.robux}) yang belum tercatat sudah dicatat`); }
+    // (2) hasil cek saldo yang sedang ditunggu
+    for (const [pad, p] of Object.entries(recon.pending)){
+      const st = await ghFile(`${p.order}/status.json`).catch(() => null);
+      if (st && st.nonce === p.nonce){ delete recon.pending[pad]; applyRecon(pad, st.balances || {}); }
+      else if (Date.now() - p.t > 15 * 60000) delete recon.pending[pad];
+    }
+    saveRecon();
+    // (3) tiap 30 menit tanpa pesanan (mode Mulai), minta robot cek saldo asli semua akun
+    if (!kAuto) return;
+    const lastAct = Math.max(0, ...kq.filter(x => !x.test).map(x => +x.u || 0));
+    const busy = kq.some(x => !x.test && ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(x.status));
+    if (busy || Date.now() - lastAct < 30 * 60000 || Date.now() - (recon.at || 0) < 30 * 60000) return;
+    recon.at = Date.now(); saveRecon();
+    for (const pad of [...new Set(phones().map(p => p.pad).filter(Boolean))]){
+      if (padBusy(pad) || recon.pending[pad]) continue;
+      const accs = phones().filter(p => p.pad === pad && p.account && !['nonaktif', 'login'].includes(p.st)).map(p => noAt(p.account));
+      if (!accs.length) continue;
+      const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8);
+      try {
+        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), user: '', display: '', amount: '1', balance: '',
+          nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
+        ensureWorker(pad).catch(() => {});
+        recon.pending[pad] = { order, nonce, t: Date.now() }; saveRecon();
+      } catch(e){}
+    }
+  }
+  setInterval(() => reconTick().catch(() => {}), 60000);
+  function reconHtml(){
+    const bad = Object.entries(recon.result || {}).filter(([, r]) => r.err || (r.diff2 ?? r.diff) != null && Math.abs(r.diff2 ?? r.diff) > RECON_TOL);
+    const pend = Object.keys(recon.pending || {}).length;
+    if (!bad.length && !pend) return recon.at ? `<div class="muted" style="font-size:12px;margin:-4px 0 10px">💰 Cek saldo terakhir ${new Date(recon.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}: semua akun balance (toleransi ${RECON_TOL} Robux)</div>` : '';
+    return `<div class="banner" style="display:block;margin:0 0 10px;white-space:normal">${pend ? '⏳ Robot sedang mengecek saldo asli tiap akun…<br>' : ''}${bad.map(([acc, r]) => r.err ? `<b>${esc(acc)}</b>: cek saldo ${esc(r.err)}` :
+      `⚠️ <b>${esc(acc)}</b> tidak balance — di HP <b>${fmtInt(r.real)}</b>, tercatat <b>${fmtInt(r.calc2 ?? r.calc)}</b> (selisih ${fmtInt((r.diff2 ?? r.diff))})<ul style="margin:4px 0 6px 18px;padding:0">${(r.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>`).join('')}
+      <button class="btn sm" data-kq="reconok">Sudah dicek, sembunyikan</button></div>`;
+  }
   // Otomatis: baca pesanan dari skrip VCGamers (vcg-orders.json), siapkan satu per satu,
   // dan kalau mode Mulai aktif, kirim otomatis pesanan yang siap (maks. batas Robux per pesanan).
   let lastOrdersAt = '';
@@ -2262,7 +2335,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const rows = kq.filter(x => x.status !== 'terkirim' || x.tanggal === today());
     box.innerHTML = `<div class="hd"><h3>🚚 Antrian kirim Robux <span class="muted" style="font-weight:500">· VSPhone</span></h3>
         <div class="row-gap"><button class="btn sm ${kAuto ? 'danger' : 'primary'}" data-kq="auto">${kAuto ? '■ Stop' : '▶ Mulai'}</button><button class="btn sm" data-kq="add">+ Pesanan</button><button class="btn sm" data-kq="test">🧪 Tes contoh</button><button class="btn sm" data-kq="cfg">⚙ Pengaturan</button></div></div>
-      <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${phonesHtml()}${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
+      <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${reconHtml()}${phonesHtml()}${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
       `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th>Status</th><th></th></tr></thead><tbody>${
       rows.map(it => { const [lbl, cls] = KQ_ST[it.status] || [it.status, 'Nonaktif'], busy = it.status === 'menyiapkan' || it.status === 'mengirim';
         return `<tr><td class="num" style="font-size:12px">${esc(it.order)}${it.test ? ' <span class="pill wait">TES</span>' : ''}</td>
@@ -2369,6 +2442,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
     else if (k === 'view' && it) openKirimView(it);
     else if (k === 'done' && it){ it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
+    else if (k === 'reconok'){ recon.result = {}; saveRecon(); renderKirim(); }
     else if (k === 'del' && it){ kqRemove(it); renderKirim(); dequeue(it.pad, it.order).catch(() => {}); }
   });
   document.addEventListener('change', e => {

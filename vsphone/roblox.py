@@ -627,7 +627,7 @@ def notify(st, files):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
     if not hook:
         return
-    icon = {"siap": "🟡", "terkirim": "✅", "periksa": "⚠️", "tertahan": "⏸️"}.get(st["state"], "❌")
+    icon = {"siap": "🟡", "terkirim": "✅", "periksa": "⚠️", "tertahan": "⏸️", "saldo": "💰"}.get(st["state"], "❌")
     content = f"{icon} **{st['order']}** · {st.get('robux')} Robux · akun {st.get('account')}\n{st['msg']}"
     try:
         fs = {f"f{i}": (os.path.basename(p), open(p, "rb"), "image/jpeg") for i, p in enumerate(files[-3:])}
@@ -668,6 +668,17 @@ def run_job(job, vs=None, allow_send=None):
             rb.shots.append("ui.xml")
             rb.screen("layar")
             st.update(state="dump", msg=f"UI dump {len(xml)} karakter, {xml.count('<node')} elemen")
+        elif action == "saldo_all":
+            # cek saldo terbaru tiap akun di HP ini (beralih akun → beranda → logo Robux)
+            res = {}
+            for acc in [a for a in g("accounts").split(",") if a.strip()]:
+                acc = acc.strip()
+                try:
+                    rb.ensure_account(acc)
+                    res[acc] = rb.robux_page_balance()
+                except Exception as e:
+                    res[acc] = f"gagal: {e}"[:120]
+            st.update(state="saldo", balances=res, msg="Cek saldo: " + ", ".join(f"{k} {v}" for k, v in res.items()))
         elif action == "saldo":  # tes: baca saldo lewat logo Robux di beranda
             bal = rb.robux_page_balance()
             st.update(state="dump", msg=f"Saldo terbaca dari halaman Robux: {bal}", balance=bal)
