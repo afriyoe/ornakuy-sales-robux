@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796376090-30ECD28D-DABF9555",
+ "action": "auto",
+ "nonce": "mx8ryl0nuw1jl",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 1000,
+ "user": "Yblue_Art",
+ "display": "Blue",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2600 → 2600",
+ "balance": 2600,
+ "nick": "Blue",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T09:23:44.740699+00:00"
+}
