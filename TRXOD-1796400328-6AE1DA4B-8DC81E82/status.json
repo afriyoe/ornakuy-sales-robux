@@ -1,17 +1,25 @@
 {
  "order": "TRXOD-1796400328-6AE1DA4B-8DC81E82",
  "action": "auto",
- "nonce": "mx96et8f9lgaj",
+ "nonce": "mx96h6hc7p3cc",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw221",
  "robux": 1000,
  "user": "SKYICE_190",
  "display": "Burke",
- "state": "gagal",
- "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
- "retry": true,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1900 → 1900",
+ "balance": 1900,
+ "nick": "Burke",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "to_user": "SKYICE_190",
+ "to_nick": "Burke",
  "shots": [
-  "auto_01_gagal_paket_robux.jpg"
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
  ],
- "at": "2026-12-04T16:08:17.335819+00:00"
+ "at": "2026-12-04T16:10:32.101669+00:00"
 }
