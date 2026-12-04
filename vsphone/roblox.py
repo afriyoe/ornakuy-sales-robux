@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 import pytesseract
 import requests
-from PIL import Image
+from PIL import Image, ImageOps, ImageStat
 
 from client import VSPhone
 
@@ -41,6 +41,13 @@ class Fail(Exception):
     def __init__(self, state, msg):
         super().__init__(msg)
         self.state, self.msg = state, msg
+
+
+def ocr_ready(img):
+    """Siapkan gambar untuk OCR: abu-abu, dan kalau latarnya gelap (Roblox mode gelap) warnanya dibalik
+    jadi teks gelap di latar terang — Tesseract jauh lebih akurat begitu."""
+    g = img.convert("L")
+    return ImageOps.invert(g) if ImageStat.Stat(g).mean[0] < 110 else g
 
 
 def norm(s):
@@ -118,7 +125,7 @@ class Robux:
         # skala asli: layar 1080px sudah cukup tajam; diperbesar justru membuat angka besar (◎1.000) tidak terbaca
         sc = 1 if img.width >= 900 else 2
         big = img.resize((img.width * sc, img.height * sc)) if sc > 1 else img
-        d = pytesseract.image_to_data(big, lang="eng", config="--psm 11", output_type=pytesseract.Output.DICT)
+        d = pytesseract.image_to_data(ocr_ready(big), lang="eng", config="--psm 11", output_type=pytesseract.Output.DICT)
         groups = {}
         for i, t in enumerate(d["text"]):
             t = (t or "").strip()
@@ -138,7 +145,7 @@ class Robux:
     def lines_scaled(self, crop, frac_h):
         """OCR potongan atas layar (lebar penuh, tinggi frac_h) diperbesar 3x."""
         big = crop.resize((crop.width * 3, crop.height * 3))
-        txt = pytesseract.image_to_string(big, lang="eng", config="--psm 6")
+        txt = pytesseract.image_to_string(ocr_ready(big), lang="eng", config="--psm 6")
         return [(t, 0, 0, 0, 0) for t in txt.splitlines() if t.strip()]
 
     def blue_button(self, img, top=0.4):
@@ -172,7 +179,7 @@ class Robux:
         for sc in (1.0, 0.6, 0.4):
             im = band.resize((int(band.width * sc), int(band.height * sc))) if sc != 1.0 else band
             for psm in ("11", "6"):
-                txt = pytesseract.image_to_string(im.convert("L"), lang="eng", config=f"--psm {psm}")
+                txt = pytesseract.image_to_string(ocr_ready(im), lang="eng", config=f"--psm {psm}")
                 for t in txt.splitlines():
                     d = re.sub(r"\D", "", t)
                     if d == want or (d.endswith(want) and len(d) == len(want) + 1):  # ikon ◎ kadang terbaca 6/0
@@ -247,7 +254,7 @@ class Robux:
         sx, sy = img.width / self.w, img.height / self.h
         part = img.crop((max(0, int((ln[1] - 10) * sx)), max(0, int((ln[2] - 8) * sy)), int((ln[3] + 10) * sx), int((ln[4] + 8) * sy)))
         part = part.convert("L").resize((part.width * 4, part.height * 4))
-        t = pytesseract.image_to_string(part, lang="eng", config="--psm 7 -c tessedit_char_whitelist=@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip()
+        t = pytesseract.image_to_string(ocr_ready(part), lang="eng", config="--psm 7 -c tessedit_char_whitelist=@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_").strip()
         return t.lstrip("@") or ln[0].strip().lstrip("@")
 
     def menu_info(self):
