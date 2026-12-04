@@ -2408,7 +2408,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
-            busy ? '' : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>` :
+            busy ? '' : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
             ${`<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
@@ -2501,7 +2501,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'cfg') openKirimCfg();
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
     else if (k === 'view' && it) openKirimView(it);
-    else if (k === 'done' && it){ it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
+    else if (k === 'undo' && it){
+      const back = it.prevStatus || (/^Penerima tidak bisa/i.test(it.msg || '') ? 'tertahan' : 'periksa');
+      if (!confirm(`Batalkan "terkirim" untuk ${it.order}? Status kembali ke ${back} dan catatan penjualannya dihapus dari Sales.`)) return;
+      const n0 = db.sales.length;
+      db.sales = db.sales.filter(x => (x.idPesanan || '').toUpperCase() !== String(it.order).toUpperCase());
+      it.status = back; delete it.prevStatus; kqSave(); save(); renderAll(); renderKirim();
+      toast(`↩ Dibatalkan — ${n0 - db.sales.length} catatan penjualan dihapus, saldo & limit ${it.akun || ''} kembali`);
+    }
+    else if (k === 'done' && it){ it.prevStatus = it.status; it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
     else if (k === 'reconpay'){
       const acc = b.dataset.acc, r = recon.result[acc]; if (!r || !r.payFix) return;
       if (!confirm(`Catat payout ${fmtInt(r.payFix)} Robux ke ${acc} tanggal hari ini? (Ubah tanggalnya di tab Payout kalau perlu)`)) return;
