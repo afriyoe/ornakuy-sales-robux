@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796390253-015A0A17-5B51F155",
+ "action": "auto",
+ "nonce": "mx90e78uxrnjv",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 400,
+ "user": "Raxcvil",
+ "display": "Raxcvil",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4200 → 3800",
+ "balance": 3800,
+ "nick": "Raxcvil",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T13:22:45.244925+00:00"
+}
