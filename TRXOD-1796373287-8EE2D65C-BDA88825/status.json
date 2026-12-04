@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1796373287-8EE2D65C-BDA88825",
- "action": "auto",
- "nonce": "mx8qe61z04qsq",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw192",
+ "action": "prepare",
+ "nonce": "mx8qkawk8pttd",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
  "robux": 500,
- "user": "Iamsecret333",
+ "user": "iamsecret333",
  "display": "Rivera",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 500 Robux ke Rivera (@iamsecret333)",
+ "balance": 4500,
+ "nick": "Rivera",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_hasil_cari.jpg",
+  "prepare_02_konfirmasi.jpg"
  ],
- "at": "2026-12-04T08:39:38.895887+00:00"
+ "at": "2026-12-04T08:44:34.528273+00:00"
 }
