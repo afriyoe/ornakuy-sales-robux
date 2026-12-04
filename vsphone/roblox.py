@@ -369,16 +369,26 @@ class Robux:
         self.restart_app()
         self.tap_rel("robux_icon", 1.5)
         self.wait_for(["Paket Robux", "Robux Packages", "Buy Robux", "Robux"], "paket_robux", region=(0, 0.35))
-        for i in range(4):
+        # saldo di kepala halaman kadang tampil "0" sesaat sebelum dimuat → baca berulang sampai angkanya stabil
+        reads = []
+        for i in range(8):
             time.sleep(1 if i else 1.5)
             img, _ = self.screen()
-            for l in self.lines(img, (0, 0.2)):
+            val = None
+            for l in self.lines(img, (0, 0.15)):
                 if re.search(r"[A-Za-z]{2}", l[0]):
                     continue
                 m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
                 if m:
-                    self.screen("cek_saldo")
-                    return int(re.sub(r"[.,]", "", m.group(1)))
+                    val = int(re.sub(r"[.,]", "", m.group(1)))
+                    break
+            if val is None:
+                continue
+            reads.append(val)
+            need = 3 if val == 0 else 2           # angka 0 baru dipercaya kalau terbaca 3x berturut-turut
+            if len(reads) >= need and len(set(reads[-need:])) == 1:
+                self.screen("cek_saldo")
+                return val
         self.screen("cek_saldo")
         return None
 
@@ -692,6 +702,7 @@ def run_job(job, vs=None, allow_send=None):
             for acc in [a for a in g("accounts").split(",") if a.strip()]:
                 acc = acc.strip()
                 try:
+                    rb.ensure_home()          # halaman Robux akun sebelumnya ditutup dulu → menu ☰ di beranda bisa dibuka
                     rb.ensure_account(acc)
                     res[acc] = rb.robux_page_balance()
                 except Exception as e:

@@ -2154,6 +2154,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const mine = kq.filter(x => !x.test && ukey(x.akun) === ukey(acc));
         mine.filter(x => x.status === 'terkirim' && !inSales(x.order)).forEach(x => { kqRecord(x); r.notes.push(`${x.order} (${x.robux}) terkirim tapi belum tercatat → sudah dicatat`); });
         mine.filter(x => ['periksa', 'tertahan', 'gagal', 'akun_limit'].includes(x.status)).slice(-5).forEach(x => r.notes.push(`${x.order} (${x.robux}) status ${x.status} — cek apakah sebenarnya terkirim`));
+        const PAY = 10009, k = Math.round(diff / PAY);
+        if (k >= 1 && Math.abs(diff - k * PAY) <= RECON_TOL){ r.payFix = k * PAY; r.notes.push(`Selisih ≈ ${k} × payout 10.009 → kemungkinan besar payout ke ${acc} belum dicatat di tab Payout`); }
         if (diff < 0) r.notes.push(`Saldo di HP ${fmtInt(-diff)} lebih kecil dari catatan → ada pengiriman yang belum tercatat di Sales`);
         else r.notes.push(`Saldo di HP ${fmtInt(diff)} lebih besar dari catatan → ada payout yang belum dicatat, atau penjualan tercatat dobel / salah akun`);
         r.calc2 = a ? calcSaldo(a) : null; r.diff2 = r.calc2 == null ? null : val - r.calc2;
@@ -2201,7 +2203,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const pend = Object.keys(recon.pending || {}).length;
     if (!bad.length && !pend) return recon.at ? `<div class="muted" style="font-size:12px;margin:-4px 0 10px">💰 Cek saldo terakhir ${new Date(recon.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}: semua akun balance (toleransi ${RECON_TOL} Robux)</div>` : '';
     return `<div class="banner" style="display:block;margin:0 0 10px;white-space:normal">${pend ? '⏳ Robot sedang mengecek saldo asli tiap akun…<br>' : ''}${bad.map(([acc, r]) => r.err ? `<b>${esc(acc)}</b>: cek saldo ${esc(r.err)}` :
-      `⚠️ <b>${esc(acc)}</b> tidak balance — di HP <b>${fmtInt(r.real)}</b>, tercatat <b>${fmtInt(r.calc2 ?? r.calc)}</b> (selisih ${fmtInt((r.diff2 ?? r.diff))})<ul style="margin:4px 0 6px 18px;padding:0">${(r.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>`).join('')}
+      `<div style="margin-bottom:8px">⚠️ <b>${esc(acc)}</b> tidak balance — di HP <b>${fmtInt(r.real)}</b>, tercatat <b>${fmtInt(r.calc2 ?? r.calc)}</b> (selisih ${fmtInt((r.diff2 ?? r.diff))})<ul style="margin:4px 0 6px 18px;padding:0">${(r.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${r.payFix ? `<button class="btn sm primary" data-kq="reconpay" data-acc="${esc(acc)}">Catat payout ${fmtInt(r.payFix)} ke ${esc(acc)} (hari ini)</button>` : ''}</div>`).join('<br>')}
       <button class="btn sm" data-kq="reconok">Sudah dicek, sembunyikan</button></div>`;
   }
   // Otomatis: baca pesanan dari skrip VCGamers (vcg-orders.json), siapkan satu per satu,
@@ -2447,6 +2449,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
     else if (k === 'view' && it) openKirimView(it);
     else if (k === 'done' && it){ it.status = 'terkirim'; kqRecord(it); kqSave(); renderKirim(); toast('Ditandai terkirim & dicatat di Sales'); }
+    else if (k === 'reconpay'){
+      const acc = b.dataset.acc, r = recon.result[acc]; if (!r || !r.payFix) return;
+      if (!confirm(`Catat payout ${fmtInt(r.payFix)} Robux ke ${acc} tanggal hari ini? (Ubah tanggalnya di tab Payout kalau perlu)`)) return;
+      db.payouts.push({ id: uid(), tanggal: today(), username: '@' + noAt(acc), payout: r.payFix });
+      delete recon.result[acc]; saveRecon(); save(); renderAll(); toast(`Payout ${fmtInt(r.payFix)} ke ${acc} dicatat`);
+    }
     else if (k === 'reconok'){ recon.result = {}; saveRecon(); renderKirim(); }
     else if (k === 'del' && it){ kqRemove(it); renderKirim(); dequeue(it.pad, it.order).catch(() => {}); }
   });
