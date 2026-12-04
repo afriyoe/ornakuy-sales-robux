@@ -50,6 +50,19 @@ def ocr_ready(img):
     return ImageOps.invert(g) if ImageStat.Stat(g).mean[0] < 110 else g
 
 
+def roblox_user(username):
+    """Cek ke server Roblox: apakah username ini ada? → {'name','displayName','id'} atau None (tidak ada).
+    Data persis dari Roblox (bukan hasil baca layar), jadi tidak ada salah baca huruf."""
+    try:
+        r = requests.post("https://users.roblox.com/v1/usernames/users", json={"usernames": [username], "excludeBannedUsers": False}, timeout=15)
+        if r.ok:
+            d = (r.json().get("data") or [])
+            return d[0] if d else None
+    except Exception:
+        pass
+    return "?"   # server tidak bisa dihubungi → lanjut cara biasa
+
+
 def norm(s):
     s = (s or "").strip().lower().lstrip("@").strip()
     s = re.sub(r"\s+", "", s)
@@ -593,8 +606,16 @@ class Robux:
                 prev = cur
             return prev[-1]
         cands = [r for r in rows if r["user"] and (norm(r["user"]) == norm(u) or dist(u, r["user"]) <= 2)]
+        api = getattr(self, "_api_user", None)
         exact = []
         for r in cands:
+            # data asli dari server Roblox: username ini ADA dan display name-nya X → baris dengan display name X
+            # yang username-nya hanya beda 1-2 huruf karena salah baca layar = akun yang sama
+            if isinstance(api, dict) and api.get("displayName") and norm(r["nick"]) == norm(api["displayName"]) and dist(u, r["user"]) <= 2:
+                self.log(f"@{r['user']} ≈ @{api['name']} & display name '{r['nick']}' sama dengan data server Roblox → akun yang benar")
+                r["user"] = api["name"]
+                exact.append(r)
+                continue
             if raw(r["user"]) == raw(u):
                 exact.append(r)
                 continue
@@ -628,6 +649,13 @@ class Robux:
             self.balance = bal
             self.screen("saldo")
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
+        # cek username ke server Roblox dulu (data persis, tanpa baca layar)
+        self._api_user = roblox_user(uname) if uname else None
+        if self._api_user is None:
+            raise Fail("tidak_ketemu", f"Username @{uname} TIDAK ADA di Roblox — minta username yang benar ke pembeli")
+        if isinstance(self._api_user, dict):
+            self.log(f"server Roblox: @{self._api_user['name']} (display {self._api_user.get('displayName')}) ada")
+            uname = self._api_user["name"]       # pakai ejaan username asli dari Roblox untuk mencari
         self.open_send_panel()
         hit = None
         # cari pakai username dulu; kalau tidak muncul, username tanpa huruf pertama (trik: "adila_putry" memunculkan
