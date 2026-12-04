@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1796352224-684FBD3D-A86998F4",
- "action": "prepare",
- "nonce": "mx8eq4fzbpgi7",
+ "action": "send",
+ "nonce": "mx8eu237mzdk3",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw204",
  "robux": 1000,
- "user": "ichaa4559",
+ "user": "Ichaa4559",
  "display": "Ichaa4559",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke soon (@ichaa4559)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5009 → 5009",
+ "bukti": "send_02_bukti.jpg",
  "balance": 5009,
- "nick": "soon",
  "retry": false,
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-04T03:13:59.616961+00:00"
+ "at": "2026-12-04T03:14:57.499927+00:00"
 }
