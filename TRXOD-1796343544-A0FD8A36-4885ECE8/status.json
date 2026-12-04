@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1796343544-A0FD8A36-4885ECE8",
+ "action": "auto",
+ "nonce": "mx89xbpii88o7",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "Pikhacu0_0",
+ "display": "Ncun",
+ "state": "gagal",
+ "msg": "Error: cannot identify image file <_io.BytesIO object at 0x702c18a6f7e0>",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-04T00:57:54.863631+00:00"
+}
