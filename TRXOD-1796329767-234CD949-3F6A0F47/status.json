@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796329767-234CD949-3F6A0F47",
+ "action": "auto",
+ "nonce": "mx8airdy7sri0",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "Miyuuus11",
+ "display": "LP_Ryuumi",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3609 → 3609",
+ "balance": 3609,
+ "nick": "LP_Ryuumi",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T01:15:46.202349+00:00"
+}
