@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796406955-C003D9E3-7171401B",
+ "action": "auto",
+ "nonce": "mx9acogjakoj2",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 500,
+ "user": "ziro",
+ "display": "rey263860",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1000 → 500",
+ "balance": 500,
+ "nick": "ziro",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ziro",
+ "to_nick": "ziro",
+ "shots": [
+  "auto_01_cari_Ziro.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T17:59:13.864745+00:00"
+}
