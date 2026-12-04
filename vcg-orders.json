@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T13:57:10.115Z",
+ "at": "2026-12-04T14:00:05.856Z",
  "orders": [
   {
    "order": "TRXOD-1796392578-25A7C41B-8A55CE8C",
@@ -7,13 +7,6 @@
    "display": "Rein_zzz8",
    "robux": 400,
    "pendapatan": 54624
-  },
-  {
-   "order": "TRXOD-1796392546-4CB1C9D2-CC42425E",
-   "user": "scn_s28",
-   "display": "scn_s28",
-   "robux": 1000,
-   "pendapatan": 136800
   }
  ]
 }
