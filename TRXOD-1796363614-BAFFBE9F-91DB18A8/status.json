@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796363614-BAFFBE9F-91DB18A8",
+ "action": "prepare",
+ "nonce": "mx8kp1cr1dh5s",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 400,
+ "user": "microccosm",
+ "display": "relia",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke relia (@microccosm)",
+ "balance": 5000,
+ "nick": "relia",
+ "retry": false,
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-04T06:00:46.213972+00:00"
+}
