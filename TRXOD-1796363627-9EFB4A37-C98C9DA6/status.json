@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796363627-9EFB4A37-C98C9DA6",
+ "action": "auto",
+ "nonce": "mx8ksx906hw16",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 500,
+ "user": "oven_batu",
+ "display": "AFN4NxST4R",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1509 → 1009",
+ "balance": 1009,
+ "nick": "AFN4NxST4R",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T06:03:58.610694+00:00"
+}
