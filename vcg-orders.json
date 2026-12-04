@@ -1,13 +1,6 @@
 {
- "at": "2026-12-04T06:01:44.856Z",
+ "at": "2026-12-04T06:02:30.865Z",
  "orders": [
-  {
-   "order": "TRXOD-1796363614-BAFFBE9F-91DB18A8",
-   "user": "microccosm",
-   "display": "relia",
-   "robux": 400,
-   "pendapatan": 54432
-  },
   {
    "order": "TRXOD-1796363627-9EFB4A37-C98C9DA6",
    "user": "oven_batu",
