@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796368215-6FF50FB0-BAC76E58",
+ "action": "auto",
+ "nonce": "mx8n9jczzze8z",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "icam11325346",
+ "display": "icam11325346",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah",
+ "balance": 3100,
+ "nick": "icam11325346",
+ "bukti": "auto_04_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_hasil_cari.jpg",
+  "auto_02_konfirmasi.jpg",
+  "auto_03_setelah_kirim.jpg",
+  "auto_04_bukti.jpg"
+ ],
+ "at": "2026-12-04T07:12:35.902142+00:00"
+}
