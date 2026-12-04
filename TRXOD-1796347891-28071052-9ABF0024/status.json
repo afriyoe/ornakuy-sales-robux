@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796347891-28071052-9ABF0024",
+ "action": "auto",
+ "nonce": "mx8bfjyepia9x",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw217",
+ "robux": 400,
+ "user": "geffi_10",
+ "display": "Geee",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (geffi_10 / Geee)",
+ "retry": false,
+ "shots": [
+  "auto_01_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-04T01:43:19.148599+00:00"
+}
