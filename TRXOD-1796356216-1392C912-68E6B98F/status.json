@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1796356216-1392C912-68E6B98F",
+ "action": "auto",
+ "nonce": "mx8gw10ku6ki1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw204",
+ "robux": 500,
+ "user": "Brobaconszzz",
+ "display": "ItsMyUniverse",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4509 → 4009",
+ "balance": 4009,
+ "nick": "ItsMyUniverse",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T04:14:50.923920+00:00"
+}
