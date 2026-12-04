@@ -1,0 +1,23 @@
+{
+ "order": "TES-HP3-SALDO2",
+ "action": "saldo_all",
+ "nonce": "hp3c1796359194994",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw221": 5000,
+  "Zodfiw220": 940
+ },
+ "msg": "Cek saldo: Zodfiw221 5000, Zodfiw220 940",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_cek_saldo.jpg"
+ ],
+ "at": "2026-12-04T04:42:50.947048+00:00"
+}
