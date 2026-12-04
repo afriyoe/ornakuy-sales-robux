@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796406731-D3080520-236C645E",
+ "action": "auto",
+ "nonce": "mx9a8tkeiknsr",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "Miracle210197",
+ "display": "YanXilzu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1000 → 1000",
+ "balance": 1000,
+ "nick": "YanxXilzu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Miracle210197",
+ "to_nick": "YanxXilzu",
+ "shots": [
+  "auto_01_cari_Miracle210197.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T17:56:00.212662+00:00"
+}
