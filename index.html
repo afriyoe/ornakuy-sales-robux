@@ -2262,10 +2262,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
       x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false; x.msg = `Diulang otomatis (ke-${x.tries}) — sebelumnya: ${x.msg}`; x.skip = [];
     }
-    const ready = kq.find(x => x.status === 'siap' && !x.test && +x.robux <= autoMax());
-    if (ready){ kqRun(ready, 'send', false); return; }
-    const next = kq.find(x => x.status === 'baru' && x.auto && !x.test);
-    if (next) kqRun(next, +next.robux <= autoMax() ? 'auto' : 'prepare', false);
+    // Tiap HP bekerja sendiri-sendiri → pesanan dibagi ke semua HP yang kosong sekaligus (paralel).
+    // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
+    for (const x of kq.filter(x => x.status === 'siap' && !x.test && +x.robux <= autoMax())) kqRun(x, 'send', false);
+    for (const x of kq.filter(x => x.status === 'baru' && x.auto && !x.test)){
+      const free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip);
+      if (!free){ if (x.msg !== 'Menunggu HP yang kosong…'){ x.msg = 'Menunggu HP yang kosong…'; kqSave(); } continue; }
+      kqRun(x, +x.robux <= autoMax() ? 'auto' : 'prepare', false);   // status langsung "menyiapkan" → HP itu terhitung sibuk
+    }
+    renderKirim();
   }
   setInterval(kqAuto, 10000);
   // Mode Mulai/Stop satu untuk semua browser: dibaca dari control.json (GitHub), bukan dari browser masing-masing
