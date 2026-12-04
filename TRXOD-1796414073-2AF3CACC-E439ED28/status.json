@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796414073-2AF3CACC-E439ED28",
+ "action": "auto",
+ "nonce": "mx9ekmzcc368f",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 500,
+ "user": "Rahman511",
+ "display": "Rahman511",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 600 → 100",
+ "balance": 100,
+ "nick": "Rahman511",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rahman511",
+ "to_nick": "Rahman511",
+ "shots": [
+  "auto_01_cari_Rahman511.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-04T19:57:09.322386+00:00"
+}
