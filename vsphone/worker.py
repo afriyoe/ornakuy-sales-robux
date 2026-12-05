@@ -101,6 +101,15 @@ def release(order_id, final=False):
         print("kunci gagal dilepas:", e, flush=True)
 
 
+def cancelled(order_id, nonce):
+    """Dashboard menekan Stop untuk pesanan ini? (stop/<order>.json berisi nonce pekerjaan yang dihentikan)"""
+    try:
+        d, _ = get(f"stop/{order_id}.json")
+        return bool(d and d.get("content") and json.loads(base64.b64decode(d["content"])).get("nonce") == nonce)
+    except Exception:
+        return False
+
+
 def auto_on():
     """Mode Mulai/Stop dari dashboard (control.json). Tanpa file / gagal baca = Stop (lebih aman)."""
     try:
@@ -183,7 +192,12 @@ def main():
                     continue
                 print("kerjakan", job.get("order"), job.get("action"), flush=True)
                 t0 = time.time()
-                st, files = run_job(dict(job, pad=PAD), vs, allow_send=auto_on)
+                if cancelled(order_id, n):
+                    print("dihentikan sebelum mulai", job.get("order"), flush=True)
+                    if lockable:
+                        release(order_id)
+                    continue
+                st, files = run_job(dict(job, pad=PAD, _cancel=lambda o=order_id, nn=n: cancelled(o, nn)), vs, allow_send=auto_on)
                 if lockable and st.get("state") != "siap":
                     release(order_id, final=st.get("state") in ("terkirim", "tertahan", "periksa"))
                 # bukti + status.json dulu (dashboard & bot VCGamers menunggu ini), screenshot lain sesudahnya

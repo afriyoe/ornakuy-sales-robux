@@ -93,6 +93,7 @@ class Robux:
         os.makedirs(self.dir, exist_ok=True)
         self.shots = []
         self.known = []
+        self.cancel_check, self._cc = None, 0   # stop paksa dari dashboard (hanya sebelum tombol Kirim ditekan)
         size = self.sh("wm size")
         m = re.search(r"Override size: (\d+)x(\d+)", size) or re.search(r"(\d+)x(\d+)", size)
         self.w, self.h = (int(m.group(1)), int(m.group(2))) if m else (720, 1560)
@@ -105,7 +106,21 @@ class Robux:
         t = self.vs.wait_task(d[0]["taskId"], "pad", timeout, every=0.3)
         return t.get("taskResult") or ""
 
+    def check_cancel(self, force=False):
+        """Stop paksa dari dashboard. Tidak berlaku lagi setelah tombol Kirim ditekan (bukti, chat & foto tetap jalan)."""
+        if getattr(self, "sent_tapped", False) or not self.cancel_check:
+            return
+        if force or time.time() - self._cc > 3:
+            self._cc = time.time()
+            try:
+                stop = self.cancel_check()
+            except Exception:
+                stop = False
+            if stop:
+                raise Fail("dihentikan", "Dihentikan paksa dari dashboard (Robux belum dikirim)")
+
     def tap(self, x, y, wait=1.0):
+        self.check_cancel()
         self.sh(f"input tap {int(x)} {int(y)}")
         time.sleep(wait)
 
@@ -816,6 +831,7 @@ class Robux:
             raise Fail("gagal", "Tombol Kirim di layar konfirmasi tidak terlihat")
         # tombol Kirim ada di kiri, Edit di kanan → tekan sisi kiri tombol biru
         x = k[1] + (k[3] - k[1]) * (0.5 if k[0] == "Kirim" and (k[3] - k[1]) < self.w * 0.6 else 0.25)
+        self.check_cancel(force=True)   # cek terakhir sebelum Kirim
         self.sent_tapped = True   # sejak titik ini Robux mungkin sudah terkirim → jangan diulang otomatis
         self.tap(x, (k[2] + k[4]) / 2, 1.2)
         kind, img, ls, key = self.result_screen()
@@ -879,6 +895,7 @@ def run_job(job, vs=None, allow_send=None):
         vs = vs or VSPhone(provider=g("provider") or "vsphone")
         rb = Robux(vs, g("pad"), order, prefix=action + "_")
         rb.known = [k.strip() for k in g("known").split(",") if k.strip()]
+        rb.cancel_check = job.get("_cancel")
         if action == "prepare":
             st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
         elif action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)

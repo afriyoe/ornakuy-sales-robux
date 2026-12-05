@@ -2002,7 +2002,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
   const KQ_ST = { baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
     terkirim: ['Terkirim', 'st-lp'], periksa: ['Cek manual', 'wait'], gagal: ['Gagal', 'empty'], tidak_ketemu: ['Username tidak cocok', 'empty'],
-    akun_salah: ['Akun HP salah', 'empty'], akun_limit: ['Akun limit → ganti akun', 'wait'], saldo_kurang: ['Saldo kurang', 'empty'], tertahan: ['Robux tertahan', 'empty'] };
+    akun_salah: ['Akun HP salah', 'empty'], akun_limit: ['Akun limit → ganti akun', 'wait'], saldo_kurang: ['Saldo kurang', 'empty'], tertahan: ['Robux tertahan', 'empty'], dihentikan: ['Dihentikan', 'empty'] };
   function pickAkun(robux, skip){
     return db.accounts.filter(a => padOf(a.username) && !padBusy(padOf(a.username)) && aktifPada(a, today()) && calcSisa(a) >= robux && !(skip || []).includes(ukey(a.username)))
       .sort((x, y) => calcSisa(y) - calcSisa(x))[0];
@@ -2121,7 +2121,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!pad){ if (it.auto){ it.msg = 'Menunggu HP yang kosong…'; kqSave(); renderKirim(); return; } Object.assign(it, { status: 'gagal', msg: 'Semua HP sedang dipakai atau saldo/limit akunnya kurang' }); kqSave(); renderKirim(); return; }
       it.pad = pad; it.akun = row.account || '';
     }
-    it.nonce = uid(); it.started = Date.now(); it.status = action === 'send' ? 'mengirim' : 'menyiapkan';
+    it.stopReq = false; it.nonce = uid(); it.started = Date.now(); it.status = action === 'send' ? 'mengirim' : 'menyiapkan';
     it.msg = action === 'auto' ? `Menyiapkan & mengirim otomatis dari ${it.akun || it.pad}…` : action === 'prepare' ? `Menyiapkan di ${it.akun || it.pad}…` : 'Menekan Kirim di HP…';
     kqSave(); renderKirim();
     try {
@@ -2331,7 +2331,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (fresh.length) kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
         // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
         const live = new Set((f.orders || []).map(o => o.order));
-        const stale = kq.filter(x => x.auto && !x.test && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah'].includes(x.status)
+        const stale = kq.filter(x => x.auto && !x.test && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status)
           && !live.has(x.order) && f.at - (+x.added || +x.u || 0) > 120000);
         if (stale.length){ stale.forEach(kqRemove); renderKirim(); toast(`${stale.length} pesanan lama dikeluarkan (sudah tidak ada di Perlu Diproses VCGamers)`); }
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
@@ -2459,7 +2459,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     box.innerHTML = `<div class="hd"><h3>🚚 Antrian kirim Robux <span class="muted" style="font-weight:500">· VSPhone</span></h3>
         <div class="row-gap"><button class="btn sm ${kAuto ? 'danger' : 'primary'}" data-kq="auto">${kAuto ? '■ Stop' : '▶ Mulai'}</button><button class="btn sm" data-kq="add">+ Pesanan</button><button class="btn sm" data-kq="test">🧪 Tes contoh</button><button class="btn sm" data-kq="cfg">⚙ Pengaturan</button></div></div>
       <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${reconHtml()}${phonesHtml()}${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
-      `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan (${rows.length})</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th style="white-space:normal">Status<div class="muted" style="font-weight:500;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.35;margin-top:2px">${(() => { const c = s => rows.filter(x => s.includes(x.status)).length; return [[c(['terkirim']), 'terkirim', 'var(--green,#4ade80)'], [c(['tertahan']), 'tertahan', '#f59e0b'], [c(['baru', 'menyiapkan', 'mengirim', 'siap']), 'diproses', ''], [c(['gagal', 'tidak_ketemu', 'akun_salah', 'akun_limit', 'saldo_kurang', 'periksa']), 'perlu dicek', '#f87171']].filter(([n]) => n).map(([n, l, col]) => `<span style="${col ? 'color:' + col : ''}">${n} ${l}</span>`).join(' · '); })()}</div></th><th></th></tr></thead><tbody>${
+      `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan (${rows.length})</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th style="white-space:normal">Status<div class="muted" style="font-weight:500;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.35;margin-top:2px">${(() => { const c = s => rows.filter(x => s.includes(x.status)).length; return [[c(['terkirim']), 'terkirim', 'var(--green,#4ade80)'], [c(['tertahan']), 'tertahan', '#f59e0b'], [c(['baru', 'menyiapkan', 'mengirim', 'siap']), 'diproses', ''], [c(['gagal', 'tidak_ketemu', 'akun_salah', 'akun_limit', 'saldo_kurang', 'periksa', 'dihentikan']), 'perlu dicek', '#f87171']].filter(([n]) => n).map(([n, l, col]) => `<span style="${col ? 'color:' + col : ''}">${n} ${l}</span>`).join(' · '); })()}</div></th><th></th></tr></thead><tbody>${
       rows.map(it => { const [lbl, cls] = KQ_ST[it.status] || [it.status, 'Nonaktif'], busy = it.status === 'menyiapkan' || it.status === 'mengirim';
         return `<tr><td class="num" style="font-size:12px;white-space:normal;line-height:1.35;max-width:150px">${esc(it.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${it.test ? ' <span class="pill wait">TES</span>' : ''}</td>
           <td><b>${esc(it.display || '—')}</b><br><span class="muted">@${esc(it.user)}</span></td>
@@ -2471,7 +2471,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
-            busy ? '' : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
+            busy ? (it.status === 'menyiapkan' && !it.stopReq ? `<button class="btn sm" style="color:#f87171;border-color:#f87171" data-kq="stop" data-id="${esc(it.id)}" title="Hentikan paksa (hanya sebelum Robux dikirim)">■ Stop</button>` : '') : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
             ${`<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
@@ -2563,6 +2563,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     else if (k === 'cfg') openKirimCfg();
     else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
+    else if (k === 'stop' && it && it.status === 'menyiapkan'){
+      // stop paksa: robot berhenti di ketukan berikutnya. Kalau tombol Kirim di Roblox sudah ditekan, stop diabaikan
+      // (Robux sudah keluar → bukti, chat & foto ke pembeli tetap dijalankan).
+      it.stopReq = true; it.msg = 'Menghentikan… (menunggu robot berhenti)'; kqSave(); renderKirim();
+      ghPutJson(`stop/${safeId(it.order)}.json`, { nonce: it.nonce, at: Date.now() }, 'stop ' + it.order)
+        .then(ok => { if (!ok){ it.stopReq = false; it.msg = 'Gagal mengirim perintah Stop — coba lagi'; kqSave(); renderKirim(); } else toast('■ Perintah Stop dikirim ke robot'); });
+    }
     else if (k === 'view' && it) openKirimView(it);
     else if (k === 'undo' && it){
       const back = it.prevStatus || (/^Penerima tidak bisa/i.test(it.msg || '') ? 'tertahan' : 'periksa');
