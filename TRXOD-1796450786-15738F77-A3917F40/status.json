@@ -1,17 +1,24 @@
 {
  "order": "TRXOD-1796450786-15738F77-A3917F40",
- "action": "auto",
- "nonce": "mxa0f93h78so4",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw192",
+ "action": "prepare",
+ "nonce": "mxa0ggi2jus0c",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
  "robux": 400,
  "user": "Bajikeizukee",
  "display": "Jekky",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Jekky (@Bajikeizukee)",
+ "balance": 3300,
+ "nick": "Jekky",
  "retry": false,
+ "to_user": "Bajikeizukee",
+ "to_nick": "Jekky",
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "prepare_01_cari_Bajikeizukee.jpg",
+  "prepare_02_cari_ajikeizukee.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
  ],
- "at": "2026-12-05T06:07:31.128183+00:00"
+ "at": "2026-12-05T06:10:00.267647+00:00"
 }
