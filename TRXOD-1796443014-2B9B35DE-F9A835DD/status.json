@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796443014-2B9B35DE-F9A835DD",
+ "action": "auto",
+ "nonce": "mx9vtge39wu1d",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "hapid5608",
+ "display": "hapid5608",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2009 → 1609",
+ "balance": 1609,
+ "nick": "hapid5608",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "hapid5608",
+ "to_nick": "hapid5608",
+ "shots": [
+  "auto_01_cari_hapid5608.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:59:49.944473+00:00"
+}
