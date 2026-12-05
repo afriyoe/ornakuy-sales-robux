@@ -1,19 +1,20 @@
 {
  "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
- "action": "auto",
- "nonce": "mxa502u2lvz4m",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw221",
+ "action": "prepare",
+ "nonce": "mxa529n6mnrdz",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
  "robux": 1000,
  "user": "Zikjauwa",
  "display": "Zikjauwa",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw221 3 Robux, kurang dari 1000",
- "balance": 3,
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zikjauwa / Zikjauwa)",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_saldo.jpg"
+  "prepare_01_cari_zikjauwa.jpg",
+  "prepare_02_cari_ikjauwa.jpg",
+  "prepare_03_cari_Zikjauwa.jpg",
+  "prepare_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-05T08:16:29.890836+00:00"
+ "at": "2026-12-05T08:19:58.480599+00:00"
 }
