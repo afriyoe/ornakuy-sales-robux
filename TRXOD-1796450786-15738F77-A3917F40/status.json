@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1796450786-15738F77-A3917F40",
- "action": "prepare",
- "nonce": "mxa0ggi2jus0c",
+ "action": "send",
+ "nonce": "mxa0juvqufdz0",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 400,
  "user": "Bajikeizukee",
  "display": "Jekky",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Jekky (@Bajikeizukee)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3300 → 3300",
+ "bukti": "send_02_bukti.jpg",
  "balance": 3300,
- "nick": "Jekky",
  "retry": false,
- "to_user": "Bajikeizukee",
- "to_nick": "Jekky",
  "shots": [
-  "prepare_01_cari_Bajikeizukee.jpg",
-  "prepare_02_cari_ajikeizukee.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T06:10:00.267647+00:00"
+ "at": "2026-12-05T06:10:44.966703+00:00"
 }
