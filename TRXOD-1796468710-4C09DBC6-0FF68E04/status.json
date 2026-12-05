@@ -1,23 +1,18 @@
 {
  "order": "TRXOD-1796468710-4C09DBC6-0FF68E04",
- "action": "prepare",
- "nonce": "mxab741tebm3l",
+ "action": "send",
+ "nonce": "mxab9tornrf6m",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 400,
  "user": "Raxcvil",
  "display": "Raxcvil",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Raxcvil (@Raxcvil)",
- "balance": 400,
- "nick": "Raxcvil",
+ "state": "periksa",
+ "msg": "Error setelah Kirim & cek saldo gagal: 'Robux' object has no attribute 'account' — cek manual",
  "retry": false,
- "to_user": "Raxcvil",
- "to_nick": "Raxcvil",
  "shots": [
-  "prepare_01_cari_Raxcvil.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_cek_saldo.jpg"
  ],
- "at": "2026-12-05T11:10:09.058681+00:00"
+ "at": "2026-12-05T11:11:50.264843+00:00"
 }
