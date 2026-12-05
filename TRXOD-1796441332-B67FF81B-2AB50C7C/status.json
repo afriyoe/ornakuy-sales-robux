@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796441332-B67FF81B-2AB50C7C",
+ "action": "auto",
+ "nonce": "mx9uufmr6pkhg",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "Matcha99968",
+ "display": "FANS_AUDERO",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2809 → 2809",
+ "balance": 2809,
+ "nick": "FANS_AUDERO",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Matcha99968",
+ "to_nick": "FANS_AUDERO",
+ "shots": [
+  "auto_01_cari_Matcha99968.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:32:52.987122+00:00"
+}
