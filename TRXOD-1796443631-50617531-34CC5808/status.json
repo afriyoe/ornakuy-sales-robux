@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796443631-50617531-34CC5808",
+ "action": "auto",
+ "nonce": "mx9w63ozz87m6",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "raken12466",
+ "display": "Cris",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1209 → 809",
+ "balance": 809,
+ "nick": "cris",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raken12466",
+ "to_nick": "cris",
+ "shots": [
+  "auto_01_cari_raken12466.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T04:09:42.137079+00:00"
+}
