@@ -555,6 +555,34 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   let knownIds = null;
   const MERGE_KEYS = ['sales','payouts','accounts'];
   function rememberIds(d){ knownIds = new Set(MERGE_KEYS.flatMap(k => (d[k] || []).map(x => x.id))); }
+  // ----- Daftar HP & akun: digabung PER BARIS (bukan seluruh pengaturan) -----
+  // Tiap baris punya id & cap waktu u (diperbarui otomatis saat isinya berubah). Versi terbaru per baris yang menang,
+  // jadi browser lain yang datanya lama tidak bisa menimpa saldo yang baru kamu isi.
+  const phRowId = p => p.id || (p.id = (p.pad || '') + '|' + ukey(p.account || '') || uid());
+  const phHash = p => JSON.stringify({ ...p, u: 0 });
+  let phSnap = {};
+  function phStamp(){
+    const now = Date.now(), arr = (db.settings && db.settings.vsPhones) || [];
+    arr.forEach(p => { const id = phRowId(p), h = phHash(p); if (phSnap[id] !== undefined && phSnap[id] !== h) p.u = now; phSnap[id] = h; });
+  }
+  function phResnap(){ phSnap = {}; ((db.settings && db.settings.vsPhones) || []).forEach(p => { phSnap[phRowId(p)] = phHash(p); }); }
+  function mergePhones(loc, rem, delL, delR){
+    const del = { ...(delR || {}) }; Object.entries(delL || {}).forEach(([k, v]) => { del[k] = Math.max(del[k] || 0, v); });
+    const out = [], idx = {};
+    (rem || []).forEach(p => { const q = { ...p }; phRowId(q); idx[q.id] = out.length; out.push(q); });
+    (loc || []).forEach(p => {
+      const id = phRowId(p);
+      if (idx[id] === undefined){ out.push(p); return; }
+      if ((+p.u || 0) > (+out[idx[id]].u || 0)) out[idx[id]] = p;      // sama-sama tanpa cap waktu → versi spreadsheet
+    });
+    return { list: out.filter(p => !(del[p.id] && del[p.id] >= (+p.u || 0))), del };
+  }
+  function mergeSettings(local, remote){
+    const m = Object.assign({}, remote || {}, local || {});
+    const ph = mergePhones(local && local.vsPhones, remote && remote.vsPhones, local && local.vsPhonesDel, remote && remote.vsPhonesDel);
+    m.vsPhones = ph.list; m.vsPhonesDel = ph.del;
+    return m;
+  }
   function mergeRemote(d){
     const del = new Set(dirty.del), m = { ...d };
     MERGE_KEYS.forEach(k => {
@@ -564,7 +592,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     });
     m.snapshots = db.snapshots;
     // ada perubahan lokal yang belum terkirim → pengaturan lokal (mis. saldo HP yang baru dibaca robot) menang atas versi lama di spreadsheet
-    m.settings = Object.assign({}, d.settings || {}, db.settings);
+    m.settings = mergeSettings(db.settings, d.settings);
     return m;
   }
   // Cadangan otomatis di browser: dibuat sebelum data lokal diganti dan ada baris yang berkurang (maks. 10)
@@ -575,7 +603,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = autoBackups(); L.unshift({ at: Date.now(), data: db });
     try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 10))); } catch(e){ try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 3))); } catch(_){} }
   }
-  function save(delId){ persistLocal(); if (connected()) markDirty(delId); schedulePush(); }
+  function save(delId){ try { phStamp(); } catch(e){} persistLocal(); if (connected()) markDirty(delId); schedulePush(); }
 
   // ---------- Schemas ----------
   const SCHEMA = {
@@ -1553,8 +1581,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function applyRemote(d){
     autoBackup(d);
     db = { ...blank(), ...db, sales: d.sales || [], payouts: d.payouts || [], accounts: d.accounts || [],
-      snapshots: (d.snapshots && d.snapshots.length) ? d.snapshots : db.snapshots, settings: Object.assign({}, db.settings, d.settings || {}) };
-    const cleaned = normalize(); persistLocal(); renderAll();
+      snapshots: (d.snapshots && d.snapshots.length) ? d.snapshots : db.snapshots, settings: mergeSettings(db.settings, d.settings || {}) };
+    const cleaned = normalize(); phResnap(); persistLocal(); renderAll();
     if (cleaned) schedulePush();   // data demo lama di spreadsheet ikut dibersihkan
   }
   // Ambil dari spreadsheet. auto=true → otomatis (tidak menimpa data lokal kalau sheet masih kosong)
@@ -1570,7 +1598,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         // ada perubahan lokal yang belum terkirim → gabungkan (data lokal menang), lalu kirim
         applyRemote(mergeRemote(d)); rememberIds(d); await push(); return;
       }
-      if (tablesJson(d) !== tablesJson(db)) applyRemote(d);
+      const phJ = x => JSON.stringify(((x.settings || {}).vsPhones) || []);
+      if (tablesJson(d) !== tablesJson(db) || phJ(mergeRemote(d)) !== phJ(db)) applyRemote(d);
       rememberIds(d); setSync('ok');
     } catch(e){ setSync('error', netErr(e)); }
   }
@@ -2516,8 +2545,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const b = e.target.closest('[data-kq]'); if (!b) return;
     const it = kq.find(x => x.id === b.dataset.id);
     const k = b.dataset.kq;
-    if (k === 'phadd'){ phones().push({ pad: '', account: '', saldo: null }); save(); renderKirim(); return; }
-    if (k === 'phdel'){ phones().splice(+b.dataset.id, 1); save(); renderKirim(); return; }
+    if (k === 'phadd'){ phones().push({ id: uid(), pad: '', account: '', saldo: null, u: Date.now() }); save(); renderKirim(); return; }
+    if (k === 'phdel'){ const gone = phones().splice(+b.dataset.id, 1)[0]; if (gone){ (db.settings.vsPhonesDel = db.settings.vsPhonesDel || {})[phRowId(gone)] = Date.now(); } save(); renderKirim(); return; }
     if (k === 'add') openKirimAdd();
     else if (k === 'auto'){
       if (!kAuto){
@@ -2592,7 +2621,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   $('#btnTarget').onclick = openTarget;
   window.addEventListener('hashchange', route);
 
-  load(); persistLocal(); setSync(connected() ? 'ok' : 'off');
+  load(); try { phResnap(); } catch(e){} persistLocal(); setSync(connected() ? 'ok' : 'off');
   setupLock(async () => { route(); renderAll(); if (connected()) await pull(true); ugcPull(); });
 })();
 </script>
