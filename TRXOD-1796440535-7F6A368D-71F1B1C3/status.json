@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796440535-7F6A368D-71F1B1C3",
+ "action": "auto",
+ "nonce": "mx9ubnypkl7oo",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "moureina",
+ "display": "moou",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 4009 → 3209",
+ "balance": 3209,
+ "nick": "moou",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "moureina",
+ "to_nick": "moou",
+ "shots": [
+  "auto_01_cari_moureina.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:18:15.537196+00:00"
+}
