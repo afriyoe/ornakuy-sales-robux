@@ -491,8 +491,9 @@ class Robux:
         if after == before - amount:
             return {"state": "terkirim", "msg": f"Terkirim (dicek dari saldo: {before} → {after})", "balance": after}
         if after == before:
-            # tombol Kirim sudah ditekan tapi saldo tidak berkurang → akun ini tidak bisa mengirim (limit) → ganti akun
-            return {"state": "akun_limit", "msg": f"Akun {self.account or ''} tidak bisa mengirim (saldo tetap {after}). Layar: {getattr(self, 'last_text', '')}"[:300], "balance": after}
+            # saldo tidak berkurang TANPA popup batas harian → bisa karena limit PEMBELI, bukan akun kita.
+            # Akun kita tidak ditandai limit; pesanan dicek manual (tidak dikirim ulang otomatis).
+            return {"state": "periksa", "same": True, "msg": f"Robux tidak keluar (saldo tetap {after}) — kemungkinan limit akun pembeli, cek manual. Layar: {getattr(self, 'last_text', '')}"[:300], "balance": after}
         return {"state": "periksa", "msg": f"Saldo berubah tidak sesuai ({before} → {after}, kirim {amount}) — cek manual", "balance": after}
 
     def open_send_panel(self):
@@ -855,6 +856,7 @@ class Robux:
                 self.tap((ok[1] + ok[3]) / 2, (ok[2] + ok[4]) / 2, 1.0)
             else:
                 self.sh("input keyevent KEYCODE_BACK")
+            self.daily_limit = True
             raise Fail("akun_limit", f"Akun {self.account or ''} melampaui batas harian kirim Robux (popup Roblox){bal_txt0(before, after)}")
         if key:
             name, ok = self.bukti(img, ls, key)
@@ -871,7 +873,7 @@ class Robux:
         if dropped:
             return {"state": "terkirim", "msg": f"Terkirim (saldo berkurang {amount}){bal_txt}", "bukti": name, "balance": after}
         if before is not None and after is not None and after == before:
-            raise Fail("akun_limit", f"Akun {self.account or ''} tidak bisa mengirim (saldo tetap {after}). Layar: {getattr(self, 'last_text', '')}"[:300])
+            return {"state": "periksa", "msg": f"Robux tidak keluar (saldo tetap {after}) — kemungkinan limit akun pembeli, cek manual. Layar: {getattr(self, 'last_text', '')}"[:300], "balance": after}
         v = self.verify_sent(amount)
         if name:
             v["bukti"] = name
@@ -995,7 +997,14 @@ def run_job(job, vs=None, allow_send=None):
     if tapped and st.get("state") not in ("terkirim", "tertahan", "periksa") and "retry" not in st:
         # error setelah tombol Kirim ditekan → cek saldo terbaru: berkurang = terkirim, tetap = gagal (aman diulang)
         try:
-            st.update(rb.verify_sent(amount))
+            v = rb.verify_sent(amount)
+            if getattr(rb, "daily_limit", False) and (v.get("same") or v.get("state") == "periksa" and v.get("balance") is None):
+                # popup batas harian akun KITA + saldo tidak berkurang → tetap "akun_limit" (pindah akun/HP lain)
+                if v.get("balance") is not None:
+                    st["balance"] = v["balance"]
+            else:
+                v.pop("same", None)
+                st.update(v)
         except Exception as e:
             st.update(state="periksa", msg=f"Error setelah Kirim & cek saldo gagal: {e} — cek manual")
     # boleh diulang otomatis kalau gagal sebelum Kirim ditekan, atau saldo terbukti tidak berkurang
