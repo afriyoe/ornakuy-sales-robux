@@ -1,20 +1,23 @@
 {
  "order": "TRXOD-1796409963-EF3AA316-DF7631D6",
  "action": "prepare",
- "nonce": "mx9nthkernxet",
+ "nonce": "mx9o26ydeqlnt",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw192",
  "robux": 400,
  "user": "aryinn61",
  "display": "aryinn61",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (aryinn61 / aryinn61)",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke aryinn61 (@aryinn61)",
  "balance": 4809,
+ "nick": "aryinn61",
  "retry": false,
+ "to_user": "aryinn61",
+ "to_nick": "aryinn61",
  "shots": [
   "prepare_01_cari_aryinn61.jpg",
-  "prepare_02_cari_ryinn61.jpg",
-  "prepare_03_tidak_ketemu.jpg"
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-05T00:16:42.062708+00:00"
+ "at": "2026-12-05T00:23:17.326305+00:00"
 }
