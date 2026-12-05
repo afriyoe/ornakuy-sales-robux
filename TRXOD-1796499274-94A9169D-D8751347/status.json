@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796499274-94A9169D-D8751347",
  "action": "auto",
- "nonce": "mxatbrdr3qyoc",
+ "nonce": "mxatftzr24hne",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw218",
  "robux": 400,
@@ -9,7 +9,6 @@
  "display": "zerozeroone",
  "state": "gagal",
  "msg": "Jumlah 400 tidak terlihat di layar",
- "balance": 999,
  "retry": true,
  "to_user": "POKOTA29",
  "to_nick": "zerozeroone",
@@ -18,5 +17,5 @@
   "auto_02_hasil_cari.jpg",
   "auto_03_jumlah.jpg"
  ],
- "at": "2026-12-05T19:38:43.005918+00:00"
+ "at": "2026-12-05T19:40:57.010134+00:00"
 }
