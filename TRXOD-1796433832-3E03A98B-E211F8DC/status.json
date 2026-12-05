@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796433832-3E03A98B-E211F8DC",
+ "action": "auto",
+ "nonce": "mx9qch4qpio07",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "atha87613",
+ "display": "Atha87613",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4409 → 4009",
+ "balance": 4009,
+ "nick": "atha87613",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "atha87613",
+ "to_nick": "atha87613",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_atha87613.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-05T01:27:39.049408+00:00"
+}
