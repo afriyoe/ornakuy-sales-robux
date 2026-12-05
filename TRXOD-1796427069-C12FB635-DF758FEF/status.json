@@ -1,18 +1,23 @@
 {
  "order": "TRXOD-1796427069-C12FB635-DF758FEF",
  "action": "prepare",
- "nonce": "mx9mhcp50y1d1",
+ "nonce": "mx9nfuits2831",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw217",
+ "account": "Zodfiw192",
  "robux": 400,
  "user": "GAME34FT",
  "display": "xionaver",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan Zodfiw217",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke xionaver (@GAME34FT)",
+ "balance": 5199,
+ "nick": "xionaver",
  "retry": false,
+ "to_user": "GAME34FT",
+ "to_nick": "xionaver",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_akun_salah.jpg"
+  "prepare_01_cari_GAME34FT.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-04T23:38:09.405648+00:00"
+ "at": "2026-12-05T00:05:29.366015+00:00"
 }
