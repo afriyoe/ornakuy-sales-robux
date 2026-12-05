@@ -1,17 +1,15 @@
 {
  "order": "TRXOD-1796475671-77AC2334-EE1765C3",
  "action": "auto",
- "nonce": "mxafa6v3g50ce",
+ "nonce": "mxafbon0bbjkn",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw218",
  "robux": 1500,
  "user": "DEWSLEEPY",
  "display": "0_0LIGHT",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
- "shots": [
-  "auto_01_gagal_beranda.jpg"
- ],
- "at": "2026-12-05T13:03:40.671946+00:00"
+ "state": "dihentikan",
+ "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-05T13:05:15.886193+00:00"
 }
