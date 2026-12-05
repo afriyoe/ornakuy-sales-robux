@@ -1,21 +1,26 @@
 {
  "order": "TRXOD-1796499274-94A9169D-D8751347",
  "action": "auto",
- "nonce": "mxatftzr24hne",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "nonce": "mxatim20jr3zb",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
  "robux": 400,
  "user": "POKOTA29",
  "display": "zerozeroone",
- "state": "gagal",
- "msg": "Jumlah 400 tidak terlihat di layar",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "zerozeroone",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "to_user": "POKOTA29",
  "to_nick": "zerozeroone",
  "shots": [
   "auto_01_cari_POKOTA29.jpg",
   "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-05T19:40:57.010134+00:00"
+ "at": "2026-12-05T19:43:30.966373+00:00"
 }
