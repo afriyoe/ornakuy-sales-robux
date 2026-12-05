@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796513836-4C97E90E-E0E615E8",
+ "action": "auto",
+ "nonce": "mxb1zmq7te2ok",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 500,
+ "user": "vduuuuu64",
+ "display": "Ary4n4_6424",
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-05T23:39:31.168358+00:00"
+}
