@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796437163-CBA7D5EC-1B465345",
- "action": "auto",
- "nonce": "mx9smkro1dojk",
+ "action": "prepare",
+ "nonce": "mx9up7nxiw9my",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw192",
  "robux": 400,
@@ -9,13 +9,13 @@
  "display": "Nanaher",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (iyaan9i / Nanaher)",
- "balance": 4009,
+ "balance": 2809,
  "retry": false,
  "shots": [
-  "auto_01_cari_iyaan9i.jpg",
-  "auto_02_cari_yaan9i.jpg",
-  "auto_03_cari_Nanaher.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "prepare_01_cari_iyaan9i.jpg",
+  "prepare_02_cari_yaan9i.jpg",
+  "prepare_03_cari_Nanaher.jpg",
+  "prepare_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-05T02:32:33.229162+00:00"
+ "at": "2026-12-05T03:30:21.367949+00:00"
 }
