@@ -1,15 +1,23 @@
 {
  "order": "TRXOD-1796475671-77AC2334-EE1765C3",
  "action": "prepare",
- "nonce": "mxag6ivc8bdqk",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw221",
+ "nonce": "mxag7h45da5x2",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
  "robux": 1500,
- "user": "DEWSLEEPY",
+ "user": "dewsleepy",
  "display": "0_0LIGHT",
- "state": "dihentikan",
- "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
+ "state": "siap",
+ "msg": "Siap kirim 1500 Robux ke 0_0LIGHTZX (@dewsleepy)",
+ "balance": 5099,
+ "nick": "0_0LIGHTZX",
  "retry": false,
- "shots": [],
- "at": "2026-12-05T13:28:15.170146+00:00"
+ "to_user": "dewsleepy",
+ "to_nick": "0_0LIGHTZX",
+ "shots": [
+  "prepare_01_cari_dewsleepy.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-05T13:30:22.166977+00:00"
 }
