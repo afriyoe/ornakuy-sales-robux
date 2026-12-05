@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
- "action": "prepare",
- "nonce": "mxa59v5g054nr",
+ "action": "send",
+ "nonce": "mxa5dgvkiarm2",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw223",
  "robux": 1000,
- "user": "zikjauwa",
+ "user": "Zikjauwa",
  "display": "Zikjauwa",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke zikjauwa (@zikjauwa)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5199 → 5199",
+ "bukti": "send_02_bukti.jpg",
  "balance": 5199,
- "nick": "zikjauwa",
  "retry": false,
- "to_user": "zikjauwa",
- "to_nick": "zikjauwa",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_zikjauwa.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T08:25:11.595340+00:00"
+ "at": "2026-12-05T08:26:51.501426+00:00"
 }
