@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796493283-79E18916-5E699B9C",
+ "action": "prepare",
+ "nonce": "mxapqk1sf9uj0",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw223",
+ "robux": 5000,
+ "user": "semymorningstar",
+ "display": "cifer",
+ "state": "siap",
+ "msg": "Siap kirim 5000 Robux ke cifer (@semymorningstar)",
+ "balance": 5199,
+ "nick": "cifer",
+ "retry": false,
+ "to_user": "semymorningstar",
+ "to_nick": "cifer",
+ "shots": [
+  "prepare_01_cari_semymorningstar.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-05T17:57:05.652221+00:00"
+}
