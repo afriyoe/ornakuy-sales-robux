@@ -1,20 +1,17 @@
 {
  "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
- "action": "prepare",
- "nonce": "mxa529n6mnrdz",
+ "action": "auto",
+ "nonce": "mxa56tn2zv30p",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw218",
  "robux": 1000,
  "user": "Zikjauwa",
  "display": "Zikjauwa",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zikjauwa / Zikjauwa)",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
  "retry": false,
  "shots": [
-  "prepare_01_cari_zikjauwa.jpg",
-  "prepare_02_cari_ikjauwa.jpg",
-  "prepare_03_cari_Zikjauwa.jpg",
-  "prepare_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-05T08:19:58.480599+00:00"
+ "at": "2026-12-05T08:21:23.109177+00:00"
 }
