@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1796469733-25DFA8A4-731C06E0",
+ "action": "auto",
+ "nonce": "mxac190rxgwqq",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 400,
+ "user": "Ernestj15",
+ "display": "Chronovare",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2000 → 1600",
+ "balance": 1600,
+ "nick": "Chronovare",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Ernestj15",
+ "to_nick": "Chronovare",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Ernestj15.jpg",
+  "auto_03_cari_rnestj15.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-05T11:35:52.958935+00:00"
+}
