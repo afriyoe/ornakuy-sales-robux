@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T13:57:38.234Z",
+ "at": "2026-12-05T13:59:59.965Z",
  "orders": [
   {
    "order": "TRXOD-1796479051-9905DBDD-EB0FD163",
@@ -7,13 +7,6 @@
    "display": "icam11325346",
    "robux": 800,
    "pendapatan": 108192
-  },
-  {
-   "order": "TRXOD-1796478998-4256796F-C7037C1D",
-   "user": "ALGIA2007",
-   "display": "ALGIA2007",
-   "robux": 400,
-   "pendapatan": 54624
   }
  ]
 }
