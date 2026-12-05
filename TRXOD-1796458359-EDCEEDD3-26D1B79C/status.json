@@ -1,17 +1,17 @@
 {
  "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
- "action": "auto",
- "nonce": "mxa56tn2zv30p",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "action": "prepare",
+ "nonce": "mxa58ki6juf4v",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
  "robux": 1000,
  "user": "Zikjauwa",
  "display": "Zikjauwa",
  "state": "akun_salah",
- "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "msg": "Tombol Beralih Akun tidak ketemu",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "prepare_01_gagal_beralih.jpg"
  ],
- "at": "2026-12-05T08:21:23.109177+00:00"
+ "at": "2026-12-05T08:22:18.567576+00:00"
 }
