@@ -1,18 +1,15 @@
 {
  "order": "TRXOD-1796475671-77AC2334-EE1765C3",
  "action": "prepare",
- "nonce": "mxag5mx7q2iln",
+ "nonce": "mxag6ivc8bdqk",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw221",
  "robux": 1500,
  "user": "DEWSLEEPY",
  "display": "0_0LIGHT",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw221 800 Robux, kurang dari 1500",
- "balance": 800,
+ "state": "dihentikan",
+ "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
  "retry": false,
- "shots": [
-  "prepare_01_saldo.jpg"
- ],
- "at": "2026-12-05T13:27:43.669030+00:00"
+ "shots": [],
+ "at": "2026-12-05T13:28:15.170146+00:00"
 }
