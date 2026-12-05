@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796456779-38F3A188-54D7741A",
+ "action": "auto",
+ "nonce": "mxa406ciu99em",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 500,
+ "user": "FRECO376",
+ "display": "LnYx",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 900 → 400",
+ "balance": 400,
+ "nick": "LnYx",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "FRECO376",
+ "to_nick": "LnYx",
+ "shots": [
+  "auto_01_cari_FRECO376.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T07:48:59.736673+00:00"
+}
