@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796489289-F8F6F416-EDDB70E5",
+ "action": "auto",
+ "nonce": "mxancnpcx6tov",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 400,
+ "user": "YeonjunRenjun23",
+ "display": "Hawky",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2199 → 1799",
+ "balance": 1799,
+ "nick": "Hawky",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "YeonjunRenjun23",
+ "to_nick": "Hawky",
+ "shots": [
+  "auto_01_cari_YeonjunRenjun23.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T16:50:30.780689+00:00"
+}
