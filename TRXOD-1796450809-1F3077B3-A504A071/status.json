@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1796450809-1F3077B3-A504A071",
- "action": "prepare",
- "nonce": "mxa0m4hlvy1u6",
+ "action": "send",
+ "nonce": "mxa0oklm6ekvo",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw220",
  "robux": 500,
  "user": "arka_126709o",
  "display": "arka_126709o",
- "state": "siap",
- "msg": "Siap kirim 500 Robux ke arka_126709o (@arka_126709o)",
- "balance": 3300,
- "nick": "arka_126709o",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3300 → 2800",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 2800,
  "retry": false,
- "to_user": "arka_126709o",
- "to_nick": "arka_126709o",
  "shots": [
-  "prepare_01_cari_arka_126709o.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T06:13:45.663724+00:00"
+ "at": "2026-12-05T06:14:18.845898+00:00"
 }
