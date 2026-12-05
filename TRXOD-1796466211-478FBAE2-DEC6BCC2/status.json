@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796466211-478FBAE2-DEC6BCC2",
+ "action": "auto",
+ "nonce": "mxa9m8u833l8k",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "Nataturuuu",
+ "display": "Nataturuuu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2000 → 2000",
+ "balance": 2000,
+ "nick": "Nataturuuu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Nataturuuu",
+ "to_nick": "Nataturuuu",
+ "shots": [
+  "auto_01_cari_Nataturuuu.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T10:26:04.882729+00:00"
+}
