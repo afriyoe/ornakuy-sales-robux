@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796481387-2DCFA102-4897CDEF",
+ "action": "auto",
+ "nonce": "mxaio6c9h528b",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 500,
+ "user": "netsle20",
+ "display": "sahanyak",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
+ "balance": 3099,
+ "nick": "Sahanyak",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "netsle20",
+ "to_nick": "Sahanyak",
+ "shots": [
+  "auto_01_cari_netsle20.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T14:39:37.417674+00:00"
+}
