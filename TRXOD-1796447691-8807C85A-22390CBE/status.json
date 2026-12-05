@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796447691-8807C85A-22390CBE",
+ "action": "auto",
+ "nonce": "mx9ylzdrdj08b",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 500,
+ "user": "sisil9999764378",
+ "display": "CiaaCioo",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (sisil9999764378 / CiaaCioo)",
+ "balance": 4300,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_sisil9999764378.jpg",
+  "auto_02_cari_isil9999764378.jpg",
+  "auto_03_cari_CiaaCioo.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-05T05:19:01.731745+00:00"
+}
