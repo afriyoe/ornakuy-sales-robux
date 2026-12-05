@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796479051-9905DBDD-EB0FD163",
+ "action": "auto",
+ "nonce": "mxah8zy70uv17",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw223",
+ "robux": 800,
+ "user": "icam11325346",
+ "display": "icam11325346",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5199 → 5199",
+ "balance": 5199,
+ "nick": "icam11325346",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "icam11325346",
+ "to_nick": "icam11325346",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_icam11325346.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-05T14:00:48.353630+00:00"
+}
