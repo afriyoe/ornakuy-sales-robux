@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796437163-CBA7D5EC-1B465345",
+ "action": "auto",
+ "nonce": "mx9sbmxqsgyhp",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "iyaan9i",
+ "display": "Nanaher",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (iyaan9i / Nanaher)",
+ "balance": 4009,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_iyaan9i.jpg",
+  "auto_02_cari_yaan9i.jpg",
+  "auto_03_cari_Nanaher.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-05T02:23:59.145189+00:00"
+}
