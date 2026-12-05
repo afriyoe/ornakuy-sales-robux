@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1796475671-77AC2334-EE1765C3",
  "action": "prepare",
- "nonce": "mxafwijjttvgd",
+ "nonce": "mxafxnv8bdhfh",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw221",
  "robux": 1500,
@@ -14,5 +14,5 @@
  "shots": [
   "prepare_01_saldo.jpg"
  ],
- "at": "2026-12-05T13:20:45.171798+00:00"
+ "at": "2026-12-05T13:21:30.762972+00:00"
 }
