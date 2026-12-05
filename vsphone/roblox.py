@@ -443,7 +443,8 @@ class Robux:
             img, _ = self.screen()
             val = None
             for l in self.lines(img, (0, 0.15)):
-                if re.search(r"[A-Za-z]{2}", l[0]):
+                # lewati bilah status HP (jam, baterai, sinyal — ikon baterai pernah terbaca "940")
+                if l[2] < self.h * 0.045 or re.search(r"[A-Za-z]{2}", l[0]):
                     continue
                 m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
                 if m:
@@ -910,7 +911,8 @@ def run_job(job, vs=None, allow_send=None):
                     rb.ensure_home()
                     uname, bal, img, ls = rb.menu_info()
                     if not rb.same_account(uname, acc) or len(accs) == 1:
-                        if rb.same_account(uname, acc):      # cuma 1 akun: baca lewat halaman Robux (dimuat dari server)
+                        if rb.same_account(uname, acc) or (len(accs) == 1 and (not uname or similar(uname, acc))):
+                            # cuma 1 akun (atau nama di menu salah baca): baca lewat halaman Robux (dimuat dari server), tanpa beralih
                             rb.close_menu()
                             res[acc] = rb.robux_page_balance()
                             continue
