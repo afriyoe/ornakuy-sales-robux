@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796449320-E4ECEBE9-D769D1FA",
+ "action": "auto",
+ "nonce": "mx9zkaldo3j7u",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 500,
+ "user": "V4mp1ree_66",
+ "display": "juen_Laper",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3800 → 3300",
+ "balance": 3300,
+ "nick": "jyen_Laper",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "V4mp1ree_66",
+ "to_nick": "jyen_Laper",
+ "shots": [
+  "auto_01_cari_V4mp1ree_66.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T05:44:35.483611+00:00"
+}
