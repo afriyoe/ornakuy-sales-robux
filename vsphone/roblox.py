@@ -65,6 +65,38 @@ def roblox_user(username):
     return "?"   # server tidak bisa dihubungi → lanjut cara biasa
 
 
+def same_name(a, b):
+    """Data server Roblox vs tulisan pembeli: sama persis, hanya huruf besar/kecil & spasi di pinggir yang diabaikan."""
+    c = lambda t: re.sub(r"\s+", " ", (t or "").strip().lstrip("@")).lower()
+    return bool(c(a)) and c(a) == c(b)
+
+
+def resolve_target(uname, disp):
+    """Akun tujuan dari pesanan, dicek ke server Roblox. WAJIB username & display name sama:
+    normal  → @uname yang display name-nya = disp
+    terbalik→ @disp yang display name-nya = uname
+    Tidak ada yang cocok → Fail (tidak dikirim)."""
+    if not uname:
+        raise Fail("tidak_ketemu", "Username pembeli kosong")
+    a = roblox_user(uname)
+    b = roblox_user(disp) if disp and not same_name(disp, uname) else None
+    if a == "?" or b == "?":
+        raise Fail("gagal", "Server Roblox tidak bisa dihubungi untuk cek username & display name — diulang nanti")
+    if not disp:
+        if isinstance(a, dict):
+            return a
+        raise Fail("tidak_ketemu", f"Username @{uname} TIDAK ADA di Roblox — minta username yang benar ke pembeli")
+    if isinstance(a, dict) and same_name(a.get("displayName"), disp):
+        return a
+    if isinstance(b, dict) and same_name(b.get("displayName"), uname):
+        return dict(b, swapped=True)
+    if isinstance(a, dict) and same_name(a.get("displayName"), uname) and same_name(disp, uname):
+        return a
+    info = lambda n, x: f"@{n}: " + (f"display '{x.get('displayName')}'" if isinstance(x, dict) else "tidak ada")
+    raise Fail("tidak_ketemu", f"Username & display name pesanan (@{uname} / {disp}) tidak cocok dengan akun Roblox mana pun — "
+               f"{info(uname, a)}; {info(disp, b) if disp and not same_name(disp, uname) else ''} — minta data yang benar ke pembeli")
+
+
 def norm(s):
     s = (s or "").strip().lower().lstrip("@").strip()
     s = re.sub(r"\s+", "", s)
@@ -696,9 +728,10 @@ class Robux:
         hit = next((r for r in exact if not d or norm(r["nick"]) == norm(d)), None)
         if hit:
             return hit
-        if len(exact) == 1:
-            self.log(f"@{u} sama persis (display name {exact[0]['nick']} ≠ {d}) → dipakai, username Roblox unik")
+        if not d and len(exact) == 1:
             return exact[0]
+        # ATURAN KETAT: username DAN display name harus sama. Display name beda → bukan akun pembeli (contoh: @hawky ≠ @YeonjunRenjun23 "Hawky")
+        self.log(f"@{u} ada, tapi display name di layar ({', '.join(r['nick'] for r in exact)}) ≠ {d} → tidak dipakai")
         return None
 
     def prepare(self, account, uname, disp, amount):
@@ -711,13 +744,13 @@ class Robux:
             self.balance = bal
             self.screen("saldo")
             raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
-        # cek username ke server Roblox dulu (data persis, tanpa baca layar)
-        self._api_user = roblox_user(uname) if uname else None
-        if self._api_user is None:
-            raise Fail("tidak_ketemu", f"Username @{uname} TIDAK ADA di Roblox — minta username yang benar ke pembeli")
-        if isinstance(self._api_user, dict):
-            self.log(f"server Roblox: @{self._api_user['name']} (display {self._api_user.get('displayName')}) ada")
-            uname = self._api_user["name"]       # pakai ejaan username asli dari Roblox untuk mencari
+        # cek ke server Roblox dulu (data persis, tanpa baca layar): username DAN display name harus cocok.
+        # Kalau pembeli menulisnya terbalik, akun dengan username = display name pesanan & display name = username pesanan
+        # yang dipakai — tetap harus sama keduanya.
+        t = resolve_target(uname, disp)
+        self._api_user = t
+        self.log(f"server Roblox: tujuan @{t['name']} (display {t.get('displayName')})" + (" — username & display name di pesanan TERBALIK" if t.get("swapped") else ""))
+        uname, disp = t["name"], t.get("displayName") or disp
         self.open_send_panel()
         # saldo di menu profil bisa basi → cek saldo terbaru di judul panel Kirim Robux sebelum mencari
         img0, _ = self.screen()
