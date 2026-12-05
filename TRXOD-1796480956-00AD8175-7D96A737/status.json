@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796480956-00AD8175-7D96A737",
+ "action": "auto",
+ "nonce": "mxaie3pl77411",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 500,
+ "user": "vinangeliq",
+ "display": "Angelique",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3599 → 3099",
+ "balance": 3099,
+ "nick": "Angelique",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "vinangeliq",
+ "to_nick": "Angelique",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_vinangeliq.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-05T14:33:08.074079+00:00"
+}
