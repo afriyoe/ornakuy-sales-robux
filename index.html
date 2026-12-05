@@ -2164,7 +2164,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           if (st.state === 'saldo_kurang') markAkun(it.pad, accNow, 'saldo_habis', st.msg);
           if (st.state === 'akun_salah' && /login/i.test(st.msg || '')) markAkun(it.pad, (st.msg.match(/Akun (\S+) minta login/) || [])[1] || it.akun, 'login', st.msg);
           if (st.state === 'akun_limit') markAkun(it.pad, accNow, 'limit', (st.msg || '').slice(0, 160));
-          if (st.state === 'saldo_kurang' || st.state === 'akun_salah' || st.state === 'akun_limit'){ it.skip.push(it.pad + '|' + ukey(it.akun)); if (pickPad(it.robux, it.skip)) { kqSave(); kqRun(it, 'prepare', it.manual); continue; } }
+          if (st.state === 'saldo_kurang' || st.state === 'akun_salah' || st.state === 'akun_limit'){
+            it.skip.push(it.pad + '|' + ukey(it.akun));
+            // langsung diulang di akun/HP lain (Robux belum keluar dari akun tadi)
+            const act = it.auto && !it.manual && kAuto && +it.robux <= autoMax() ? 'auto' : 'prepare';
+            if (pickPad(it.robux, it.skip)) { it.msg = `${KQ_ST[st.state][0]} di ${accNow} → pindah akun/HP lain`; kqSave(); kqRun(it, act, it.manual); continue; }
+            // belum ada akun lain yang cukup → tunggu di antrian, dikerjakan begitu ada akun/HP yang bisa
+            if (it.auto && !it.test){ Object.assign(it, { status: 'baru', msg: `${KQ_ST[st.state][0]} di ${accNow} — menunggu akun/HP lain yang saldo & limitnya cukup` }); }
+          }
         } else if (Date.now() - it.started > 45000 && Date.now() - (it.wcheck || 0) > 45000){
           // belum ada kabar → pastikan robot hidup (mis. robot baru saja restart karena update kode)
           it.wcheck = Date.now();
@@ -2431,6 +2438,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 
   const AKUN_ST = { aktif: ['Aktif', 'st-lp'], limit: ['Limit', 'empty'], saldo_habis: ['Saldo habis', 'empty'], login: ['Login ulang', 'empty'], nonaktif: ['Nonaktif', 'Nonaktif'] };
   // tandai akun di daftar HP (dipanggil otomatis dari hasil robot) → akun selain "Aktif" tidak dipakai lagi
+  // akun yang kena batas harian Roblox otomatis kembali Aktif setelah 24 jam
+  function unLimitDaily(){
+    let ch = false;
+    for (const p of phones()) if (p.st === 'limit' && /batas harian/i.test(p.stMsg || '') && Date.now() - (+p.stAt || 0) > 24 * 3600e3){
+      p.st = 'aktif'; p.stMsg = ''; p.stAt = Date.now(); ch = true; toast(`✅ Akun ${p.account} aktif lagi (batas harian sudah lewat 24 jam)`);
+    }
+    if (ch){ save(); renderKirim(); }
+  }
+  setInterval(() => { if (isLeader) unLimitDaily(); }, 5 * 60000);
   function markAkun(pad, akun, st, msg){
     const p = phoneExact(pad, akun); if (!p || (p.st || 'aktif') === st) return;
     p.st = st; p.stMsg = msg || ''; p.stAt = Date.now(); save();

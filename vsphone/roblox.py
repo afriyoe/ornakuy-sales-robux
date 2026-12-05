@@ -33,6 +33,8 @@ REL = {
 }
 # dialog hasil (contoh asli: "You sent 1,000 Robux" / "Pengguna ini tidak dapat menerima jumlah ini saat ini…")
 SUCCESS_WORDS = ["you sent", "kamu mengirim", "anda mengirim", "kamu telah mengirim", "berhasil dikirim", "telah dikirim", "berhasil mengirim"]
+# popup Roblox "Kamu telah melampaui batas harian untuk mengirim Robux" = akun kena limit harian → pindah akun/HP lain
+LIMIT_WORDS = ["batas harian", "melampaui batas", "daily limit", "exceeded the daily", "exceeded your daily", "limit for sending"]
 HOLD_WORDS = ["can't receive", "cant receive", "cannot receive", "try sending less", "try again later", "tidak dapat menerima",
               "tidak bisa menerima", "coba kirim lebih sedikit", "coba lagi nanti", "tertunda", "ditahan"]
 
@@ -768,6 +770,9 @@ class Robux:
         if not pen:
             img2, _ = self.screen("gagal_konfirmasi")
             ls2 = self.lines(img2)
+            if self.find(ls2, LIMIT_WORDS):
+                # popup batas harian muncul sebelum tombol Kirim → aman, Robux belum keluar
+                raise Fail("akun_limit", f"Akun {account} melampaui batas harian kirim Robux (popup Roblox)")
             if self.find(ls2, ["untuk menyelesaikan transaksi", "to complete this transaction", "Beli Robux", "Buy Robux"]) or \
                any(re.search(r"(beli|buy)\s+\d", l[0], re.I) for l in ls2):
                 # Roblox minta "Beli N Robux" = saldo akun tidak cukup → pindah akun lain (bukan diulang di akun ini)
@@ -806,8 +811,8 @@ class Robux:
         while time.time() < end:
             img, _ = self.screen()
             ls = self.lines(img)
-            for kind, words in (("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
-                hit = next((l for l in ls for w in words if norm(w) in norm(l[0]) and (kind == "tertahan" or re.search(r"\d", l[0]))), None)
+            for kind, words in (("batas", LIMIT_WORDS), ("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
+                hit = next((l for l in ls for w in words if norm(w) in norm(l[0]) and (kind != "sukses" or re.search(r"\d", l[0]))), None)
                 if hit:
                     return kind, img, ls, hit
             time.sleep(0.6)
@@ -842,6 +847,15 @@ class Robux:
             self.last_text = ""
         after = self.panel_balance(ls) if ls else None
         name = None
+        if kind == "batas":
+            # Robux tidak keluar: tutup popup (OKE) lalu tandai akun limit → dashboard pindah ke akun/HP lain
+            self.screen("limit_harian")
+            ok = self.find(ls, ["OKE", "OK"])
+            if ok:
+                self.tap((ok[1] + ok[3]) / 2, (ok[2] + ok[4]) / 2, 1.0)
+            else:
+                self.sh("input keyevent KEYCODE_BACK")
+            raise Fail("akun_limit", f"Akun {self.account or ''} melampaui batas harian kirim Robux (popup Roblox){bal_txt0(before, after)}")
         if key:
             name, ok = self.bukti(img, ls, key)
             if ok:
@@ -862,6 +876,10 @@ class Robux:
         if name:
             v["bukti"] = name
         return v
+
+def bal_txt0(before, after):
+    return f" · saldo {before} → {after}" if before is not None and after is not None else ""
+
 
 def notify(st, files):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
