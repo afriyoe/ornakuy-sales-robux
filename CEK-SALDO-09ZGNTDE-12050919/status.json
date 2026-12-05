@@ -1,0 +1,22 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12050919",
+ "action": "saldo_all",
+ "nonce": "cekmxa7b5hh",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw192": "gagal: Tombol Beralih Akun tidak ketemu",
+  "Zodfiw218": "gagal: Tombol Beralih Akun tidak ketemu"
+ },
+ "msg": "Cek saldo: Zodfiw192 gagal: Tombol Beralih Akun tidak ketemu, Zodfiw218 gagal: Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_gagal_beralih.jpg",
+  "saldo_all_02_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-05T09:22:25.058524+00:00"
+}
