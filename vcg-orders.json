@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T03:20:39.718Z",
+ "at": "2026-12-05T03:22:44.543Z",
  "orders": [
   {
    "order": "TRXOD-1796440793-FD53E23E-D15F37AB",
@@ -7,13 +7,6 @@
    "display": "zeff",
    "robux": 800,
    "pendapatan": 108960
-  },
-  {
-   "order": "TRXOD-1796440681-56FB2DBE-218A52D0",
-   "user": "nislic3",
-   "display": "ZooxfaxGanteng",
-   "robux": 400,
-   "pendapatan": 54240
   },
   {
    "order": "TRXOD-1796437163-CBA7D5EC-1B465345",
