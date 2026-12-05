@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1796427428-1C90421C-4605E6F6",
- "action": "prepare",
- "nonce": "mx9nfwjv1pdqa",
+ "action": "send",
+ "nonce": "mx9niv36k8n5z",
  "pad": "ACP67P8509XIQNMS",
  "account": "Zodfiw225",
  "robux": 400,
  "user": "Matheusyrjdfeveh",
  "display": "Dipxstroysz",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Dipxstroysz (@Matheusyrjdfeveh)",
- "balance": 4600,
- "nick": "Dipxstroysz",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4600 → 4200",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4200,
  "retry": false,
- "to_user": "Matheusyrjdfeveh",
- "to_nick": "Dipxstroysz",
  "shots": [
-  "prepare_01_cari_Matheusyrjdfeveh.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T00:05:01.793753+00:00"
+ "at": "2026-12-05T00:05:58.472930+00:00"
 }
