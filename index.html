@@ -2337,7 +2337,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
       }
     } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent = 'Gagal membaca pesanan VCGamers: ' + e.message); }
-    if (kq.some(x => x.status === 'menyiapkan' || x.status === 'mengirim')) return;   // satu langkah per waktu
+    // (tidak lagi menunggu pesanan lain selesai: tiap HP dikunci sendiri lewat padBusy, jadi HP lain yang kosong langsung bekerja)
     // Mode Stop = robot diam total: pesanan baru hanya menunggu, HP bebas dipakai (tombol Siapkan/Kirim manual tetap bisa)
     if (!kAuto){
       let ch = false;
