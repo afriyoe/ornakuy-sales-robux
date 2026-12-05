@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796503324-DC2B6838-3B1724AC",
+ "action": "auto",
+ "nonce": "mxavpbrzmgnru",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 800,
+ "user": "its_yui08",
+ "display": "its_ruby",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-05T20:43:26.387382+00:00"
+}
