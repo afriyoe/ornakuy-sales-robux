@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1796475671-77AC2334-EE1765C3",
- "action": "prepare",
- "nonce": "mxag7h45da5x2",
+ "action": "send",
+ "nonce": "mxaga1v1io33w",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw218",
  "robux": 1500,
- "user": "dewsleepy",
+ "user": "DEWSLEEPY",
  "display": "0_0LIGHT",
- "state": "siap",
- "msg": "Siap kirim 1500 Robux ke 0_0LIGHTZX (@dewsleepy)",
- "balance": 5099,
- "nick": "0_0LIGHTZX",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.500 Robux · saldo 5099 → 3599",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 3599,
  "retry": false,
- "to_user": "dewsleepy",
- "to_nick": "0_0LIGHTZX",
  "shots": [
-  "prepare_01_cari_dewsleepy.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T13:30:22.166977+00:00"
+ "at": "2026-12-05T13:31:02.453454+00:00"
 }
