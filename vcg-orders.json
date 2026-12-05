@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T03:29:45.346Z",
+ "at": "2026-12-05T03:31:41.569Z",
  "orders": [
   {
    "order": "TRXOD-1796441332-B67FF81B-2AB50C7C",
@@ -7,13 +7,6 @@
    "display": "FANS_AUDERO",
    "robux": 800,
    "pendapatan": 108768
-  },
-  {
-   "order": "TRXOD-1796437163-CBA7D5EC-1B465345",
-   "user": "iyaan9i",
-   "display": "Nanaher",
-   "robux": 400,
-   "pendapatan": 54816
   }
  ]
 }
