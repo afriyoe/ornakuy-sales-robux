@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796445222-70540731-E23B700A",
+ "action": "auto",
+ "nonce": "mx9x4e9j83br6",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "bler042",
+ "display": "bjord",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 809 → 409",
+ "balance": 409,
+ "nick": "bjord",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bler042",
+ "to_nick": "bjord",
+ "shots": [
+  "auto_01_cari_bler042.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T04:36:21.541022+00:00"
+}
