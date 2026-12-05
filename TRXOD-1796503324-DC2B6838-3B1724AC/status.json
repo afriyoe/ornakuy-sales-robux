@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1796503324-DC2B6838-3B1724AC",
  "action": "auto",
- "nonce": "mxavpbrzmgnru",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "nonce": "mxavquo44zidj",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
  "robux": 800,
  "user": "its_yui08",
  "display": "its_ruby",
- "state": "akun_salah",
- "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 2400 → 1600",
+ "balance": 1600,
+ "nick": "its_ruby",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "its_yui08",
+ "to_nick": "its_ruby",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_its_yui08.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-05T20:43:26.387382+00:00"
+ "at": "2026-12-05T20:45:51.171831+00:00"
 }
