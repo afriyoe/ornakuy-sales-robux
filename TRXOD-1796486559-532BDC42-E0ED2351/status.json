@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796486559-532BDC42-E0ED2351",
+ "action": "auto",
+ "nonce": "mxalr7dkswill",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 1000,
+ "user": "abbiannnn",
+ "display": "kalingga",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2699 → 2699",
+ "balance": 2699,
+ "nick": "kalingga",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "abbiannnn",
+ "to_nick": "kalingga",
+ "shots": [
+  "auto_01_cari_abbiannnn.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T16:05:56.518251+00:00"
+}
