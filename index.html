@@ -442,6 +442,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     let cleaned = 0;
     ['sales','payouts','accounts'].forEach(k => { const n = db[k].length; db[k] = db[k].filter(r => !String(r.id || '').startsWith('demo-')); cleaned += n - db[k].length; });
     db.accounts.forEach(initLimit);
+    // akun lama yang belum punya catatan payout (payout terjadi sebelum tab Payout dipakai): dianggap menerima sebesar total terjualnya
+    db.accounts.forEach(a => { if (payoutsOf(a).length) return; const S = salesOf(a), tot = sumOf(S, 'robux'); if (!tot) return;
+      db.payouts.push({ id: 'awal-' + uid(), tanggal: S.map(x => x.tanggal).filter(Boolean).sort()[0] || today(), username: '@' + String(a.username).replace(/^@+/, ''), payout: tot }); cleaned++; });
     return cleaned;
   }
 
@@ -871,7 +874,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const act = Object.entries(byDate).filter(([,v]) => v > 0).sort(([x],[y]) => x.localeCompare(y)).map(([r, v]) => ({ r, jumlah: v }));
     const sched = act.map(u => `+${fmtInt(u.jumlah)} pada ${fmtDate(u.r)}`).join('\n');
     const next = act[0];
-    return `<span class="inl" data-inl="${a.id}" title="Klik untuk ubah${sched ? '\n\nJadwal kembali:\n' + esc(sched) : ''}">${fmtInt(calcSisa(a))}</span>` +
+    return `<span class="inl" data-inl="${a.id}"${calcSisa(a) < LIMIT_MAX ? ' style="color:var(--red)"' : ''} title="Klik untuk ubah${sched ? '\n\nJadwal kembali:\n' + esc(sched) : ''}">${fmtInt(calcSisa(a))}</span>` +
       (next ? `<span class="lim-next">↺ +${fmtInt(next.jumlah)} · ${fmtDate(next.r)}${act.length > 1 ? ` (+${act.length - 1} lagi)` : ''}</span>` : '');
   }
   // Status siap pakai: 0 = siap, angka = hari lagi, -1 = limit habis
