@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12051206",
+ "action": "saldo_all",
+ "nonce": "cekmxad9pml",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw223": 5199,
+  "Zodfiw221": 1600
+ },
+ "msg": "Cek saldo: Zodfiw223 5199, Zodfiw221 1600\n\n📊 **Rekap**\n• Zodfiw223 · saldo 5.199 · limit 5.200\n• Zodfiw221 · saldo 1.600 · limit 1.600",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Zodfiw223.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Zodfiw221.jpg"
+ ],
+ "at": "2026-12-05T12:08:58.235243+00:00"
+}
