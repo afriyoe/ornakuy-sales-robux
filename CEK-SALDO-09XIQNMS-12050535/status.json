@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-09XIQNMS-12050535",
+ "action": "saldo_all",
+ "nonce": "cekmx9zbrb5",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw225": "gagal: Tombol Beralih Akun tidak ketemu"
+ },
+ "msg": "Cek saldo: Zodfiw225 gagal: Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-05T05:37:27.121268+00:00"
+}
