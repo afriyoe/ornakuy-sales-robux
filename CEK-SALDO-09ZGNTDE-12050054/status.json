@@ -1,0 +1,23 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12050054",
+ "action": "saldo_all",
+ "nonce": "cekmx9paar7",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw192": 4409,
+  "Zodfiw218": 100
+ },
+ "msg": "Cek saldo: Zodfiw192 4409, Zodfiw218 100",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_saldo_Zodfiw192.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_saldo_Zodfiw218.jpg"
+ ],
+ "at": "2026-12-05T00:57:42.233827+00:00"
+}
