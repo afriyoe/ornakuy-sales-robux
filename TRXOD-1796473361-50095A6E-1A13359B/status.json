@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796473361-50095A6E-1A13359B",
+ "action": "auto",
+ "nonce": "mxadvdt27ufy4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 400,
+ "user": "Arsen23619",
+ "display": "Upin",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1600 → 1600",
+ "balance": 1600,
+ "nick": "upin",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Arsen23619",
+ "to_nick": "upin",
+ "shots": [
+  "auto_01_cari_Arsen23619.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T12:25:05.719550+00:00"
+}
