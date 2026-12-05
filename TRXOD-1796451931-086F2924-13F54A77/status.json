@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796451931-086F2924-13F54A77",
+ "action": "auto",
+ "nonce": "mxa14p4i3mwrg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw220",
+ "robux": 1000,
+ "user": "akusiapa2245",
+ "display": "nabila",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2800 → 1800",
+ "balance": 1800,
+ "nick": "",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "akusiapa2245",
+ "to_nick": "",
+ "shots": [
+  "auto_01_cari_akusiapa2245.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T06:28:38.382420+00:00"
+}
