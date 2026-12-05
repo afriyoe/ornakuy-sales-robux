@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796463219-5B9975A6-237EEA7E",
+ "action": "auto",
+ "nonce": "mxa7u36fr02k3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 2000,
+ "user": "raken12466",
+ "display": "Cris",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4000 → 4000",
+ "balance": 4000,
+ "nick": "cris",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raken12466",
+ "to_nick": "cris",
+ "shots": [
+  "auto_01_cari_raken12466.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T09:36:03.495879+00:00"
+}
