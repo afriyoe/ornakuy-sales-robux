@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796478998-4256796F-C7037C1D",
+ "action": "auto",
+ "nonce": "mxah8k8nc6ha4",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 400,
+ "user": "ALGIA2007",
+ "display": "ALGIA2007",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3599 → 3599",
+ "balance": 3599,
+ "nick": "ALGIA2007",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ALGIA2007",
+ "to_nick": "ALGIA2007",
+ "shots": [
+  "auto_01_cari_ALGIA2007.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T13:59:41.209872+00:00"
+}
