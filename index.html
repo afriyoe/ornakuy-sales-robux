@@ -1980,8 +1980,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // Daftar HP VSPhone + akun yang login + saldo Robux (diisi manual di kartu antrian; saldo ikut berkurang tiap kirim)
   function phones(){
     if (!Array.isArray(db.settings.vsPhones)){
-      const old = (db.settings.vsPadList && db.settings.vsPadList.length) ? db.settings.vsPadList : ['ACP67P8509ZGNTDE'];
-      db.settings.vsPhones = old.map(p => ({ pad: p, account: '', saldo: null }));
+      // jangan membuat baris HP kosong sendiri (dulu: baris ACP67P8509ZGNTDE tanpa username ikut tersinkron ke semua browser)
+      const old = (db.settings.vsPadList && db.settings.vsPadList.length) ? db.settings.vsPadList : [];
+      db.settings.vsPhones = old.map(p => ({ id: uid(), pad: p, account: '', saldo: null }));
     }
     return db.settings.vsPhones;
   }
