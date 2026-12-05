@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796440793-FD53E23E-D15F37AB",
+ "action": "auto",
+ "nonce": "mx9uk899ao3vn",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "V4mp1ree_66",
+ "display": "zeff",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2809 → 2809",
+ "balance": 2809,
+ "nick": "zeff",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "V4mp1ree_66",
+ "to_nick": "zeff",
+ "shots": [
+  "auto_01_cari_V4mp1ree_66.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:24:53.615194+00:00"
+}
