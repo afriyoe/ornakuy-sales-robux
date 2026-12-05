@@ -1,17 +1,23 @@
 {
  "order": "TRXOD-1796427428-1C90421C-4605E6F6",
- "action": "auto",
- "nonce": "mx9mjwfrvfhg9",
+ "action": "prepare",
+ "nonce": "mx9nfwjv1pdqa",
  "pad": "ACP67P8509XIQNMS",
  "account": "Zodfiw225",
  "robux": 400,
  "user": "Matheusyrjdfeveh",
  "display": "Dipxstroysz",
- "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
- "retry": true,
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Dipxstroysz (@Matheusyrjdfeveh)",
+ "balance": 4600,
+ "nick": "Dipxstroysz",
+ "retry": false,
+ "to_user": "Matheusyrjdfeveh",
+ "to_nick": "Dipxstroysz",
  "shots": [
-  "auto_01_gagal_panel_kirim.jpg"
+  "prepare_01_cari_Matheusyrjdfeveh.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-04T23:39:33.078770+00:00"
+ "at": "2026-12-05T00:05:01.793753+00:00"
 }
