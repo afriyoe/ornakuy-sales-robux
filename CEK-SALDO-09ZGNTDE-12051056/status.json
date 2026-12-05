@@ -1,0 +1,22 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12051056",
+ "action": "saldo_all",
+ "nonce": "cekmxaasfsj",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw192": "gagal: Akun Zodfiw192 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+  "Zodfiw218": "gagal: Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )"
+ },
+ "msg": "Cek saldo: Zodfiw192 gagal: Akun Zodfiw192 tidak ada di daftar Beralih Akun HP ini (terbaca: ), Zodfiw218 gagal: Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg"
+ ],
+ "at": "2026-12-05T10:59:48.592825+00:00"
+}
