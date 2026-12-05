@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796442127-0A567BFE-AD2E9E06",
+ "action": "auto",
+ "nonce": "mx9v9qhxmletc",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 800,
+ "user": "dzxmora123",
+ "display": "dzxmora123",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2809 → 2009",
+ "balance": 2009,
+ "nick": "dzxmora123",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dzxmora123",
+ "to_nick": "dzxmora123",
+ "shots": [
+  "auto_01_cari_dzxmora123.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:44:25.898639+00:00"
+}
