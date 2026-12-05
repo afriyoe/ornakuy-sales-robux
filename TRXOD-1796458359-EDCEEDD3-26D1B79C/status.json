@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
+ "action": "auto",
+ "nonce": "mxa502u2lvz4m",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "Zikjauwa",
+ "display": "Zikjauwa",
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw221 3 Robux, kurang dari 1000",
+ "balance": 3,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_saldo.jpg"
+ ],
+ "at": "2026-12-05T08:16:29.890836+00:00"
+}
