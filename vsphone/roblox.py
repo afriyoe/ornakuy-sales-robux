@@ -537,7 +537,8 @@ class Robux:
         self.screen(f"cari_{re.sub(r'[^\w]', '', q)[:20]}")
         rows = []
         for i, ln in enumerate(ls):
-            if ln[0].strip().startswith("@") and ln[2] > self.h * 0.25:
+            if ln[0].strip().startswith("@") and ln[2] > self.h * 0.25 and len(re.sub(r"[^\w]", "", ln[0])) >= 2 and ln[1] > self.w * 0.15:
+                # (foto profil kadang terbaca sebagai "@" → abaikan baris tanpa huruf / di area foto)
                 above = [p for p in ls[:i] if 0 < ln[2] - p[2] < self.h * 0.05 and abs(p[1] - ln[1]) < self.w * 0.08]
                 nick = above[-1] if above else None
                 clean = lambda t: re.sub(r"[^\w. ]", " ", t or "").split()
