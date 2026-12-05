@@ -2240,6 +2240,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (lines.length) toast('⚠️ Saldo tidak balance — ' + lines.join(' · '));
     else toast('💰 Cek saldo selesai: semua akun balance');
   }
+  // sisa limit tiap akun (aturan 10.000 / 31 hari) untuk rekap di notifikasi Discord cek saldo
+  const limitsOf = accs => accs.map(a => { const x = findAcc(a); return x ? `${noAt(a)}:${Math.round(calcSisa(x))}` : ''; }).filter(Boolean).join(',');
   async function reconTick(){
     if (!isLeader || !kcfg.token) return;
     reconAdjustSaved();
@@ -2258,7 +2260,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!accs.length || padBusy(pad) || recon.pending[pad]) continue;
       const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-ULANG' + Date.now().toString(36).slice(-4);
       try {
-        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), user: '', display: '', amount: '1', balance: '',
+        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), limits: limitsOf(accs), user: '', display: '', amount: '1', balance: '',
           nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
         ensureWorker(pad).catch(() => {});
         recon.pending[pad] = { order, nonce, t: Date.now() }; delete recon.recheck[pad]; saveRecon();
@@ -2275,7 +2277,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!accs.length) continue;
       const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-' + new Date().toISOString().slice(5, 16).replace(/[-:T]/g, '');
       try {
-        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), user: '', display: '', amount: '1', balance: '',
+        await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), limits: limitsOf(accs), user: '', display: '', amount: '1', balance: '',
           nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
         ensureWorker(pad).catch(() => {});
         recon.pending[pad] = { order, nonce, t: Date.now() }; saveRecon();

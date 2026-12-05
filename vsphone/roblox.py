@@ -949,7 +949,15 @@ def run_job(job, vs=None, allow_send=None):
                         rb.close_menu()
                     except Exception:
                         pass
-            st.update(state="saldo", balances=res, msg="Cek saldo: " + ", ".join(f"{k} {v}" for k, v in res.items()))
+            # rekap di akhir pesan: saldo hasil cek + sisa limit (limit dihitung dashboard dari catatan Sales, dikirim lewat "limits")
+            lim = {}
+            for part in g("limits").split(","):
+                if ":" in part:
+                    k, v = part.rsplit(":", 1)
+                    lim[k.strip().lower().lstrip("@")] = v.strip()
+            fmt = lambda v: f"{int(v):,}".replace(",", ".") if str(v).lstrip("-").isdigit() else str(v)
+            rekap = "\n".join(f"• {k} · saldo {fmt(v) if isinstance(v, int) else 'gagal dibaca'} · limit {fmt(lim.get(k.lower().lstrip('@'), '?'))}" for k, v in res.items())
+            st.update(state="saldo", balances=res, msg="Cek saldo: " + ", ".join(f"{k} {v}" for k, v in res.items()) + "\n\n📊 **Rekap**\n" + rekap)
         elif action == "saldo":  # tes: baca saldo lewat logo Robux di beranda
             bal = rb.robux_page_balance()
             st.update(state="dump", msg=f"Saldo terbaca dari halaman Robux: {bal}", balance=bal)
