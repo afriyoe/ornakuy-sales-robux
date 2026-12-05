@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796443442-A06CB753-0179E528",
+ "action": "auto",
+ "nonce": "mx9w22utgef2l",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "supekzzcct",
+ "display": "supekzzcct",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1609 → 1209",
+ "balance": 1209,
+ "nick": "Sam_KUDUS",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "supekzzcct",
+ "to_nick": "Sam_KUDUS",
+ "shots": [
+  "auto_01_cari_supekzzcct.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T04:06:32.599007+00:00"
+}
