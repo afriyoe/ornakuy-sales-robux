@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796460068-1547B546-D38FC05D",
+ "action": "auto",
+ "nonce": "mxa5zdkqtzt2b",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "Ai2girl18",
+ "display": "Ai2girl18",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4500 → 4500",
+ "balance": 4500,
+ "nick": "Pebble",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ai2girl18",
+ "to_nick": "Pebble",
+ "shots": [
+  "auto_01_cari_Ai2girl18.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T08:44:14.244439+00:00"
+}
