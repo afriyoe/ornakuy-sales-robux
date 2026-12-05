@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796440681-56FB2DBE-218A52D0",
+ "action": "auto",
+ "nonce": "mx9uhauajn8n7",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw192",
+ "robux": 400,
+ "user": "nislic3",
+ "display": "ZooxfaxGanteng",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3209 → 2809",
+ "balance": 2809,
+ "nick": "ZooxfaxGanteng",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "nislic3",
+ "to_nick": "ZooxfaxGanteng",
+ "shots": [
+  "auto_01_cari_nislic3.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T03:22:21.079847+00:00"
+}
