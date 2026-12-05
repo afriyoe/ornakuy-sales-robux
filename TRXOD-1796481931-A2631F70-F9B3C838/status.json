@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796481931-A2631F70-F9B3C838",
+ "action": "auto",
+ "nonce": "mxaiywff6d5zy",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 400,
+ "user": "Arfa22144",
+ "display": "MAxBielzz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3099 → 2699",
+ "balance": 2699,
+ "nick": "MAxBielzz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Arfa22144",
+ "to_nick": "MAxBielzz",
+ "shots": [
+  "auto_01_cari_Arfa22144.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T14:47:58.018875+00:00"
+}
