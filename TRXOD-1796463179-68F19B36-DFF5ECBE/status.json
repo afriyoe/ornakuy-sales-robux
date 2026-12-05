@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796463179-68F19B36-DFF5ECBE",
+ "action": "auto",
+ "nonce": "mxa81ermk6ukt",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
+ "robux": 1000,
+ "user": "cwbingung",
+ "display": "EllLim",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3000 → 2000",
+ "balance": 2000,
+ "nick": "EllLim",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "cwbingung",
+ "to_nick": "EllLim",
+ "shots": [
+  "auto_01_cari_cwbingung.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-05T09:42:08.987490+00:00"
+}
