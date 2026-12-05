@@ -1,17 +1,24 @@
 {
  "order": "TRXOD-1796458359-EDCEEDD3-26D1B79C",
  "action": "prepare",
- "nonce": "mxa58ki6juf4v",
+ "nonce": "mxa59v5g054nr",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw221",
+ "account": "Zodfiw223",
  "robux": 1000,
- "user": "Zikjauwa",
+ "user": "zikjauwa",
  "display": "Zikjauwa",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke zikjauwa (@zikjauwa)",
+ "balance": 5199,
+ "nick": "zikjauwa",
  "retry": false,
+ "to_user": "zikjauwa",
+ "to_nick": "zikjauwa",
  "shots": [
-  "prepare_01_gagal_beralih.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_zikjauwa.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
  ],
- "at": "2026-12-05T08:22:18.567576+00:00"
+ "at": "2026-12-05T08:25:11.595340+00:00"
 }
