@@ -443,8 +443,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     ['sales','payouts','accounts'].forEach(k => { const n = db[k].length; db[k] = db[k].filter(r => !String(r.id || '').startsWith('demo-')); cleaned += n - db[k].length; });
     db.accounts.forEach(initLimit);
     // akun lama yang belum punya catatan payout (payout terjadi sebelum tab Payout dipakai): dianggap menerima sebesar total terjualnya
+    // saldo awal dobel (dashboard terbuka di 2 tempat) → sisakan satu per akun
+    { const seenAwal = new Set(), n0 = db.payouts.length; db.payouts = db.payouts.filter(p => { if (!String(p.id || '').startsWith('awal-')) return true; const k = ukey(p.username); if (seenAwal.has(k)) return false; seenAwal.add(k); return true; }); cleaned += n0 - db.payouts.length; }
+    // payout 10.009 → 10.000 (koreksi pemilik)
+    db.payouts.forEach(p => { if (['mx8snrp329nu6', 'mx8snubquiihj'].includes(p.id) && +p.payout === 10009) { p.payout = 10000; cleaned++; } });
     db.accounts.forEach(a => { if (payoutsOf(a).length) return; const S = salesOf(a), tot = sumOf(S, 'robux'); if (!tot) return;
-      db.payouts.push({ id: 'awal-' + uid(), tanggal: S.map(x => x.tanggal).filter(Boolean).sort()[0] || today(), username: '@' + String(a.username).replace(/^@+/, ''), payout: tot }); cleaned++; });
+      db.payouts.push({ id: 'awal-' + ukey(a.username), tanggal: S.map(x => x.tanggal).filter(Boolean).sort()[0] || today(), username: '@' + String(a.username).replace(/^@+/, ''), payout: tot }); cleaned++; });
     return cleaned;
   }
 
