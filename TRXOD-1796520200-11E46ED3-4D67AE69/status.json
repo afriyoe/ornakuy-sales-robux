@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796520200-11E46ED3-4D67AE69",
+ "action": "auto",
+ "nonce": "mxb5ry0r3qq4x",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw218",
+ "robux": 800,
+ "user": "LuvSilM",
+ "display": "Kiboo",
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-06T01:25:53.434990+00:00"
+}
