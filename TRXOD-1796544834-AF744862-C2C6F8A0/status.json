@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796544834-AF744862-C2C6F8A0",
+ "action": "auto",
+ "nonce": "mxbkx3w1twqt4",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 400,
+ "user": "RxF_pentol123",
+ "display": "RxF_pentol123",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1200 → 800",
+ "balance": 800,
+ "nick": "RxF_pentol123",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RxF_pentol123",
+ "to_nick": "RxF_pentol123",
+ "shots": [
+  "auto_01_cari_RxF_pentol123.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:30:08.759070+00:00"
+}
