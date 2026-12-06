@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796545370-122D1AFC-64C86283",
+ "action": "auto",
+ "nonce": "mxbkrbiuwp73u",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "boboboy_12389",
+ "display": "Sasuke",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 1499 → 1499",
+ "balance": 1499,
+ "nick": "Sasuke",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "boboboy_12389",
+ "to_nick": "Sasuke",
+ "shots": [
+  "auto_01_cari_boboboy_12389.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:25:45.714564+00:00"
+}
