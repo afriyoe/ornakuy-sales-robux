@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T01:01:04.500Z",
+ "at": "2026-12-06T01:03:38.505Z",
  "orders": [
   {
    "order": "TRXOD-1796515182-8C23DE9E-A0900F6F",
@@ -7,13 +7,6 @@
    "display": "jyen_laper",
    "robux": 500,
    "pendapatan": 65088
-  },
-  {
-   "order": "TRXOD-1796493283-79E18916-5E699B9C",
-   "user": "semymorningstar",
-   "display": "cifer",
-   "robux": 5000,
-   "pendapatan": 684480
   }
  ]
 }
