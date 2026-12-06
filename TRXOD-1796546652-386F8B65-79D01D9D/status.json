@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796546652-386F8B65-79D01D9D",
+ "action": "auto",
+ "nonce": "mxblic2d81kcv",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 400,
+ "user": "chika_2199",
+ "display": "yanto",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux",
+ "balance": 0,
+ "nick": "yanto",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "chika_2199",
+ "to_nick": "yanto",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_chika_2199.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:47:32.977026+00:00"
+}
