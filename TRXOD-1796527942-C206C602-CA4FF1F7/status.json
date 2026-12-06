@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796527942-C206C602-CA4FF1F7",
+ "action": "auto",
+ "nonce": "mxbae5dlrj94c",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "Difa_sj",
+ "display": "dipaws",
+ "state": "periksa",
+ "msg": "Saldo berubah tidak sesuai (6 → 3599, kirim 400) — cek manual",
+ "balance": 3599,
+ "nick": "dipaws",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Difa_sj",
+ "to_nick": "dipaws",
+ "shots": [
+  "auto_01_cari_Difa_sj.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-06T03:36:17.744894+00:00"
+}
