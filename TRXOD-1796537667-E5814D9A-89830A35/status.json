@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1796537667-E5814D9A-89830A35",
+ "action": "auto",
+ "nonce": "mxbg5s8tqk4m6",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "Lunisax",
+ "display": "Eltihw",
+ "state": "tidak_ketemu",
+ "msg": "Username & display name pesanan (@Lunisax / Eltihw) tidak cocok dengan akun Roblox mana pun — @Lunisax: display 'Etihw'; @Eltihw: tidak ada — minta data yang benar ke pembeli",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-06T06:15:25.765571+00:00"
+}
