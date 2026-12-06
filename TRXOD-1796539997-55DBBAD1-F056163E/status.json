@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796539997-55DBBAD1-F056163E",
+ "action": "auto",
+ "nonce": "mxbhkdc8hwq14",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "RyuZ4in",
+ "display": "RyuBae",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 1899 → 1899",
+ "balance": 1899,
+ "nick": "RyuBae",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RyuZ4in",
+ "to_nick": "RyuBae",
+ "shots": [
+  "auto_01_cari_RyuZ4in.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T06:56:14.104955+00:00"
+}
