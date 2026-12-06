@@ -1,15 +1,17 @@
 {
  "order": "TRXOD-1796546302-59D740D1-4A9CE048",
- "action": "auto",
- "nonce": "mxblhwfnib6px",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "action": "prepare",
+ "nonce": "mxblmp287q511",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
  "robux": 500,
  "user": "Lunisax",
  "display": "Eltihw",
  "state": "tidak_ketemu",
  "msg": "Username & display name pesanan (@Lunisax / Eltihw) tidak cocok dengan akun Roblox mana pun — @Lunisax: display 'Etihw'; @Eltihw: tidak ada — minta data yang benar ke pembeli",
  "retry": false,
- "shots": [],
- "at": "2026-12-06T08:45:16.549967+00:00"
+ "shots": [
+  "prepare_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-06T08:49:22.809940+00:00"
 }
