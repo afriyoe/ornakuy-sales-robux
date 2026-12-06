@@ -364,14 +364,25 @@ class Robux:
         user = next((l for l in ls if l[2] < self.h * 0.2 and l[0].strip().startswith("@")), None)
         uname = self.read_user_line(img, user) if user else ""
         bal = None
-        for l in ls:
-            if self.h * 0.1 < l[2] < self.h * 0.3 and l[1] < self.w * 0.5:
-                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
-                if m and not re.search(r"[a-z]{3}", l[0], re.I):
-                    bal = int(re.sub(r"[.,]", "", m.group(1)))
-                    break
+        # saldo = baris yang sebaris dengan tombol "Beli Robux" (foto profil/avatar pernah terbaca "9" → dianggap saldo)
+        btn = self.find(ls, ["Beli Robux", "Buy Robux"])
+        if btn:
+            cy = (btn[2] + btn[4]) / 2
+            row = [l for l in ls if l[1] < btn[1] and abs((l[2] + l[4]) / 2 - cy) < self.h * 0.025]
+        else:
+            row = [l for l in ls if self.h * 0.1 < l[2] < self.h * 0.3 and l[1] < self.w * 0.5 and len(l[0].strip()) > 1]
+        nums = []
+        for l in row:
+            if re.search(r"[a-z]{3}", l[0], re.I):
+                continue
+            # logo ◎ di depan angka bisa terbaca angka → tidak dianggap angka: ambil angka paling kanan
+            for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0]):
+                nums.append((l[1], m.start(), int(re.sub(r"[.,]", "", m.group(1)))))
+        if nums:
+            bal = max(nums)[2]
         bal2 = self.menu_balance_digits(img, ls)
-        if bal2 is not None and bal2 != bal:
+        # baca angka hanya menggantikan baca umum kalau nilai baca umum sama sekali tidak muncul di baca angka
+        if bal2 is not None and bal2 != bal and bal not in getattr(self, "menu_reads", []):
             self.log(f"saldo menu: baca umum {bal}, baca angka {bal2} → pakai baca angka")
             bal = bal2
         self.log(f"menu: @{uname} saldo {bal}")
@@ -396,6 +407,7 @@ class Robux:
                 m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", t.replace(" ", ""))
                 if m:
                     reads.append(int(re.sub(r"[.,]", "", m.group(1))))
+        self.menu_reads = reads
         if not reads:
             return None
         from collections import Counter
