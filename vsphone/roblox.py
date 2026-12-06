@@ -933,7 +933,7 @@ def bal_txt0(before, after):
     return f" · saldo {before} → {after}" if before is not None and after is not None else ""
 
 
-def notify(st, files):
+def notify(st, files, n=3):
     hook = os.environ.get("DISCORD_WEBHOOK", "")
     if not hook:
         return
@@ -943,7 +943,7 @@ def notify(st, files):
     who = f"\n👤 Pembeli: **{buyer}**" + (f" · dikirim ke: **{to}**" if to and to.lower() != buyer.lower() else "")
     content = f"{icon} **{st['order']}** · {st.get('robux')} Robux · akun {st.get('account')}{who if st.get('user') else ''}\n{st['msg']}"
     try:
-        fs = {f"f{i}": (os.path.basename(p), open(p, "rb"), "image/jpeg") for i, p in enumerate(files[-3:])}
+        fs = {f"f{i}": (os.path.basename(p), open(p, "rb"), "image/jpeg") for i, p in enumerate(files[-n:])}
         requests.post(hook, data={"content": content[:1900]}, files=fs or None, timeout=30)
     except Exception as e:
         print("discord gagal:", e)
@@ -1069,7 +1069,18 @@ def run_job(job, vs=None, allow_send=None):
         json.dump(st, f, ensure_ascii=False, indent=1)
     print(json.dumps(st, ensure_ascii=False), flush=True)
     files = [os.path.join(d, x) for x in st["shots"]]
-    notify(st, files)
+    if st.get("state") == "tidak_ketemu":
+        # username tidak cocok: dashboard mencari ulang (sampai 3x) → Discord hanya di percobaan terakhir,
+        # dengan screenshot daftar akun yang keluar di tiap pencarian (cari_<kata>)
+        if job.get("nkFinal", True):
+            cari = [f for f in files if re.search(r"_\d+_cari_", os.path.basename(f))]
+            if job.get("nk"):
+                st["msg"] += f" (sudah dicari {int(job.get('nk') or 0) + 1}x)"
+            notify(st, cari or files, n=6)
+        else:
+            print("username tidak cocok, akan dicari ulang dashboard — Discord menunggu percobaan terakhir", flush=True)
+    else:
+        notify(st, files)
     return st, files + [os.path.join(d, "status.json")]
 
 
