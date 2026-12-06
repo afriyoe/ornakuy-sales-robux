@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796545951-641AAC1A-3FF96563",
+ "action": "auto",
+ "nonce": "mxbl3yspx1df7",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "mobymandh",
+ "display": "Namexx",
+ "state": "akun_limit",
+ "msg": "Akun Zodfiw225 melampaui batas harian kirim Robux (popup Roblox) · saldo 1099 → 1099",
+ "balance": 1099,
+ "nick": "Namexx",
+ "retry": false,
+ "to_user": "mobymandh",
+ "to_nick": "Namexx",
+ "shots": [
+  "auto_01_cari_mobymandh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-06T08:35:51.952787+00:00"
+}
