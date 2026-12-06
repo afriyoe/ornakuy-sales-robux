@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796537478-20806919-EF8A19E7",
+ "action": "auto",
+ "nonce": "mxbg1poteu4iy",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "dngeswwhf496",
+ "display": "Unkown",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 2299 → 2299",
+ "balance": 2299,
+ "nick": "unkown",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dngeswwhf496",
+ "to_nick": "unkown",
+ "shots": [
+  "auto_01_cari_dngeswwhf496.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T06:13:56.559845+00:00"
+}
