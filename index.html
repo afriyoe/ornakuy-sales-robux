@@ -2135,6 +2135,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     try {
       await enqueue(it.pad, { action, order: safeId(it.order), account: it.akun, user: it.user, display: it.display || '',
         amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(), manual: !!it.manual,
+        // username tidak cocok: Discord + screenshot daftar akun hanya dikirim di percobaan terakhir
+        nk: it.nkTries || 0, nkFinal: !(it.auto && !it.test) || (it.nkTries || 0) >= 3,
         known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
       if (await ensureWorker(it.pad)){ it.msg += ' (robot dinyalakan, ±40 dtk untuk pesanan pertama)'; kqSave(); renderKirim(); }
     } catch(e){ Object.assign(it, { status: 'gagal', msg: e.message }); kqSave(); renderKirim(); }
@@ -2364,10 +2366,20 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     // gagal sebelum tombol Kirim ditekan → ulang otomatis terus (tanpa batas), aman dari kirim dobel
     // tidak ada kabar dari VSPhone 9 menit → diulang juga; kalau di HP yang sama terjadi lagi → pindah ke HP lain
-    // username tidak cocok: bisa karena layar salah terbaca → coba lagi otomatis 2x (aman, belum ada yang dikirim).
-    // Setelah itu berhenti, karena kemungkinan besar pembeli salah menulis username (HP tidak terus terpakai).
-    for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 2){
-      x.nkTries = (x.nkTries || 0) + 1; x.status = 'baru'; x.msg = `Dicari ulang otomatis (ke-${x.nkTries}) — sebelumnya username tidak cocok`; x.skip = [];
+    // username tidak cocok: bisa karena layar salah terbaca → coba lagi otomatis 3x (aman, belum ada yang dikirim).
+    // Dicari ulang SETELAH pesanan lain di antrian jalan dulu; percobaan ke-3 pindah ke HP lain.
+    // Setelah itu berhenti (kemungkinan besar pembeli salah menulis username) → Discord menerima screenshot akun yang keluar.
+    for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 3){
+      x.nkTries = (x.nkTries || 0) + 1; x.status = 'baru'; x.nkAt = Date.now(); x.skip = [];
+      if (x.pad) x.nkPads = [...new Set([...(x.nkPads || []), x.pad])];
+      let lain = '';
+      if (x.nkTries >= 3 && (x.nkPads || []).length){
+        const sk = phones().filter(p => x.nkPads.includes(p.pad)).map(rowKey);
+        const adaLain = phones().some(p => !sk.includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
+          && (p.saldo == null || +p.saldo >= x.robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= x.robux));
+        if (adaLain){ x.skip = sk; x.padFixed = ''; lain = ' di HP lain'; }
+      }
+      x.msg = `Dicari ulang otomatis (ke-${x.nkTries}/3${lain}) — sebelumnya username tidak cocok`;
     }
     for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
       x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false;
@@ -2393,7 +2405,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // Tiap HP bekerja sendiri-sendiri → pesanan dibagi ke semua HP yang kosong sekaligus (paralel).
     // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
     for (const x of kq.filter(x => x.status === 'siap' && !x.test && +x.robux <= autoMax())) kqRun(x, 'send', false);
-    for (const x of kq.filter(x => x.status === 'baru' && x.auto && !x.test)){
+    // pesanan yang dicari ulang (username tidak cocok) dikerjakan PALING AKHIR: tunggu pesanan lain di antrian jalan dulu
+    const isNk = x => (x.nkTries || 0) > 0;
+    const baru = kq.filter(x => x.status === 'baru' && x.auto && !x.test).sort((a, b) => isNk(a) - isNk(b) || (a.nkAt || 0) - (b.nkAt || 0));
+    for (const x of baru){
+      if (isNk(x) && baru.some(y => !isNk(y) && y.status === 'baru')){
+        const w = `Menunggu antrian lain jalan dulu, lalu dicari ulang (ke-${x.nkTries}/3)`;
+        if (x.msg !== w){ x.msg = w; kqSave(); }
+        continue;
+      }
       const free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip);
       if (!free){ if (x.msg !== 'Menunggu HP yang kosong…'){ x.msg = 'Menunggu HP yang kosong…'; kqSave(); } continue; }
       kqRun(x, +x.robux <= autoMax() ? 'auto' : 'prepare', false);   // status langsung "menyiapkan" → HP itu terhitung sibuk
