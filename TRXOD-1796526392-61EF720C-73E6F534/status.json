@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796526392-61EF720C-73E6F534",
+ "action": "auto",
+ "nonce": "mxb9ish8p8lsm",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 800,
+ "user": "michiie_123",
+ "display": "DedekNana",
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw227 0 Robux, kurang dari 800",
+ "balance": 0,
+ "retry": false,
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-06T03:09:39.059629+00:00"
+}
