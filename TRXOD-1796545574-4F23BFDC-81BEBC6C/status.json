@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796545574-4F23BFDC-81BEBC6C",
+ "action": "auto",
+ "nonce": "mxbkvluia1ngd",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "mainnya78",
+ "display": "Chilvx",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1499 → 1099",
+ "balance": 1099,
+ "nick": "Chilvx",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "mainnya78",
+ "to_nick": "Chilvx",
+ "shots": [
+  "auto_01_cari_mainnya78.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:28:58.119585+00:00"
+}
