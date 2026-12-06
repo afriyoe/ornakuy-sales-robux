@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1796550981-A833A2DF-A4FCC38B",
  "action": "auto",
- "nonce": "mxbodfd1hbkpl",
- "pad": "ACP69B8TVK7DSKKT",
- "account": "Zodfiw233",
+ "nonce": "mxboikk22sost",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
  "robux": 800,
  "user": "shaa_lusyuuuuuuu",
  "display": "Znxz",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (shaa_lusyuuuuuuu / Znxz)",
- "balance": 5000,
+ "balance": 4100,
  "retry": false,
  "shots": [
   "auto_01_cari_shaa_lusyuuuuuuu.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_Znxz.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-06T10:08:30.883014+00:00"
+ "at": "2026-12-06T10:12:48.903782+00:00"
 }
