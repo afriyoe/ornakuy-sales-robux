@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796544364-CDB384CC-8719D771",
+ "action": "auto",
+ "nonce": "mxbk5vv9bxdq9",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "SHADOW_X1034",
+ "display": "SHADOW_X1034",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1899 → 1499",
+ "balance": 1499,
+ "nick": "SHADOW_X1034",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SHADOW_X1034",
+ "to_nick": "SHADOW_X1034",
+ "shots": [
+  "auto_01_cari_SHADOW_X1034.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:09:11.458593+00:00"
+}
