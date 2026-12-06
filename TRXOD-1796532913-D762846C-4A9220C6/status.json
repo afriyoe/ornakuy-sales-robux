@@ -1,9 +1,9 @@
 {
  "order": "TRXOD-1796532913-D762846C-4A9220C6",
- "action": "auto",
- "nonce": "mxbi4qw7zmb8g",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "action": "prepare",
+ "nonce": "mxbhxns3k6pqz",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
  "robux": 400,
  "user": "Icyshadeee",
  "display": "obenkbro",
@@ -11,5 +11,5 @@
  "msg": "Username & display name pesanan (@Icyshadeee / obenkbro) tidak cocok dengan akun Roblox mana pun — @Icyshadeee: display 'Obenk'; @obenkbro: display 'Obenkbro' — minta data yang benar ke pembeli",
  "retry": false,
  "shots": [],
- "at": "2026-12-06T07:10:58.381790+00:00"
+ "at": "2026-12-06T07:11:30.142180+00:00"
 }
