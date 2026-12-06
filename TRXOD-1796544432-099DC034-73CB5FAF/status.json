@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796544432-099DC034-73CB5FAF",
+ "action": "auto",
+ "nonce": "mxbk6ygwcc1wb",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 400,
+ "user": "jenaka5872",
+ "display": "jenaka5872",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1600 → 1200",
+ "balance": 1200,
+ "nick": "jenaka5872",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "jenaka5872",
+ "to_nick": "jenaka5872",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_jenaka5872.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-06T08:10:43.087974+00:00"
+}
