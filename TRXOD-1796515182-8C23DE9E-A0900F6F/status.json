@@ -1,22 +1,17 @@
 {
  "order": "TRXOD-1796515182-8C23DE9E-A0900F6F",
  "action": "auto",
- "nonce": "mxb2sk4z201az",
+ "nonce": "mxb2wmpeut6v0",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw218",
  "robux": 500,
  "user": "V4mp1ree_66",
  "display": "jyen_laper",
- "state": "gagal",
- "msg": "Jumlah 500 tidak terlihat di layar",
- "balance": 999,
- "retry": true,
- "to_user": "V4mp1ree_66",
- "to_nick": "jyen_Laper",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "retry": false,
  "shots": [
-  "auto_01_cari_V4mp1ree_66.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-06T00:03:44.363530+00:00"
+ "at": "2026-12-06T00:04:48.678607+00:00"
 }
