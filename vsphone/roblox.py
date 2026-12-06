@@ -468,16 +468,18 @@ class Robux:
 
     # ---------- panel Kirim Robux ----------
     def panel_balance(self, ls):
-        """Saldo di kanan judul panel 'Kirim Robux' (◎ 2.000)."""
+        """Saldo di kanan judul panel 'Kirim Robux' (◎ 2.000).
+        Logo Robux ◎ di depan angka kadang terbaca OCR sebagai angka (mis. "6") → logo tidak dianggap angka:
+        yang diambil angka paling kanan / paling akhir di baris itu (angka saldo selalu sesudah logo)."""
         t = self.find(ls, ["Kirim Robux", "Send Robux"])
         if not t:
             return None
+        nums = []
         for l in ls:
             if abs(l[2] - t[2]) < self.h * 0.025 and l[1] > self.w * 0.55:
-                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
-                if m:
-                    return int(re.sub(r"[.,]", "", m.group(1)))
-        return None
+                for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0]):
+                    nums.append((l[1], m.start(), int(re.sub(r"[.,]", "", m.group(1)))))
+        return max(nums)[2] if nums else None
 
     def robux_page_balance(self):
         """Saldo terbaru: kembali ke beranda lalu buka logo Robux (kanan atas). Halaman Paket Robux selalu memuat
@@ -491,14 +493,17 @@ class Robux:
             time.sleep(1 if i else 1.5)
             img, _ = self.screen()
             val = None
+            cands = []
             for l in self.lines(img, (0, 0.15)):
                 # lewati bilah status HP (jam, baterai, sinyal — ikon baterai pernah terbaca "940")
                 if l[2] < self.h * 0.045 or re.search(r"[A-Za-z]{2}", l[0]):
                     continue
-                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0])
-                if m:
-                    val = int(re.sub(r"[.,]", "", m.group(1)))
-                    break
+                for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+|\d+)", l[0]):
+                    cands.append((l[2], l[1], m.start(), int(re.sub(r"[.,]", "", m.group(1)))))
+            if cands:
+                # logo ◎ bisa terbaca angka → ambil baris saldo paling atas, lalu angka paling kanan di baris itu
+                y0 = min(c[0] for c in cands)
+                val = max(c[1:] for c in cands if abs(c[0] - y0) < self.h * 0.025)[2]
             if val is None:
                 continue
             reads.append(val)
