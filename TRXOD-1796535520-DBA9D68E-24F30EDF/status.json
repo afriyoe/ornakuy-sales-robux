@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1796535520-DBA9D68E-24F30EDF",
+ "action": "auto",
+ "nonce": "mxbew4o9lw76b",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "Kagirielle",
+ "display": "Ell",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Kagirielle / Ell)",
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Kagirielle.jpg",
+  "auto_02_cari_agirielle.jpg",
+  "auto_03_cari_Ell.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-06T05:42:20.929106+00:00"
+}
