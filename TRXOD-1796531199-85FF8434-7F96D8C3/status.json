@@ -1,18 +1,17 @@
 {
  "order": "TRXOD-1796531199-85FF8434-7F96D8C3",
  "action": "auto",
- "nonce": "mxbi4qvb02o0h",
+ "nonce": "mxbi653ao0yx2",
  "pad": "ACP69B8TVK7DSKKT",
- "account": "Zodfiw227",
+ "account": "Zodfiw233",
  "robux": 2000,
  "user": "DELOTGJS",
  "display": "BapakRoblokAsia",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw227 1600 Robux, kurang dari 2000",
- "balance": 1600,
+ "state": "dihentikan",
+ "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
  "retry": false,
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-06T07:11:07.616126+00:00"
+ "at": "2026-12-06T07:12:33.664543+00:00"
 }
