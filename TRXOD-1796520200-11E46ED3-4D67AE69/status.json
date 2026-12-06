@@ -1,17 +1,27 @@
 {
  "order": "TRXOD-1796520200-11E46ED3-4D67AE69",
  "action": "auto",
- "nonce": "mxb5ry0r3qq4x",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "nonce": "mxb6ka19iy1fw",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw221",
  "robux": 800,
  "user": "LuvSilM",
  "display": "Kiboo",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux",
+ "balance": 0,
+ "nick": "Kiboo",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "LuvSilM",
+ "to_nick": "Kiboo",
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_LuvSilM.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-06T01:25:53.434990+00:00"
+ "at": "2026-12-06T01:49:38.180717+00:00"
 }
