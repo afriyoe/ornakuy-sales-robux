@@ -449,6 +449,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     db.payouts.forEach(p => { if (['mx8snrp329nu6', 'mx8snubquiihj'].includes(p.id) && +p.payout === 10009) { p.payout = 10000; cleaned++; } });
     db.accounts.forEach(a => { if (payoutsOf(a).length) return; const S = salesOf(a), tot = sumOf(S, 'robux'); if (!tot) return;
       db.payouts.push({ id: 'awal-' + ukey(a.username), tanggal: S.map(x => x.tanggal).filter(Boolean).sort()[0] || today(), username: '@' + String(a.username).replace(/^@+/, ''), payout: tot }); cleaned++; });
+    // saldo minus (penjualan tercatat lebih besar dari payout — payout lama belum dicatat): tambahkan payout penyeimbang
+    // sebesar kekurangannya supaya saldo = 0. Limit tidak berubah (limit dihitung dari penjualan). Id tetap → tidak dobel di browser lain.
+    { const seen = new Set(), n0 = db.payouts.length; db.payouts = db.payouts.filter(p => !p.id || seen.has(p.id) ? !p.id : (seen.add(p.id), true)); cleaned += n0 - db.payouts.length; }
+    db.accounts.forEach(a => { const sal = calcSaldo(a); if (!(sal < 0)) return;
+      const S = salesOf(a), id = 'seimbang-' + ukey(a.username) + '-' + (-sal);
+      if (db.payouts.some(p => p.id === id)) return;
+      db.payouts.push({ id, tanggal: S.map(x => x.tanggal).filter(Boolean).sort()[0] || today(), username: '@' + String(a.username).replace(/^@+/, ''), payout: -sal }); cleaned++; });
     return cleaned;
   }
 
