@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796584746-68CE39C1-57626016",
+ "action": "auto",
+ "nonce": "mxc86z3k1515q",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1000,
+ "user": "stepanus32",
+ "display": "404",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (stepanus32 / 404)",
+ "balance": 4200,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_stepanus32.jpg",
+  "auto_02_cari_tepanus32.jpg",
+  "auto_03_cari_404.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-06T19:23:30.114340+00:00"
+}
