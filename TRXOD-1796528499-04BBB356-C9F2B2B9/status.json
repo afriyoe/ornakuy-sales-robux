@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796528499-04BBB356-C9F2B2B9",
+ "action": "auto",
+ "nonce": "mxbapw900jg0o",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 800,
+ "user": "Shiroee_00",
+ "display": "Shiroee_00",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 3599 → 3599",
+ "balance": 3599,
+ "nick": "Shiroee_00",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Shiroee_00",
+ "to_nick": "Shiroee_00",
+ "shots": [
+  "auto_01_cari_Shiroee_00.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T03:44:32.360971+00:00"
+}
