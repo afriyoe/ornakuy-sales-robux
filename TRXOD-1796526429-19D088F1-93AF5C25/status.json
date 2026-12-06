@@ -1,23 +1,21 @@
 {
  "order": "TRXOD-1796526429-19D088F1-93AF5C25",
- "action": "prepare",
- "nonce": "mxb9v1a7iov6n",
+ "action": "send",
+ "nonce": "mxb9xd5p00huq",
  "pad": "ACP67P8509XIQNMS",
  "account": "Zodfiw225",
  "robux": 400,
  "user": "Miracle210197",
  "display": "YanXilzu",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke YanXilzu (@Miracle210197)",
- "balance": 4399,
- "nick": "YanXilzu",
+ "state": "terkirim",
+ "msg": "Terkirim (dicek dari saldo: 4399 → 3999)",
+ "balance": 3999,
+ "bukti": "send_02_bukti.jpg",
  "retry": false,
- "to_user": "Miracle210197",
- "to_nick": "YanXilzu",
  "shots": [
-  "prepare_01_cari_Miracle210197.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg",
+  "send_03_cek_saldo.jpg"
  ],
- "at": "2026-12-06T03:20:18.020441+00:00"
+ "at": "2026-12-06T03:21:23.140586+00:00"
 }
