@@ -1,15 +1,18 @@
 {
  "order": "TRXOD-1796531199-85FF8434-7F96D8C3",
  "action": "auto",
- "nonce": "mxbcd187kwedq",
- "pad": "ACP67P8509XIQNMS",
- "account": "Zodfiw225",
+ "nonce": "mxbi4qvb02o0h",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
  "robux": 2000,
  "user": "DELOTGJS",
  "display": "BapakRoblokAsia",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@DELOTGJS / BapakRoblokAsia) tidak cocok dengan akun Roblox mana pun — @DELOTGJS: display 'BapakRobloxAsia'; @BapakRoblokAsia: tidak ada — minta data yang benar ke pembeli",
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw227 1600 Robux, kurang dari 2000",
+ "balance": 1600,
  "retry": false,
- "shots": [],
- "at": "2026-12-06T04:29:09.108592+00:00"
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-06T07:11:07.616126+00:00"
 }
