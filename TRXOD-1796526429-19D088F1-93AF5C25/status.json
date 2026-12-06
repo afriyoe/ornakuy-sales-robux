@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1796526429-19D088F1-93AF5C25",
+ "action": "prepare",
+ "nonce": "mxb9v1a7iov6n",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "Miracle210197",
+ "display": "YanXilzu",
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke YanXilzu (@Miracle210197)",
+ "balance": 4399,
+ "nick": "YanXilzu",
+ "retry": false,
+ "to_user": "Miracle210197",
+ "to_nick": "YanXilzu",
+ "shots": [
+  "prepare_01_cari_Miracle210197.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-06T03:20:18.020441+00:00"
+}
