@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796537981-56E46DC9-709C8D46",
+ "action": "auto",
+ "nonce": "mxbgcfrvgk6vp",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "vey123tes",
+ "display": "Miu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 2299 → 2299",
+ "balance": 2299,
+ "nick": "Miu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "vey123tes",
+ "to_nick": "Miu",
+ "shots": [
+  "auto_01_cari_vey123tes.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T06:22:05.264552+00:00"
+}
