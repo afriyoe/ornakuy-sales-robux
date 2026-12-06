@@ -1,9 +1,9 @@
 {
  "order": "TRXOD-1796535520-DBA9D68E-24F30EDF",
- "action": "auto",
- "nonce": "mxbf4bmhg9mlp",
- "pad": "ACP67P8509XIQNMS",
- "account": "Zodfiw225",
+ "action": "prepare",
+ "nonce": "mxbhw1d4beloh",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
  "robux": 500,
  "user": "Kagirielle",
  "display": "Ell",
@@ -11,10 +11,10 @@
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Kagirielle / Ell)",
  "retry": false,
  "shots": [
-  "auto_01_cari_Kagirielle.jpg",
-  "auto_02_cari_agirielle.jpg",
-  "auto_03_cari_Ell.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "prepare_01_cari_Kagirielle.jpg",
+  "prepare_02_cari_agirielle.jpg",
+  "prepare_03_cari_Ell.jpg",
+  "prepare_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-06T05:48:53.478160+00:00"
+ "at": "2026-12-06T07:06:46.380132+00:00"
 }
