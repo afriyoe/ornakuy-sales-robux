@@ -1,17 +1,27 @@
 {
  "order": "TRXOD-1796515182-8C23DE9E-A0900F6F",
  "action": "auto",
- "nonce": "mxb2wmpeut6v0",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw218",
+ "nonce": "mxb2xv2p8pv57",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
  "robux": 500,
  "user": "V4mp1ree_66",
  "display": "jyen_laper",
- "state": "akun_salah",
- "msg": "Akun Zodfiw218 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "state": "periksa",
+ "msg": "Saldo berubah tidak sesuai (100 → 600, kirim 500) — cek manual",
+ "balance": 600,
+ "nick": "jyen_Laper",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "V4mp1ree_66",
+ "to_nick": "jyen_Laper",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_V4mp1ree_66.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
  ],
- "at": "2026-12-06T00:04:48.678607+00:00"
+ "at": "2026-12-06T00:07:28.913212+00:00"
 }
