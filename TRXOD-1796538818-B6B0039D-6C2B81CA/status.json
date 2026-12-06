@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796538818-B6B0039D-6C2B81CA",
+ "action": "auto",
+ "nonce": "mxbgufmnlfmr9",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "aini_46789",
+ "display": "Topkucing_hitam",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "TOPKUCING_HITAM",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "aini_46789",
+ "to_nick": "TOPKUCING_HITAM",
+ "shots": [
+  "auto_01_cari_aini_46789.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T06:36:39.188913+00:00"
+}
