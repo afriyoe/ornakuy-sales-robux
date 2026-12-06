@@ -2153,7 +2153,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const st = await ghFile(`${safeId(it.order)}/status.json`);
         if (st && st.nonce === it.nonce){
           const prev = it.status;
-          Object.assign(it, { status: st.state, msg: st.msg, shots: st.shots || [], retryable: !!st.retry });
+          Object.assign(it, { status: st.state, msg: st.msg, shots: st.shots || [], retryable: !!st.retry, noKabar: false });
           // akun yang benar-benar dipakai = yang terbaca robot di HP (bukan tebakan baris HP) → penjualan dicatat ke akun yang tepat
           if (st.account) it.akun = st.account;
           const ph = phoneExact(it.pad, it.akun) || phoneOf(it.pad, it.akun);
@@ -2184,9 +2184,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           // belum ada kabar → pastikan robot hidup (mis. robot baru saja restart karena update kode)
           it.wcheck = Date.now();
           ensureWorker(it.pad).then(d => { if (d){ it.msg += ' (robot dinyalakan ulang)'; kqSave(); renderKirim(); } }).catch(() => {});
-          if (Date.now() - it.started > 9 * 60000) Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
+          if (Date.now() - it.started > 9 * 60000) Object.assign(it, { status: 'gagal', retryable: true, noKabar: true, msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         } else if (Date.now() - it.started > 9 * 60000){
-          Object.assign(it, { status: 'gagal', msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
+          Object.assign(it, { status: 'gagal', retryable: true, noKabar: true, msg: 'Tidak ada kabar dari VSPhone dalam 9 menit — cek tab Actions di GitHub' });
         }
       } catch(e){ it.msg = 'Cek status gagal: ' + e.message; }
     }
@@ -2363,6 +2363,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       return;
     }
     // gagal sebelum tombol Kirim ditekan → ulang otomatis terus (tanpa batas), aman dari kirim dobel
+    // tidak ada kabar dari VSPhone 9 menit → diulang juga; kalau di HP yang sama terjadi lagi → pindah ke HP lain
     // username tidak cocok: bisa karena layar salah terbaca → coba lagi otomatis 2x (aman, belum ada yang dikirim).
     // Setelah itu berhenti, karena kemungkinan besar pembeli salah menulis username (HP tidak terus terpakai).
     for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 2){
@@ -2373,10 +2374,21 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       // gagal 2x di akun yang sama → pindah ke akun/HP lain yang saldonya cukup, dan akun tadi dicek saldonya lagi
       const k = x.pad && x.akun ? x.pad + '|' + ukey(x.akun) : '';
       x.failBy = x.failBy || {}; if (k) x.failBy[k] = (x.failBy[k] || 0) + 1;
-      x.skip = Object.keys(x.failBy).filter(key => x.failBy[key] >= 2);
+      // tidak ada kabar dari VSPhone 2x di HP yang sama → ganti HP (semua akun di HP itu dilewati)
+      let gantiHp = false;
+      if (x.noKabar && x.pad){
+        x.noKabarBy = x.noKabarBy || {}; x.noKabarBy[x.pad] = (x.noKabarBy[x.pad] || 0) + 1;
+        if (x.noKabarBy[x.pad] >= 2){ gantiHp = true; x.padFixed = ''; }
+      }
+      x.noKabar = false;
+      const banPads = Object.keys(x.noKabarBy || {}).filter(p => x.noKabarBy[p] >= 2);
+      x.skip = [...new Set([...Object.keys(x.failBy).filter(key => x.failBy[key] >= 2), ...phones().filter(p => banPads.includes(p.pad)).map(rowKey)])];
       if (k && x.failBy[k] === 2){ (recon.recheck = recon.recheck || {})[x.pad] = [...new Set([...(recon.recheck[x.pad] || []), noAt(x.akun)])]; saveRecon(); }
-      if (x.skip.length && !pickRow(x.robux, x.skip)) x.skip = [];   // tidak ada akun lain → tetap coba akun yang ada
-      x.msg = `Diulang otomatis (ke-${x.tries})${k && x.failBy[k] >= 2 && x.skip.length ? ' di akun lain' : ''} — sebelumnya: ${x.msg}`;
+      // tidak ada akun/HP lain sama sekali (bukan sekadar sedang sibuk) → tetap coba yang ada
+      const adaLain = phones().some(p => !x.skip.includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
+        && (p.saldo == null || +p.saldo >= x.robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= x.robux));
+      if (x.skip.length && !adaLain) x.skip = [];
+      x.msg = `Diulang otomatis (ke-${x.tries})${gantiHp && x.skip.length ? ' di HP lain' : k && x.failBy[k] >= 2 && x.skip.length ? ' di akun lain' : ''} — sebelumnya: ${x.msg}`;
     }
     // Tiap HP bekerja sendiri-sendiri → pesanan dibagi ke semua HP yang kosong sekaligus (paralel).
     // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
