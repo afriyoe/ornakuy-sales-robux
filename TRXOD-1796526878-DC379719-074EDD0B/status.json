@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796526878-DC379719-074EDD0B",
+ "action": "auto",
+ "nonce": "mxb9r5g5lrbi6",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 1000,
+ "user": "Matheusyrjdfeveh",
+ "display": "Dipxstroysz",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Dipxstroysz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Matheusyrjdfeveh",
+ "to_nick": "Dipxstroysz",
+ "shots": [
+  "auto_01_cari_Matheusyrjdfeveh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T03:17:36.739168+00:00"
+}
