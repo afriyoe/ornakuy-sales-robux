@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1796526115-D4611DAB-8E7F4326",
+ "action": "auto",
+ "nonce": "mxb9d0ybii4a8",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 400,
+ "user": "MasakoRasaSapi00",
+ "display": "Kuro",
+ "state": "terkirim",
+ "msg": "Terkirim (dicek dari saldo: 4799 → 4399)",
+ "balance": 4399,
+ "nick": "Kuro",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "MasakoRasaSapi00",
+ "to_nick": "Kuro",
+ "shots": [
+  "auto_01_cari_MasakoRasaSapi00.jpg",
+  "auto_02_cari_asakoRasaSapi00.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-06T03:07:53.351353+00:00"
+}
