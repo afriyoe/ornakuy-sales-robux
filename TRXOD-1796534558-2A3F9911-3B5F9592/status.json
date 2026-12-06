@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796534558-2A3F9911-3B5F9592",
+ "action": "auto",
+ "nonce": "mxbeh4ierhvdo",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 800,
+ "user": "rakaasait_101415",
+ "display": "mr_rocking",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 3099 → 2299",
+ "balance": 2299,
+ "nick": "mr_rocking",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rakaasait_101415",
+ "to_nick": "mr_rocking",
+ "shots": [
+  "auto_01_cari_rakaasait_101415.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T05:29:45.441174+00:00"
+}
