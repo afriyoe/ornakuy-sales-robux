@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796537718-279777D3-538BE931",
+ "action": "auto",
+ "nonce": "mxbg72o9fiq55",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 800,
+ "user": "rhmtsukadimsum",
+ "display": "RAHMATbuknrahmat",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "RAHMATbuknrahmat",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rhmtsukadimsum",
+ "to_nick": "RAHMATbuknrahmat",
+ "shots": [
+  "auto_01_cari_rhmtsukadimsum.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T06:18:18.929030+00:00"
+}
