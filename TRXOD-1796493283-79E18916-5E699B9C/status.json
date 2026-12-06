@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1796493283-79E18916-5E699B9C",
- "action": "prepare",
- "nonce": "mxapqk1sf9uj0",
+ "action": "send",
+ "nonce": "mxb4ztymzv8bi",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw223",
  "robux": 5000,
  "user": "semymorningstar",
  "display": "cifer",
- "state": "siap",
- "msg": "Siap kirim 5000 Robux ke cifer (@semymorningstar)",
- "balance": 5199,
- "nick": "cifer",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 5,000 Robux · saldo 5199 → 199",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 199,
  "retry": false,
- "to_user": "semymorningstar",
- "to_nick": "cifer",
  "shots": [
-  "prepare_01_cari_semymorningstar.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-05T17:57:05.652221+00:00"
+ "at": "2026-12-06T01:03:14.160753+00:00"
 }
