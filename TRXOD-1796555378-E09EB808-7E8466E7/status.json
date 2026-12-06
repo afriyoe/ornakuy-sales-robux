@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1796555378-E09EB808-7E8466E7",
+ "action": "auto",
+ "nonce": "mxbqp8fhwatj5",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "MasakoRasaSapi00",
+ "display": "Kuro",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Kuro",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "MasakoRasaSapi00",
+ "to_nick": "Kuro",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_MasakoRasaSapi00.jpg",
+  "auto_03_cari_asakoRasaSapi00.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-06T11:13:26.539324+00:00"
+}
