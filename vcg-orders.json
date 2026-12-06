@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T07:06:46.363Z",
+ "at": "2026-12-06T07:08:11.350Z",
  "orders": [
   {
    "order": "TRXOD-1796537667-E5814D9A-89830A35",
@@ -21,13 +21,6 @@
    "display": "obenkbro",
    "robux": 400,
    "pendapatan": 52320
-  },
-  {
-   "order": "TRXOD-1796531199-85FF8434-7F96D8C3",
-   "user": "DELOTGJS",
-   "display": "BapakRoblokAsia",
-   "robux": 2000,
-   "pendapatan": 272352
   }
  ]
 }
