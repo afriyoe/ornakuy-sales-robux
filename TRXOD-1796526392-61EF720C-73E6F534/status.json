@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1796526392-61EF720C-73E6F534",
  "action": "auto",
- "nonce": "mxb9ish8p8lsm",
+ "nonce": "mxb9jk8347jzo",
  "pad": "ACP69B8TVK7DSKKT",
- "account": "Zodfiw227",
+ "account": "Zodfiw233",
  "robux": 800,
  "user": "michiie_123",
  "display": "DedekNana",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw227 0 Robux, kurang dari 800",
- "balance": 0,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "DedekNana",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "michiie_123",
+ "to_nick": "DedekNana",
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_michiie_123.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-06T03:09:39.059629+00:00"
+ "at": "2026-12-06T03:12:59.009729+00:00"
 }
