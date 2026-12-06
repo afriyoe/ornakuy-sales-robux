@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796573215-CFC89B4F-A8C5B946",
+ "action": "auto",
+ "nonce": "mxc1bye0s8467",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 2000,
+ "user": "Miawauugg19",
+ "display": "robloxentertainment3",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4200 → 4200",
+ "balance": 4200,
+ "nick": "robloxentertainment3",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Miawauugg19",
+ "to_nick": "robloxentertainment3",
+ "shots": [
+  "auto_01_cari_Miawauugg19.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-06T16:09:42.602907+00:00"
+}
