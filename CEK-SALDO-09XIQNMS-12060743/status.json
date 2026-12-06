@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-09XIQNMS-12060743",
+ "action": "saldo_all",
+ "nonce": "cekmxbjbr9r",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw225": 1899
+ },
+ "msg": "Cek saldo: Zodfiw225 1899\n\n📊 **Rekap**\n• Zodfiw225 · saldo 1.899 · limit 1.900",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-06T07:44:56.949636+00:00"
+}
