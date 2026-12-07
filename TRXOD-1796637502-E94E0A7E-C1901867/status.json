@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796637502-E94E0A7E-C1901867",
+ "action": "auto",
+ "nonce": "mxd3mi3vcw95b",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 800,
+ "user": "naraziyyaa",
+ "display": "rara",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3100 → 2300",
+ "balance": 2300,
+ "nick": "rara",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "naraziyyaa",
+ "to_nick": "rara",
+ "shots": [
+  "auto_01_cari_naraziyyaa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T10:01:42.103820+00:00"
+}
