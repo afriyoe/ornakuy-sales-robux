@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796641107-5132CA72-489ADDF4",
+ "action": "auto",
+ "nonce": "mxd5qsw33qgc2",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 500,
+ "user": "itsyourbabe_4",
+ "display": "CeyyVandals",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4000 → 3500",
+ "balance": 3500,
+ "nick": "CeyyVandals",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "itsyourbabe_4",
+ "to_nick": "CeyyVandals",
+ "shots": [
+  "auto_01_cari_itsyourbabe_4.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T11:00:56.150234+00:00"
+}
