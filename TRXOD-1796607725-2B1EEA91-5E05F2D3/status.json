@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1796607725-2B1EEA91-5E05F2D3",
+ "action": "auto",
+ "nonce": "mxclvbk1n88e7",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "Raxcvil",
+ "display": "Raxcvil",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Raxcvil / Raxcvil)",
+ "balance": 2500,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Raxcvil.jpg",
+  "auto_02_cari_axcvil.jpg",
+  "auto_03_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-07T01:44:32.852491+00:00"
+}
