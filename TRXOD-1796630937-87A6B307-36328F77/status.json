@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796630937-87A6B307-36328F77",
+ "action": "auto",
+ "nonce": "mxczodt1imxjs",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "ridwan_xblue",
+ "display": "BEN_K",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 599 → 599",
+ "balance": 599,
+ "nick": "Ben_k",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ridwan_xblue",
+ "to_nick": "Ben_k",
+ "shots": [
+  "auto_01_cari_ridwan_xblue.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T08:11:18.576898+00:00"
+}
