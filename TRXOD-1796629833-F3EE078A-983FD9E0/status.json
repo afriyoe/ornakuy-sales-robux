@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796629833-F3EE078A-983FD9E0",
+ "action": "auto",
+ "nonce": "mxcz0t2xbprpd",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "Zodfiw225",
+ "robux": 500,
+ "user": "LYCNFARELZ",
+ "display": "LYCNFARELZ",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 1099 → 599",
+ "balance": 599,
+ "nick": "LYCNFARELZ",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LYCNFARELZ",
+ "to_nick": "LYCNFARELZ",
+ "shots": [
+  "auto_01_cari_LYCNFARELZ.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T07:53:34.517235+00:00"
+}
