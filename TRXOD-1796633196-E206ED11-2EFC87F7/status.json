@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796633196-E206ED11-2EFC87F7",
+ "action": "auto",
+ "nonce": "mxd11ontemffx",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 500,
+ "user": "NadinLovelyy",
+ "display": "dimsum",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1200 → 700",
+ "balance": 700,
+ "nick": "Dimsum",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "NadinLovelyy",
+ "to_nick": "Dimsum",
+ "shots": [
+  "auto_01_cari_NadinLovelyy.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T08:49:23.679918+00:00"
+}
