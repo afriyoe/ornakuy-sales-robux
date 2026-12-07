@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796662803-52608DA4-215BCB6B",
+ "action": "auto",
+ "nonce": "mxdios7mmidl5",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "Pebihasrul",
+ "display": "SHOU",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 900 → 500",
+ "balance": 500,
+ "nick": "SHOU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Pebihasrul",
+ "to_nick": "SHOU",
+ "shots": [
+  "auto_01_cari_Pebihasrul.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T17:03:17.785606+00:00"
+}
