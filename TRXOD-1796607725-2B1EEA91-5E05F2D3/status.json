@@ -1,20 +1,26 @@
 {
  "order": "TRXOD-1796607725-2B1EEA91-5E05F2D3",
  "action": "auto",
- "nonce": "mxcm1r2q6exqw",
- "pad": "ACP69B8TVK7DSKKT",
- "account": "Zodfiw233",
+ "nonce": "mxcm5ly5g3t7z",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
  "robux": 400,
  "user": "Raxcvil",
  "display": "Raxcvil",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Raxcvil / Raxcvil)",
- "balance": 2500,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3600 → 3600",
+ "balance": 3600,
+ "nick": "Raxcvil",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Raxcvil",
+ "to_nick": "Raxcvil",
  "shots": [
   "auto_01_cari_Raxcvil.jpg",
-  "auto_02_cari_axcvil.jpg",
-  "auto_03_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-07T01:50:21.259061+00:00"
+ "at": "2026-12-07T01:53:03.748121+00:00"
 }
