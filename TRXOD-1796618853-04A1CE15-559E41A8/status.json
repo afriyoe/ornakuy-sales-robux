@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796618853-04A1CE15-559E41A8",
+ "action": "auto",
+ "nonce": "mxcshwuhvv2oz",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1000,
+ "user": "ley125185",
+ "display": "Kranos",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1700 → 1700",
+ "balance": 1700,
+ "nick": "kranos",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ley125185",
+ "to_nick": "kranos",
+ "shots": [
+  "auto_01_cari_ley125185.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T04:50:02.916621+00:00"
+}
