@@ -1,4 +1,12 @@
 {
- "at": "2026-12-07T02:52:22.104Z",
- "orders": []
+ "at": "2026-12-07T02:55:12.264Z",
+ "orders": [
+  {
+   "order": "TRXOD-1796612017-1F6FA43A-BFBA22FB",
+   "user": "Thoriq_alrasid",
+   "display": "TRxNT_Thoriq",
+   "robux": 500,
+   "pendapatan": 70272
+  }
+ ]
 }
