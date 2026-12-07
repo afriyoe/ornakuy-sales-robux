@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796634850-4B4BC398-35ECFFD9",
+ "action": "auto",
+ "nonce": "mxd21ozle247u",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 1000,
+ "user": "ZARC_ICECREM",
+ "display": "mahowx_ilg",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "mahowx_ilg",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "ZARC_ICECREM",
+ "to_nick": "mahowx_ilg",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_ZARC_ICECREM.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-07T09:18:23.490996+00:00"
+}
