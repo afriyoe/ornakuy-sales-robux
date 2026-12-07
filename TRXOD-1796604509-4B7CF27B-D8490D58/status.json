@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796604509-4B7CF27B-D8490D58",
+ "action": "auto",
+ "nonce": "mxcjyqcj5jvxm",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1700,
+ "user": "itz_uswa9",
+ "display": "cEpPY",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.700 Robux · saldo 4200 → 2500",
+ "balance": 2500,
+ "nick": "cEpPY",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "itz_uswa9",
+ "to_nick": "cEpPY",
+ "shots": [
+  "auto_01_cari_itz_uswa9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T00:53:23.495760+00:00"
+}
