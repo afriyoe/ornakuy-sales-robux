@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796664722-AC24BE3F-56FE5BD6",
+ "action": "auto",
+ "nonce": "mxdjtategwqr0",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 500,
+ "user": "iniPeot",
+ "display": "iniPeot",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 500 → 500",
+ "balance": 500,
+ "nick": "iniPeot",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "iniPeot",
+ "to_nick": "iniPeot",
+ "shots": [
+  "auto_01_cari_iniPeot.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T17:34:41.450326+00:00"
+}
