@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796641456-A5F46965-313C5566",
+ "action": "auto",
+ "nonce": "mxd5yy2zxedkd",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "ADV_ilang",
+ "display": "afz_Hasna45982",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "afz_Hasna45982",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ADV_ilang",
+ "to_nick": "afz_Hasna45982",
+ "shots": [
+  "auto_01_cari_ADV_ilang.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T11:07:14.684322+00:00"
+}
