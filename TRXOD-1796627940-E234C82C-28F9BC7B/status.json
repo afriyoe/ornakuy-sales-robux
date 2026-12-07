@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796627940-E234C82C-28F9BC7B",
+ "action": "auto",
+ "nonce": "mxcxwcsbw8flr",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 800,
+ "user": "Naruto3353107",
+ "display": "Aku_Gilang",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1200 → 1200",
+ "balance": 1200,
+ "nick": "Aku_Gilang",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Naruto3353107",
+ "to_nick": "Aku_Gilang",
+ "shots": [
+  "auto_01_cari_Naruto3353107.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T07:21:16.772373+00:00"
+}
