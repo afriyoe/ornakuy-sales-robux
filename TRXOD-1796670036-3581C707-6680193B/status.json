@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796670036-3581C707-6680193B",
+ "action": "auto",
+ "nonce": "mxdmzbyuh7sl7",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "LIAMGORETZKA30",
+ "display": "ShinnNoMercyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "ShinnNoMercyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LIAMGORETZKA30",
+ "to_nick": "ShinnNoMercyy",
+ "shots": [
+  "auto_01_cari_LIAMGORETZKA30.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T19:03:30.628384+00:00"
+}
