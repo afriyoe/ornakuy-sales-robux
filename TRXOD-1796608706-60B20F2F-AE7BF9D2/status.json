@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796608706-60B20F2F-AE7BF9D2",
+ "action": "auto",
+ "nonce": "mxcmgc0hfmkby",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "RaffsJr",
+ "display": "Ravepo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2500 → 2100",
+ "balance": 2100,
+ "nick": "Ravepo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RaffsJr",
+ "to_nick": "Ravepo",
+ "shots": [
+  "auto_01_cari_RaffsJr.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T02:00:51.096947+00:00"
+}
