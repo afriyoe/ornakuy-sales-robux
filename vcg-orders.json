@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T10:58:50.287Z",
+ "at": "2026-12-07T11:00:31.244Z",
  "orders": [
   {
    "order": "TRXOD-1796641107-5132CA72-489ADDF4",
@@ -7,13 +7,6 @@
    "display": "CeyyVandals",
    "robux": 500,
    "pendapatan": 66816
-  },
-  {
-   "order": "TRXOD-1796636367-1F1E94D9-7C04B642",
-   "user": "dawaaaja1",
-   "display": "WHY",
-   "robux": 400,
-   "pendapatan": 52512
   }
  ]
 }
