@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796637046-87D086AE-6CA782B0",
+ "action": "auto",
+ "nonce": "mxd3bryh6fhn8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 800,
+ "user": "KenKaRinKa24033",
+ "display": "KENZ",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (KenKaRinKa24033 / KENZ)",
+ "balance": 3100,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_KenKaRinKa24033.jpg",
+  "auto_02_cari_enKaRinKa24033.jpg",
+  "auto_03_cari_KENZ.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-07T09:54:18.251967+00:00"
+}
