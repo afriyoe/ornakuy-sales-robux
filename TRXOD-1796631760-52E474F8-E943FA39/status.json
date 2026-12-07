@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796631760-52E474F8-E943FA39",
+ "action": "auto",
+ "nonce": "mxd066f4xv8ck",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1000,
+ "user": "TanganKasar",
+ "display": "@TanganKasar",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1200 → 1200",
+ "balance": 1200,
+ "nick": "TanganKasar",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "TanganKasar",
+ "to_nick": "TanganKasar",
+ "shots": [
+  "auto_01_cari_TanganKasar.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T08:25:09.157320+00:00"
+}
