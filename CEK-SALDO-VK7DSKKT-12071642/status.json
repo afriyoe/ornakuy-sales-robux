@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-VK7DSKKT-12071642",
+ "action": "saldo_all",
+ "nonce": "cekmxdi0r15",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw227",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw227": "gagal: Tombol Beralih Akun tidak ketemu",
+  "Zodfiw233": "gagal: Tombol Beralih Akun tidak ketemu",
+  "Zodfiw234": "gagal: Tombol Beralih Akun tidak ketemu"
+ },
+ "msg": "Cek saldo: Zodfiw227 gagal: Tombol Beralih Akun tidak ketemu, Zodfiw233 gagal: Tombol Beralih Akun tidak ketemu, Zodfiw234 gagal: Tombol Beralih Akun tidak ketemu\n\n📊 **Rekap**\n• Zodfiw227 · saldo gagal dibaca · limit 5.000\n• Zodfiw233 · saldo gagal dibaca · limit 5.200\n• Zodfiw234 · saldo gagal dibaca · limit 5.900",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_gagal_beralih.jpg",
+  "saldo_all_02_gagal_beralih.jpg",
+  "saldo_all_03_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-07T16:45:02.717542+00:00"
+}
