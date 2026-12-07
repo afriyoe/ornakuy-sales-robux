@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796643600-C65D5981-03AC8158",
+ "action": "auto",
+ "nonce": "mxd7861za448b",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "icci_bos",
+ "display": "Icci_b",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2100 → 1700",
+ "balance": 1700,
+ "nick": "icci_b",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "icci_bos",
+ "to_nick": "icci_b",
+ "shots": [
+  "auto_01_cari_icci_bos.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T11:42:28.414551+00:00"
+}
