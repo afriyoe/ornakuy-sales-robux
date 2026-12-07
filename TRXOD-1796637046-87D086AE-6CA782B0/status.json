@@ -1,21 +1,26 @@
 {
  "order": "TRXOD-1796637046-87D086AE-6CA782B0",
  "action": "auto",
- "nonce": "mxd3fuiugxsyx",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "nonce": "mxd3lff57jh0b",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
  "robux": 800,
  "user": "KenKaRinKa24033",
  "display": "KENZ",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (KenKaRinKa24033 / KENZ)",
- "balance": 3100,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4000 → 4000",
+ "balance": 4000,
+ "nick": "KENZ",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "KenKaRinKa24033",
+ "to_nick": "KENZ",
  "shots": [
   "auto_01_cari_KenKaRinKa24033.jpg",
-  "auto_02_cari_enKaRinKa24033.jpg",
-  "auto_03_cari_KENZ.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-07T09:58:33.530150+00:00"
+ "at": "2026-12-07T10:00:51.556554+00:00"
 }
