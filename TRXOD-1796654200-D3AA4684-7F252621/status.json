@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796654200-D3AA4684-7F252621",
+ "action": "auto",
+ "nonce": "mxddjsy8l1cc9",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "Shibalsaekkiya0612",
+ "display": "capy_andimatutu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 900 → 900",
+ "balance": 900,
+ "nick": "capy_andimatutu",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Shibalsaekkiya0612",
+ "to_nick": "capy_andimatutu",
+ "shots": [
+  "auto_01_cari_Shibalsaekkiya0612.jpg",
+  "auto_02_cari_hibalsaekkiya0612.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-07T14:40:38.179107+00:00"
+}
