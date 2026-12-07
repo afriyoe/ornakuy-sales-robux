@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796646198-FB175B70-01F25132",
+ "action": "auto",
+ "nonce": "mxd8sr8tq1njm",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 400,
+ "user": "pandawaraaja",
+ "display": "yYochaad",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1300 → 900",
+ "balance": 900,
+ "nick": "yYochaad",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pandawaraaja",
+ "to_nick": "yYochaad",
+ "shots": [
+  "auto_01_cari_pandawaraaja.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T12:26:23.902894+00:00"
+}
