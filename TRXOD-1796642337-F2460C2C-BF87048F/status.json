@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796642337-F2460C2C-BF87048F",
+ "action": "auto",
+ "nonce": "mxd6h8d5z9dr4",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 1000,
+ "user": "Danish45982",
+ "display": "Ello",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3100 → 2100",
+ "balance": 2100,
+ "nick": "Ello",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Danish45982",
+ "to_nick": "Ello",
+ "shots": [
+  "auto_01_cari_Danish45982.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-07T11:21:24.540166+00:00"
+}
