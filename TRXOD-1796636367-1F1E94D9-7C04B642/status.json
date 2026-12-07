@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1796636367-1F1E94D9-7C04B642",
  "action": "auto",
- "nonce": "mxd2zcx9ei0tw",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "nonce": "mxd34a167x4th",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
  "robux": 400,
  "user": "dawaaaja1",
  "display": "WHY",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (dawaaaja1 / WHY)",
- "balance": 3100,
+ "balance": 4000,
  "retry": false,
  "shots": [
   "auto_01_cari_dawaaaja1.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_WHY.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-07T09:45:10.339143+00:00"
+ "at": "2026-12-07T09:48:17.575975+00:00"
 }
