@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796704858-FB05946D-0C9002F4",
+ "action": "auto",
+ "nonce": "mxe7pquwpqwek",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "pemain_slr",
+ "display": "son_Oblock",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "son_Oblock",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "pemain_slr",
+ "to_nick": "son_Oblock",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_pemain_slr.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-08T04:44:38.156299+00:00"
+}
