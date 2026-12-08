@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796740536-441A700D-FE2DE697",
+ "action": "auto",
+ "nonce": "mxeszdtfr07j2",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "froseiron59",
+ "display": "chairman_kingfortess",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3999 → 3599",
+ "balance": 3599,
+ "nick": "chairman_kingfortess",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "froseiron59",
+ "to_nick": "chairman_kingfortess",
+ "shots": [
+  "auto_01_cari_froseiron59.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T14:39:47.579585+00:00"
+}
