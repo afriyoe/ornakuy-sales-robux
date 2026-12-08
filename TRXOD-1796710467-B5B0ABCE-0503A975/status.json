@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796710467-B5B0ABCE-0503A975",
+ "action": "auto",
+ "nonce": "mxeb44taa0d40",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "NYX_FZNx7",
+ "display": "LEOxPAU",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4200 → 3800",
+ "balance": 3800,
+ "nick": "LEOxPAU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "NYX_FZNx7",
+ "to_nick": "LEOxPAU",
+ "shots": [
+  "auto_01_cari_NYX_FZNx7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T06:19:04.743698+00:00"
+}
