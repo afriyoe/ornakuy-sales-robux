@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796712292-158F4D0B-13899D5C",
+ "action": "auto",
+ "nonce": "mxec4sec0lizj",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "xoconako",
+ "display": "Tut",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3800 → 3400",
+ "balance": 3400,
+ "nick": "TUT",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "xoconako",
+ "to_nick": "TUT",
+ "shots": [
+  "auto_01_cari_xoconako.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T06:47:52.585782+00:00"
+}
