@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796755836-1694E226-8A1131D3",
+ "action": "auto",
+ "nonce": "mxf22am35e2kl",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "Vyynn74",
+ "display": "Vynox",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3599 → 3599",
+ "balance": 3599,
+ "nick": "Vynox",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Vyynn74",
+ "to_nick": "Vynox",
+ "shots": [
+  "auto_01_cari_Vyynn74.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T18:53:23.155992+00:00"
+}
