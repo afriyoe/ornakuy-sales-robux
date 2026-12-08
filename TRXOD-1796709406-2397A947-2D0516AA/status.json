@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1796709406-2397A947-2D0516AA",
+ "action": "auto",
+ "nonce": "mxeaeusveevxn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "Pawang_hujan013",
+ "display": "Hmm",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Pawang_hujan013 / Hmm)",
+ "balance": 4600,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Pawang_hujan013.jpg",
+  "auto_02_cari_awang_hujan013.jpg",
+  "auto_03_cari_Hmm.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-08T06:00:33.554808+00:00"
+}
