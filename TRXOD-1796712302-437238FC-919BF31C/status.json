@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796712302-437238FC-919BF31C",
+ "action": "auto",
+ "nonce": "mxec87spzgzv4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "zliemo",
+ "display": "dreerd",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3400 → 3400",
+ "balance": 3400,
+ "nick": "dreerd",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zliemo",
+ "to_nick": "dreerd",
+ "shots": [
+  "auto_01_cari_zliemo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T06:50:26.993360+00:00"
+}
