@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796773032-6A76E084-556C8C96",
+ "action": "auto",
+ "nonce": "mxfcaziuov9i7",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "KIT_29M",
+ "display": "KIT_29M",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3599 → 3199",
+ "balance": 3199,
+ "nick": "KIT_29M",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KIT_29M",
+ "to_nick": "KIT_29M",
+ "shots": [
+  "auto_01_cari_KIT_29M.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T23:39:56.244464+00:00"
+}
