@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796704110-5AA5A7EF-FC6264AC",
+ "action": "auto",
+ "nonce": "mxe7cgmugv8kc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 500,
+ "user": "POKOTA29",
+ "display": "zerozeroone",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux",
+ "balance": 0,
+ "nick": "zerozeroone",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "POKOTA29",
+ "to_nick": "zerozeroone",
+ "shots": [
+  "auto_01_cari_POKOTA29.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T04:33:40.609331+00:00"
+}
