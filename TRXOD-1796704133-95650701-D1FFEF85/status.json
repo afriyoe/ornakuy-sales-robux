@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796704133-95650701-D1FFEF85",
+ "action": "auto",
+ "nonce": "mxe79o5f301xw",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 400,
+ "user": "DAFA_GAN68",
+ "display": "DAFA_GAN68",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 900 → 500",
+ "balance": 500,
+ "nick": "DAFA_GAN68",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "DAFA_GAN68",
+ "to_nick": "DAFA_GAN68",
+ "shots": [
+  "auto_01_cari_DAFA_GAN68.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T04:31:16.799631+00:00"
+}
