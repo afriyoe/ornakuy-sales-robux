@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T06:16:18.385Z",
+ "at": "2026-12-08T06:18:04.920Z",
  "orders": [
   {
    "order": "TRXOD-1796710467-B5B0ABCE-0503A975",
@@ -26,13 +26,6 @@
    "order": "TRXOD-1796708338-78B3D15B-3F979F36",
    "user": "SUMANTO_GTNG1",
    "display": "SUMANTO_GTNG1",
-   "robux": 400,
-   "pendapatan": 52128
-  },
-  {
-   "order": "TRXOD-1796708271-6460CBAB-0CF1D6D6",
-   "user": "Bskali",
-   "display": "akubilek",
    "robux": 400,
    "pendapatan": 52128
   }
