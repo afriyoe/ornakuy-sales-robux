@@ -1,17 +1,28 @@
 {
  "order": "TRXOD-1796732521-DC76B192-66DA269D",
  "action": "auto",
- "nonce": "mxeo66vzdb1a8",
+ "nonce": "mxeo7dy28jwsi",
  "pad": "ACP69B8TVK7DSKKT",
- "account": "Zodfiw233",
+ "account": "Zodfiw234",
  "robux": 800,
  "user": "Pawang_hujan013",
  "display": "Hmm",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5099 → 4299",
+ "balance": 4299,
+ "nick": "Hmm",
+ "bukti": "auto_07_bukti.jpg",
  "retry": false,
+ "to_user": "Pawang_hujan013",
+ "to_nick": "Hmm",
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Pawang_hujan013.jpg",
+  "auto_03_cari_awang_hujan013.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
  ],
- "at": "2026-12-08T12:23:20.660020+00:00"
+ "at": "2026-12-08T12:27:06.747481+00:00"
 }
