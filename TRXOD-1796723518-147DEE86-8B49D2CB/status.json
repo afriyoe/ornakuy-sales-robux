@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796723518-147DEE86-8B49D2CB",
+ "action": "auto",
+ "nonce": "mxeit2c6ixc0n",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 1000,
+ "user": "sad_etzhy24",
+ "display": "viraa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3000 → 2000",
+ "balance": 2000,
+ "nick": "viraa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sad_etzhy24",
+ "to_nick": "viraa",
+ "shots": [
+  "auto_01_cari_sad_etzhy24.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T09:54:30.303797+00:00"
+}
