@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796718230-B36B110A-6CBE678E",
+ "action": "auto",
+ "nonce": "mxefo3ulh7cra",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw232",
+ "robux": 400,
+ "user": "CEO_rajawaIi",
+ "display": "CEO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3400 → 3000",
+ "balance": 3000,
+ "nick": "CEO",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CEO_rajawaIi",
+ "to_nick": "CEO",
+ "shots": [
+  "auto_01_cari_CEO_rajawaIi.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-08T08:27:17.700175+00:00"
+}
