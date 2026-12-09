@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.1
+// @version      2.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -77,6 +77,16 @@
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${safeId(order)}/status.json?ref=${BRANCH}&t=${Date.now()}`,
       { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     return r.ok ? r.json() : null;
+  }
+  // status pesanan di antrian dashboard (kq.json): { order: status }
+  async function kqStatus() {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/kq.json?ref=${BRANCH}&t=${Date.now()}`,
+        { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (!r.ok) return {};
+      const d = await r.json(), L = Array.isArray(d) ? d : (d.items || []);
+      return Object.fromEntries(L.map(x => [String(x.order || '').toUpperCase(), x.status]).concat(L.map(x => [x.order, x.status])));
+    } catch (e) { return {}; }
   }
   async function shotBlob(order, name) {
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${safeId(order)}/${name}?ref=${BRANCH}`,
@@ -262,22 +272,42 @@
       if (!(await vcgLeader())) { say('bot VCGamers di komputer lain sedang bekerja — di sini diam'); setTimeout(tick, 15000); return; }
 
       const orders = await apiOrders();
-      const sig = JSON.stringify(orders.map(o => o.order).sort());
+      // pesanan yang SUDAH diproses lebih awal (saat robot mulai menyiapkan) tapi Robux-nya belum selesai:
+      // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
+      let early = GM_getValue('early', {});
+      early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
+      const liveIds = new Set(orders.map(o => o.order));
+      const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
+      const sig = JSON.stringify(all.map(o => o.order).sort());
       if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
-        await write(orders.map(({ tdid, member, buyer, ...o }) => o));
+        await write(all.map(({ tdid, member, buyer, ...o }) => o));
         GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
       }
       const chatQ = GM_getValue('chatQ', {});
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
-      if (orders.length && (head !== lastHead || Date.now() - lastFull > 30000)) {
+      if (all.length && (head !== lastHead || Date.now() - lastFull > 15000)) {
         lastHead = head; lastFull = Date.now();
+        const kqm = await kqStatus();   // status antrian dashboard: menyiapkan / mengirim / siap …
+        // a) pesanan yang sudah diproses lebih awal: tunggu hasil robot → baru chat bukti + pesan
+        for (const [order, v] of Object.entries(early)) {
+          if (liveIds.has(order)) continue;
+          const st = await statusOf(order).catch(() => null);
+          if (st && ['terkirim', 'tertahan'].includes(st.state)) {
+            if (!GM_getValue('chatted', []).includes(order) && !chatQ[order])
+              chatQ[order] = { state: st.state, bukti: st.bukti || '', member: v.o.member, n: 0, t: Date.now() };
+            delete early[order];
+          }
+        }
         for (const o of orders.slice(0, 10)) {
           const d = done[o.order];
           if (d && Date.now() - d.t < 20000) continue;
           const st = await statusOf(o.order).catch(() => null);
-          if (!st || !['terkirim', 'tertahan'].includes(st.state)) continue;
+          const fin = st && ['terkirim', 'tertahan'].includes(st.state);
+          // Proses Kilat: batas 10 menit → klik Proses begitu robot MULAI menyiapkan (tidak menunggu Robux terkirim)
+          const started = ['menyiapkan', 'mengirim', 'siap', 'terkirim', 'tertahan', 'periksa'].includes(kqm[o.order]);
+          if (!fin && !started) continue;
           // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
           try { await apiProcess(o); note(o.order, 'proses', true, 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
           catch (e) {
@@ -285,11 +315,13 @@
             try { note(o.order, 'proses', true, await markShipped(o.order)); } catch (e2) { note(o.order, 'proses', false, e2.message); }
           }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
+          if (!fin) { early[o.order] = { o, t: Date.now() }; continue; }   // chat menyusul setelah hasil robot keluar
           if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order])
             chatQ[o.order] = { state: st.state, bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
         }
         done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
         GM_setValue('marked2', done);
+        GM_setValue('early', early);
       }
       // 2) SS bukti + pesan ke pembeli (wajib, dicoba terus)
       if (!GM_getValue('chatOff', false) && Object.keys(chatQ).length) {
@@ -315,7 +347,7 @@
       }
       GM_setValue('chatQ', chatQ);
       await flushLog().catch(() => {});
-      say(`${orders.length} perlu diproses · ${Object.keys(chatQ).length} chat antre · ${new Date().toLocaleTimeString('id-ID')}`);
+      say(`${orders.length} perlu diproses · ${Object.keys(GM_getValue("early", {})).length} diproses awal (menunggu robot) · ${Object.keys(chatQ).length} chat antre · ${new Date().toLocaleTimeString('id-ID')}`);
     } catch (e) {
       say('gagal: ' + e.message);
       if (/sesi seller/.test(e.message)) alertDc('⚠️ ' + e.message, 'logout', 30);
