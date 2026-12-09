@@ -1,0 +1,38 @@
+{
+  "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x. Pesan yang tidak dikenali tidak dibalas otomatis (notif Discord).",
+  "nk_belum_ss": [
+    "kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏",
+    "boleh minta ss profil roblox nya kak? yg ada username & nickname nya",
+    "kak ss akunnya dulu ya biar bisa kita cek, yg keliatan username + nickname",
+    "ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏",
+    "kak kirim ss halaman profil roblox ya, yg ada @username sama nama tampilannya"
+  ],
+  "nk_sudah_ss": [
+    "oke kak ss nya udh masuk, lg kita cek ya 🙏",
+    "siap kak, bentar ya lg dicek akunnya",
+    "makasih kak, lg dicocokin dulu usernamenya ya",
+    "udh diterima kak, ditunggu sebentar ya"
+  ],
+  "limit_pembeli": [
+    "kak akunnya kena limit dr roblox, bisa komplain cancel ya biar saldo balik",
+    "itu limit dr roblox kak, bantu ajukan komplain aja ya biar dananya balik",
+    "udh kita coba kak tp akunnya limit, silakan komplain cancel ya kak 🙏"
+  ],
+  "terkirim_belum_masuk": [
+    "udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux",
+    "sudah masuk kak ke @{user}, cek di Robux > riwayat ya",
+    "udh terkirim kak, kadang perlu refresh/relog dulu baru keliatan 🙏",
+    "aman kak udh dikirim, buktinya udh aku kirim di atas ya",
+    "udh dikirim kak sesuai username, kalo akunnya di bawah 18 thn biasanya masuk pending dulu ya 🙏",
+    "sudah terkirim kak, mungkin akun kakak usia 18 thn kebawah jd robuxnya pending dulu, ditunggu ya",
+    "aman kak udh masuk ke @{user}, kalo blm keliatan bisa jd pending krn akun dibawah 18 thn, nanti masuk sendiri kok"
+  ],
+  "diproses": [
+    "lg diproses ya kak, bentar lg masuk 🙏",
+    "siap kak, antrian dikit, ditunggu ya"
+  ],
+  "terima_kasih": [
+    "sama2 kak, ditunggu order berikutnya 🙏",
+    "makasih jg kak, jgn lupa bintang 5 nya ya hehe"
+  ]
+}
