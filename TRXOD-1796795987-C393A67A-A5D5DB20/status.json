@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796795987-C393A67A-A5D5DB20",
+ "action": "auto",
+ "nonce": "mxfpyi5fal3z5",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 800,
+ "user": "chikmade10",
+ "display": "1001",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2699 → 2699",
+ "balance": 2699,
+ "nick": "1001",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "chikmade10",
+ "to_nick": "1001",
+ "shots": [
+  "auto_01_cari_chikmade10.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T06:02:09.817568+00:00"
+}
