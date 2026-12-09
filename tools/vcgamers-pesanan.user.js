@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.4
+// @version      2.5
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -34,6 +34,10 @@
   const MSG_OK_DEF = 'done ya ka, bantu bintang 5 nya dan ingat toko mimin ROBLOXKU ya';
   const MSG_LIMIT_DEF = 'hai kak, akun nya limit nih, bantu komplain untuk cancel ya kak biar saldonya langsung balik ke kakak';
   GM_registerMenuCommand('Ubah pesan sukses', () => { const t = prompt('Pesan setelah Robux terkirim:', GM_getValue('msgOk', MSG_OK_DEF)); if (t) GM_setValue('msgOk', t); });
+  const MSG_NK1_DEF = 'Hai kak, username kakak gak ketemu nih 🙏 boleh kirim screenshot akun Roblox yang memperlihatkan username dan nickname-nya ya kak';
+  const MSG_NK2_DEF = 'Kak, masih gak ketemu nih 🙏 aku coba tunggu dulu beberapa saat ya kak';
+  GM_registerMenuCommand('Ubah pesan username tidak ketemu', () => { const t = prompt('Chat pertama kalau username tidak ketemu:', GM_getValue('msgNk1', MSG_NK1_DEF)); if (t) GM_setValue('msgNk1', t); });
+  GM_registerMenuCommand('Ubah pesan masih tidak ketemu', () => { const t = prompt('Chat kalau setelah dicoba lagi masih tidak ketemu:', GM_getValue('msgNk2', MSG_NK2_DEF)); if (t) GM_setValue('msgNk2', t); });
   GM_registerMenuCommand('Ubah pesan limit', () => { const t = prompt('Pesan kalau akun pembeli limit:', GM_getValue('msgLimit', MSG_LIMIT_DEF)); if (t) GM_setValue('msgLimit', t); });
   GM_registerMenuCommand('Chat otomatis ON/OFF', () => { GM_setValue('chatOff', !GM_getValue('chatOff', false)); alert('Chat otomatis ' + (GM_getValue('chatOff', false) ? 'MATI' : 'NYALA')); });
   if (!GM_getValue('token', '')) askToken();
@@ -79,12 +83,14 @@
     return r.ok ? r.json() : null;
   }
   // status pesanan di antrian dashboard (kq.json): { order: status }
+  let kqItems = [];
   async function kqStatus() {
     try {
       const r = await fetch(`https://api.github.com/repos/${REPO}/contents/kq.json?ref=${BRANCH}&t=${Date.now()}`,
         { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
       if (!r.ok) return {};
       const d = await r.json(), L = Array.isArray(d) ? d : (d.items || []);
+      kqItems = L;
       return Object.fromEntries(L.map(x => [String(x.order || '').toUpperCase(), x.status]).concat(L.map(x => [x.order, x.status])));
     } catch (e) { return {}; }
   }
@@ -273,6 +279,16 @@
       return new Set(arr.filter(x => x.step === 'chat' && x.ok).map(x => x.order));
     } catch (e) { return new Set(); }
   }
+  // langkah chat yang sudah sukses di komputer mana pun: "nk1|ORDER", "nk2|ORDER"
+  async function sharedSteps() {
+    try {
+      const g = await gh(`vcg-log.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
+      if (!g.ok) return new Set();
+      const j = await g.json();
+      const arr = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
+      return new Set(arr.filter(x => x.ok && /^chat-nk/.test(x.step)).map(x => x.step.slice(5) + '|' + x.order));
+    } catch (e) { return new Set(); }
+  }
   async function ghHead() {
     const r = await fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github.sha' }, cache: 'no-store' });
     return r.ok ? r.text() : '';
@@ -322,6 +338,30 @@
         for (const o of orders) if (!seen[o.order]) seen[o.order] = Date.now();
         for (const k of Object.keys(seen)) if (Date.now() - seen[k] > 3 * 864e5) delete seen[k];
         GM_setValue('seen', seen);
+        // c) username tidak cocok (setelah percobaan otomatis habis) → chat minta screenshot akun.
+        //    Kalau sudah dicoba lagi (data diperbaiki / klik Coba lagi) dan masih tidak cocok → chat kedua (sekali saja).
+        if (!GM_getValue('chatOff', false)) {
+          const nk = GM_getValue('nkChat', {});
+          const fin = kqItems.filter(x => x.status === 'tidak_ketemu' && !x.test && (!x.auto || (x.nkTries || 0) >= 3));
+          const memberOf = ord => ((orders.find(o => o.order === ord) || (early[ord] || {}).o || {}).member);
+          let shared = null;
+          for (const x of fin) {
+            const r = nk[x.order] || {};
+            const step = !r.n ? 1 : (r.n === 1 && x.nonce && x.nonce !== r.nonce) ? 2 : 0;
+            if (!step) continue;
+            const member = memberOf(x.order);
+            if (!member) continue;
+            shared = shared || await sharedSteps();
+            if (shared.has(`nk${step}|${x.order}`)) { nk[x.order] = { n: step, nonce: x.nonce, t: Date.now() }; continue; }
+            try {
+              await apiChat(member, null, step === 1 ? GM_getValue('msgNk1', MSG_NK1_DEF) : GM_getValue('msgNk2', MSG_NK2_DEF));
+              nk[x.order] = { n: step, nonce: x.nonce, t: Date.now() };
+              note(x.order, 'chat-nk' + step, true, step === 1 ? 'chat: username tidak ketemu, minta screenshot akun' : 'chat: masih tidak ketemu, minta tunggu');
+            } catch (e) { note(x.order, 'chat-nk' + step, false, e.message); }
+          }
+          for (const k of Object.keys(nk)) if (Date.now() - nk[k].t > 7 * 864e5) delete nk[k];
+          GM_setValue('nkChat', nk);
+        }
         for (const o of orders.slice().sort((a, b) => remainingOf(a) - remainingOf(b)).slice(0, 10)) {
           const d = done[o.order];
           // tidak diproses dua kali: yang sudah berhasil ditunggu 2 menit (daftar VCGamers kadang terlambat diperbarui)

@@ -2568,6 +2568,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             busy ? (it.status === 'menyiapkan' && !it.stopReq ? `<button class="btn sm" style="color:#f87171;border-color:#f87171" data-kq="stop" data-id="${esc(it.id)}" title="Hentikan paksa (hanya sebelum Robux dikirim)">■ Stop</button>` : '') : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
+            (it.status === 'tidak_ketemu' ? `<button class="btn sm" data-kq="edit" data-id="${esc(it.id)}" title="Ubah username / display name sesuai screenshot pembeli, lalu kirim ulang">✎ Ubah</button>` : '') +
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
             ${`<button class="icon-btn del" data-kq="del" data-id="${esc(it.id)}" title="Hapus dari antrian">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table></div>`}</div>`;
     loadThumbs();
@@ -2657,6 +2658,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       kqSave(); renderKirim(); kqRun(kq[kq.length - 1], 'prepare');
     }
     else if (k === 'cfg') openKirimCfg();
+    else if (k === 'edit' && it){
+      const u = prompt('Username Roblox yang benar (lihat screenshot dari pembeli):', it.user || ''); if (u == null) return;
+      const d = prompt('Display name / nickname yang benar:', it.display || ''); if (d == null) return;
+      it.user = u.trim().replace(/^@+/, ''); it.display = d.trim();
+      it.skip = []; it.nkTries = 0; it.failBy = {}; it.msg = 'Data diperbaiki — dikirim ulang'; kqSave(); renderKirim();
+      if (pickRow(it.robux, [])) kqRun(it, +it.robux <= autoMax() && kAuto ? 'auto' : 'prepare'); else { it.msg = whyNoPad(it.robux); kqSave(); renderKirim(); toast('⚠ ' + it.msg); }
+    }
     else if (k === 'prep' && it){
       // klik manual = keputusan pemilik: semua akun boleh dicoba lagi (daftar "akun yang dilewati" & hitungan gagal direset)
       it.skip = []; it.nkTries = 0; it.failBy = {};
