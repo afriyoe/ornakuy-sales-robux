@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-07T11:01:04.933Z",
-  "order": "TRXOD-1796641107-5132CA72-489ADDF4",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-07T11:01:07.644Z",
   "order": "TRXOD-1796641107-5132CA72-489ADDF4",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-09T19:06:16.560Z",
+  "order": "TRXOD-1796840965-3A17FE1E-B7FE42C6",
+  "step": "chat-nk1",
+  "ok": true,
+  "msg": "chat: username tidak ketemu, minta screenshot akun"
  }
 ]
