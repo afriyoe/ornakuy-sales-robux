@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.3
+// @version      2.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -204,6 +204,24 @@
     if (!r.ok || !j || (j.code && +j.code >= 400)) throw new Error(`VCGamers ${r.status}: ${(j && (j.message || j.msg)) || ''}`.trim());
     return j;
   }
+  // batas waktu "Potensi Batal" (Proses Kilat): dari data API kalau ada, kalau tidak dari hitung mundur merah di halaman
+  function deadlineOf(x) {
+    for (const [k, v] of Object.entries(x || {})) {
+      if (!/cancel|expire|deadline|batas|due|sla/i.test(k) || v == null || v === '') continue;
+      const t = typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : Date.parse(v);
+      if (t && t > Date.now() - 864e5 && t < Date.now() + 864e5) return t;
+    }
+    return 0;
+  }
+  function remainingOf(o) {
+    if (o.deadline) return o.deadline - Date.now();
+    try {
+      const row = rowOf(o.order, () => true);
+      const m = row && (row.textContent || '').replace(/\s+/g, ' ').match(/Batal\s*:?\s*(\d{1,2}):(\d{2})/i);
+      if (m) return (+m[1] * 60 + +m[2]) * 1000;
+    } catch (e) {}
+    return Infinity;
+  }
   async function apiOrders() {
     const j = await vreq('/seller/transaction/transaction?page=1&limit=50&status=2&search=&search_by=code&date_start=&date_end=&sort=-date');
     return ((j.data && j.data.data) || []).map(x => {
@@ -211,7 +229,7 @@
       return { order: x.code, user: ((n.match(/Username Roblox\s*:\s*([^;]+)/i) || [])[1] || '').trim().split(/\s+/)[0],
         display: ((n.match(/Display Name\s*:\s*([^;]+)/i) || [])[1] || '').trim(),
         robux: rb ? toNum(rb[1]) * q : 0, pendapatan: Math.round((+x.price || 0) * q * 0.96),
-        tdid: x.transaction_detail_id, member: x.member_id, buyer: x.member_name };
+        tdid: x.transaction_detail_id, member: x.member_id, buyer: x.member_name, deadline: deadlineOf(x) };
     }).filter(o => o.user && o.robux);
   }
   // Proses pesanan (sama dengan klik Proses → Kirim Pesanan)
@@ -304,9 +322,10 @@
         for (const o of orders) if (!seen[o.order]) seen[o.order] = Date.now();
         for (const k of Object.keys(seen)) if (Date.now() - seen[k] > 3 * 864e5) delete seen[k];
         GM_setValue('seen', seen);
-        for (const o of orders.slice(0, 10)) {
+        for (const o of orders.slice().sort((a, b) => remainingOf(a) - remainingOf(b)).slice(0, 10)) {
           const d = done[o.order];
-          if (d && Date.now() - d.t < 20000) continue;
+          // tidak diproses dua kali: yang sudah berhasil ditunggu 2 menit (daftar VCGamers kadang terlambat diperbarui)
+          if (d && Date.now() - d.t < (d.ok ? 120000 : 20000)) continue;
           const st = await statusOf(o.order).catch(() => null);
           const fin = st && ['terkirim', 'tertahan'].includes(st.state);
           // Proses Kilat (batas 10 menit): SEMUA pesanan diproses di VCGamers paling lambat 3 menit setelah masuk,
@@ -315,14 +334,18 @@
           const started = ['menyiapkan', 'mengirim', 'siap', 'terkirim', 'tertahan', 'periksa'].includes(kqm[o.order]);
           const ts = +((o.order.match(/-(\d{9,11})-/) || [])[1] || 0) * 1000;
           const age = Date.now() - (ts && Math.abs(Date.now() - ts) < 864e5 ? ts : (seen[o.order] || Date.now()));
-          if (!fin && !started && age < 3 * 60000) continue;
+          // URGENT: hitung mundur "Potensi Batal" sisa < 5 menit → langsung Proses (Robux menyusul dari antrian)
+          const urgent = remainingOf(o) < 5 * 60000;
+          if (!fin && !started && !urgent && age < 3 * 60000) continue;
+          if (urgent && !fin && !started) say(`⏰ ${o.order}: sisa < 5 menit → diproses sekarang`);
           // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
-          try { await apiProcess(o); note(o.order, 'proses', true, 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
+          let pok = false;
+          try { await apiProcess(o); pok = true; note(o.order, 'proses', true, (urgent && !fin && !started ? '⏰ URGENT sisa < 5 menit · ' : '') + 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
           catch (e) {
             note(o.order, 'proses', false, `API: ${e.message} — coba lewat tombol`);
-            try { note(o.order, 'proses', true, await markShipped(o.order)); } catch (e2) { note(o.order, 'proses', false, e2.message); }
+            try { note(o.order, 'proses', true, await markShipped(o.order)); pok = true; } catch (e2) { note(o.order, 'proses', false, e2.message); }
           }
-          done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1 };
+          done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1, ok: pok };
           if (!fin) { early[o.order] = { o, t: Date.now() }; continue; }   // chat menyusul setelah hasil robot keluar
           if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order])
             chatQ[o.order] = { state: st.state, bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
