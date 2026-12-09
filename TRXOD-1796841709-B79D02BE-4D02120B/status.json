@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796841709-B79D02BE-4D02120B",
+ "action": "auto",
+ "nonce": "mxgh8nk2gi6o0",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 1000,
+ "user": "elooyak",
+ "display": "OYO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1799 → 799",
+ "balance": 799,
+ "nick": "OYO",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "elooyak",
+ "to_nick": "OYO",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_elooyak.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T18:48:34.215772+00:00"
+}
