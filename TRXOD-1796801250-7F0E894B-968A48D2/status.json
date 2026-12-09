@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1796801250-7F0E894B-968A48D2",
  "action": "auto",
- "nonce": "mxft3fq6ljfl9",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "nonce": "mxfz6uze7b1n5",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
  "robux": 500,
  "user": "rakaasait_101415",
  "display": "mr_rocking",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan Zodfiw231",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1899 → 1899",
+ "balance": 1899,
+ "nick": "mr_rocking",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "rakaasait_101415",
+ "to_nick": "mr_rocking",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_02_cari_rakaasait_101415.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-09T07:29:29.491385+00:00"
+ "at": "2026-12-09T10:21:58.999957+00:00"
 }
