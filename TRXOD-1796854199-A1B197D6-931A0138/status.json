@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1796854199-A1B197D6-931A0138",
+ "action": "auto",
+ "nonce": "mxgonuoep45gj",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "Takumi86st",
+ "display": "imammaulanasiddiq46",
+ "state": "tidak_ketemu",
+ "msg": "Username & display name pesanan (@Takumi86st / imammaulanasiddiq46) tidak cocok dengan akun Roblox mana pun — @Takumi86st: display 'Takumi86st'; @imammaulanasiddiq46: tidak ada — minta data yang benar ke pembeli",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-09T22:12:58.422791+00:00"
+}
