@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796851631-74B62580-48C6054F",
+ "action": "auto",
+ "nonce": "mxgn4n6f5gqcd",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 500,
+ "user": "reyop332",
+ "display": "reyop332",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 799 → 299",
+ "balance": 299,
+ "nick": "reyop332",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "reyop332",
+ "to_nick": "reyop332",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_reyop332.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T21:31:35.241911+00:00"
+}
