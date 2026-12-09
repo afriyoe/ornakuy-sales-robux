@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796851008-A6BA2650-D542A623",
+ "action": "auto",
+ "nonce": "mxgmqgnvjn2tz",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 2000,
+ "user": "hhhhhhtq33",
+ "display": "hhhhhhtq33",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3799 → 3799",
+ "balance": 3799,
+ "nick": "RXX",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "hhhhhhtq33",
+ "to_nick": "RXX",
+ "shots": [
+  "auto_01_cari_hhhhhhtq33.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T21:19:51.367783+00:00"
+}
