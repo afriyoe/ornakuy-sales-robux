@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796849256-E5AB02BB-95F27CD1",
+ "action": "auto",
+ "nonce": "mxglqh5hu3ofk",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "Evakejepitpintu",
+ "display": "Evaa",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 499 → 499",
+ "balance": 499,
+ "nick": "Evaa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Evakejepitpintu",
+ "to_nick": "Evaa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Evakejepitpintu.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T20:52:42.212296+00:00"
+}
