@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796792185-68CC11A0-B379EA7E",
+ "action": "auto",
+ "nonce": "mxfnp0l8iowt5",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1500,
+ "user": "Yassin1373925",
+ "display": "Adit",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3199 → 3199",
+ "balance": 3199,
+ "nick": "Adit",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Yassin1373925",
+ "to_nick": "Adit",
+ "shots": [
+  "auto_01_cari_Yassin1373925.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T04:58:53.787306+00:00"
+}
