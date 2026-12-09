@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796841576-654F91EF-0F941451",
+ "action": "auto",
+ "nonce": "mxgh3vyuk8ufq",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 500,
+ "user": "Voldigold10",
+ "display": "CallMeZAEN",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1799 → 1799",
+ "balance": 1799,
+ "nick": "CallMeZAEN",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Voldigold10",
+ "to_nick": "CallMeZAEN",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Voldigold10.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T18:43:02.537313+00:00"
+}
