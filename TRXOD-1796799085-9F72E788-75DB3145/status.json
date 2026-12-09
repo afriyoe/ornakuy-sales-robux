@@ -1,17 +1,18 @@
 {
  "order": "TRXOD-1796799085-9F72E788-75DB3145",
  "action": "auto",
- "nonce": "mxfrxlo43p9gm",
+ "nonce": "mxfrz0k4jh6ur",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw231",
+ "account": "Zodfiw232",
  "robux": 500,
  "user": "springbed09",
  "display": "Yunaa",
  "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "msg": "HP ini login sebagai @, bukan Zodfiw232",
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
  ],
- "at": "2026-12-09T06:56:33.573760+00:00"
+ "at": "2026-12-09T06:58:13.551696+00:00"
 }
