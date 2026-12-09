@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796837383-8B636969-4DE73959",
+ "action": "auto",
+ "nonce": "mxgelv6i0io7o",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 500,
+ "user": "Mauriiii926",
+ "display": "Mang_Eyi",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2299 → 1799",
+ "balance": 1799,
+ "nick": "Mang_Eyi",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Mauriiii926",
+ "to_nick": "Mang_Eyi",
+ "shots": [
+  "auto_01_cari_Mauriiii926.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T17:32:14.509187+00:00"
+}
