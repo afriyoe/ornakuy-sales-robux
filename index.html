@@ -2362,7 +2362,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
         const live = new Set((f.orders || []).map(o => o.order));
         const stale = kq.filter(x => x.auto && !x.test && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status)
-          && !live.has(x.order) && f.at - (+x.added || +x.u || 0) > 120000);
+          && !live.has(x.order) && !/Proses VCG ✓/.test(x.vcg || '') && f.at - (+x.added || +x.u || 0) > 120000);
         if (stale.length){ stale.forEach(kqRemove); renderKirim(); toast(`${stale.length} pesanan lama dikeluarkan (sudah tidak ada di Perlu Diproses VCGamers)`); }
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
       }
@@ -2562,7 +2562,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td>${it.akun ? `<b>${esc(it.akun)}</b><br>` : ''}<select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-kqakun="${esc(it.id)}" ${busy || it.status === 'siap' || it.status === 'terkirim' ? 'disabled' : ''}>
             <option value="">HP otomatis</option>${padList().map(p => `<option value="${esc(p)}" ${p === (it.padFixed || '') ? 'selected' : ''}>${esc((phoneOf(p) || {}).account || p.slice(-6))}</option>`).join('')}</select></td>
           <td style="white-space:nowrap">${thumbsOf(it).map(n => `<img class="kthumb" alt="" data-kshot="${esc(it.order)}|${esc(n)}">`).join('') || '<span class="muted">—</span>'}</td>
-          <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div>${(it.status === 'terkirim' || it.status === 'tertahan') ? `<div style="font-size:12px;margin-top:3px;color:${/✗/.test(it.vcg || '') ? 'var(--red,#f87171)' : 'var(--green,#4ade80)'}">${esc(it.vcg || 'VCGamers: menunggu tab VCGamers (chat + Proses)…')}</div>` : ''}</td>
+          <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div>${(it.status === 'terkirim' || it.status === 'tertahan') ? `<div style="font-size:12px;margin-top:3px;color:${/✗/.test(it.vcg || '') ? 'var(--red,#f87171)' : 'var(--green,#4ade80)'}">${esc(it.vcg || 'VCGamers: menunggu tab VCGamers (chat + Proses)…')}</div>` : it.vcg ? `<div style="font-size:12px;margin-top:3px;color:#f59e0b">${/Proses VCG ✓/.test(it.vcg) ? '⚠ Sudah diproses di VCGamers — Robux BELUM terkirim · ' : ''}${esc(it.vcg)}</div>` : ''}</td>
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :

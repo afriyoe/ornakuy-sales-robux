@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.2
+// @version      2.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -275,7 +275,7 @@
       // pesanan yang SUDAH diproses lebih awal (saat robot mulai menyiapkan) tapi Robux-nya belum selesai:
       // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
       let early = GM_getValue('early', {});
-      early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
+      early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 7 * 864e5));
       const liveIds = new Set(orders.map(o => o.order));
       const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
       const sig = JSON.stringify(all.map(o => o.order).sort());
@@ -300,14 +300,22 @@
             delete early[order];
           }
         }
+        const seen = GM_getValue('seen', {});
+        for (const o of orders) if (!seen[o.order]) seen[o.order] = Date.now();
+        for (const k of Object.keys(seen)) if (Date.now() - seen[k] > 3 * 864e5) delete seen[k];
+        GM_setValue('seen', seen);
         for (const o of orders.slice(0, 10)) {
           const d = done[o.order];
           if (d && Date.now() - d.t < 20000) continue;
           const st = await statusOf(o.order).catch(() => null);
           const fin = st && ['terkirim', 'tertahan'].includes(st.state);
-          // Proses Kilat: batas 10 menit → klik Proses begitu robot MULAI menyiapkan (tidak menunggu Robux terkirim)
+          // Proses Kilat (batas 10 menit): SEMUA pesanan diproses di VCGamers paling lambat 3 menit setelah masuk,
+          // atau lebih cepat begitu robot mulai menyiapkan — apa pun hasil robotnya nanti (username tidak cocok juga).
+          // Dashboard GitHub menyusul dan mencatat status Robux yang sebenarnya; chat bukti dikirim setelah hasil keluar.
           const started = ['menyiapkan', 'mengirim', 'siap', 'terkirim', 'tertahan', 'periksa'].includes(kqm[o.order]);
-          if (!fin && !started) continue;
+          const ts = +((o.order.match(/-(\d{9,11})-/) || [])[1] || 0) * 1000;
+          const age = Date.now() - (ts && Math.abs(Date.now() - ts) < 864e5 ? ts : (seen[o.order] || Date.now()));
+          if (!fin && !started && age < 3 * 60000) continue;
           // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
           try { await apiProcess(o); note(o.order, 'proses', true, 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
           catch (e) {
