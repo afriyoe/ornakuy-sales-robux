@@ -1,5 +1,5 @@
 {
-  "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x. Pesan yang tidak dikenali tidak dibalas otomatis (notif Discord).",
+  "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x. Pesan yang tidak dikenali dibalas 'lainnya' + notif Discord supaya dicek pemilik.",
   "nk_belum_ss": [
     "kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏",
     "boleh minta ss profil roblox nya kak? yg ada username & nickname nya",
@@ -48,5 +48,13 @@
     "makasih udh order kak, sukses terus ya",
     "siap kak sama2, kalo butuh robux lg langsung chat aja",
     "makasih kak, bantu bintang 5 nya ya 🙏"
+  ],
+  "lainnya": [
+    "oke siap kak, tunggu sebentar ya 🙏",
+    "siap kak, bentar ya",
+    "oke kak, ditunggu sebentar ya",
+    "iya kak siap, tunggu bentar ya",
+    "noted kak, sebentar ya 🙏",
+    "oke kak, bentar aku cek dulu ya"
   ]
 }
