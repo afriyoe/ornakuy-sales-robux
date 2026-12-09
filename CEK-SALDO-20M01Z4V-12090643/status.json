@@ -1,0 +1,22 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12090643",
+ "action": "saldo_all",
+ "nonce": "cekmxfrimf8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw231": "gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)",
+  "Zodfiw232": "gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)"
+ },
+ "msg": "Cek saldo: Zodfiw231 gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP), Zodfiw232 gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)\n\n📊 **Rekap**\n• Zodfiw231 · saldo gagal dibaca · limit 5.500\n• Zodfiw232 · saldo gagal dibaca · limit 6.800",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg"
+ ],
+ "at": "2026-12-09T06:47:19.210595+00:00"
+}
