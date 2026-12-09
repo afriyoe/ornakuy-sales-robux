@@ -2006,6 +2006,17 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux));
     return ok[0] || null;   // urutan daftar HP: yang paling atas dipakai dulu sampai habis, baru berikutnya
   }
+  // alasan tidak ada HP yang bisa dipakai (ditampilkan saat klik Siapkan / Coba lagi)
+  function whyNoPad(robux){
+    const rows = phones().filter(p => p.account);
+    const act = rows.filter(p => !p.st || p.st === 'aktif');
+    if (!act.length) return 'Tidak ada akun berstatus Aktif di daftar HP & akun';
+    const free = act.filter(p => !padBusy(p.pad));
+    if (!free.length) return 'Semua HP sedang dipakai — tunggu sebentar lalu klik lagi';
+    const enough = free.filter(p => (p.saldo == null || +p.saldo >= robux));
+    if (!enough.length) return `Saldo akun di HP yang kosong kurang dari ${fmtInt(robux)} (tertinggi ${fmtInt(Math.max(...free.map(p => +p.saldo || 0)))})`;
+    return `Sisa limit akun di HP yang kosong kurang dari ${fmtInt(robux)}`;
+  }
   const pickPad = (robux, skip) => (pickRow(robux, skip) || {}).pad || '';
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
   const KQ_ST = { baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
@@ -2394,6 +2405,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       }
       x.noKabar = false;
       const banPads = Object.keys(x.noKabarBy || {}).filter(p => x.noKabarBy[p] >= 2);
+      x.skipAt = Date.now();
       x.skip = [...new Set([...Object.keys(x.failBy).filter(key => x.failBy[key] >= 2), ...phones().filter(p => banPads.includes(p.pad)).map(rowKey)])];
       if (k && x.failBy[k] === 2){ (recon.recheck = recon.recheck || {})[x.pad] = [...new Set([...(recon.recheck[x.pad] || []), noAt(x.akun)])]; saveRecon(); }
       // tidak ada akun/HP lain sama sekali (bukan sekadar sedang sibuk) → tetap coba yang ada
@@ -2414,7 +2426,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (x.msg !== w){ x.msg = w; kqSave(); }
         continue;
       }
-      const free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip);
+      let free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip);
+      // semua akun yang bisa dipakai sedang "dilewati" (pernah gagal 2x) → setelah 15 menit boleh dicoba lagi, supaya tidak macet selamanya
+      if (!free && !x.padFixed && (x.skip || []).length && pickRow(x.robux, []) && Date.now() - (+x.skipAt || 0) > 15 * 60e3){
+        x.skip = []; x.failBy = {}; x.skipAt = Date.now(); free = true;
+      }
       if (!free){ if (x.msg !== 'Menunggu HP yang kosong…'){ x.msg = 'Menunggu HP yang kosong…'; kqSave(); } continue; }
       kqRun(x, +x.robux <= autoMax() ? 'auto' : 'prepare', false);   // status langsung "menyiapkan" → HP itu terhitung sibuk
     }
@@ -2620,7 +2636,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       kqSave(); renderKirim(); kqRun(kq[kq.length - 1], 'prepare');
     }
     else if (k === 'cfg') openKirimCfg();
-    else if (k === 'prep' && it){ if (it.status !== 'baru' && it.status !== 'saldo_kurang') it.skip = []; kqRun(it, 'prepare'); }
+    else if (k === 'prep' && it){
+      // klik manual = keputusan pemilik: semua akun boleh dicoba lagi (daftar "akun yang dilewati" & hitungan gagal direset)
+      it.skip = []; it.nkTries = 0; it.failBy = {};
+      if (!it.padFixed && !pickRow(it.robux, [])){ const w = whyNoPad(it.robux); it.msg = w; kqSave(); renderKirim(); toast('⚠ ' + w); return; }
+      kqRun(it, 'prepare');
+    }
     else if (k === 'stop' && it && it.status === 'menyiapkan'){
       // stop paksa: robot berhenti di ketukan berikutnya. Kalau tombol Kirim di Roblox sudah ditekan, stop diabaikan
       // (Robux sudah keluar → bukti, chat & foto ke pembeli tetap dijalankan).
