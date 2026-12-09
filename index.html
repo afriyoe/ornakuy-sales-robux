@@ -2503,6 +2503,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (ch){ save(); renderKirim(); }
   }
   setInterval(() => { if (isLeader) unLimitDaily(); }, 5 * 60000);
+  // filter daftar antrian kirim (tersimpan per perangkat)
+  let kqF = (() => { try { return localStorage.getItem('kqF') || 'aktif'; } catch(e){ return 'aktif'; } })();
+  const kqIn = (...st) => x => st.includes(x.status);
+  function kqFilters(){
+    return [
+      { k: 'aktif', l: 'Hari ini', fn: x => x.status !== 'terkirim' || x.tanggal === today() },
+      { k: 'proses', l: 'Diproses', fn: kqIn('baru', 'menyiapkan', 'mengirim', 'siap') },
+      { k: 'ulang', l: 'Coba lagi', col: '#f59e0b', fn: kqIn('gagal', 'akun_limit') },
+      { k: 'kendala', l: 'Ada kendala', col: '#f87171', fn: kqIn('tidak_ketemu', 'akun_salah', 'saldo_kurang', 'periksa') },
+      { k: 'tertahan', l: 'Tertahan', col: '#f59e0b', fn: kqIn('tertahan') },
+      { k: 'batal', l: 'Dibatalkan', fn: kqIn('dihentikan') },
+      { k: 'selesai', l: 'Selesai', col: 'var(--green,#4ade80)', fn: kqIn('terkirim') },
+      { k: 'semua', l: 'Semua', fn: () => true },
+    ];
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kqf]'); if (!b) return;
+    kqF = b.dataset.kqf; try { localStorage.setItem('kqF', kqF); } catch(_){} renderKirim(true); });
   function markAkun(pad, akun, st, msg){
     const p = phoneExact(pad, akun); if (!p || (p.st || 'aktif') === st) return;
     p.st = st; p.stMsg = msg || ''; p.stAt = Date.now(); save();
@@ -2529,11 +2546,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (!force && document.activeElement && document.activeElement.closest && document.activeElement.closest('#kirimQ [data-ph]')) return;
     // terbaru paling atas (angka di ID TRXOD = waktu pesanan dibuat), lalu waktu masuk antrian
     const kqTime = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.added || +x.u || 0;
-    const rows = kq.filter(x => x.status !== 'terkirim' || x.tanggal === today()).sort((a, b) => kqTime(b) - kqTime(a));
+    const all = kq.slice().sort((a, b) => kqTime(b) - kqTime(a));
+    const KQF = kqFilters(), f = KQF.find(x => x.k === kqF) || KQF[0];
+    const rows = all.filter(f.fn).slice(0, f.k === 'selesai' ? 150 : 1000);
+    const chips = `<div class="row-gap" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">${KQF.map(x => { const n = all.filter(x.fn).length;
+      return `<button class="btn sm ${x.k === f.k ? 'primary' : ''}" data-kqf="${x.k}" style="${x.col && x.k !== f.k && n ? 'color:' + x.col : ''}">${x.l} <b>${n}</b></button>`; }).join('')}</div>`;
     box.innerHTML = `<div class="hd"><h3>🚚 Antrian kirim Robux <span class="muted" style="font-weight:500">· VSPhone</span></h3>
         <div class="row-gap"><button class="btn sm ${kAuto ? 'danger' : 'primary'}" data-kq="auto">${kAuto ? '■ Stop' : '▶ Mulai'}</button><button class="btn sm" data-kq="add">+ Pesanan</button><button class="btn sm" data-kq="test">🧪 Tes contoh</button><button class="btn sm" data-kq="cfg">⚙ Pengaturan</button></div></div>
       <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${reconHtml()}${phonesHtml()}${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
-      `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan (${rows.length})</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th style="white-space:normal">Status<div class="muted" style="font-weight:500;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.35;margin-top:2px">${(() => { const c = s => rows.filter(x => s.includes(x.status)).length; return [[c(['terkirim']), 'terkirim', 'var(--green,#4ade80)'], [c(['tertahan']), 'tertahan', '#f59e0b'], [c(['baru', 'menyiapkan', 'mengirim', 'siap']), 'diproses', ''], [c(['gagal', 'tidak_ketemu', 'akun_salah', 'akun_limit', 'saldo_kurang', 'periksa', 'dihentikan']), 'perlu dicek', '#f87171']].filter(([n]) => n).map(([n, l, col]) => `<span style="${col ? 'color:' + col : ''}">${n} ${l}</span>`).join(' · '); })()}</div></th><th></th></tr></thead><tbody>${
+      chips + `<div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table><thead><tr><th>Pesanan (${rows.length})</th><th>Pembeli</th><th class="r">Robux</th><th>Akun / HP</th><th>Screenshot</th><th style="white-space:normal">Status<div class="muted" style="font-weight:500;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.35;margin-top:2px">${(() => { const c = s => rows.filter(x => s.includes(x.status)).length; return [[c(['terkirim']), 'terkirim', 'var(--green,#4ade80)'], [c(['tertahan']), 'tertahan', '#f59e0b'], [c(['baru', 'menyiapkan', 'mengirim', 'siap']), 'diproses', ''], [c(['gagal', 'tidak_ketemu', 'akun_salah', 'akun_limit', 'saldo_kurang', 'periksa', 'dihentikan']), 'perlu dicek', '#f87171']].filter(([n]) => n).map(([n, l, col]) => `<span style="${col ? 'color:' + col : ''}">${n} ${l}</span>`).join(' · '); })()}</div></th><th></th></tr></thead><tbody>${
       rows.map(it => { const [lbl, cls] = KQ_ST[it.status] || [it.status, 'Nonaktif'], busy = it.status === 'menyiapkan' || it.status === 'mengirim';
         return `<tr><td class="num" style="font-size:12px;white-space:normal;line-height:1.35;max-width:150px">${esc(it.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${it.test ? ' <span class="pill wait">TES</span>' : ''}</td>
           <td><b>${esc(it.display || '—')}</b><br><span class="muted">@${esc(it.user)}</span></td>
