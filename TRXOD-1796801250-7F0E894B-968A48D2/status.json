@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796801250-7F0E894B-968A48D2",
+ "action": "auto",
+ "nonce": "mxft3fq6ljfl9",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 500,
+ "user": "rakaasait_101415",
+ "display": "mr_rocking",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan Zodfiw231",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-09T07:29:29.491385+00:00"
+}
