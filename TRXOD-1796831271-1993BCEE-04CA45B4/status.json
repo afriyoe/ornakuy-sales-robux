@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796831271-1993BCEE-04CA45B4",
+ "action": "auto",
+ "nonce": "mxgaygut5q9tt",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "neko_11301",
+ "display": "Ayn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 899 → 499",
+ "balance": 499,
+ "nick": "AYN",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "neko_11301",
+ "to_nick": "AYN",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_neko_11301.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T15:51:10.808271+00:00"
+}
