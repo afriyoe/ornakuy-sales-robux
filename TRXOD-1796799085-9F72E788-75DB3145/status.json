@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1796799085-9F72E788-75DB3145",
+ "action": "auto",
+ "nonce": "mxfrtif35c0t4",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 500,
+ "user": "springbed09",
+ "display": "Yunaa",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan Zodfiw233",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-09T06:53:49.101790+00:00"
+}
