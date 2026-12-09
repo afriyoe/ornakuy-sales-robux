@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.5
+// @version      2.6
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -9,10 +9,56 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
+// @grant        unsafeWindow
 // @run-at       document-idle
 // ==/UserScript==
 (function () {
   'use strict';
+  // MODE BELAJAR API CHAT: merekam alamat & STRUKTUR (nama kolom saja, tanpa isi chat) dari permintaan chat halaman VCGamers
+  // → vcg-chat-api.json di GitHub, supaya balasan cepat otomatis bisa dibuat. Isi chat pembeli TIDAK disimpan.
+  (function learnChatApi() {
+    const W = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window), seenApi = {};
+    const shape = (v, d = 0) => Array.isArray(v) ? (v.length ? [shape(v[0], d + 1)] : []) : (v && typeof v === 'object' && d < 4)
+      ? Object.fromEntries(Object.keys(v).slice(0, 40).map(k => [k, shape(v[k], d + 1)])) : (v === null ? 'null' : typeof v);
+    const rec = (method, url, body, status, json) => {
+      try {
+        if (!/chat|room|message|inbox|conversation/i.test(url) || /storage\/upload/.test(url)) return;
+        const u = new URL(url, location.href), key = method + ' ' + u.host + u.pathname.replace(/\/[0-9a-f-]{8,}|\/\d{3,}/gi, '/:id');
+        if (seenApi[key]) return;
+        let b = null; try { b = body && typeof body === 'string' ? shape(JSON.parse(body)) : null; } catch (e) {}
+        seenApi[key] = { method, path: u.host + u.pathname.replace(/\/[0-9a-f-]{8,}|\/\d{3,}/gi, '/:id'), query: [...u.searchParams.keys()], body: b, status, resp: json ? shape(json) : null, at: new Date().toISOString() };
+        const all = Object.assign(GM_getValue('chatApi', {}), seenApi); GM_setValue('chatApi', all);
+        clearTimeout(rec.t); rec.t = setTimeout(() => saveChatApi(all), 4000);
+      } catch (e) {}
+    };
+    const of = W.fetch;
+    W.fetch = async function (input, init) {
+      const r = await of.apply(this, arguments);
+      try { const url = typeof input === 'string' ? input : input.url; const m = (init && init.method) || (input && input.method) || 'GET';
+        if (/chat|room|message|inbox|conversation/i.test(url)) r.clone().json().then(j => rec(m.toUpperCase(), url, init && init.body, r.status, j)).catch(() => rec(m.toUpperCase(), url, init && init.body, r.status, null)); } catch (e) {}
+      return r;
+    };
+    const oo = W.XMLHttpRequest.prototype.open, os = W.XMLHttpRequest.prototype.send;
+    W.XMLHttpRequest.prototype.open = function (m, u) { this.__o = [m, u]; return oo.apply(this, arguments); };
+    W.XMLHttpRequest.prototype.send = function (body) {
+      this.addEventListener('load', () => { try { let j = null; try { j = JSON.parse(this.responseText); } catch (e) {} rec(String(this.__o[0]).toUpperCase(), String(this.__o[1]), body, this.status, j); } catch (e) {} });
+      return os.apply(this, arguments);
+    };
+    const OWS = W.WebSocket;
+    if (OWS) W.WebSocket = function (url, p) { const ws = p ? new OWS(url, p) : new OWS(url); try { rec('WS', String(url), null, 0, null);
+      ws.addEventListener('message', ev => { try { rec('WSMSG', String(url) + '#' + (JSON.parse(ev.data).type || JSON.parse(ev.data).event || 'msg'), null, 0, JSON.parse(ev.data)); } catch (e) {} }); } catch (e) {} return ws; };
+    if (OWS) { W.WebSocket.prototype = OWS.prototype; Object.assign(W.WebSocket, OWS); }
+  })();
+  async function saveChatApi(all) {
+    try {
+      const tok = GM_getValue('token', ''); if (!tok) return;
+      const api = `https://api.github.com/repos/afriyoe/ornakuy-sales-robux/contents/vcg-chat-api.json`;
+      const cur = await fetch(api + '?ref=robux-status&t=' + Date.now(), { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' });
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'struktur API chat VCGamers', branch: 'robux-status', sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(all, null, 1)))) }) });
+    } catch (e) {}
+  }
   // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
   GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
   const alertDc = (text, key, everyMin = 30) => {
