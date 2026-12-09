@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796829797-D557330D-D80B3888",
+ "action": "auto",
+ "nonce": "mxga3tfr99b3n",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 1000,
+ "user": "Rhea9839",
+ "display": "Rhea9839",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3299 → 2299",
+ "balance": 2299,
+ "nick": "Rhea9839",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rhea9839",
+ "to_nick": "Rhea9839",
+ "shots": [
+  "auto_01_cari_Rhea9839.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T15:26:25.093817+00:00"
+}
