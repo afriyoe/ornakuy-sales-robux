@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796796657-BCB0EE70-D4A2E025",
+ "action": "auto",
+ "nonce": "mxfqcsqksui0u",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 800,
+ "user": "DianRose99",
+ "display": "Harjo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2699 → 1899",
+ "balance": 1899,
+ "nick": "Harjo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "DianRose99",
+ "to_nick": "Harjo",
+ "shots": [
+  "auto_01_cari_DianRose99.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T06:13:13.829631+00:00"
+}
