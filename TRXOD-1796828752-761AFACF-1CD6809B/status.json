@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796828752-761AFACF-1CD6809B",
+ "action": "auto",
+ "nonce": "mxg9hiwxcmmg4",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 1000,
+ "user": "forgiven702",
+ "display": "Senjaaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4299 → 3299",
+ "balance": 3299,
+ "nick": "Senjaaa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "forgiven702",
+ "to_nick": "Senjaaa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_forgiven702.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-09T15:09:47.572119+00:00"
+}
