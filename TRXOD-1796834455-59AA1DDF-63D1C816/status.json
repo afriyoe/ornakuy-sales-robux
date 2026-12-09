@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796834455-59AA1DDF-63D1C816",
+ "action": "auto",
+ "nonce": "mxgcuw7w5s8yp",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw234",
+ "robux": 800,
+ "user": "Ledakanmiskin",
+ "display": "Shaw",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2299 → 2299",
+ "balance": 2299,
+ "nick": "Shaw",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ledakanmiskin",
+ "to_nick": "Shaw",
+ "shots": [
+  "auto_01_cari_Ledakanmiskin.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-09T16:43:17.324452+00:00"
+}
