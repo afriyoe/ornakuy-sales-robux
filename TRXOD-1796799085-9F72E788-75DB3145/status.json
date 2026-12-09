@@ -1,18 +1,23 @@
 {
  "order": "TRXOD-1796799085-9F72E788-75DB3145",
- "action": "auto",
- "nonce": "mxfrz0k4jh6ur",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw232",
+ "action": "prepare",
+ "nonce": "mxfzeoeza1te9",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
  "robux": 500,
  "user": "springbed09",
  "display": "Yunaa",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan Zodfiw232",
+ "state": "siap",
+ "msg": "Siap kirim 500 Robux ke Yunaa (@springbed09)",
+ "balance": 1899,
+ "nick": "Yunaa",
  "retry": false,
+ "to_user": "springbed09",
+ "to_nick": "Yunaa",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "prepare_01_cari_springbed09.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-09T06:58:13.551696+00:00"
+ "at": "2026-12-09T10:26:55.508038+00:00"
 }
