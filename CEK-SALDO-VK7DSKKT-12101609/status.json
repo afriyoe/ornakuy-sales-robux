@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-VK7DSKKT-12101609",
+ "action": "saldo_all",
+ "nonce": "cekmxhr673g",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw234": 199,
+  "Zodfiw233": 99
+ },
+ "msg": "Cek saldo: Zodfiw234 199, Zodfiw233 99\n\n📊 **Rekap**\n• Zodfiw234 · saldo 199 · limit 200\n• Zodfiw233 · saldo 99 · limit 100",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Zodfiw234.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Zodfiw233.jpg"
+ ],
+ "at": "2026-12-10T16:12:35.318131+00:00"
+}
