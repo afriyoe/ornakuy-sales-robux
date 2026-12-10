@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796869369-6FC65DCE-A209BC00",
+ "action": "auto",
+ "nonce": "mxgxomfzga76d",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 400,
+ "user": "FalKun08",
+ "display": "Fal",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 499 → 99",
+ "balance": 99,
+ "nick": "Fal",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "FalKun08",
+ "to_nick": "Fal",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_FalKun08.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-10T02:27:07.866569+00:00"
+}
