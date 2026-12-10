@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796877742-246F80D2-675CA210",
+ "action": "auto",
+ "nonce": "mxh2mvny3sygt",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 1500,
+ "user": "pyoyo02",
+ "display": "Build_Aboat",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2999 → 2999",
+ "balance": 2999,
+ "nick": "Build_Aboat",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pyoyo02",
+ "to_nick": "Build_Aboat",
+ "shots": [
+  "auto_01_cari_pyoyo02.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-10T04:45:24.201312+00:00"
+}
