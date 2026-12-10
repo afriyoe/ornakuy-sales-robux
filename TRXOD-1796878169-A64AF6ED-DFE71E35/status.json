@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796878169-A64AF6ED-DFE71E35",
+ "action": "auto",
+ "nonce": "mxh2w7d6lk86c",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 400,
+ "user": "KULJEM_MWEHEHE",
+ "display": "KULJEM_MWEHEHE",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2999 → 2599",
+ "balance": 2599,
+ "nick": "KULJEM_MWEHEHE",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KULJEM_MWEHEHE",
+ "to_nick": "KULJEM_MWEHEHE",
+ "shots": [
+  "auto_01_cari_KULJEM_MWEHEHE.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-10T04:52:12.625264+00:00"
+}
