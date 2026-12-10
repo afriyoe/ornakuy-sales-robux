@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1796880609-06B7BED9-3EFF22F4",
+ "action": "auto",
+ "nonce": "mxh4cxl82e0p2",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 400,
+ "user": "botak_ro6",
+ "display": "Biall",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2599 → 2199",
+ "balance": 2199,
+ "nick": "Biall",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "botak_ro6",
+ "to_nick": "Biall",
+ "shots": [
+  "auto_01_cari_botak_ro6.jpg",
+  "auto_02_cari_otak_ro6.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-10T05:33:50.467904+00:00"
+}
