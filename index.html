@@ -2503,6 +2503,43 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (ch){ save(); renderKirim(); }
   }
   setInterval(() => { if (isLeader) unLimitDaily(); }, 5 * 60000);
+  // ---- Penyeimbang limit sekali jalan (limit-fix.json di robux-status) ----
+  // Sisa limit dibuat = saldo HP dibulatkan ke ratusan (99→100, 3399→3400) dengan mencatat pesanan VCGamers lama yang belum
+  // terdaftar di Sales (dipilih acak, hanya status Selesai, bukan tertahan/limit) sebagai penjualan akun itu. Saldo akun tidak
+  // berubah: ditambah payout sebesar total pesanan yang dicatat. Sisa yang tidak pas kelipatan pesanan → koreksi limit manual.
+  async function limitFixTick(){
+    if (!isLeader || !st.trusted) return;
+    let f; try { f = await ghFile('limit-fix.json'); } catch(e){ return; }
+    if (!f || !f.id || !Array.isArray(f.cand)) return;
+    db.settings.limitFix = db.settings.limitFix || [];
+    if (db.settings.limitFix.includes(f.id)) return;
+    const used = new Set(db.sales.map(x => String(x.idPesanan || '').toUpperCase()));
+    const pool = f.cand.filter(c => !used.has(c.order)).sort(() => Math.random() - .5);
+    const res = { id: f.id, at: new Date().toISOString(), akun: [] };
+    for (const acc of Object.keys(f.targets || {})){
+      const a = findAcc(acc), p = phones().find(x => ukey(x.account) === ukey(acc));
+      if (!a || !p || p.saldo == null){ res.akun.push({ acc, skip: 'akun/saldo HP tidak ada' }); continue; }
+      const target = Math.round(+p.saldo / 100) * 100, before = calcSisa(a), need = before - target;
+      if (need <= 0){ res.akun.push({ acc, saldoHP: +p.saldo, target, limit: before, need: 0 }); continue; }
+      // pilih kombinasi pesanan acak yang jumlahnya paling dekat (≤) dengan kebutuhan
+      const U = 100, N = Math.floor(need / U), best = new Array(N + 1).fill(null); best[0] = [];
+      pool.forEach((c, i) => { if (c.used || c.robux % U) return; const w = c.robux / U;
+        for (let v = N; v >= w; v--) if (!best[v] && best[v - w] && !best[v - w].includes(i)) best[v] = best[v - w].concat(i); });
+      let v = N; while (v > 0 && !best[v]) v--;
+      const pick = best[v].map(i => pool[i]); pick.forEach(c => c.used = true);
+      const sum = pick.reduce((t, c) => t + c.robux, 0);
+      pick.forEach(c => db.sales.push({ id: 'lf-' + c.order, tanggal: c.tanggal, sumber: 'VCGamers', idPesanan: c.order, pengirim: '@' + noAt(a.username), robux: c.robux, pendapatan: +c.pendapatan || 0 }));
+      if (sum) db.payouts.push({ id: `lf-pay-${f.id}-${ukey(a.username)}`, tanggal: pick.map(c => c.tanggal).sort()[0], username: '@' + noAt(a.username), payout: sum });
+      const rest = need - sum;
+      if (rest > 0){ initLimit(a); a.pemakaian.push({ tanggal: today(), jumlah: rest }); }
+      a.sisaLimit = calcSisa(a); a.saldo = calcSaldo(a);
+      res.akun.push({ acc, saldoHP: +p.saldo, target, limitSebelum: before, pesanan: pick.map(c => `${c.order}:${c.robux}`), totalPesanan: sum, koreksi: rest, limitSesudah: a.sisaLimit });
+    }
+    db.settings.limitFix.push(f.id); save(); renderAll && renderAll();
+    toast('⚖️ Sisa limit diseimbangkan dengan saldo');
+    ghPutJson('limit-fix-result.json', res, 'hasil penyeimbang limit').catch(() => {});
+  }
+  setTimeout(() => limitFixTick().catch(() => {}), 20000); setInterval(() => limitFixTick().catch(() => {}), 2 * 60000);
   // filter daftar antrian kirim (tersimpan per perangkat)
   let kqF = (() => { try { return localStorage.getItem('kqF') || 'aktif'; } catch(e){ return 'aktif'; } })();
   const kqIn = (...st) => x => st.includes(x.status);
