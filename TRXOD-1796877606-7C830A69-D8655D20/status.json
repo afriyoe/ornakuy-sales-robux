@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1796877606-7C830A69-D8655D20",
+ "action": "auto",
+ "nonce": "mxh2k1krc0swb",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 400,
+ "user": "spiderarms004",
+ "display": "Om_JunaaaV2",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3399 → 2999",
+ "balance": 2999,
+ "nick": "Om_JunaaaV2",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "spiderarms004",
+ "to_nick": "Om_JunaaaV2",
+ "shots": [
+  "auto_01_cari_spiderarms004.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-10T04:42:46.161888+00:00"
+}
