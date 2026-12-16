@@ -1,0 +1,17 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12160323",
+ "action": "saldo_all",
+ "nonce": "cekmxpkfg63",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw231",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "saldo_all_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-16T03:24:35.918362+00:00"
+}
