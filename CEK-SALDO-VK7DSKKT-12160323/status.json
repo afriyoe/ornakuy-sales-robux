@@ -1,0 +1,17 @@
+{
+ "order": "CEK-SALDO-VK7DSKKT-12160323",
+ "action": "saldo_all",
+ "nonce": "cekmxpkfec9",
+ "pad": "ACP69B8TVK7DSKKT",
+ "account": "Zodfiw233",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "saldo_all_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-16T03:24:57.507399+00:00"
+}
