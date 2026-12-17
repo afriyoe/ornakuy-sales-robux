@@ -2992,12 +2992,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (pickRow(it.robux, [])) kqRun(it, +it.robux <= autoMax() && kAuto ? 'auto' : 'prepare'); else { it.msg = whyNoPad(it.robux); kqSave(); renderKirim(); toast('⚠ ' + it.msg); }
     }
     else if ((k === 'prep' || k === 'edit') && it && it.status === 'tim'){ toast(`Pesanan ini sedang dikerjakan tim (${it.timBy}) — robot tidak boleh mengirim`); }
+    else if (k === 'resend' && IS_TIM){ toast('Kirim ulang hanya dari panel utama (pemilik)'); }
     else if (k === 'resend' && it && it.status === 'tertahan'){
       if (!confirm(`Kirim ulang ${fmtInt(it.robux)} Robux ke ${it.display || ''} (@${it.user})?\n\nRobux sebelumnya TIDAK keluar (ditolak Roblox). Robot menyiapkan ulang sampai layar konfirmasi — lalu kamu cek screenshot dan klik "Lihat & Kirim".`)) return;
       it.resend = true; it.skip = []; it.nkTries = 0; it.failBy = {}; it.prevStatus = 'tertahan';
       if (!it.padFixed && !pickRow(it.robux, [])){ const w = whyNoPad(it.robux); it.msg = w; kqSave(); renderKirim(); toast('⚠ ' + w); return; }
       kqRun(it, 'prepare');
-      if (IS_TIM) timLog(`kirim ulang (setelah tertahan) ${fmtInt(it.robux)} Robux ke @${it.user}`, it.order);
     }
     else if (k === 'prep' && it){
       // klik manual = keputusan pemilik: semua akun boleh dicoba lagi (daftar "akun yang dilewati" & hitungan gagal direset)
@@ -3060,7 +3060,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const KQ_RUN = ['menyiapkan', 'mengirim', 'siap'];
   const timKind = x => x.test ? '' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'tim', ...KQ_RUN].includes(x.status)) ? 'vcg'
-    : (+x.robux > TIM_BESAR && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';
+    : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
   const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'] };
   const timItem = x => !!timKind(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
