@@ -1,11 +1,11 @@
 {
- "at": "2026-12-17T20:52:17.342Z",
+ "at": "2026-12-17T21:02:33.838Z",
  "ver": "2.8",
  "rooms": [
   {
    "id": "323ea188-8c06-4b72-ace0-3084f8ead344",
-   "unread": 2,
-   "last": "2026-12-18 03:52:00",
+   "unread": 6,
+   "last": "2026-12-18 04:01:32",
    "type": "TEXT"
   },
   {
@@ -66,14 +66,14 @@
  "diag": [
   {
    "room": "323ea188-8c06-4b72-ace0-3084f8ead344",
-   "unread": 2,
+   "unread": 6,
    "buyer": "98bdff06-5f8d-4d16-95a7-36bcc4722ec8",
    "seller": null,
    "last": {
     "sender": "98bdff06-5f8d-4d16-95a7-36bcc4722ec8",
-    "type": "TRANSACTION",
+    "type": "TEXT",
     "auto": false,
-    "ageMin": 0
+    "ageMin": 1
    },
    "fromBuyer": true
   }
