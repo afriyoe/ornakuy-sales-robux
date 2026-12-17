@@ -2062,7 +2062,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         else if (g.status !== 404) return;
         const del = { ...(remote.del || {}) };
         for (const [k, v] of Object.entries(kqDel)) del[k] = Math.max(del[k] || 0, v);
-        for (const k of Object.keys(del)) if (Date.now() - del[k] > 3 * 864e5) delete del[k];
+        for (const k of Object.keys(del)) if (Date.now() - del[k] > 10 * 864e5) delete del[k];   // > 7 hari daftar Tampermonkey
         // gabung: objek lokal dipertahankan (dipakai proses yang sedang berjalan), diisi versi server kalau lebih baru
         const local = Object.fromEntries(kq.map(x => [x.order, x]));
         for (const x of (remote.items || [])){
@@ -2514,7 +2514,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       const f = await ghFile('vcg-orders.json');
       if (f && f.at !== lastOrdersAt){
         lastOrdersAt = f.at;
-        const fresh = (f.orders || []).filter(o => !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
+        const fresh = (f.orders || []).filter(o => !kqDel[o.order] && !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
         if (fresh.length) kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
         // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
         const live = new Set((f.orders || []).map(o => o.order));
@@ -2744,7 +2744,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const KQF = kqFilters(), f = KQF.find(x => x.k === kqF) || KQF[0];
     const rows = all.filter(f.fn).slice(0, f.k === 'selesai' ? 150 : 1000);
     const chips = `<div class="row-gap" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">${KQF.map(x => { const n = all.filter(x.fn).length;
-      return `<button class="btn sm ${x.k === f.k ? 'primary' : ''}" data-kqf="${x.k}" style="${x.col && x.k !== f.k && n ? 'color:' + x.col : ''}">${x.l} <b>${n}</b></button>`; }).join('')}</div>`;
+      return `<button class="btn sm ${x.k === f.k ? 'primary' : ''}" data-kqf="${x.k}" style="${x.col && x.k !== f.k && n ? 'color:' + x.col : ''}">${x.l} <b>${n}</b></button>`; }).join('')}
+      <button class="btn sm" data-kq="clearall" style="margin-left:auto;color:var(--red,#f87171)" title="Hapus semua pesanan di daftar ini (yang sedang berjalan tidak ikut terhapus)">🗑 Hapus semua</button></div>`;
     box.innerHTML = `<div class="hd"><h3>🚚 Antrian kirim Robux <span class="muted" style="font-weight:500">· VSPhone</span></h3>
         <div class="row-gap"><button class="btn sm ${kAuto ? 'danger' : 'primary'}" data-kq="auto">${kAuto ? '■ Stop' : '▶ Mulai'}</button><button class="btn sm" data-kq="add">+ Pesanan</button><button class="btn sm" data-kq="test">🧪 Tes contoh</button><button class="btn sm" data-kq="cfg">⚙ Pengaturan</button></div></div>
       <div class="bd">${kcfg.token ? '' : `<div class="banner" style="display:block;margin:0 0 10px">Belum tersambung ke robot VSPhone. <button class="btn sm primary" data-kq="cfg" style="margin-left:6px">Isi token GitHub</button></div>`}<p class="muted" style="font-size:12.5px;margin:0 0 10px">${kAuto ? `<b style="color:var(--accent)">● Mode Mulai:</b> pesanan baru disiapkan lalu <b>dikirim otomatis</b> (maks. ${fmtInt(autoMax())} Robux per pesanan; di atas itu menunggu klik Kirim).` : `<b>● Mode Stop:</b> pesanan baru tetap dibaca & disiapkan, lalu berhenti di <b>Siap kirim</b> menunggu kamu klik Kirim.`} <span id="kqFeed"></span></p>${reconHtml()}${phonesHtml()}${!rows.length ? `<div class="muted">Belum ada antrian. Klik <b>+ Pesanan VCGamers</b>, lalu tempel teks halaman Daftar Penjualan (Ctrl+A, Ctrl+C) atau pilih file CSV export.</div>` :
@@ -2852,6 +2853,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       kqSave(); renderKirim(); kqRun(kq[kq.length - 1], 'prepare');
     }
     else if (k === 'cfg') openKirimCfg();
+    else if (k === 'clearall'){
+      // hapus riwayat di filter yang sedang dipilih; pesanan yang masih berjalan / menunggu dikirim tidak ikut dihapus
+      const KEEP = ['baru', 'menyiapkan', 'mengirim', 'siap', 'gagal', 'tim'];
+      const f = kqFilters().find(x => x.k === kqF) || kqFilters()[0];
+      const del = kq.filter(f.fn).filter(x => !KEEP.includes(x.status) && !(x.status === 'tidak_ketemu' && !nkFinal(x)));
+      const keep = kq.filter(f.fn).length - del.length;
+      if (!del.length){ toast('Tidak ada yang bisa dihapus di daftar ini' + (keep ? ` (${keep} pesanan masih berjalan)` : '')); return; }
+      openModal('Hapus semua?', `<p style="margin:0">Hapus <b>${del.length}</b> pesanan dari daftar <b>${esc(f.l)}</b>?</p>
+        <p class="muted" style="margin:8px 0 0;font-size:13px">Hanya membersihkan daftar antrian — catatan di tab Sales &amp; saldo akun <b>tidak berubah</b>.${keep ? ` ${keep} pesanan yang masih berjalan / menunggu dikirim tidak ikut dihapus.` : ''}</p>`,
+        `<button class="btn" data-close>Batal</button><button class="btn danger" id="kqClrGo">Hapus ${del.length}</button>`);
+      $('#kqClrGo').onclick = () => { del.forEach(x => kqRemove(x)); closeModal(); renderKirim(true); toast(`${del.length} pesanan dihapus dari daftar`); };
+    }
     else if (k === 'edit' && it){
       const u = prompt('Username Roblox yang benar (lihat screenshot dari pembeli):', it.user || ''); if (u == null) return;
       const d = prompt('Display name / nickname yang benar:', it.display || ''); if (d == null) return;
