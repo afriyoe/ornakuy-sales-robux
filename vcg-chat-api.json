@@ -34,7 +34,7 @@
     }
    }
   },
-  "at": "2026-12-17T17:00:07.418Z"
+  "at": "2026-12-17T19:14:36.390Z"
  },
  "GET apis.vcgamers.com/api/chat/seller/rooms": {
   "method": "GET",
@@ -67,7 +67,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-17T19:14:29.510Z"
+  "at": "2026-12-17T19:14:34.648Z"
  },
  "GET apis.vcgamers.com/api/chat/seller/template": {
   "method": "GET",
@@ -90,7 +90,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-17T17:00:07.424Z"
+  "at": "2026-12-17T19:14:36.402Z"
  },
  "GET apis.vcgamers.com/api/chat/messages/list/:id": {
   "method": "GET",
@@ -123,7 +123,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-17T17:00:07.425Z"
+  "at": "2026-12-17T19:14:36.392Z"
  },
  "GET main.realtime.ably.net/channels/chat%3Aroom%3Ab46d6ab0-1f1f-4239-bebb-50039067fa89/messages": {
   "method": "GET",
@@ -158,5 +158,55 @@
    }
   },
   "at": "2026-12-17T17:00:08.481Z"
+ },
+ "POST apis.vcgamers.com/api/chat/messages/read": {
+  "method": "POST",
+  "path": "apis.vcgamers.com/api/chat/messages/read",
+  "query": [],
+  "body": {
+   "room_id": "string",
+   "requester": "string"
+  },
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": "boolean"
+  },
+  "at": "2026-12-17T19:14:36.398Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3A4aee860b-3643-4da9-9831-a0f0c3c273db/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3A4aee860b-3643-4da9-9831-a0f0c3c273db/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-17T19:14:37.134Z"
  }
 }
