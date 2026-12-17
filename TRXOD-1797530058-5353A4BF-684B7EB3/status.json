@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797530058-5353A4BF-684B7EB3",
+ "action": "auto",
+ "nonce": "mxrv242zyko5m",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "ezhaw_cutee",
+ "display": "zaraa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3700 → 3300",
+ "balance": 3300,
+ "nick": "zaraa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ezhaw_cutee",
+ "to_nick": "zaraa",
+ "shots": [
+  "auto_01_cari_ezhaw_cutee.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T17:58:30.467901+00:00"
+}
