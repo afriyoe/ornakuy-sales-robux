@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.6
+// @version      2.7
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -342,6 +342,90 @@
 
   const LOAD = Date.now(), TAB = sessionStorage.ornaTab || (sessionStorage.ornaTab = Math.random().toString(36).slice(2));
   let lastHead = '', lastFull = 0;
+  // =====================================================================================================
+  // BALAS CHAT OTOMATIS: chat pembeli yang belum dibalas (pesan terakhir dari pembeli, sudah ≥ 60 dtk) dibalas singkat
+  // sesuai konteks pesanannya. Variasi kalimat dari tools/balasan-chat.json, tidak diulang dalam 1 room.
+  // Pesan yang tidak dikenali → balasan umum ("oke siap kak…") + notifikasi Discord supaya dicek manual.
+  // =====================================================================================================
+  GM_registerMenuCommand('Balas chat otomatis: ON/OFF', () => { const v = !GM_getValue('autoReply', true); GM_setValue('autoReply', v); alert('Balas chat otomatis: ' + (v ? 'ON' : 'OFF')); });
+  const REPLY_DEF = {
+    nk_belum_ss: ['kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏', 'boleh minta ss profil roblox nya kak? yg ada username & nickname nya'],
+    nk_sudah_ss: ['oke kak ss nya udh masuk, lg kita cek ya 🙏', 'siap kak, bentar ya lg dicek akunnya'],
+    limit_pembeli: ['kak akunnya kena limit dr roblox, bisa komplain cancel ya biar saldo balik'],
+    terkirim_belum_masuk: ['udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux'],
+    diproses: ['lg diproses ya kak, bentar lg masuk 🙏', 'siap kak, antrian dikit, ditunggu ya'],
+    terima_kasih: ['sama2 kak 🙏', 'makasih jg kak, jgn lupa bintang 5 nya ya hehe'],
+    lainnya: ['oke siap kak, tunggu sebentar ya 🙏', 'siap kak, bentar ya'],
+  };
+  let replyTpl = null, replyTplAt = 0, replyAt = 0;
+  const buyerCache = {};
+  async function replyTemplates() {
+    if (replyTpl && Date.now() - replyTplAt < 10 * 60000) return replyTpl;
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/tools/balasan-chat.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) { replyTpl = await r.json(); replyTplAt = Date.now(); }
+    } catch (e) {}
+    return replyTpl || REPLY_DEF;
+  }
+  function pickReply(tpl, cat, room, vars) {
+    const list = (tpl[cat] && tpl[cat].length ? tpl[cat] : REPLY_DEF[cat]) || REPLY_DEF.lainnya;
+    const used = GM_getValue('replyUsed', {}), mine = used[room] || [];
+    const fresh = list.filter(t => !mine.includes(t));
+    const t = (fresh.length ? fresh : list)[Math.floor(Math.random() * (fresh.length || list.length))];
+    used[room] = [...mine.filter(x => x !== t), t].slice(-40);
+    for (const k of Object.keys(used)) if (!used[k].length) delete used[k];
+    GM_setValue('replyUsed', used);
+    return t.replace(/\{user\}/g, vars.user || 'username kakak');
+  }
+  function classify(text, hasImage, ctx) {
+    const s = String(text || '').toLowerCase();
+    if (/(makasih|terima ?kasih|trims|thanks|thx|\btq\b|mksh|maaci|makasi)/.test(s) && !/(belum|blm|gak|ga |tidak|nggak|kok)/.test(s)) return 'terima_kasih';
+    if (ctx && ['tidak_ketemu', 'tim'].includes(ctx.status)) return hasImage ? 'nk_sudah_ss' : 'nk_belum_ss';
+    if (ctx && ctx.status === 'tertahan') return 'limit_pembeli';
+    if (ctx && ctx.status === 'terkirim' && /(belum|blm|gak|ga|tidak|nggak|ngga|kok|mana|masuk|pending|kapan|lama)/.test(s)) return 'terkirim_belum_masuk';
+    if (ctx && ['baru', 'menyiapkan', 'mengirim', 'siap', 'gagal', 'akun_limit', 'saldo_kurang', 'periksa'].includes(ctx.status)) return 'diproses';
+    if (!ctx && /(kapan|lama|belum|blm|proses|masuk|udah|sudah|cepet|cepat)/.test(s)) return 'diproses';
+    return 'lainnya';
+  }
+  async function chatReplyTick(orders, early) {
+    if (!GM_getValue('autoReply', true) || Date.now() - replyAt < 20000) return;
+    replyAt = Date.now();
+    const rooms = ((await vreq('/api/chat/seller/rooms?page=1&limit=20')).data || []);
+    const state = GM_getValue('roomState', {});
+    let kqm = null, tpl = null, n = 0;
+    for (const r of rooms) {
+      const ld = Date.parse(r.last_message_date || '') || 0;
+      if (!ld || Date.now() - ld > 24 * 3600e3) continue;                         // hanya chat 24 jam terakhir
+      const st = state[r.id] || {};
+      if (st.date === r.last_message_date && !(+r.unread_count > 0)) continue;     // tidak ada pesan baru
+      const buyer = buyerCache[r.id] || (buyerCache[r.id] = (((await vreq('/api/chat/seller/rooms/detail/' + r.id)).data || {}).buyer || {}).id);
+      const msgs = ((await vreq(`/api/chat/messages/list/${r.id}?page=1&limit=15`)).data || [])
+        .slice().sort((a, b) => (Date.parse(a.sent_at) || 0) - (Date.parse(b.sent_at) || 0));
+      const last = msgs[msgs.length - 1];
+      if (!last || !buyer) continue;
+      if (last.sender_id !== buyer || last.id === st.done) { state[r.id] = { ...st, date: r.last_message_date, done: last.sender_id !== buyer ? last.id : st.done }; continue; }
+      if (Date.now() - (Date.parse(last.sent_at) || 0) < 60000) continue;         // beri waktu 1 menit (mungkin masih mengetik / dibalas manual)
+      // pesan pembeli sejak balasan penjual terakhir
+      const tail = []; for (let i = msgs.length - 1; i >= 0 && msgs[i].sender_id === buyer; i--) tail.unshift(msgs[i]);
+      const text = tail.filter(m => m.type === 'TEXT').map(m => m.message).join(' '), hasImage = tail.some(m => m.type === 'IMAGE');
+      // konteks pesanan pembeli ini (pesanan terbaru miliknya)
+      kqm = kqm || await kqStatus();
+      const mine = [...orders, ...Object.values(early || {}).map(v => v.o)].filter(o => o && o.member && String(o.member) === String(buyer));
+      const ord = mine.sort((a, b) => (b.order > a.order ? 1 : -1))[0];
+      const ctx = ord ? { status: kqm[ord.order] || 'baru', order: ord.order, user: ord.user } : null;
+      const cat = classify(text, hasImage, ctx);
+      tpl = tpl || await replyTemplates();
+      const reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
+      await vreq('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer }) });
+      state[r.id] = { date: r.last_message_date, done: last.id, at: Date.now() };
+      note(ctx ? ctx.order : 'chat-' + (r.name || r.id), 'balas-chat', true, `${cat}: ${reply}`);
+      if (cat === 'lainnya') alertDc(`💬 Chat dari **${r.name || 'pembeli'}**: "${String(text || (hasImage ? '[gambar]' : '')).slice(0, 120)}" — sudah dibalas "${reply}", cek & jawab manual bila perlu`, 'chat-' + last.id, 1);
+      if (++n >= 5) break;                                                          // maks 5 balasan per putaran
+    }
+    for (const k of Object.keys(state)) if (Date.now() - (state[k].at || Date.parse(state[k].date || '') || 0) > 3 * 864e5) delete state[k];
+    GM_setValue('roomState', state);
+  }
   async function tick() {
     try {
       // hanya 1 tab VCGamers yang boleh bekerja
@@ -356,6 +440,7 @@
       // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
       let early = GM_getValue('early', {});
       early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 7 * 864e5));
+      try { await chatReplyTick(orders, early); } catch (e) { say('balas chat: ' + e.message); }
       const liveIds = new Set(orders.map(o => o.order));
       const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
       const sig = JSON.stringify(all.map(o => o.order).sort());
