@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-09T15:26:38.915Z",
-  "order": "TRXOD-1796829797-D557330D-D80B3888",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-09T15:26:42.251Z",
   "order": "TRXOD-1796829797-D557330D-D80B3888",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-17T22:37:19.778Z",
+  "order": "chat-Bang DIDI",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: siap kak, bentar ya"
  }
 ]
