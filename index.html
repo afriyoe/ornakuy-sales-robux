@@ -2600,24 +2600,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           timHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
         }
       }
-      // 💸 pengingat tambah saldo (tiap hari mulai jam 07.00 WIB, mention pemilik): batas kirim per akun 5.000/hari →
-      //    tambah = min(5.000, sisa limit) − saldo sekarang (≈ yang terpakai kemarin), supaya hari ini bisa kirim penuh lagi
+      // 💸 pengingat tambah saldo tiap hari mulai jam 07.00 WIB (lihat saldoReminderText)
       {
-        const wib = new Date(Date.now() + 7 * 3600e3), hari = wib.toISOString().slice(0, 10);
-        // 1 "hari" Roblox = jam 07.00 WIB kemarin s/d 07.00 WIB hari ini (batas harian reset jam 7 pagi)
-        const reset = Date.parse(hari + 'T07:00:00+07:00'), dari = reset - 864e5;
-        const tKq = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.started || +x.u || 0;
-        if (wib.getUTCHours() >= 7 && db.settings.zeroDay !== hari){
-          const HARIAN = 5000;
-          const L = phones().filter(p => !p.tim && !p.manual && p.account && p.saldo != null).map(p => {
-            const a = findAcc(p.account), sisa = a ? Math.round(calcSisa(a)) : 0;
-            const pakai = kq.filter(x => x.status === 'terkirim' && !x.test && ukey(x.akun) === ukey(p.account) && tKq(x) >= dari && tKq(x) < reset).reduce((t, x) => t + (+x.robux || 0), 0);
-            return { p, sisa, pakai, tambah: Math.max(0, Math.min(HARIAN, sisa) - Math.max(0, +p.saldo)) };
-          }).filter(x => x.tambah >= 400);
+        const hari = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+        if (new Date(Date.now() + 7 * 3600e3).getUTCHours() >= 7 && db.settings.zeroDay !== hari){
           db.settings.zeroDay = hari; save();
-          if (L.length) ownHookSend('masalah', `💸 **Tambah saldo Robux hari ini** (batas kirim ${fmtInt(HARIAN)}/akun/hari):\n` +
-            L.map(({ p, sisa, pakai, tambah }) => `• ${p.account} · HP ${p.pad || '?'} · terpakai 07.00 kemarin–07.00 hari ini ${fmtInt(pakai)} · saldo ${fmtInt(p.saldo)} · sisa limit ${fmtInt(sisa)} → **tambah ${fmtInt(tambah)}**`).join('\n') +
-            `\nTotal tambah: **${fmtInt(L.reduce((t, x) => t + x.tambah, 0))} Robux**`, OWNER_DC).catch(() => {});
+          const txt = saldoReminderText(); if (txt) ownHookSend('masalah', txt, OWNER_DC).catch(() => {});
         }
       }
       const f = await ghFile('vcg-orders.json');
@@ -3276,6 +3264,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // webhook PANEL UTAMA (pemilik): pesanan baru + pesanan bermasalah; tidak terlihat di perangkat tim
   const ownHooks = () => (db.settings.ownHooks = Array.isArray(db.settings.ownHooks) ? db.settings.ownHooks : []);
+  // 💸 pengingat tambah saldo: batas kirim per akun 5.000/hari (reset 07.00 WIB) →
+  //    tambah = min(5.000, sisa limit) − saldo sekarang; "terpakai" = pesanan robot terkirim 07.00 kemarin–07.00 hari ini
+  function saldoReminderText(){
+    const hari = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    const reset = Date.parse(hari + 'T07:00:00+07:00') - (Date.now() < Date.parse(hari + 'T07:00:00+07:00') ? 864e5 : 0), dari = reset - 864e5;
+    const tKq = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.started || +x.u || 0;
+    const HARIAN = 5000;
+    const L = phones().filter(p => !p.tim && !p.manual && p.account && p.saldo != null).map(p => {
+      const a = findAcc(p.account), sisa = a ? Math.round(calcSisa(a)) : 0;
+      const pakai = kq.filter(x => x.status === 'terkirim' && !x.test && ukey(x.akun) === ukey(p.account) && tKq(x) >= dari && tKq(x) < reset).reduce((t, x) => t + (+x.robux || 0), 0);
+      return { p, sisa, pakai, tambah: Math.max(0, Math.min(HARIAN, sisa) - Math.max(0, +p.saldo)) };
+    }).filter(x => x.tambah >= 400);
+    if (!L.length) return '';
+    return `💸 **Tambah saldo Robux hari ini** (batas kirim ${fmtInt(HARIAN)}/akun/hari):\n` +
+      L.map(({ p, sisa, pakai, tambah }) => `• ${p.account} · HP ${p.pad || '?'} · terpakai 07.00 kemarin–07.00 hari ini ${fmtInt(pakai)} · saldo ${fmtInt(p.saldo)} · sisa limit ${fmtInt(sisa)} → **tambah ${fmtInt(tambah)}**`).join('\n') +
+      `\nTotal tambah: **${fmtInt(L.reduce((t, x) => t + x.tambah, 0))} Robux**`;
+  }
   const OWNER_DC = '808316680631615528';   // ID Discord pemilik (untuk mention pengingat tambah saldo)
   async function ownHookSend(kind, text, mention = ''){
     for (const h of ownHooks()){
@@ -3291,7 +3296,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Pesanan baru</th><th>Pesanan bermasalah</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}</td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
           <td><input type="checkbox" data-ohookk="neu" data-id="${i}" ${h.neu !== false ? 'checked' : ''}></td><td><input type="checkbox" data-ohookk="masalah" data-id="${i}" ${h.masalah !== false ? 'checked' : ''}></td>
-          <td class="actions"><button class="btn sm" data-tim="ohooktest" data-id="${i}">Tes</button> <button class="icon-btn del" data-tim="ohookdel" data-id="${i}" title="Hapus">${TRASH}</button></td></tr>`).join('') ||
+          <td class="actions"><button class="btn sm" data-tim="ohooktest" data-id="${i}">Tes</button> <button class="btn sm" data-tim="ohooksaldo" data-id="${i}" title="Kirim contoh pengingat tambah saldo (data sekarang) + mention pemilik">Tes saldo</button> <button class="icon-btn del" data-tim="ohookdel" data-id="${i}" title="Hapus">${TRASH}</button></td></tr>`).join('') ||
         '<tr><td colspan="5" class="muted">Belum ada. Webhook di sini menerima pesanan baru &amp; pesanan bermasalah.</td></tr>'}</tbody></table></div>
       <div class="muted" style="font-size:12px;margin-top:6px">Khusus pemilik — tidak terlihat oleh tim. Hasil kirim robot (terkirim / gagal / saldo) tetap lewat webhook robot (secret DISCORD_WEBHOOK_ROBUX).</div></div>`;
   }
@@ -3441,6 +3446,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `✅ Webhook **${name}** tersambung ke panel utama ORNA KUY.` }) }).catch(() => {});
       toast('Webhook panel utama disimpan'); return;
     }
+    if (k === 'ohooksaldo'){ const h = ownHooks()[+b.dataset.id]; if (!h) return;
+      const txt = saldoReminderText() || '💸 **Tambah saldo Robux hari ini** — semua akun saldonya sudah cukup (tidak ada yang perlu ditambah ≥ 400).';
+      fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: (`<@${OWNER_DC}> 🧪 TES — ` + txt).slice(0, 1900), allowed_mentions: { parse: [], users: [OWNER_DC] } }) })
+        .then(r => toast(r.ok ? 'Contoh pengingat saldo terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
     if (k === 'ohooktest'){ const h = ownHooks()[+b.dataset.id]; if (h) fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🔔 Tes notifikasi panel utama ORNA KUY' }) }).then(r => toast(r.ok ? 'Tes terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
     if (k === 'ohookdel'){ const h = ownHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; hookDel('ownHooks', h); ownHooks().splice(+b.dataset.id, 1); save(); renderTim(); return; }
     if (k === 'hooktest'){ const h = timHooks()[+b.dataset.id]; if (h){ fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `🔔 Tes notifikasi ORNA KUY Tim Sales (${timName || 'Pemilik'})` }) }).then(r => toast(r.ok ? 'Tes terkirim ke Discord' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); } return; }
