@@ -918,6 +918,12 @@ class Robux:
         if kind == "tertahan":
             return {"state": "tertahan", "msg": f"Penerima tidak bisa menerima: {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else before}
         dropped = before is not None and after is not None and after == before - amount
+        # dialog "Kamu mengirim 400 Robux" dengan jumlah yang sama = bukti terkirim, walau saldo di pojok
+        # belum diperbarui Roblox (sering masih angka lama saat dialog muncul)
+        sent_amt = kind == "sukses" and key and int(re.sub(r"\D", "", key[0]) or 0) == int(amount)
+        if sent_amt and not dropped:
+            return {"state": "terkirim", "msg": f"Terkirim — {key[0]} (saldo di layar belum diperbarui Roblox: {after})", "bukti": name,
+                    "balance": before - amount if before is not None else after}
         if kind == "sukses" and (after is None or dropped):
             return {"state": "terkirim", "msg": f"Terkirim — {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else (before - amount if before is not None else None)}
         if dropped:
