@@ -2575,7 +2575,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           if (VCG_DONE(x) && !['terkirim', 'tertahan', 'tim'].includes(x.status)){ if (!x.vcgSince){ x.vcgSince = Date.now(); ch = true; } }
           else if (x.vcgSince && ['terkirim', 'tertahan'].includes(x.status)){ x.vcgSince = 0; ch = true; }
         }
-        const need = kq.filter(x => { const k = timKind(x); return k && (x.hookK || (x.nkHook ? 'nk' : '')) !== k; });
+        // pesanan besar yang sudah "Siap kirim" = perlu keputusan tim → notif terpisah (dengan mention) supaya cepat diklik Lihat & Kirim
+        const hk = x => { const k = timKind(x); return k === 'besar' && x.status === 'siap' ? 'besar_siap' : k; };
+        const siap = kq.filter(x => hk(x) === 'besar_siap' && x.hookK !== 'besar_siap');
+        if (siap.length){
+          siap.forEach(x => { x.hookK = 'besar_siap'; x.nkHook = Date.now(); }); ch = true;
+          const txt = siap.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · akun ${x.akun || '-'} · ${x.order}`).join('\n');
+          timHookSend('ingat', `🟡 **${siap.length} pesanan besar SIAP KIRIM** — buka Tim Sales, cek screenshot lalu klik **Lihat & Kirim** (batas 10 menit)\n` + txt).catch(() => {});
+          ownHookSend('masalah', `🟡 **${siap.length} pesanan besar siap kirim** (menunggu keputusan Tim Sales)\n` + txt).catch(() => {});
+        }
+        const need = kq.filter(x => { const k = hk(x); return k && k !== 'besar_siap' && (x.hookK || (x.nkHook ? 'nk' : '')) !== k && !(k === 'besar' && x.hookK === 'besar_siap'); });
         if (need.length){
           need.forEach(x => { x.hookK = timKind(x); x.nkHook = Date.now(); }); ch = true;
           const txt = need.map(x => `• [${TIM_KIND[timKind(x)][0]}] ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}${x.akun ? ' · akun ' + x.akun : ''}`).join('\n');
