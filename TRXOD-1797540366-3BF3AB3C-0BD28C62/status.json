@@ -1,0 +1,25 @@
+{
+ "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
+ "action": "auto",
+ "nonce": "mxs16g5cbv4lv",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "ManisAbiss",
+ "display": "Baby",
+ "state": "periksa",
+ "msg": "Robux tidak keluar (saldo tetap 1300) — kemungkinan limit akun pembeli, cek manual. Layar: © 1.300 · Kirim Robux · Kamu mengirim 400 Robux",
+ "balance": 1300,
+ "nick": "Baby",
+ "retry": false,
+ "to_user": "ManisAbiss",
+ "to_nick": "Baby",
+ "shots": [
+  "auto_01_cari_ManisAbiss.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T20:49:49.868272+00:00"
+}
