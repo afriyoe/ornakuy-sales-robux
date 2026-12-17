@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-08T08:27:28.736Z",
-  "order": "TRXOD-1796718230-B36B110A-6CBE678E",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-08T08:27:31.676Z",
   "order": "TRXOD-1796718230-B36B110A-6CBE678E",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke kak, ditunggu sebentar ya"
+ },
+ {
+  "at": "2026-12-17T18:22:45.966Z",
+  "order": "chat-ALTAF",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
