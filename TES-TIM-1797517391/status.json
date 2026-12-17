@@ -1,0 +1,17 @@
+{
+ "order": "TES-TIM-1797517391",
+ "action": "prepare",
+ "nonce": "tes1797517391083",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "uja",
+ "robux": 40,
+ "user": "Heezstor",
+ "display": "Dreamsky",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "prepare_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-17T14:24:28.455086+00:00"
+}
