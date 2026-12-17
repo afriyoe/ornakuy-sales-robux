@@ -954,8 +954,7 @@ class Robux:
             return {"state": "terkirim", "msg": f"Terkirim — {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else (before - amount if before is not None else None)}
         if dropped:
             return {"state": "terkirim", "msg": f"Terkirim (saldo berkurang {amount}){bal_txt}", "bukti": name, "balance": after}
-        if before is not None and after is not None and after == before:
-            return {"state": "periksa", "msg": f"Robux tidak keluar (saldo tetap {after}) — kemungkinan limit akun pembeli, cek manual. Layar: {getattr(self, 'last_text', '')}"[:300], "balance": after}
+        # saldo di layar tetap → cek ulang saldo akun 1x dari halaman Robux (verify_sent) sebelum dinyatakan Cek manual
         v = self.verify_sent(amount)
         if name:
             v["bukti"] = name

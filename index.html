@@ -2396,6 +2396,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           const accNow = st.account || it.akun;
           if (st.state === 'saldo_kurang') markAkun(it.pad, accNow, 'saldo_habis', st.msg);
           if (st.state === 'akun_salah' && /login/i.test(st.msg || '')) markAkun(it.pad, (st.msg.match(/Akun (\S+) minta login/) || [])[1] || it.akun, 'login', st.msg);
+          else if (st.state === 'akun_salah') markAkun(it.pad, it.akun || accNow, 'cek', st.msg);
           if (st.state === 'akun_limit') markAkun(it.pad, accNow, 'limit', (st.msg || '').slice(0, 160));
           if (st.state === 'saldo_kurang' || st.state === 'akun_salah' || st.state === 'akun_limit'){
             it.skip.push(it.pad + '|' + ukey(it.akun));
@@ -2457,8 +2458,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function applyRecon(pad, balances){
     const lines = [];
     for (const [acc, val] of Object.entries(balances || {})){
-      if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; continue; }
-      const ph = phoneExact(pad, acc); if (ph){ ph.saldo = val; }
+      if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; const pe = phoneExact(pad, acc); if (pe){ pe.cekErr = { msg: String(val).replace(/^gagal:\s*/, '').slice(0, 140), at: Date.now() }; pe.u = Date.now(); } continue; }
+      const ph = phoneExact(pad, acc); if (ph){ ph.saldo = val; if (ph.cekErr){ ph.cekErr = null; ph.u = Date.now(); } }
       const a = findAcc(acc), calc = a ? calcSaldo(a) : null, diff = calc == null ? null : val - calc;
       const r = { at: Date.now(), real: val, calc, diff, notes: [] };
       if (diff != null && Math.abs(diff) > RECON_TOL){
@@ -2567,6 +2568,29 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         }
         if (ch){ kqSave(); renderKirim(); }
       }
+      // pesanan & akun/HP yang perlu tindakan manual → notif webhook pemilik + Tim Sales (sekali per kejadian)
+      {
+        let ch = false;
+        for (const x of kq){
+          if (VCG_DONE(x) && !['terkirim', 'tertahan', 'tim'].includes(x.status)){ if (!x.vcgSince){ x.vcgSince = Date.now(); ch = true; } }
+          else if (x.vcgSince && ['terkirim', 'tertahan'].includes(x.status)){ x.vcgSince = 0; ch = true; }
+        }
+        const need = kq.filter(x => timKind(x) && !x.nkHook);
+        if (need.length){
+          need.forEach(x => { x.nkHook = Date.now(); }); ch = true;
+          const txt = need.map(x => `• [${TIM_KIND[timKind(x)][0]}] ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}${x.akun ? ' · akun ' + x.akun : ''}`).join('\n');
+          ownHookSend('masalah', `⚠️ **${need.length} pesanan bermasalah** (menunggu Tim Sales)\n` + txt).catch(() => {});
+          timHookSend('masalah', `⚠️ **${need.length} pesanan perlu diambil Tim Sales**\n` + txt).catch(() => {});
+        }
+        if (ch) kqSave();
+        const am = akunMasalah().map(({ p }) => p).filter(p => { const t = (p.st === 'login' || p.st === 'cek') ? p.stAt : p.cekErr ? p.cekErr.at : 0; return t && (p.hookAt || 0) < t; });
+        if (am.length){
+          am.forEach(p => { p.hookAt = Date.now(); p.u = Date.now(); }); save();
+          const txt = am.map(p => `• ${p.account || '-'} · HP ${p.pad || '?'} — ${p.st === 'login' ? 'minta login ulang' : p.st === 'cek' ? 'akun tidak ada di HP / HP login akun lain' : 'saldo gagal dibaca'}`).join('\n');
+          ownHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
+          timHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
+        }
+      }
       const f = await ghFile('vcg-orders.json');
       if (f && f.at !== lastOrdersAt){
         lastOrdersAt = f.at;
@@ -2574,14 +2598,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         if (fresh.length){
           kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
           ownHookSend('neu', `🛒 **${fresh.length} pesanan baru**\n` + fresh.map(o => `• ${fmtInt(o.robux)} Robux · ${o.display || ''} (@${o.user || ''}) · ${o.order}`).join('\n')).catch(() => {});
-        }
-        // username tetap tidak cocok setelah 3x → minta Tim Sales mengambil
-        const nk = kq.filter(x => nkFinal(x) && !x.nkHook);
-        if (nk.length){
-          nk.forEach(x => { x.nkHook = Date.now(); }); kqSave();
-          ownHookSend('masalah', `⚠️ **${nk.length} pesanan bermasalah** (username tidak cocok, menunggu Tim Sales)\n` + nk.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}`).join('\n')).catch(() => {});
-          timHookSend('masalah', `⚠️ **${nk.length} pesanan perlu diambil Tim Sales** (username tidak cocok)
-` + nk.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}`).join('\n')).catch(() => {});
         }
         // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
         const live = new Set((f.orders || []).map(o => o.order));
@@ -2716,7 +2732,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   document.addEventListener('mouseout', e => { if (e.target.closest('img[data-kshot]')) kpop.style.display = 'none'; });
   document.addEventListener('click', e => { const t = e.target.closest('img[data-kshot]'); if (t && t.src) window.open(t.src, '_blank'); });
 
-  const AKUN_ST = { aktif: ['Aktif', 'st-lp'], limit: ['Limit', 'empty'], saldo_habis: ['Saldo habis', 'empty'], login: ['Login ulang', 'empty'], nonaktif: ['Nonaktif', 'Nonaktif'] };
+  const AKUN_ST = { aktif: ['Aktif', 'st-lp'], limit: ['Limit', 'empty'], saldo_habis: ['Saldo habis', 'empty'], login: ['Login ulang', 'empty'], cek: ['Perlu dicek', 'empty'], nonaktif: ['Nonaktif', 'Nonaktif'] };
   // tandai akun di daftar HP (dipanggil otomatis dari hasil robot) → akun selain "Aktif" tidak dipakai lagi
   // akun yang kena batas harian Roblox otomatis kembali Aktif setelah 24 jam
   function unLimitDaily(){
@@ -2808,7 +2824,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     kqF = b.dataset.kqf; try { localStorage.setItem('kqF', kqF); } catch(_){} renderKirim(true); });
   function markAkun(pad, akun, st, msg){
     const p = phoneExact(pad, akun); if (!p || (p.st || 'aktif') === st) return;
-    p.st = st; p.stMsg = msg || ''; p.stAt = Date.now(); save();
+    p.st = st; p.stMsg = msg || ''; p.stAt = Date.now(); p.u = Date.now(); save();
     toast(`⚠️ Akun ${akun} ditandai "${AKUN_ST[st][0]}" — tidak dipakai lagi sampai kamu ubah ke Aktif`);
   }
   function phonesHtml(){
@@ -3020,7 +3036,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // =====================================================================================================
   const timRows = () => phones().filter(p => p.tim);
   const nkFinal = x => x.status === 'tidak_ketemu' && !x.test && (!x.auto || (+x.nkTries || 0) >= 3);
-  const timItem = x => nkFinal(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
+  // pesanan yang perlu tindakan manual Tim Sales:
+  //  nk = username tidak cocok setelah 3x · periksa = Cek manual (Robux mungkin sudah keluar, saldo sudah dicek ulang robot)
+  //  vcg = sudah diproses di VCGamers tapi Robux belum terkirim (>2 menit tidak sedang dikerjakan robot)
+  const VCG_DONE = x => /Proses VCG ✓/.test(x.vcg || '');
+  const timKind = x => x.test ? '' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
+    : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'menyiapkan', 'mengirim', 'siap', 'tim'].includes(x.status)) ? 'vcg' : '';
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'] };
+  const timItem = x => !!timKind(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
+  // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
+  const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
   async function ghCreateJson(path, obj, msg){   // berhasil hanya kalau file BELUM ada (kunci atomik)
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { method: 'PUT',
       headers: { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' },
@@ -3165,17 +3190,29 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const kqTime = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.u || 0;
     const L = kq.filter(timItem).sort((a, b) => kqTime(b) - kqTime(a));
     const me = timName || 'Pemilik';
-    return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah (username tidak cocok setelah 3x dicoba robot)</b>
+    return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah — perlu dicek / dikirim manual</b>
+      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim</div>
       <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Status</th><th></th></tr></thead><tbody>${
       L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
           : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
-          : `<span class="pill Pending">Username tidak cocok</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${esc((x.msg || '').slice(0, 160))}</div>`;
-        const act = x.status === 'tidak_ketemu' ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
+          : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
+        const act = timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
           : x.status === 'tim' && (x.timBy === me || !IS_TIM) ? `<button class="btn sm primary" data-tim="proses" data-id="${esc(x.id)}">Proses</button> <button class="btn sm" data-tim="lepas" data-id="${esc(x.id)}">Lepas</button>` : '';
         return `<tr><td class="num" style="font-size:12px">${esc(x.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${t ? `<div class="muted" style="font-family:inherit;font-size:11.5px">🕒 ${fmtWaktu(t)}</div>` : ''}</td>
           <td><b>${esc(x.display || '')}</b><div class="muted">@${esc(x.user || '')}</div></td><td class="r num">${fmtInt(x.robux)}</td><td>${st}</td><td class="actions">${act}</td></tr>`; }).join('') ||
         '<tr><td colspan="5" class="muted">Tidak ada pesanan bermasalah 🎉</td></tr>'}</tbody></table></div></div>`;
+  }
+  function timAkunHtml(){
+    const L = akunMasalah();
+    const why = p => p.st === 'login' ? 'Minta login ulang' : p.st === 'cek' ? 'Akun tidak ada di HP / HP login akun lain' : 'Saldo gagal dibaca saat cek saldo';
+    return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🔧 Akun / HP perlu tindakan manual</b>
+      <div class="muted" style="font-size:12px;margin-top:2px">Login ulang / tambahkan akun di VSPhone, lalu klik ✓ Sudah beres supaya akun dipakai robot lagi.</div>
+      <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>HP</th><th>Akun</th><th>Masalah</th><th></th></tr></thead><tbody>${
+      L.map(({ p, i }) => `<tr><td class="num" style="font-size:12px">${esc(p.pad || '-')}${p.tim ? ' <span class="pill wait">Tim</span>' : ''}</td><td><b>${esc(p.account || '-')}</b></td>
+        <td style="white-space:normal;max-width:360px"><span class="pill Pending">${why(p)}</span><div class="muted" style="font-size:11.5px">${esc(((p.st === 'login' || p.st === 'cek') ? p.stMsg : p.cekErr && p.cekErr.msg) || '').slice(0, 160)} · ${fmtWaktu((p.st === 'login' || p.st === 'cek') ? p.stAt : p.cekErr.at)}</div></td>
+        <td class="actions"><button class="btn sm primary" data-tim="akunok" data-id="${i}">✓ Sudah beres</button></td></tr>`).join('') ||
+      '<tr><td colspan="4" class="muted">Semua akun & HP normal 🎉</td></tr>'}</tbody></table></div></div>`;
   }
   let timLogOpen = false;
   document.addEventListener('toggle', e => { if (e.target && e.target.id === 'timLogBox') timLogOpen = e.target.open; }, true);
@@ -3338,7 +3375,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function renderTim(){
     const box = $('#timBox'); if (!box || $('#view-tim').hidden) return;
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#timBox [data-ph]')) return;
-    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + (phones().some(p => p.tim) && !timStokOk() ? `<div class="banner" style="display:block;margin:0 0 12px;background:#7f1d1d33;color:#f87171">🚨 <b>Stok HP tim habis.</b> Tambahkan akun dengan stok Robux terbaru di 📱 HP tim (stok &amp; sisa limit minimal ${TIM_MIN}).</div>` : '') + timSalesHtml() + timSalesHtml2() + timHpHtml() + ownHookHtml() + timHookHtml() + timLogHtml();
+    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + (phones().some(p => p.tim) && !timStokOk() ? `<div class="banner" style="display:block;margin:0 0 12px;background:#7f1d1d33;color:#f87171">🚨 <b>Stok HP tim habis.</b> Tambahkan akun dengan stok Robux terbaru di 📱 HP tim (stok &amp; sisa limit minimal ${TIM_MIN}).</div>` : '') + timSalesHtml() + timAkunHtml() + timSalesHtml2() + timHpHtml() + ownHookHtml() + timHookHtml() + timLogHtml();
   }
   // perubahan HP tim tercatat (input data-ph ditangani handler HP yang sama → catat ke log)
   document.addEventListener('change', e => {
@@ -3371,6 +3408,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       phones().splice(+b.dataset.id, 1); (db.settings.vsPhonesDel = db.settings.vsPhonesDel || {})[phRowId(p)] = Date.now(); save(); renderTim(); renderKirim(); timLog(`hapus HP ${p.pad || '?'} / ${p.account || '-'}`); return; }
     if (k === 'hpcek'){ const p = phones()[+b.dataset.id]; if (!p) return; p.cekAt = Date.now(); p.cekBy = timName || 'Pemilik'; p.u = Date.now(); save(); renderTim();
       const note = prompt('Catatan pengecekan (mis. "jalan normal", "akun X minta login ulang"):', 'jalan normal'); timLog(`cek HP ${p.pad || '?'} / ${p.account || '-'}: ${note || 'jalan normal'}`); return; }
+    if (k === 'akunok'){ const p = phones()[+b.dataset.id]; if (!p) return;
+      const was = p.st === 'login' ? 'login ulang' : p.st === 'cek' ? 'akun tidak ada di HP' : 'saldo gagal dibaca';
+      if (p.st === 'login' || p.st === 'cek'){ p.st = 'aktif'; p.stMsg = ''; }
+      p.cekErr = null; p.hookAt = Date.now(); p.u = Date.now(); save(); renderTim(); renderKirim();
+      timLog(`beres: ${p.account || '-'} di HP ${p.pad || '?'} (${was})`); toast('Akun aktif lagi untuk robot'); return; }
     if (!it) return;
     if (k === 'ambil'){
       if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
@@ -3387,7 +3429,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       await fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${it.order}.json?ref=robux-status`, { headers: { Authorization: 'Bearer ' + kcfg.token } })
         .then(r => r.ok ? r.json() : null).then(j => j && fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${it.order}.json`, { method: 'DELETE',
           headers: { Authorization: 'Bearer ' + kcfg.token }, body: JSON.stringify({ message: 'lepas ' + it.order, sha: j.sha, branch: 'robux-status' }) })).catch(() => {});
-      const by = it.timBy; Object.assign(it, { status: 'tidak_ketemu', timBy: '', timAt: 0, msg: 'Dilepas tim — menunggu diambil' });
+      const by = it.timBy; Object.assign(it, { status: it.prevStatus && it.prevStatus !== 'tim' ? it.prevStatus : 'tidak_ketemu', timBy: '', timAt: 0, msg: 'Dilepas tim — menunggu diambil' });
       kqSave(); renderTim(); renderKirim(); timLog(`lepas pesanan (sebelumnya diambil ${by})`, it.order); return;
     }
     if (k === 'proses' && it.status === 'tim') openTimProses(it);

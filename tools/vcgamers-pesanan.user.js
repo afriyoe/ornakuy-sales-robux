@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.2
+// @version      3.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -71,12 +71,16 @@
   }
   // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
   GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
-  const alertDc = (text, key, everyMin = 30) => {
+  const alertDc = (text, key, everyMin = 30, mention = '') => {
     const hook = GM_getValue('hook', ''); if (!hook) return;
-    const sent = GM_getValue('alerted', {}); if (key && Date.now() - (sent[key] || 0) < everyMin * 60000) return;
+    const sent = GM_getValue('alerted', {}); if (key && Date.now() - (sent[key] || 0) < everyMin * 60000 - 5000) return;
     if (key) { sent[key] = Date.now(); GM_setValue('alerted', sent); }
-    fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🤖 ORNA KUY (VCGamers): ' + text }) }).catch(() => {});
+    fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: (mention ? `<@${mention}> ` : '') + '🤖 ORNA KUY (VCGamers): ' + text,
+      allowed_mentions: { parse: [], users: mention ? [mention] : [] } }) }).catch(() => {});
   };
+  // seller ter-logout → spam webhook utama tiap 5 menit + mention pemilik sampai login lagi
+  const OWNER_DC = '808316680631615528';
+  const logoutAlert = msg => alertDc('⚠️ ' + msg, 'logout', 5, OWNER_DC);
 
   GM_registerMenuCommand('Tandai chat dibaca otomatis (tab Percakapan): ON/OFF', () => { const v = !GM_getValue('autoRead', true); GM_setValue('autoRead', v); alert('Tandai dibaca otomatis: ' + (v ? 'ON' : 'OFF')); });
   async function readClicker() { await readOnce(); setTimeout(readClicker, 45000); }
@@ -106,7 +110,11 @@
   }
   // halaman login / bukan Daftar Penjualan: beri tahu kalau seller ter-logout, selain itu diam
   if (!/\/seller\/toko\/daftar-penjualan/.test(location.pathname)) {
-    if (/login|masuk|signin|auth/i.test(location.href)) { alertDc('⚠️ Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses', 'logout', 30); return; }
+    if (/login|masuk|signin|auth/i.test(location.href)) {
+      const m = 'Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses';
+      logoutAlert(m); setInterval(() => logoutAlert(m), 60000);   // diulang (tiap 5 menit) selama masih di halaman login
+      return;
+    }
     // TAB KEDUA (Percakapan): klik otomatis room chat yang masih berangka merah TAPI sudah dibalas (pesan terakhir dari toko),
     // supaya tanda "belum dibaca" hilang. Room yang pesan terakhirnya dari pembeli tidak disentuh (biar dibalas bot dulu).
     if (GM_getValue('autoRead', true)) setTimeout(readClicker, 8000);
@@ -635,7 +643,7 @@
       say(`${orders.length} perlu diproses · ${Object.keys(GM_getValue("early", {})).length} diproses awal (menunggu robot) · ${Object.keys(chatQ).length} chat antre · ${new Date().toLocaleTimeString('id-ID')}`);
     } catch (e) {
       say('gagal: ' + e.message);
-      if (/sesi seller/.test(e.message)) alertDc('⚠️ ' + e.message, 'logout', 30);
+      if (/sesi seller/.test(e.message)) logoutAlert(e.message);
     }
     if (Date.now() - LOAD > 30 * 60000) location.reload();   // segarkan halaman tiap 30 menit (sesi tetap hidup)
     else setTimeout(tick, 5000);                             // cek tiap 5 detik
