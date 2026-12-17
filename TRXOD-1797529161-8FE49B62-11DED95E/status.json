@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797529161-8FE49B62-11DED95E",
+ "action": "auto",
+ "nonce": "mxruh9vvfq7ci",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 800,
+ "user": "Hongss8",
+ "display": "MejikomRusak",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 4500 → 3700",
+ "balance": 3700,
+ "nick": "MejikomRusak",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Hongss8",
+ "to_nick": "MejikomRusak",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Hongss8.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-17T17:43:51.259517+00:00"
+}
