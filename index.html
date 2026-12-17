@@ -2742,6 +2742,30 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     toast('⚖️ Sisa limit diseimbangkan dengan saldo');
     ghPutJson('limit-fix-result.json', res, 'hasil penyeimbang limit').catch(() => {});
   }
+  // ---- Koreksi saldo sekali jalan (saldo-fix.json): saldo akun (payout − terjual) dibuat = sisa limit.
+  // Hanya akun yang saldonya LEBIH besar dari sisa limit; selisihnya dicatat sebagai payout minus (koreksi), sisa limit tidak berubah.
+  async function saldoFixTick(){
+    if (!isLeader || !st.trusted) return;
+    let f; try { f = await ghFile('saldo-fix.json'); } catch(e){ return; }
+    if (!f || !f.id) return;
+    db.settings.limitFix = db.settings.limitFix || [];
+    if (db.settings.limitFix.includes(f.id)) return;
+    const res = { id: f.id, at: new Date().toISOString(), akun: [] };
+    for (const a of db.accounts){
+      if (f.only && !f.only.map(ukey).includes(ukey(a.username))) continue;
+      const sal = calcSaldo(a), lim = calcSisa(a), diff = sal - lim;
+      if (!(diff > 0)) continue;
+      const id = `sf-${f.id}-${ukey(a.username)}`;
+      if (db.payouts.some(p => p.id === id)) continue;
+      db.payouts.push({ id, tanggal: today(), username: '@' + noAt(a.username), payout: -diff });
+      a.saldo = calcSaldo(a);
+      res.akun.push({ acc: a.username, saldoSebelum: sal, sisaLimit: lim, koreksi: -diff, saldoSesudah: a.saldo });
+    }
+    db.settings.limitFix.push(f.id); save(); renderAll && renderAll();
+    toast(`⚖️ Saldo ${res.akun.length} akun disamakan dengan sisa limit`);
+    ghPutJson('saldo-fix-result.json', res, 'hasil koreksi saldo').catch(() => {});
+  }
+  setTimeout(() => saldoFixTick().catch(() => {}), 25000); setInterval(() => saldoFixTick().catch(() => {}), 2 * 60000);
   setTimeout(() => limitFixTick().catch(() => {}), 20000); setInterval(() => limitFixTick().catch(() => {}), 2 * 60000);
   // filter daftar antrian kirim (tersimpan per perangkat)
   let kqF = (() => { try { return localStorage.getItem('kqF') || 'aktif'; } catch(e){ return 'aktif'; } })();
