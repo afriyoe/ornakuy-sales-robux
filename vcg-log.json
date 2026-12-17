@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-09T15:51:23.292Z",
-  "order": "TRXOD-1796831271-1993BCEE-04CA45B4",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-09T15:51:26.490Z",
   "order": "TRXOD-1796831271-1993BCEE-04CA45B4",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-17T22:43:05.204Z",
+  "order": "chat-Bang DIDI",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
  }
 ]
