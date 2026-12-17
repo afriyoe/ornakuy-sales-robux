@@ -997,7 +997,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function siapCell(a){
     const h = hariLagi(a);
     if (h > 0) return `<span class="pill wait" title="Siap pakai ${fmtDate(tglAktif(a))}">${h} hari lagi</span>`;
-    return calcSisa(a) > 0 ? '<span class="pill st-lp">Siap pakai</span>' : '<span class="pill empty">Limit habis</span>';
+    const sisa = calcSisa(a);
+    return sisa >= 1000 ? '<span class="pill st-lp">Siap pakai</span>' : sisa > 0 ? `<span class="pill wait" title="Sisa limit ${fmtInt(sisa)} (di bawah 1.000)">Sisa dikit</span>` : '<span class="pill empty">Limit habis</span>';
   }
   const AKUN_COLS = [
     { k:'username', l:'Username', v: a => (a.username||'').toLowerCase() },
