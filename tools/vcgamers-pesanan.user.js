@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.8
+// @version      2.9
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -77,9 +77,39 @@
     if (key) { sent[key] = Date.now(); GM_setValue('alerted', sent); }
     fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🤖 ORNA KUY (VCGamers): ' + text }) }).catch(() => {});
   };
+
+  GM_registerMenuCommand('Tandai chat dibaca otomatis (tab Percakapan): ON/OFF', () => { const v = !GM_getValue('autoRead', true); GM_setValue('autoRead', v); alert('Tandai dibaca otomatis: ' + (v ? 'ON' : 'OFF')); });
+  async function readClicker() {
+    const A = 'https://apis.vcgamers.com', get = async p => { const r = await fetch(A + p, { credentials: 'include', cache: 'no-store' }); return r.ok ? r.json() : null; };
+    const tag = (() => { let b = document.getElementById('ornaReadBadge'); if (!b) { b = document.createElement('div'); b.id = 'ornaReadBadge';
+      b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#1f2937;color:#fff;font:12px system-ui;padding:6px 10px;border-radius:8px;opacity:.85'; document.body.appendChild(b); } return b; })();
+    const visible = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+    const findByText = t => [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && (e.textContent || '').trim() === t && visible(e));
+    try {
+      const rooms = (((await get('/api/chat/seller/rooms?page=1&limit=20')) || {}).data || []).filter(r => +r.unread_count > 0);
+      let clicked = 0;
+      for (const r of rooms) {
+        const det = (await get('/api/chat/seller/rooms/detail/' + r.id)) || {}, buyer = ((det.data || {}).buyer || {}).id;
+        const msgs = (((await get(`/api/chat/messages/list/${r.id}?page=1&limit=15`)) || {}).data || []).slice().sort((a, b) => (Date.parse(a.sent_at) || 0) - (Date.parse(b.sent_at) || 0));
+        const last = msgs[msgs.length - 1];
+        if (!last || !buyer || String(last.sender_id) === String(buyer)) continue;      // belum dibalas → biarkan
+        let el = findByText(r.name)[0];
+        if (!el) { const pc = findByText('Percakapan')[0]; if (pc) { pc.click(); await new Promise(res => setTimeout(res, 2500)); el = findByText(r.name)[0]; } }
+        if (!el) continue;
+        el.click(); clicked++;
+        await new Promise(res => setTimeout(res, 3000));
+        if (clicked >= 5) break;
+      }
+      tag.textContent = `🤖 ORNA: tandai dibaca — ${rooms.length} room berangka merah, ${clicked} dibuka (${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`;
+    } catch (e) { tag.textContent = '🤖 ORNA: tandai dibaca gagal — ' + e.message; }
+    setTimeout(readClicker, 45000);
+  }
   // halaman login / bukan Daftar Penjualan: beri tahu kalau seller ter-logout, selain itu diam
   if (!/\/seller\/toko\/daftar-penjualan/.test(location.pathname)) {
-    if (/login|masuk|signin|auth/i.test(location.href)) alertDc('⚠️ Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses', 'logout', 30);
+    if (/login|masuk|signin|auth/i.test(location.href)) { alertDc('⚠️ Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses', 'logout', 30); return; }
+    // TAB KEDUA (Percakapan): klik otomatis room chat yang masih berangka merah TAPI sudah dibalas (pesan terakhir dari toko),
+    // supaya tanda "belum dibaca" hilang. Room yang pesan terakhirnya dari pembeli tidak disentuh (biar dibalas bot dulu).
+    if (GM_getValue('autoRead', true)) setTimeout(readClicker, 8000);
     return;
   }
   const REPO = 'afriyoe/ornakuy-sales-robux', BRANCH = 'robux-status', FILE = 'vcg-orders.json';
