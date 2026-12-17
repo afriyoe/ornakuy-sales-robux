@@ -634,7 +634,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = autoBackups(); L.unshift({ at: Date.now(), data: db });
     try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 10))); } catch(e){ try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 3))); } catch(_){} }
   }
-  function save(delId){ try { phStamp(); } catch(e){} persistLocal(); if (connected()) markDirty(delId); schedulePush(); }
+  function save(delId){ try { phStamp(); } catch(e){} persistLocal(); if (connected()) markDirty(delId); schedulePush(); try { phSchedule(); } catch(e){} }
 
   // ---------- Schemas ----------
   const SCHEMA = {
@@ -2031,6 +2031,49 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     } catch(e){} finally { kqSyncing = false; }
   }
   setInterval(() => kqSync(), 15000);
+
+  // ---------- Sinkron CEPAT daftar HP & saldo lewat GitHub (phones.json) ----------
+  // Google Sheets lambat (diambil tiap 30 dtk + Apps Script beberapa detik). Saldo HP berubah tiap kirim, jadi
+  // perubahan baris HP langsung dikirim ke robux-status/phones.json dan semua perangkat (pemilik, tim, VPS) mengecek
+  // tiap 4 detik dengan ETag (jawaban 304 "tidak berubah" tidak memakan kuota GitHub). Digabung per baris + cap waktu.
+  let phEtag = '', phBusy = false, phAgain = false, phPushedSig = '', phTimer = 0;
+  const phSigOf = () => JSON.stringify([phones(), db.settings.vsPhonesDel || {}]);
+  function phSchedule(){
+    if (!kcfg.token || phSigOf() === phPushedSig) return;
+    clearTimeout(phTimer); phTimer = setTimeout(() => phSync(true), 250);
+  }
+  async function phSync(force){
+    if (!kcfg.token) return;
+    if (phBusy){ if (force) phAgain = true; return; }
+    phBusy = true;
+    try {
+      const url = `https://api.github.com/repos/${GH_REPO}/contents/phones.json`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+      for (let i = 0; i < 3; i++){
+        const localDirty = phSigOf() !== phPushedSig;
+        const g = await fetch(`${url}?ref=robux-status`, { headers: (!localDirty && phEtag) ? { ...H, 'If-None-Match': phEtag } : H, cache: 'no-store' });
+        if (g.status === 304) return;
+        let rem = { list: [], del: {} }, sha;
+        if (g.ok){ const j = await g.json(); sha = j.sha; phEtag = g.headers.get('ETag') || ''; try { rem = JSON.parse(b64d(j.content)); } catch(_){} }
+        else if (g.status !== 404) return;
+        const m = mergePhones(phones(), rem.list || [], db.settings.vsPhonesDel || {}, rem.del || {});
+        for (const k of Object.keys(m.del)) if (Date.now() - m.del[k] > 14 * 864e5) delete m.del[k];
+        const mSig = JSON.stringify([m.list, m.del]);
+        if (mSig !== phSigOf()){
+          // ambil perubahan dari perangkat lain → simpan lokal (tanpa membuat cap waktu baru)
+          db.settings.vsPhones = m.list; db.settings.vsPhonesDel = m.del; phResnap(); persistLocal();
+          if (connected()){ markDirty(); schedulePush(); }
+          renderKirim(); try { renderTim(); } catch(_){}
+        }
+        if (mSig === JSON.stringify([rem.list || [], rem.del || {}])){ phPushedSig = mSig; return; }
+        const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'saldo/daftar HP', content: b64e(JSON.stringify({ list: m.list, del: m.del, at: Date.now() })), branch: 'robux-status', sha }) });
+        if (r.ok){ phPushedSig = mSig; phEtag = ''; return; }
+        await new Promise(res => setTimeout(res, 400 + Math.random() * 600));   // bentrok (409) → ambil ulang & gabung lagi
+      }
+    } catch(e){}
+    finally { phBusy = false; if (phAgain){ phAgain = false; setTimeout(() => phSync(true), 100); } }
+  }
+  setInterval(() => { if (document.visibilityState === 'visible' || isLeader) phSync(); }, 4000);
+  setTimeout(() => phSync(true), 2500);
   setTimeout(() => kqSync(), 2500);
   const pads = () => db.settings.vsPads || {};
   const KQ_AUTO = 'ornakuy-kirim-auto';
