@@ -1,1 +1,1 @@
-{"id":"fix-20261217-koreksi50b","at":"2026-12-17T13:47:09.503Z","akun":[{"acc":"zodfiw232","saldoHP":50,"target":50,"limitSebelum":100,"pesanan":[],"totalPesanan":0,"koreksi":50,"limitSesudah":50}]}
+{"id":"fix-20261217-koreksi50b","at":"2026-12-17T13:57:05.465Z","akun":[{"acc":"zodfiw232","skip":"akun/saldo HP tidak ada"}]}
