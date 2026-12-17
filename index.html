@@ -2676,7 +2676,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     for (const acc of Object.keys(f.targets || {})){
       const a = findAcc(acc), p = phones().find(x => ukey(x.account) === ukey(acc));
       if (!a || !p || p.saldo == null){ res.akun.push({ acc, skip: 'akun/saldo HP tidak ada' }); continue; }
-      const target = Math.round(+p.saldo / 100) * 100, before = calcSisa(a), need = before - target;
+      // exact: sisa limit = saldo HP persis (sisa yang bukan kelipatan pesanan, mis. 50, dicatat sebagai koreksi manual)
+      const target = f.exact ? Math.max(0, Math.round(+p.saldo)) : Math.round(+p.saldo / 100) * 100, before = calcSisa(a), need = before - target;
       if (need <= 0){ res.akun.push({ acc, saldoHP: +p.saldo, target, limit: before, need: 0 }); continue; }
       // pilih kombinasi pesanan acak yang jumlahnya paling dekat (≤) dengan kebutuhan
       const U = 100, N = Math.floor(need / U), best = new Array(N + 1).fill(null); best[0] = [];
