@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.9
+// @version      3.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -79,7 +79,8 @@
   };
 
   GM_registerMenuCommand('Tandai chat dibaca otomatis (tab Percakapan): ON/OFF', () => { const v = !GM_getValue('autoRead', true); GM_setValue('autoRead', v); alert('Tandai dibaca otomatis: ' + (v ? 'ON' : 'OFF')); });
-  async function readClicker() {
+  async function readClicker() { await readOnce(); setTimeout(readClicker, 45000); }
+  async function readOnce() {
     const A = 'https://apis.vcgamers.com', get = async p => { const r = await fetch(A + p, { credentials: 'include', cache: 'no-store' }); return r.ok ? r.json() : null; };
     const tag = (() => { let b = document.getElementById('ornaReadBadge'); if (!b) { b = document.createElement('div'); b.id = 'ornaReadBadge';
       b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#1f2937;color:#fff;font:12px system-ui;padding:6px 10px;border-radius:8px;opacity:.85'; document.body.appendChild(b); } return b; })();
@@ -102,7 +103,6 @@
       }
       tag.textContent = `🤖 ORNA: tandai dibaca — ${rooms.length} room berangka merah, ${clicked} dibuka (${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`;
     } catch (e) { tag.textContent = '🤖 ORNA: tandai dibaca gagal — ' + e.message; }
-    setTimeout(readClicker, 45000);
   }
   // halaman login / bukan Daftar Penjualan: beri tahu kalau seller ter-logout, selain itu diam
   if (!/\/seller\/toko\/daftar-penjualan/.test(location.pathname)) {
@@ -499,6 +499,7 @@
       let early = GM_getValue('early', {});
       early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 7 * 864e5));
       try { await chatReplyTick(orders, early); } catch (e) { say('balas chat: ' + e.message); }
+      if (GM_getValue('autoRead', true) && Date.now() - (window.__ornaReadAt || 0) > 60000) { window.__ornaReadAt = Date.now(); readOnce().catch(() => {}); }
       const liveIds = new Set(orders.map(o => o.order));
       const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
       const sig = JSON.stringify(all.map(o => o.order).sort());
