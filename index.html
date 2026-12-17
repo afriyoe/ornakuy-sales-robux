@@ -205,6 +205,7 @@
       <a href="#sales" data-view="sales">Sales</a>
       <a href="#payout" data-view="payout">Payout</a>
       <a href="#akun" data-view="akun">Akun</a>
+      <a href="#tim" data-view="tim">Tim</a>
     </nav>
     </div>
   </header>
@@ -292,6 +293,12 @@
       <button class="btn primary" data-add="payouts">+ Tambah payout</button>
     </div>
     <div class="card table-wrap"><table id="tblPayout"></table></div>
+  </section>
+
+  <!-- TIM -->
+  <section id="view-tim" hidden>
+    <div class="toolbar"><h2>Panel Tim</h2><div class="right"><button class="btn" id="btnTimSetup">👥 Akses tim</button></div></div>
+    <div id="timBox"></div>
   </section>
 
   <!-- AKUN -->
@@ -408,6 +415,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 
 <script>
 (() => {
+  // ---------- MODE TIM: tautan pengaturan sekali pakai dari pemilik (#tim-setup=...) ----------
+  // Menyimpan sambungan spreadsheet + token GitHub + PIN tim di perangkat anggota tim, lalu perangkat ini terkunci di mode Tim.
+  (() => {
+    const m = location.hash.match(/^#tim-setup=(.+)$/);
+    if (!m) return;
+    try {
+      const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      if (c.url && c.key) localStorage.setItem('ornakuy-sheet-v1', JSON.stringify({ url: c.url, key: c.key }));
+      if (c.token) localStorage.setItem('ornakuy-kirim-cfg', JSON.stringify({ token: c.token }));
+      if (c.pin) localStorage.setItem('ornakuy-timpin', c.pin);
+      localStorage.setItem('ornakuy-role', 'tim');
+      sessionStorage.removeItem('ornakuy-timname');
+    } catch(e){ alert('Tautan tim tidak valid'); }
+    history.replaceState(null, '', location.pathname + '#tim');
+  })();
+  const IS_TIM = (() => { try { return localStorage.getItem('ornakuy-role') === 'tim'; } catch(e){ return false; } })();
+  let timName = (() => { try { return sessionStorage.getItem('ornakuy-timname') || ''; } catch(e){ return ''; } })();
   const KEY = 'ornakuy-sales-v1';
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1502,6 +1526,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   let akunOpen = false;
 
   function setupLock(onOpen){
+    if (IS_TIM) return setupTimLock(onOpen);
     const form = $('#lockForm'), inp = $('#lockIn'), UNL = 'ornakuy-unlock';
     // sudah dibuka di tab ini (muat ulang/auto-update) atau perangkat ini diingat → langsung terbuka, bot tetap jalan
     let ok = false; try { ok = sessionStorage.getItem(UNL) === HASH_MAIN || localStorage.getItem(UNL) === HASH_MAIN; } catch(e){}
@@ -1519,11 +1544,37 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     });
   }
 
+  // Kunci perangkat tim: nama (wajib, untuk log) + PIN tim
+  function setupTimLock(onOpen){
+    const open = () => {
+      $('#lock').remove(); $('#app').hidden = false;
+      document.querySelectorAll('#tabs a').forEach(a => { if (!['tim', 'akun'].includes(a.dataset.view)) a.hidden = true; });
+      const rb = $('#rangeBar'); if (rb) rb.hidden = true;
+      const bs = $('#btnTimSetup'); if (bs) bs.hidden = true;
+      document.querySelector('.brand p').textContent = 'Panel Tim Sales';
+      onOpen();
+    };
+    if (timName){ open(); return; }
+    const form = $('#lockForm'), inp = $('#lockIn');
+    form.querySelector('p').textContent = 'Panel Tim — masukkan nama & PIN tim';
+    $('#lockRemember').closest('label').hidden = true;
+    inp.insertAdjacentHTML('beforebegin', '<input class="f" id="lockName" placeholder="Nama kamu" style="text-align:center;margin-bottom:8px" autocomplete="off">');
+    setTimeout(() => $('#lockName').focus(), 50);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#lockName').value.trim(), pin = localStorage.getItem('ornakuy-timpin') || '';
+      if (name.length < 2){ $('#lockErr').textContent = 'Isi nama kamu (untuk catatan aktivitas).'; return; }
+      if (!pin || sha256('ornakuy-tim:' + inp.value) !== pin){ $('#lockErr').textContent = 'PIN salah.'; inp.value = ''; return; }
+      timName = name; try { sessionStorage.setItem('ornakuy-timname', name); } catch(_){}
+      open(); setTimeout(() => timLog('masuk panel tim'), 3000);
+    });
+  }
+
   // Tab Akun: harus diklik 3x cepat, lalu sandi
   let akunClicks = [];
   $('#tabs a[data-view="akun"]').addEventListener('click', e => {
     e.preventDefault();
-    if (akunOpen) return;
+    if (akunOpen){ location.hash = 'akun'; return; }
     const now = Date.now();
     akunClicks = akunClicks.filter(t => now - t < 700); akunClicks.push(now);
     if (akunClicks.length < 3) return;
@@ -2001,14 +2052,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const rowKey = p => p.pad + '|' + ukey(p.account);
   // Pilih akun dari HP yang kosong menurut urutan daftar (paling atas dulu). Kalau HP atas sedang sibuk,
   // pesanan lain langsung dikerjakan HP berikutnya (paralel).
+  // HP yang boleh dipakai robot: bukan HP manual tim, dan HP otomatis tim hanya kalau sudah diaktifkan pemilik
+  function robotRow(p){ return !p.manual && (!p.tim || !!db.settings.timRobot); }
   function pickRow(robux, skip){
-    const ok = phones().filter(p => !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
+    const ok = phones().filter(p => robotRow(p) && !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
       && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux));
     return ok[0] || null;   // urutan daftar HP: yang paling atas dipakai dulu sampai habis, baru berikutnya
   }
   // alasan tidak ada HP yang bisa dipakai (ditampilkan saat klik Siapkan / Coba lagi)
   function whyNoPad(robux){
-    const rows = phones().filter(p => p.account);
+    const rows = phones().filter(p => p.account && robotRow(p));
     const act = rows.filter(p => !p.st || p.st === 'aktif');
     if (!act.length) return 'Tidak ada akun berstatus Aktif di daftar HP & akun';
     const free = act.filter(p => !padBusy(p.pad));
@@ -2019,7 +2072,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   const pickPad = (robux, skip) => (pickRow(robux, skip) || {}).pad || '';
   const safeId = o => String(o || '').replace(/[^\w-]/g, '').slice(0, 80) || 'tanpa-id';
-  const KQ_ST = { baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
+  const KQ_ST = { tim: ['Diambil tim', 'wait'], baru: ['Baru', 'Nonaktif'], menyiapkan: ['Menyiapkan…', 'wait'], siap: ['Siap kirim', 'st-p'], mengirim: ['Mengirim…', 'wait'],
     terkirim: ['Terkirim', 'st-lp'], periksa: ['Cek manual', 'wait'], gagal: ['Gagal', 'empty'], tidak_ketemu: ['Username tidak cocok', 'empty'],
     akun_salah: ['Akun HP salah', 'empty'], akun_limit: ['Akun limit → ganti akun', 'wait'], saldo_kurang: ['Saldo kurang', 'empty'], tertahan: ['Robux tertahan', 'empty'], dihentikan: ['Dihentikan', 'empty'] };
   function pickAkun(robux, skip){
@@ -2299,9 +2352,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const busy = kq.some(x => !x.test && ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(x.status));
     if (busy || Date.now() - lastAct < 30 * 60000 || Date.now() - (recon.at || 0) < 30 * 60000) return;
     recon.at = Date.now(); saveRecon();
-    for (const pad of [...new Set(phones().map(p => p.pad).filter(Boolean))]){
+    for (const pad of [...new Set(phones().filter(robotRow).map(p => p.pad).filter(Boolean))]){
       if (padBusy(pad) || recon.pending[pad]) continue;
-      const accs = phones().filter(p => p.pad === pad && p.account && !['nonaktif', 'login'].includes(p.st)).map(p => noAt(p.account));
+      const accs = phones().filter(p => p.pad === pad && robotRow(p) && p.account && !['nonaktif', 'login'].includes(p.st)).map(p => noAt(p.account));
       if (!accs.length) continue;
       const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-' + new Date().toISOString().slice(5, 16).replace(/[-:T]/g, '');
       try {
@@ -2329,6 +2382,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const DASH_ID = (() => { try { return sessionStorage.kqDash || (sessionStorage.kqDash = Math.random().toString(36).slice(2)); } catch(e){ return 'x'; } })();
   let leaderAt = 0, isLeader = false;
   async function checkLeader(){
+    if (IS_TIM){ isLeader = false; return false; }   // perangkat tim tidak pernah menjadi pengendali robot
     if (Date.now() - leaderAt < 60000) return isLeader;
     leaderAt = Date.now();
     const cur = await ghFile('leader.json').catch(() => null);
@@ -2546,7 +2600,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function kqFilters(){
     return [
       { k: 'aktif', l: 'Hari ini', fn: x => x.status !== 'terkirim' || x.tanggal === today() },
-      { k: 'proses', l: 'Diproses', fn: kqIn('baru', 'menyiapkan', 'mengirim', 'siap') },
+      { k: 'proses', l: 'Diproses', fn: kqIn('baru', 'menyiapkan', 'mengirim', 'siap', 'tim') },
       { k: 'ulang', l: 'Coba lagi', col: '#f59e0b', fn: kqIn('gagal', 'akun_limit') },
       { k: 'kendala', l: 'Ada kendala', col: '#f87171', fn: kqIn('tidak_ketemu', 'akun_salah', 'saldo_kurang', 'periksa') },
       { k: 'tertahan', l: 'Tertahan', col: '#f59e0b', fn: kqIn('tertahan') },
@@ -2569,7 +2623,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       <table style="font-size:13px"><thead><tr><th>HP (padCode)</th><th>Akun yang login</th><th class="r">Saldo Robux</th><th>Status akun</th><th class="r">Sisa limit</th><th></th></tr></thead><tbody>${
       phones().map((p, i) => { const a = p.account && findAcc(p.account), busy = padBusy(p.pad);
         return `<tr><td><input class="f num" style="width:190px;padding:4px 8px" data-ph="${i}" data-phk="pad" value="${esc(p.pad)}"></td>
-          <td><input class="f" style="width:150px;padding:4px 8px" list="dl-username" data-ph="${i}" data-phk="account" value="${esc(p.account)}" placeholder="username">${p.account && !a ? ' <span class="pill Pending" title="Belum ada di tab Akun">?</span>' : ''}</td>
+          <td><input class="f" style="width:150px;padding:4px 8px" list="dl-username" data-ph="${i}" data-phk="account" value="${esc(p.account)}" placeholder="username">${p.tim ? ` <span class="pill wait" title="${p.manual ? 'HP manual tim — tidak dipakai robot' : db.settings.timRobot ? 'HP otomatis tim' : 'HP otomatis tim — robot belum diaktifkan'}">Tim${p.manual ? ' · manual' : ''}</span>` : ''}${p.account && !a ? ' <span class="pill Pending" title="Belum ada di tab Akun">?</span>' : ''}</td>
           <td class="r"><input class="f num" type="number" min="0" style="width:100px;padding:4px 8px;text-align:right" data-ph="${i}" data-phk="saldo" value="${p.saldo ?? ''}" placeholder="0"></td>
           <td><select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-ph="${i}" data-phk="st" title="${esc(p.stMsg || '')}">${Object.entries(AKUN_ST).map(([k, [l]]) => `<option value="${k}" ${(p.st || 'aktif') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.st && p.st !== 'aktif' ? `<div class="muted" style="font-size:11px;max-width:180px;white-space:normal">${esc(p.stMsg || '')}${p.stAt ? ' · ' + new Date(p.stAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : ''}</td>
           <td class="r num">${a ? fmtInt(calcSisa(a)) : '—'}</td>
@@ -2603,7 +2657,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
             it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
-            busy ? (it.status === 'menyiapkan' && !it.stopReq ? `<button class="btn sm" style="color:#f87171;border-color:#f87171" data-kq="stop" data-id="${esc(it.id)}" title="Hentikan paksa (hanya sebelum Robux dikirim)">■ Stop</button>` : '') : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
+            it.status === 'tim' ? `<span class="pill wait" title="Dikirim manual oleh tim">👥 ${esc(it.timBy || 'tim')}</span>` : busy ? (it.status === 'menyiapkan' && !it.stopReq ? `<button class="btn sm" style="color:#f87171;border-color:#f87171" data-kq="stop" data-id="${esc(it.id)}" title="Hentikan paksa (hanya sebelum Robux dikirim)">■ Stop</button>` : '') : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             (it.status === 'tidak_ketemu' ? `<button class="btn sm" data-kq="edit" data-id="${esc(it.id)}" title="Ubah username / display name sesuai screenshot pembeli, lalu kirim ulang">✎ Ubah</button>` : '') +
             `<button class="btn sm primary" data-kq="prep" data-id="${esc(it.id)}">${it.status === 'baru' ? 'Siapkan' : 'Coba lagi'}</button>${it.shots && it.shots.length ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button>` : ''}`}
@@ -2702,6 +2756,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       it.skip = []; it.nkTries = 0; it.failBy = {}; it.msg = 'Data diperbaiki — dikirim ulang'; kqSave(); renderKirim();
       if (pickRow(it.robux, [])) kqRun(it, +it.robux <= autoMax() && kAuto ? 'auto' : 'prepare'); else { it.msg = whyNoPad(it.robux); kqSave(); renderKirim(); toast('⚠ ' + it.msg); }
     }
+    else if ((k === 'prep' || k === 'edit') && it && it.status === 'tim'){ toast(`Pesanan ini sedang dikerjakan tim (${it.timBy}) — robot tidak boleh mengirim`); }
     else if (k === 'prep' && it){
       // klik manual = keputusan pemilik: semua akun boleh dicoba lagi (daftar "akun yang dilewati" & hitungan gagal direset)
       it.skip = []; it.nkTries = 0; it.failBy = {};
@@ -2737,23 +2792,228 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   document.addEventListener('change', e => {
     const f = e.target.closest('[data-ph]');
     if (f){ const p = phones()[+f.dataset.ph]; if (!p) return; const k = f.dataset.phk, v = f.value.trim();
-      if (k === 'st'){ p.st = v; p.stMsg = v === 'aktif' ? '' : 'diubah manual'; p.stAt = Date.now(); save(); renderKirim(true); return; }
+      if (k === 'st'){ p.st = v; p.stMsg = v === 'aktif' ? '' : 'diubah manual'; p.stAt = Date.now(); save(); renderKirim(true); setTimeout(renderTim, 50); return; }
       p[k] = k === 'saldo' ? (v === '' ? null : Math.max(0, Math.round(+v) || 0)) : k === 'pad' ? v.toUpperCase() : noAt(v);
-      save(); renderKirim(true); return; }
+      save(); renderKirim(true); setTimeout(renderTim, 50); return; }
     const s = e.target.closest('[data-kqakun]'); if (!s) return;
     const it = kq.find(x => x.id === s.dataset.kqakun); if (it){ it.padFixed = s.value; it.skip = []; kqSave(); }
   });
 
   // ---------- Routing & events ----------
-  const VIEWS = ['dashboard','sales','payout','akun'];
+  // =====================================================================================================
+  // MODE TIM
+  //  • Tim memegang 3 HP VSPhone: 2 HP "Otomatis" (dikerjakan robot) + 1 HP "Manual" (tidak pernah disentuh robot).
+  //  • Panel Sales tim: hanya pesanan yang username-nya tetap tidak cocok setelah 3x percobaan robot.
+  //    Wajib "Ambil" dulu (dikunci atomik di GitHub: tim/<order>.json), lalu kirim manual dari HP manual,
+  //    unggah foto, pilih hasil Terkirim / Limit → status.json + lock final → Tampermonkey kirim foto & chat otomatis.
+  //  • Semua aksi tim dicatat di tim-log.json (siapa, kapan, apa).
+  // =====================================================================================================
+  const timRows = () => phones().filter(p => p.tim);
+  const nkFinal = x => x.status === 'tidak_ketemu' && !x.test && (!x.auto || (+x.nkTries || 0) >= 3);
+  const timItem = x => nkFinal(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
+  async function ghCreateJson(path, obj, msg){   // berhasil hanya kalau file BELUM ada (kunci atomik)
+    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { method: 'PUT',
+      headers: { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' },
+      body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(obj)), branch: 'robux-status' }) });
+    return r.ok;
+  }
+  async function ghPutBin(path, b64, msg){
+    const url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+    for (let i = 0; i < 3; i++){
+      const cur = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: msg, content: b64, branch: 'robux-status', sha }) });
+      if (r.ok) return true;
+      await new Promise(res => setTimeout(res, 1000));
+    }
+    return false;
+  }
+  // ---- log aktivitas tim (wajib): tim-log.json, 1.500 baris terakhir ----
+  let timLogCache = [], timLogAt = 0;
+  async function timLog(a, order){
+    const e = { t: Date.now(), by: timName || (IS_TIM ? '?' : 'Pemilik'), a, order: order || '' };
+    timLogCache.unshift(e); renderTim();
+    const url = `https://api.github.com/repos/${GH_REPO}/contents/tim-log.json`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+    for (let i = 0; i < 4; i++){
+      try {
+        const g = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
+        let arr = [], sha; if (g.ok){ const j = await g.json(); sha = j.sha; try { arr = JSON.parse(b64d(j.content)); } catch(_){} }
+        arr = [e, ...arr].slice(0, 1500);
+        const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'log tim: ' + a.slice(0, 60), content: b64e(JSON.stringify(arr)), branch: 'robux-status', sha }) });
+        if (r.ok){ timLogCache = arr; return; }
+      } catch(_){}
+      await new Promise(res => setTimeout(res, 800 + Math.random() * 800));
+    }
+  }
+  async function timLogPull(){
+    if (!kcfg.token) return;
+    const arr = await ghFile('tim-log.json').catch(() => null);
+    if (Array.isArray(arr)){ timLogCache = arr; timLogAt = Date.now(); renderTim(); }
+  }
+  const fmtWaktu = t => new Date(t).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+  // ---- tampilan ----
+  function timHpHtml(){
+    const rows = phones().map((p, i) => [p, i]).filter(([p]) => p.tim);
+    return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
+      <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>📱 HP tim (wajib dirawat)</b>
+        <span class="row-gap"><button class="btn sm" data-tim="hpadd" data-mode="auto">+ HP otomatis</button><button class="btn sm" data-tim="hpadd" data-mode="manual">+ HP manual</button></span></div>
+      <div class="table-wrap"><table style="font-size:13px"><thead><tr><th>HP (padCode)</th><th>Mode</th><th>Akun yang login</th><th class="r">Stok Robux</th><th>Status</th><th class="r">Sisa limit</th><th>Dicek</th><th></th></tr></thead><tbody>${
+      rows.map(([p, i]) => { const a = p.account && findAcc(p.account);
+        return `<tr><td><input class="f num" style="width:180px;padding:4px 8px" data-ph="${i}" data-phk="pad" value="${esc(p.pad)}"></td>
+          <td>${p.manual ? '<span class="pill wait">✋ Manual</span>' : '<span class="pill Selesai">🤖 Otomatis</span>'}</td>
+          <td><input class="f" style="width:140px;padding:4px 8px" list="dl-username" data-ph="${i}" data-phk="account" value="${esc(p.account)}" placeholder="username">${p.account && !a ? ' <span class="pill Pending" title="Belum ada di tab Akun">?</span>' : ''}</td>
+          <td class="r"><input class="f num" type="number" min="0" style="width:90px;padding:4px 8px;text-align:right" data-ph="${i}" data-phk="saldo" value="${p.saldo ?? ''}" placeholder="0"></td>
+          <td><select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-ph="${i}" data-phk="st">${Object.entries(AKUN_ST).map(([k, [l]]) => `<option value="${k}" ${(p.st || 'aktif') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.st && p.st !== 'aktif' && p.stMsg ? `<div class="muted" style="font-size:11px;max-width:170px;white-space:normal">${esc(p.stMsg)}</div>` : ''}</td>
+          <td class="r num">${a ? fmtInt(calcSisa(a)) : '—'}</td>
+          <td style="font-size:11.5px">${p.cekAt ? `<span class="muted">${fmtWaktu(p.cekAt)}<br>${esc(p.cekBy || '')}</span>` : '<span style="color:var(--red,#f87171)">belum</span>'}<br><button class="btn sm" style="padding:2px 8px;margin-top:3px" data-tim="hpcek" data-id="${i}">✓ Sudah dicek</button></td>
+          <td class="actions">${padBusy(p.pad) ? '<span class="pill wait">dipakai</span>' : `<button class="icon-btn del" data-tim="hpdel" data-id="${i}" title="Hapus HP">${TRASH}</button>`}</td></tr>`; }).join('') ||
+        '<tr><td colspan="8" class="muted">Belum ada HP tim. Tambahkan 2 HP otomatis dan 1 HP manual.</td></tr>'}</tbody></table></div>
+      <div class="muted" style="font-size:12px;margin-top:6px">HP <b>Otomatis</b> dikerjakan robot${db.settings.timRobot ? '' : ' <b>(belum aktif — menunggu kunci API VSPhone tim dipasang pemilik)</b>'}. HP <b>Manual</b> tidak pernah dipakai robot — khusus kirim pesanan bermasalah. Isi 1 baris per akun yang login. Klik <b>✓ Sudah dicek</b> tiap kali mengecek HP (jalan / ada error).</div></div>`;
+  }
+  function timSalesHtml(){
+    const kqTime = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.u || 0;
+    const L = kq.filter(timItem).sort((a, b) => kqTime(b) - kqTime(a));
+    const me = timName || 'Pemilik';
+    return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah (username tidak cocok setelah 3x dicoba robot)</b>
+      <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Status</th><th></th></tr></thead><tbody>${
+      L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
+        const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
+          : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
+          : `<span class="pill Pending">Username tidak cocok</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${esc((x.msg || '').slice(0, 160))}</div>`;
+        const act = x.status === 'tidak_ketemu' ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
+          : x.status === 'tim' && (x.timBy === me || !IS_TIM) ? `<button class="btn sm primary" data-tim="proses" data-id="${esc(x.id)}">Proses</button> <button class="btn sm" data-tim="lepas" data-id="${esc(x.id)}">Lepas</button>` : '';
+        return `<tr><td class="num" style="font-size:12px">${esc(x.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${t ? `<div class="muted" style="font-family:inherit;font-size:11.5px">🕒 ${fmtWaktu(t)}</div>` : ''}</td>
+          <td><b>${esc(x.display || '')}</b><div class="muted">@${esc(x.user || '')}</div></td><td class="r num">${fmtInt(x.robux)}</td><td>${st}</td><td class="actions">${act}</td></tr>`; }).join('') ||
+        '<tr><td colspan="5" class="muted">Tidak ada pesanan bermasalah 🎉</td></tr>'}</tbody></table></div></div>`;
+  }
+  function timLogHtml(){
+    return `<div class="card" style="padding:12px 14px"><b>📝 Log aktivitas tim</b>
+      <div style="max-height:320px;overflow:auto;margin-top:6px;font-size:12.5px">${timLogCache.slice(0, 200).map(e =>
+        `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="muted">${fmtWaktu(e.t)}</span> · <b>${esc(e.by)}</b> — ${esc(e.a)}${e.order ? ` <span class="muted num">(${esc(e.order)})</span>` : ''}</div>`).join('') || '<span class="muted">Belum ada aktivitas.</span>'}</div></div>`;
+  }
+  function renderTim(){
+    const box = $('#timBox'); if (!box || $('#view-tim').hidden) return;
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#timBox [data-ph]')) return;
+    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + timSalesHtml() + timHpHtml() + timLogHtml();
+  }
+  // perubahan HP tim tercatat (input data-ph ditangani handler HP yang sama → catat ke log)
+  document.addEventListener('change', e => {
+    const el = e.target.closest && e.target.closest('#timBox [data-ph]'); if (!el) return;
+    const p = phones()[+el.dataset.ph]; if (!p) return;
+    const lbl = { pad: 'padCode', account: 'akun', saldo: 'stok Robux', st: 'status' }[el.dataset.phk] || el.dataset.phk;
+    timLog(`ubah ${lbl} HP ${p.pad || '?'}${p.account ? ' / ' + p.account : ''} → ${el.value}`);
+  });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest && e.target.closest('[data-tim]'); if (!b) return;
+    e.preventDefault();
+    const k = b.dataset.tim, it = kq.find(x => x.id === b.dataset.id);
+    if (k === 'keluar'){ try { sessionStorage.removeItem('ornakuy-timname'); sessionStorage.removeItem('ornakuy-unlock'); } catch(_){} location.reload(); return; }
+    if (k === 'hpadd'){ const manual = b.dataset.mode === 'manual'; phones().push({ id: uid(), pad: '', account: '', saldo: null, tim: true, manual, u: Date.now() }); save(); renderTim(); renderKirim(); timLog(`tambah HP ${manual ? 'manual' : 'otomatis'}`); return; }
+    if (k === 'hpdel'){ const p = phones()[+b.dataset.id]; if (!p || !confirm(`Hapus HP ${p.pad || ''} ${p.account || ''}?`)) return;
+      phones().splice(+b.dataset.id, 1); (db.settings.vsPhonesDel = db.settings.vsPhonesDel || {})[phRowId(p)] = Date.now(); save(); renderTim(); renderKirim(); timLog(`hapus HP ${p.pad || '?'} / ${p.account || '-'}`); return; }
+    if (k === 'hpcek'){ const p = phones()[+b.dataset.id]; if (!p) return; p.cekAt = Date.now(); p.cekBy = timName || 'Pemilik'; p.u = Date.now(); save(); renderTim();
+      const note = prompt('Catatan pengecekan (mis. "jalan normal", "akun X minta login ulang"):', 'jalan normal'); timLog(`cek HP ${p.pad || '?'} / ${p.account || '-'}: ${note || 'jalan normal'}`); return; }
+    if (!it) return;
+    if (k === 'ambil'){
+      if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
+      if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
+      b.disabled = true;
+      const me = timName || 'Pemilik';
+      const ok = await ghCreateJson(`tim/${it.order}.json`, { by: me, at: Date.now() }, 'ambil ' + it.order);
+      if (!ok){ const cur = await ghFile(`tim/${it.order}.json`).catch(() => null); toast(`Sudah diambil ${cur && cur.by ? cur.by : 'orang lain'}`); b.disabled = false; return; }
+      Object.assign(it, { prevStatus: it.status, status: 'tim', timBy: me, timAt: Date.now(), msg: `Diambil tim (${me}) — dikirim manual` });
+      kqSave(); renderTim(); renderKirim(); timLog(`ambil pesanan ${fmtInt(it.robux)} Robux untuk @${it.user}`, it.order); return;
+    }
+    if (k === 'lepas' && it.status === 'tim'){
+      if (!confirm('Lepaskan pesanan ini? Pesanan kembali ke daftar dan bisa diambil anggota lain.')) return;
+      await fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${it.order}.json?ref=robux-status`, { headers: { Authorization: 'Bearer ' + kcfg.token } })
+        .then(r => r.ok ? r.json() : null).then(j => j && fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${it.order}.json`, { method: 'DELETE',
+          headers: { Authorization: 'Bearer ' + kcfg.token }, body: JSON.stringify({ message: 'lepas ' + it.order, sha: j.sha, branch: 'robux-status' }) })).catch(() => {});
+      const by = it.timBy; Object.assign(it, { status: 'tidak_ketemu', timBy: '', timAt: 0, msg: 'Dilepas tim — menunggu diambil' });
+      kqSave(); renderTim(); renderKirim(); timLog(`lepas pesanan (sebelumnya diambil ${by})`, it.order); return;
+    }
+    if (k === 'proses' && it.status === 'tim') openTimProses(it);
+  });
+  function openTimProses(it){
+    const man = timRows().filter(p => p.manual && p.account);
+    openModal('Proses manual · ' + it.order, `
+      <p class="muted" style="margin:0 0 10px">Pembeli <b>${esc(it.display)}</b> (@${esc(it.user)}) · <b>${fmtInt(it.robux)} Robux</b>. Cek screenshot akun dari pembeli di chat VCGamers, kirim manual dari HP manual, lalu unggah fotonya di sini.</p>
+      <div class="field"><label>Dikirim dari akun (HP manual)</label><select class="f" id="tpAkun">${man.map(p => `<option value="${esc(p.account)}" data-pad="${esc(p.pad)}">${esc(p.account)} · stok ${fmtInt(p.saldo || 0)} · ${esc(p.pad)}</option>`).join('') || '<option value="">— belum ada HP manual, tambahkan dulu —</option>'}</select></div>
+      <div class="field"><label>Hasil</label><div class="row-gap">
+        <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="terkirim" checked> ✅ Terkirim</label>
+        <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="tertahan"> ⏸ Limit (akun pembeli)</label></div></div>
+      <div class="field"><label id="tpFotoLbl">Foto bukti terkirim (wajib)</label><input class="f" type="file" accept="image/*" id="tpFoto"></div>
+      <div class="field"><label>Username yang dikirimi (sesuai screenshot pembeli)</label><input class="f" id="tpUser" value="${esc(it.user)}"></div>
+      <div class="field"><label>Catatan (opsional)</label><input class="f" id="tpNote" placeholder="mis. username asli dari ss pembeli"></div>
+      <div class="err" id="tpErr"></div>`,
+      `<button class="btn" data-close>Batal</button><button class="btn primary" id="tpGo">Simpan &amp; kirim chat ke pembeli</button>`);
+    document.querySelectorAll('[name="tpHasil"]').forEach(r => r.onchange = () => { $('#tpFotoLbl').textContent = r.value === 'terkirim' && r.checked ? 'Foto bukti terkirim (wajib)' : 'Screenshot limit (wajib)'; });
+    $('#tpGo').onclick = async () => {
+      const hasil = document.querySelector('[name="tpHasil"]:checked').value, f = $('#tpFoto').files[0], sel = $('#tpAkun');
+      const akun = sel.value, pad = sel.selectedOptions[0] ? sel.selectedOptions[0].dataset.pad : '';
+      if (!f){ $('#tpErr').textContent = 'Foto wajib diunggah.'; return; }
+      if (hasil === 'terkirim' && !akun){ $('#tpErr').textContent = 'Pilih akun pengirim.'; return; }
+      if (f.size > 8e6){ $('#tpErr').textContent = 'Foto terlalu besar (maks 8 MB).'; return; }
+      $('#tpGo').disabled = true; $('#tpErr').textContent = 'Mengunggah…';
+      try {
+        const b64 = await new Promise((res, rej) => { const rd = new FileReader(); rd.onload = () => res(String(rd.result).split(',')[1]); rd.onerror = rej; rd.readAsDataURL(f); });
+        const ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), name = `bukti_tim.${ext}`, dir = it.order, me = timName || 'Pemilik';
+        if (!await ghPutBin(`${dir}/${name}`, b64, 'bukti tim ' + it.order)) throw new Error('unggah foto gagal');
+        // kunci final: robot tidak akan pernah mengirim pesanan ini lagi
+        await ghPutJson(`lock/${dir}.json`, { pad: 'TIM', by: me, final: true, at: Math.floor(Date.now() / 1000) }, 'kunci final tim ' + it.order);
+        const to = $('#tpUser').value.trim().replace(/^@+/, ''), note = $('#tpNote').value.trim();
+        const st = { order: it.order, state: hasil, bukti: name, account: hasil === 'terkirim' ? akun : '', pad, manual: true, by: me, at: new Date().toISOString(),
+          to_user: to, user: it.user, display: it.display, amount: it.robux,
+          msg: hasil === 'terkirim' ? `Dikirim manual oleh tim (${me}) ke @${to}${note ? ' · ' + note : ''}` : `Limit akun pembeli (dicek manual oleh ${me})${note ? ' · ' + note : ''}` };
+        if (!await ghPutJson(`${dir}/status.json`, st, 'hasil tim ' + it.order)) throw new Error('simpan status gagal');
+        await fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${dir}.json?ref=robux-status`, { headers: { Authorization: 'Bearer ' + kcfg.token } }).catch(() => {});
+        Object.assign(it, { status: hasil, akun: hasil === 'terkirim' ? akun : '', pad, msg: st.msg, timDoneAt: Date.now(), shots: [name], bukti: name });
+        if (hasil === 'terkirim'){
+          const ph = phones().find(p => p.pad === pad && ukey(p.account) === ukey(akun));
+          if (ph && ph.saldo != null){ ph.saldo = Math.max(0, +ph.saldo - +it.robux); ph.u = Date.now(); }
+          kqRecord(it);
+        }
+        kqSave(); save(); closeModal(); renderTim(); renderKirim();
+        timLog(hasil === 'terkirim' ? `kirim manual ${fmtInt(it.robux)} Robux dari ${akun} ke @${to} + unggah bukti` : `tandai LIMIT akun pembeli @${it.user} + unggah screenshot limit`, it.order);
+        toast(hasil === 'terkirim' ? '✅ Tersimpan — foto & chat terima kasih dikirim otomatis ke pembeli' : '⏸ Tersimpan — screenshot & chat limit dikirim otomatis ke pembeli');
+      } catch(err){ $('#tpErr').textContent = 'Gagal: ' + err.message; $('#tpGo').disabled = false; }
+    };
+  }
+  // tautan pengaturan untuk anggota tim (dibuat pemilik)
+  function openTimSetup(){
+    openModal('👥 Akses tim', `<p style="margin:0 0 10px">Buat tautan untuk perangkat anggota tim. Perangkat itu akan terkunci di <b>mode Tim</b>: hanya <b>Panel Tim</b> (pesanan bermasalah, HP tim, log) dan <b>Akun</b>. Tim masuk dengan <b>nama</b> + <b>PIN tim</b>.</p>
+      <div class="field"><label>PIN tim (angka, min. 4 digit)</label><input class="f num" type="password" inputmode="numeric" id="tsPin" autocomplete="off"></div>
+      <label class="row-gap" style="gap:6px;font-size:13px;margin:6px 0"><input type="checkbox" id="tsRobot" ${db.settings.timRobot ? 'checked' : ''}> Robot boleh memakai HP otomatis tim (centang setelah kunci API VSPhone tim dipasang)</label>
+      <div class="banner" style="display:block;white-space:normal;margin:8px 0">⚠ Tautan berisi kunci spreadsheet &amp; token GitHub. Kirim hanya ke anggota tim lewat chat pribadi, jangan dibagikan di grup.</div>
+      <textarea class="f" id="tsOut" rows="3" style="width:100%;font-size:11px" readonly placeholder="Tautan muncul di sini"></textarea>`,
+      `<button class="btn" data-close>Tutup</button><button class="btn" id="tsSave">Simpan pengaturan</button><button class="btn primary" id="tsGo">Buat tautan</button>`);
+    $('#tsSave').onclick = () => { db.settings.timRobot = $('#tsRobot').checked; save(); renderKirim(); toast('Disimpan'); };
+    $('#tsGo').onclick = () => {
+      const pin = $('#tsPin').value.trim();
+      if (!/^\d{4,}$/.test(pin)){ toast('PIN minimal 4 angka'); return; }
+      if (!connected() || !kcfg.token){ toast('Sambungkan spreadsheet & isi token GitHub dulu di perangkat ini'); return; }
+      db.settings.timRobot = $('#tsRobot').checked; save();
+      const c = { url: sync.url, key: sync.key, token: kcfg.token, pin: sha256('ornakuy-tim:' + pin) };
+      const link = location.origin + location.pathname + '#tim-setup=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c)))));
+      $('#tsOut').value = link; $('#tsOut').select();
+      navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Tautan disalin'), () => {});
+    };
+  }
+  setInterval(() => { if (!$('#view-tim').hidden) timLogPull(); }, 30000);
+
+  const VIEWS = ['dashboard','sales','payout','akun','tim'];
   function route(){
-    let v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard';
+    let v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (IS_TIM ? 'tim' : 'dashboard');
+    if (IS_TIM){ akunOpen = true; if (!['tim', 'akun'].includes(v)){ v = 'tim'; location.hash = 'tim'; } }
     if (v === 'akun' && !akunOpen){ v = 'dashboard'; if (location.hash) location.hash = 'dashboard'; }
-    if (v !== 'akun' && akunOpen) lockAkun();
+    if (v !== 'akun' && akunOpen && !IS_TIM) lockAkun();
+    if (v === 'akun' && IS_TIM) setTimeout(renderAkun, 0);
     VIEWS.forEach(x => $('#view-' + x).hidden = x !== v);
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === v));
+    if (v === 'tim'){ renderTim(); timLogPull(); }
   }
-  function renderAll(){ refreshLimits(); refreshDatalists(); renderRangeBar(); renderSalesRecap(); renderSales(); renderPayout(); renderSaldo(); renderAkunRecap(); renderAkun(); renderDashboard(); renderKirim(); }
+  function renderAll(){ refreshLimits(); refreshDatalists(); renderRangeBar(); renderSalesRecap(); renderSales(); renderPayout(); renderSaldo(); renderAkunRecap(); renderAkun(); renderDashboard(); renderKirim(); renderTim(); }
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-add],[data-edit],[data-del],[data-secret],[data-copy]');
@@ -2771,6 +3031,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   $('#qSales').oninput = renderSales; $('#qPayout').oninput = renderPayout; $('#qAkun').oninput = renderAkun;
   $('#btnBackup').onclick = openBackup;
   $('#btnTarget').onclick = openTarget;
+  $('#btnTimSetup').onclick = openTimSetup;
   window.addEventListener('hashchange', route);
 
   load(); try { phResnap(); } catch(e){} persistLocal(); setSync(connected() ? 'ok' : 'off');
