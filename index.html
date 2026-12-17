@@ -2562,8 +2562,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const fresh = (f.orders || []).filter(o => !kqDel[o.order] && !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
         if (fresh.length){
           kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
-          timHookSend('neu', `🛒 **${fresh.length} pesanan baru**
-` + fresh.map(o => `• ${fmtInt(o.robux)} Robux · ${o.display || ''} (@${o.user || ''}) · ${o.order}`).join('\n')).catch(() => {});
         }
         // username tetap tidak cocok setelah 3x → minta Tim Sales mengambil
         const nk = kq.filter(x => nkFinal(x) && !x.nkHook);
@@ -3177,7 +3175,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const okHook = u => /^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(String(u || '').trim());
   async function timHookSend(kind, text){
     for (const h of timHooks()){
-      if (!h.url || !h[kind]) continue;
+      if (!h.url || kind !== 'masalah' || h.masalah === false) continue;   // webhook tim: HANYA pesanan bermasalah
       try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }); } catch(e){}
     }
   }
@@ -3185,23 +3183,22 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = timHooks();
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
       <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Notifikasi Discord (webhook)</b><button class="btn sm" data-tim="hookadd">+ Webhook</button></div>
-      <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Pesanan baru</th><th>Username bermasalah</th><th></th></tr></thead><tbody>${
+      <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Notifikasi</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}<div class="muted" style="font-size:11px">oleh ${esc(h.by || '')}</div></td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
-          <td><input type="checkbox" data-hookk="neu" data-id="${i}" ${h.neu ? 'checked' : ''}></td><td><input type="checkbox" data-hookk="masalah" data-id="${i}" ${h.masalah ? 'checked' : ''}></td>
+          <td>⚠️ Pesanan bermasalah</td>
           <td class="actions"><button class="btn sm" data-tim="hooktest" data-id="${i}">Tes</button>${IS_TIM && h.by !== timName ? '' : ` <button class="icon-btn del" data-tim="hookdel" data-id="${i}" title="Hapus">${TRASH}</button>`}</td></tr>`).join('') ||
-        '<tr><td colspan="5" class="muted">Belum ada webhook. Tambahkan supaya dapat notifikasi saat ada pesanan masuk.</td></tr>'}</tbody></table></div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Notifikasi dikirim oleh dashboard pengendali (VPS) begitu pesanan masuk.</div></div>`;
+        '<tr><td colspan="4" class="muted">Belum ada webhook. Tambahkan supaya dapat notifikasi saat ada pesanan bermasalah.</td></tr>'}</tbody></table></div>
+      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini <b>hanya pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot, perlu diambil Tim Sales).</div></div>`;
   }
   function openHookAdd(){
     openModal('+ Webhook Discord', `<div class="field"><label>Nama (mis. Grup Tim Sales)</label><input class="f" id="hkName"></div>
       <div class="field"><label>URL webhook Discord</label><input class="f" id="hkUrl" placeholder="https://discord.com/api/webhooks/…" autocomplete="off"></div>
-      <label class="row-gap" style="gap:6px;font-size:13px"><input type="checkbox" id="hkNeu" checked> Pesanan baru masuk</label>
-      <label class="row-gap" style="gap:6px;font-size:13px;margin-top:4px"><input type="checkbox" id="hkMas" checked> Username bermasalah (perlu diambil Tim Sales)</label><div class="err" id="hkErr"></div>`,
+      <p class="muted" style="font-size:12.5px;margin:4px 0 0">Notifikasi yang dikirim: hanya pesanan bermasalah (username tidak cocok, perlu diambil Tim Sales).</p><div class="err" id="hkErr"></div>`,
       `<button class="btn" data-close>Batal</button><button class="btn primary" id="hkGo">Simpan</button>`);
     $('#hkGo').onclick = () => {
       const url = $('#hkUrl').value.trim(), name = $('#hkName').value.trim() || 'Webhook';
       if (!okHook(url)){ $('#hkErr').textContent = 'URL webhook Discord tidak valid.'; return; }
-      timHooks().push({ id: uid(), name, url, neu: $('#hkNeu').checked, masalah: $('#hkMas').checked, by: timName || 'Pemilik', at: Date.now() });
+      timHooks().push({ id: uid(), name, url, neu: false, masalah: true, by: timName || 'Pemilik', at: Date.now() });
       save(); closeModal(); renderTim(); timLog(`tambah webhook Discord "${name}"`);
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `✅ Webhook **${name}** tersambung ke ORNA KUY Tim Sales.` }) }).catch(() => {});
       toast('Webhook disimpan — pesan tes dikirim ke Discord');
