@@ -3296,7 +3296,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Pesanan baru</th><th>Pesanan bermasalah</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}</td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
           <td><input type="checkbox" data-ohookk="neu" data-id="${i}" ${h.neu !== false ? 'checked' : ''}></td><td><input type="checkbox" data-ohookk="masalah" data-id="${i}" ${h.masalah !== false ? 'checked' : ''}></td>
-          <td class="actions"><button class="btn sm" data-tim="ohooktest" data-id="${i}">Tes</button> <button class="btn sm" data-tim="ohooksaldo" data-id="${i}" title="Kirim contoh pengingat tambah saldo (data sekarang) + mention pemilik">Tes saldo</button> <button class="icon-btn del" data-tim="ohookdel" data-id="${i}" title="Hapus">${TRASH}</button></td></tr>`).join('') ||
+          <td class="actions"><button class="btn sm" data-tim="ohooktest" data-id="${i}">Tes</button> <button class="icon-btn del" data-tim="ohookdel" data-id="${i}" title="Hapus">${TRASH}</button></td></tr>`).join('') ||
         '<tr><td colspan="5" class="muted">Belum ada. Webhook di sini menerima pesanan baru &amp; pesanan bermasalah.</td></tr>'}</tbody></table></div>
       <div class="muted" style="font-size:12px;margin-top:6px">Khusus pemilik — tidak terlihat oleh tim. Hasil kirim robot (terkirim / gagal / saldo) tetap lewat webhook robot (secret DISCORD_WEBHOOK_ROBUX).</div></div>`;
   }
@@ -3446,10 +3446,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `✅ Webhook **${name}** tersambung ke panel utama ORNA KUY.` }) }).catch(() => {});
       toast('Webhook panel utama disimpan'); return;
     }
-    if (k === 'ohooksaldo'){ const h = ownHooks()[+b.dataset.id]; if (!h) return;
-      const txt = saldoReminderText() || '💸 **Tambah saldo Robux hari ini** — semua akun saldonya sudah cukup (tidak ada yang perlu ditambah ≥ 400).';
-      fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: (`<@${OWNER_DC}> 🧪 TES — ` + txt).slice(0, 1900), allowed_mentions: { parse: [], users: [OWNER_DC] } }) })
-        .then(r => toast(r.ok ? 'Contoh pengingat saldo terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
     if (k === 'ohooktest'){ const h = ownHooks()[+b.dataset.id]; if (h) fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🔔 Tes notifikasi panel utama ORNA KUY' }) }).then(r => toast(r.ok ? 'Tes terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
     if (k === 'ohookdel'){ const h = ownHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; hookDel('ownHooks', h); ownHooks().splice(+b.dataset.id, 1); save(); renderTim(); return; }
     if (k === 'hooktest'){ const h = timHooks()[+b.dataset.id]; if (h){ fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `🔔 Tes notifikasi ORNA KUY Tim Sales (${timName || 'Pemilik'})` }) }).then(r => toast(r.ok ? 'Tes terkirim ke Discord' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); } return; }
