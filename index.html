@@ -2357,7 +2357,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     kqSave(); renderKirim();
     try {
       await enqueue(it.pad, { action, order: safeId(it.order), account: it.akun, user: it.user, display: it.display || '',
-        amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(), manual: !!it.manual,
+        amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(), manual: !!it.manual, resend: !!it.resend,
         // username tidak cocok: Discord + screenshot daftar akun hanya dikirim di percobaan terakhir
         nk: it.nkTries || 0, nkFinal: !(it.auto && !it.test) || (it.nkTries || 0) >= 3,
         known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
@@ -2879,7 +2879,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td style="white-space:normal;max-width:280px"><span class="pill ${cls}">${lbl}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(it.msg || '')}</div>${(it.status === 'terkirim' || it.status === 'tertahan') ? `<div style="font-size:12px;margin-top:3px;color:${/✗/.test(it.vcg || '') ? 'var(--red,#f87171)' : 'var(--green,#4ade80)'}">${esc(it.vcg || 'VCGamers: menunggu tab VCGamers (chat + Proses)…')}</div>` : it.vcg ? `<div style="font-size:12px;margin-top:3px;color:#f59e0b">${/Proses VCG ✓/.test(it.vcg) ? '⚠ Sudah diproses di VCGamers — Robux BELUM terkirim · ' : ''}${esc(it.vcg)}</div>` : ''}</td>
           <td class="actions" style="white-space:nowrap">${
             it.status === 'siap' ? `<button class="btn sm primary" data-kq="view" data-id="${esc(it.id)}">${it.test ? 'Lihat hasil tes' : 'Lihat &amp; Kirim'}</button>` :
-            it.status === 'tertahan' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
+            it.status === 'tertahan' ? `<button class="btn sm primary" data-kq="resend" data-id="${esc(it.id)}">↻ Kirim ulang</button><button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             it.status === 'tim' ? `<span class="pill wait" title="Dikirim manual oleh tim">👥 ${esc(it.timBy || 'tim')}</span>` : busy ? (it.status === 'menyiapkan' && !it.stopReq ? `<button class="btn sm" style="color:#f87171;border-color:#f87171" data-kq="stop" data-id="${esc(it.id)}" title="Hentikan paksa (hanya sebelum Robux dikirim)">■ Stop</button>` : '') : it.status === 'terkirim' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Bukti</button>${it.prevStatus || /^(Penerima tidak bisa|Hasil kirim tidak jelas)/i.test(it.msg || '') ? `<button class="btn sm" data-kq="undo" data-id="${esc(it.id)}" title="Batalkan tandai terkirim">↩ Batalkan</button>` : ''}` :
             it.status === 'periksa' ? `<button class="btn sm" data-kq="view" data-id="${esc(it.id)}">Lihat</button><button class="btn sm" data-kq="done" data-id="${esc(it.id)}">Tandai terkirim</button>` :
             (it.status === 'tidak_ketemu' ? `<button class="btn sm" data-kq="edit" data-id="${esc(it.id)}" title="Ubah username / display name sesuai screenshot pembeli, lalu kirim ulang">✎ Ubah</button>` : '') +
@@ -2992,6 +2992,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (pickRow(it.robux, [])) kqRun(it, +it.robux <= autoMax() && kAuto ? 'auto' : 'prepare'); else { it.msg = whyNoPad(it.robux); kqSave(); renderKirim(); toast('⚠ ' + it.msg); }
     }
     else if ((k === 'prep' || k === 'edit') && it && it.status === 'tim'){ toast(`Pesanan ini sedang dikerjakan tim (${it.timBy}) — robot tidak boleh mengirim`); }
+    else if (k === 'resend' && it && it.status === 'tertahan'){
+      if (!confirm(`Kirim ulang ${fmtInt(it.robux)} Robux ke ${it.display || ''} (@${it.user})?\n\nRobux sebelumnya TIDAK keluar (ditolak Roblox). Robot menyiapkan ulang sampai layar konfirmasi — lalu kamu cek screenshot dan klik "Lihat & Kirim".`)) return;
+      it.resend = true; it.skip = []; it.nkTries = 0; it.failBy = {}; it.prevStatus = 'tertahan';
+      if (!it.padFixed && !pickRow(it.robux, [])){ const w = whyNoPad(it.robux); it.msg = w; kqSave(); renderKirim(); toast('⚠ ' + w); return; }
+      kqRun(it, 'prepare');
+      if (IS_TIM) timLog(`kirim ulang (setelah tertahan) ${fmtInt(it.robux)} Robux ke @${it.user}`, it.order);
+    }
     else if (k === 'prep' && it){
       // klik manual = keputusan pemilik: semua akun boleh dicoba lagi (daftar "akun yang dilewati" & hitungan gagal direset)
       it.skip = []; it.nkTries = 0; it.failBy = {};

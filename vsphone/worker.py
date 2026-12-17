@@ -52,7 +52,7 @@ RUN = os.environ.get("GITHUB_RUN_ID", "lokal")
 LOCK_TTL = 20 * 60   # detik
 
 
-def claim(order_id, nonce):
+def claim(order_id, nonce, force=False):
     """Kunci pesanan untuk HP ini (lock/<order>.json di branch status). Dibuat secara atomik: GitHub menolak
     membuat file yang sudah ada tanpa sha, jadi dua HP tidak mungkin sama-sama mendapat kunci pesanan yang sama.
     → True kalau HP ini boleh mengerjakan pesanan."""
@@ -70,8 +70,14 @@ def claim(order_id, nonce):
         lk = json.loads(base64.b64decode(cur["content"]))
         mine = lk.get("pad") == PAD
         expired = time.time() - int(lk.get("at", 0)) > LOCK_TTL and not lk.get("final")
-        if lk.get("final"):
+        if lk.get("final") and not force:
             return False                      # pesanan sudah terkirim/tertahan → tidak boleh dikerjakan lagi
+        if lk.get("final") and force:         # Kirim ulang pesanan tertahan (status sudah dicek tertahan sebelum ini)
+            r = requests.put(API + path, json=body(cur["sha"]), headers=H, timeout=30)
+            if r.ok:
+                return True
+            time.sleep(1)
+            continue
         if mine or expired:
             r = requests.put(API + path, json=body(cur["sha"]), headers=H, timeout=30)
             if r.ok:
@@ -178,7 +184,9 @@ def main():
                             continue
                         # pesanan ini sudah pernah terkirim/tertahan/perlu dicek → JANGAN pernah diproses lagi
                         # (mis. dashboard terbuka di 2 perangkat dan sama-sama mengantrikan pesanan yang sama)
-                        if o.get("state") in ("terkirim", "tertahan", "periksa") and job.get("action") in ("auto", "send", "prepare"):
+                        # kecuali "Kirim ulang" dari dashboard untuk pesanan TERTAHAN (Robux belum keluar)
+                        if o.get("state") in ("terkirim", "tertahan", "periksa") and job.get("action") in ("auto", "send", "prepare") \
+                                and not (job.get("resend") and o.get("state") == "tertahan"):
                             print("dilewati, sudah", o.get("state"), job.get("order"), flush=True)
                             continue
                 except Exception:
@@ -193,7 +201,7 @@ def main():
                     print("dilewati (mode Stop)", job.get("order"), flush=True)
                     continue
                 lockable = job.get("action") in ("prepare", "auto", "send")
-                if lockable and not claim(order_id, n):
+                if lockable and not claim(order_id, n, force=bool(job.get("resend"))):
                     # pesanan ini sedang/sudah dikerjakan HP lain → jangan sentuh (cegah kirim dobel)
                     print("dilewati, dikunci HP lain / sudah final:", job.get("order"), flush=True)
                     continue
