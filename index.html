@@ -3180,8 +3180,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const okHook = u => /^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(String(u || '').trim());
   async function timHookSend(kind, text){
     for (const h of timHooks()){
-      if (!h.url || !['masalah', 'stok', 'stokhabis'].includes(kind) || (kind === 'masalah' && h.masalah === false)) continue;   // webhook tim: pesanan bermasalah + stok HP tim
-      const ids = kind === 'stokhabis' ? String(h.mention || '').split(/[\s,;]+/).map(x => x.replace(/[^\d]/g, '')).filter(x => x.length >= 15) : [];
+      if (!h.url || !['masalah', 'stok', 'stokhabis', 'ingat'].includes(kind) || ((kind === 'masalah' || kind === 'ingat') && h.masalah === false)) continue;   // webhook tim: pesanan bermasalah + pengingat kirim manual + stok HP tim
+      const ids = (kind === 'stokhabis' || kind === 'ingat') ? String(h.mention || '').split(/[\s,;]+/).map(x => x.replace(/[^\d]/g, '')).filter(x => x.length >= 15) : [];
       const body = { content: (ids.map(i => `<@${i}>`).join(' ') + (ids.length ? ' ' : '') + text).slice(0, 1900), allowed_mentions: { parse: [], users: ids } };
       try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch(e){}
     }
@@ -3245,6 +3245,50 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     timHookSend('stokhabis', timStokText(`🚨 **STOK HP TIM HABIS** — admin Tim Sales wajib menambah akun dengan stok Robux terbaru di Tim Sales → 📱 HP tim (pengingat tiap 5 menit, mulai ${new Date(st8.habis).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`)).catch(() => {});
   }
   setInterval(() => timStokTick().catch(() => {}), 60000);
+  // ---- ⏰ pengingat kirim Robux MANUAL untuk Tim Sales: tiap 5 menit selama masih ada pesanan bermasalah yang belum dikerjakan ----
+  const KIRIM_INGAT_MS = 5 * 60000;
+  const manPending = () => kq.filter(x => !x.test && (nkFinal(x) || x.status === 'tim'));
+  const manAge = x => { const t = +x.nkHook || +x.timAt || +x.u || 0; return t ? Math.max(0, Math.round((Date.now() - t) / 60000)) : 0; };
+  const manLine = x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order} — ${x.status === 'tim' ? `diambil **${x.timBy || '?'}**, belum diproses` : '**belum diambil**'} (${manAge(x)} mnt)`;
+  let manIngatAt = 0;
+  async function manIngatTick(){
+    if (!isLeader || !timHooks().length) return;
+    const st8 = db.settings.timStok = db.settings.timStok || {};
+    const L = manPending();
+    if (!L.length){ if (st8.manIngat){ st8.manIngat = 0; save(); timHookSend('ingat', '✅ Semua pesanan kirim manual sudah dikerjakan — pengingat dihentikan.').catch(() => {}); } return; }
+    if (!st8.manIngat){ st8.manIngat = Date.now(); save(); }
+    if (Date.now() - manIngatAt < KIRIM_INGAT_MS) return;
+    manIngatAt = Date.now();
+    const blm = L.filter(nkFinal).length, ambil = L.length - blm;
+    timHookSend('ingat', `⏰ **PENGINGAT KIRIM ROBUX MANUAL** — ${L.length} pesanan menunggu Tim Sales (${blm} belum diambil · ${ambil} sudah diambil belum diproses)\n`
+      + L.slice(0, 15).map(manLine).join('\n') + (L.length > 15 ? `\n…dan ${L.length - 15} lainnya` : '')
+      + `\nBuka Tim Sales → 🧾 Pesanan bermasalah → **Ambil** → kirim lewat HP manual → **Proses** (Terkirim / Limit + SS bukti). Pengingat tiap 5 menit sampai semua selesai.`).catch(() => {});
+  }
+  setInterval(() => manIngatTick().catch(() => {}), 60000);
+  // pengingat di layar perangkat (tim & pemilik): banner + bunyi + notifikasi browser tiap 5 menit
+  let manLocalAt = 0;
+  function manBeep(){ try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain();
+    o.frequency.value = 880; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(.15, A.currentTime); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + .6); o.start(); o.stop(A.currentTime + .6); } catch(e){} }
+  function manLocalTick(){
+    const me = timName || 'Pemilik';
+    const L = manPending().filter(x => nkFinal(x) || !IS_TIM || x.timBy === me);
+    let bar = document.getElementById('manIngatBar');
+    if (!L.length){ if (bar) bar.remove(); return; }
+    if (!bar){ bar = document.createElement('div'); bar.id = 'manIngatBar';
+      bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#7f1d1d;color:#fff;border:1px solid #f87171;border-radius:12px;padding:10px 14px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:92vw;cursor:pointer';
+      bar.title = 'Klik untuk membuka daftar pesanan bermasalah';
+      bar.onclick = () => { const t = document.querySelector('#tabs a[data-view="tim"]'); if (t && t.offsetParent) t.click(); else location.hash = '#tim'; };
+      document.body.appendChild(bar); }
+    const blm = L.filter(nkFinal).length;
+    bar.innerHTML = `⏰ <b>${L.length} pesanan Robux harus dikirim manual</b> — ${blm} belum diambil${L.length - blm ? ` · ${L.length - blm} sudah diambil, belum diproses` : ''}`;
+    if (Date.now() - manLocalAt < KIRIM_INGAT_MS) return;
+    manLocalAt = Date.now();
+    manBeep();
+    try { if ('Notification' in window && Notification.permission === 'granted') new Notification('⏰ Kirim Robux manual', { body: `${L.length} pesanan menunggu Tim Sales (${blm} belum diambil)`, tag: 'orna-manual', renotify: true }); } catch(e){}
+  }
+  setInterval(manLocalTick, 30000);
+  setTimeout(manLocalTick, 5000);
+  document.addEventListener('click', () => { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch(e){} }, { once: true });
   function timHookHtml(){
     const L = timHooks();
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
