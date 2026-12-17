@@ -2575,9 +2575,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           if (VCG_DONE(x) && !['terkirim', 'tertahan', 'tim'].includes(x.status)){ if (!x.vcgSince){ x.vcgSince = Date.now(); ch = true; } }
           else if (x.vcgSince && ['terkirim', 'tertahan'].includes(x.status)){ x.vcgSince = 0; ch = true; }
         }
-        const need = kq.filter(x => timKind(x) && !x.nkHook);
+        const need = kq.filter(x => { const k = timKind(x); return k && (x.hookK || (x.nkHook ? 'nk' : '')) !== k; });
         if (need.length){
-          need.forEach(x => { x.nkHook = Date.now(); }); ch = true;
+          need.forEach(x => { x.hookK = timKind(x); x.nkHook = Date.now(); }); ch = true;
           const txt = need.map(x => `• [${TIM_KIND[timKind(x)][0]}] ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}${x.akun ? ' · akun ' + x.akun : ''}`).join('\n');
           ownHookSend('masalah', `⚠️ **${need.length} pesanan bermasalah** (menunggu Tim Sales)\n` + txt).catch(() => {});
           timHookSend('masalah', `⚠️ **${need.length} pesanan perlu diambil Tim Sales**\n` + txt).catch(() => {});
@@ -3040,9 +3040,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   //  nk = username tidak cocok setelah 3x · periksa = Cek manual (Robux mungkin sudah keluar, saldo sudah dicek ulang robot)
   //  vcg = sudah diproses di VCGamers tapi Robux belum terkirim (>2 menit tidak sedang dikerjakan robot)
   const VCG_DONE = x => /Proses VCG ✓/.test(x.vcg || '');
+  const TIM_BESAR = 2000;   // pesanan di atas 2.000 Robux langsung tampil di Tim Sales untuk dipantau / diambil manual
+  const KQ_RUN = ['menyiapkan', 'mengirim', 'siap'];
   const timKind = x => x.test ? '' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
-    : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'menyiapkan', 'mengirim', 'siap', 'tim'].includes(x.status)) ? 'vcg' : '';
-  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'] };
+    : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'tim', ...KQ_RUN].includes(x.status)) ? 'vcg'
+    : (+x.robux > TIM_BESAR && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'] };
   const timItem = x => !!timKind(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
   const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
@@ -3191,13 +3194,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = kq.filter(timItem).sort((a, b) => kqTime(b) - kqTime(a));
     const me = timName || 'Pemilik';
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah — perlu dicek / dikirim manual</b>
-      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim</div>
+      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (pantau robot, atau Ambil untuk kirim manual)</div>
       <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Status</th><th></th></tr></thead><tbody>${
       L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
           : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
-          : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
-        const act = timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
+          : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${timKind(x) === 'besar' ? '🤖 Robot: <b>' + esc((KQ_ST[x.status] || [x.status])[0]) + '</b> · ' : ''}${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
+        const act = timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
+          : timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
           : x.status === 'tim' && (x.timBy === me || !IS_TIM) ? `<button class="btn sm primary" data-tim="proses" data-id="${esc(x.id)}">Proses</button> <button class="btn sm" data-tim="lepas" data-id="${esc(x.id)}">Lepas</button>` : '';
         return `<tr><td class="num" style="font-size:12px">${esc(x.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${t ? `<div class="muted" style="font-family:inherit;font-size:11.5px">🕒 ${fmtWaktu(t)}</div>` : ''}</td>
           <td><b>${esc(x.display || '')}</b><div class="muted">@${esc(x.user || '')}</div></td><td class="r num">${fmtInt(x.robux)}</td><td>${st}</td><td class="actions">${act}</td></tr>`; }).join('') ||
@@ -3416,6 +3420,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (!it) return;
     if (k === 'ambil'){
       if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
+      if (KQ_RUN.includes(it.status)){ toast('Robot sedang menyiapkan/mengirim pesanan ini — tunggu hasilnya dulu'); return; }
       if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
       b.disabled = true;
       const me = timName || 'Pemilik';
