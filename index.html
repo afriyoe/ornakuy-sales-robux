@@ -2445,7 +2445,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (n){ save(); renderAll(); }
   }
   function applyRecon(pad, balances){
-    try { timStokNotify(pad, balances); } catch(e){}
     const lines = [];
     for (const [acc, val] of Object.entries(balances || {})){
       if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; continue; }
@@ -3209,25 +3208,43 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const c = e.target.closest && e.target.closest('[data-ohookk]'); if (!c) return;
     const h = ownHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.ohookk] = c.checked; save();
   });
-  // stok HP tim (hanya baris bertanda Tim) → webhook Tim Sales setiap kali robot selesai cek saldo HP tim
-  function timStokNotify(pad, balances){
+  // ---- stok HP tim → webhook Tim Sales: laporan harian + pengingat stok habis (tiap 5 menit sampai tim menambah akun/stok) ----
+  const TIM_MIN = 400;   // pesanan terkecil; akun dengan stok / sisa limit di bawah ini dianggap habis
+  function timStokText(title){
     const rows = phones().filter(p => p.tim && p.account);
-    if (!rows.some(p => p.pad === pad)) return;   // cek saldo HP pemilik tidak dikirim ke tim
-    const L = rows.map(p => { const a = findAcc(p.account), real = balances && typeof balances[p.account] === 'number' ? balances[p.account] : null;
-      return `• ${p.account}${p.manual ? ' (HP manual)' : ''} · stok ${fmtInt(real ?? p.saldo ?? 0)}${real == null && p.pad === pad && !p.manual ? ' (gagal dibaca)' : ''} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
-    const total = rows.reduce((t, p) => t + (+((balances && typeof balances[p.account] === 'number') ? balances[p.account] : p.saldo) || 0), 0);
-    timHookSend('stok', `📦 **Stok HP tim** (cek saldo ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})\n${L.join('\n')}\nTotal stok: **${fmtInt(total)} Robux**`).catch(() => {});
+    const L = rows.map(p => { const a = findAcc(p.account);
+      return `• ${p.account}${p.manual ? ' (HP manual)' : ''} · stok ${fmtInt(p.saldo || 0)} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
+    const total = rows.filter(p => !p.st || p.st === 'aktif').reduce((t, p) => t + (+p.saldo || 0), 0);
+    return `${title}\n${L.join('\n') || '• (belum ada akun di HP tim)'}\nTotal stok aktif: **${fmtInt(total)} Robux**`;
   }
+  const timStokOk = () => phones().some(p => p.tim && !p.manual && p.account && (!p.st || p.st === 'aktif')
+    && (+p.saldo || 0) >= TIM_MIN && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= TIM_MIN));
+  let timStokAt = 0;
+  async function timStokTick(){
+    if (!isLeader || !timHooks().length) return;
+    const st8 = db.settings.timStok = db.settings.timStok || {};
+    // laporan harian jam 09.00 WIB
+    const now = new Date(), day = today();
+    if (now.getHours() >= 9 && st8.daily !== day){ st8.daily = day; save(); timHookSend('stok', timStokText('📦 **Cek stok harian HP tim**')).catch(() => {}); }
+    // stok habis → ingatkan tiap 5 menit sampai ada akun dengan stok & limit cukup
+    if (!phones().some(p => p.tim)) return;
+    if (timStokOk()){ if (st8.habis){ st8.habis = 0; save(); timHookSend('stok', '✅ Stok HP tim sudah terisi lagi — pengingat dihentikan.').catch(() => {}); } return; }
+    if (!st8.habis){ st8.habis = Date.now(); save(); }
+    if (Date.now() - timStokAt < 5 * 60000) return;
+    timStokAt = Date.now();
+    timHookSend('stok', timStokText(`🚨 **STOK HP TIM HABIS** — admin Tim Sales wajib menambah akun dengan stok Robux terbaru di Tim Sales → 📱 HP tim (pengingat tiap 5 menit, mulai ${new Date(st8.habis).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`)).catch(() => {});
+  }
+  setInterval(() => timStokTick().catch(() => {}), 60000);
   function timHookHtml(){
     const L = timHooks();
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
       <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Webhook Tim Sales (admin tambahan)</b><button class="btn sm" data-tim="hookadd">+ Webhook</button></div>
       <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Notifikasi</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}<div class="muted" style="font-size:11px">oleh ${esc(h.by || '')}</div></td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
-          <td>⚠️ Pesanan bermasalah · 📦 Stok HP tim</td>
+          <td>⚠️ Bermasalah · 📦 Stok harian · 🚨 Stok habis</td>
           <td class="actions"><button class="btn sm" data-tim="hooktest" data-id="${i}">Tes</button>${IS_TIM && h.by !== timName ? '' : ` <button class="icon-btn del" data-tim="hookdel" data-id="${i}" title="Hapus">${TRASH}</button>`}</td></tr>`).join('') ||
         '<tr><td colspan="4" class="muted">Belum ada webhook. Tambahkan supaya dapat notifikasi saat ada pesanan bermasalah.</td></tr>'}</tbody></table></div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini hanya: <b>pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot) dan <b>stok HP tim</b> (akun bertanda Tim, setiap robot selesai cek saldo HP tim).</div></div>`;
+      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini hanya: <b>pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot), <b>cek stok harian</b> HP tim (jam 09.00), dan <b>pengingat stok habis</b> tiap 5 menit — berhenti otomatis begitu ada akun Tim aktif dengan stok &amp; sisa limit ≥ 400. Hanya akun bertanda Tim.</div></div>`;
   }
   function openHookAdd(){
     openModal('+ Webhook Discord', `<div class="field"><label>Nama (mis. Grup Tim Sales)</label><input class="f" id="hkName"></div>
@@ -3251,7 +3268,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function renderTim(){
     const box = $('#timBox'); if (!box || $('#view-tim').hidden) return;
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#timBox [data-ph]')) return;
-    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + timSalesHtml() + timSalesHtml2() + timHpHtml() + ownHookHtml() + timHookHtml() + timLogHtml();
+    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + (phones().some(p => p.tim) && !timStokOk() ? `<div class="banner" style="display:block;margin:0 0 12px;background:#7f1d1d33;color:#f87171">🚨 <b>Stok HP tim habis.</b> Tambahkan akun dengan stok Robux terbaru di 📱 HP tim (stok &amp; sisa limit minimal ${TIM_MIN}).</div>` : '') + timSalesHtml() + timSalesHtml2() + timHpHtml() + ownHookHtml() + timHookHtml() + timLogHtml();
   }
   // perubahan HP tim tercatat (input data-ph ditangani handler HP yang sama → catat ke log)
   document.addEventListener('change', e => {
