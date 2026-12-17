@@ -2217,6 +2217,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     throw new Error('Gagal menaruh pesanan di antrian robot');
   }
+  let ghLastErr = '';
   async function ghPutJson(path, obj, msg){
     const url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
     for (let i = 0; i < 4; i++){
@@ -2224,6 +2225,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       const sha = cur.ok ? (await cur.json()).sha : undefined;
       const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(obj)), branch: 'robux-status', sha }) });
       if (r.ok) return true;
+      ghLastErr = r.status + (r.status === 401 ? ' (token GitHub di perangkat ini tidak valid / kedaluwarsa)' : r.status === 403 || r.status === 404 ? ' (token tidak punya izin tulis ke repo ornakuy-sales-robux)' : r.status === 409 ? ' (bentrok, coba lagi)' : '');
+      if (r.status === 401 || r.status === 403) return false;
       await new Promise(res => setTimeout(res, 1000));
     }
     return false;
@@ -3183,17 +3186,17 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         $('#tsGo').disabled = true;
         try {
           const pinHash = pin ? sha256('ornakuy-tim:' + pin) : reg.pin;
-          if (pin) await putReg(r => { r.pin = pinHash; });
+          if (pin && !await putReg(r => { r.pin = pinHash; })) throw new Error('gagal menyimpan PIN tim — GitHub ' + ghLastErr);
           const raw = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), id = b64url(crypto.getRandomValues(new Uint8Array(9)));
           const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
           const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ url: sync.url, key: sync.key, token: kcfg.token, pin: pinHash }))));
           const inv = { iv: b64url(iv), ct: b64url(ct), exp: Date.now() + 864e5, label: $('#tsLabel').value.trim(), at: Date.now() };
-          if (!await ghPutJson(`tim-invite/${id}.json`, inv, 'undangan tim')) throw new Error('gagal menyimpan undangan');
+          if (!await ghPutJson(`tim-invite/${id}.json`, inv, 'undangan tim')) throw new Error('gagal menyimpan undangan — GitHub ' + ghLastErr);
           const link = location.origin + location.pathname + '#tim-join=' + id + '.' + b64url(raw);
           $('#tsOut').value = link; $('#tsOut').select();
           navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Tautan disalin — sekali pakai, berlaku 24 jam'), () => {});
           timLog('buat undangan tim' + (inv.label ? ' untuk ' + inv.label : ''));
-        } catch(e){ toast('Gagal: ' + e.message); }
+        } catch(e){ $('#tsOut').value = '❌ ' + e.message; toast('Gagal: ' + e.message); }
         $('#tsGo').disabled = false;
       };
     };
