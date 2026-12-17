@@ -939,7 +939,16 @@ class Robux:
         # belum diperbarui Roblox (sering masih angka lama saat dialog muncul)
         sent_amt = kind == "sukses" and key and int(re.sub(r"\D", "", key[0]) or 0) == int(amount)
         if sent_amt and not dropped:
-            return {"state": "terkirim", "msg": f"Terkirim — {key[0]} (saldo di layar belum diperbarui Roblox: {after})", "bukti": name,
+            # saldo belum turun di layar → cek ulang saldo akun otomatis (halaman Robux memuat saldo terbaru dari server)
+            try:
+                real = self.robux_page_balance()
+            except Exception as e:
+                self.log(f"cek ulang saldo gagal: {e}")
+                real = None
+            self.log(f"cek ulang saldo setelah terkirim: sebelum {before}, sekarang {real}")
+            if real is not None:
+                return {"state": "terkirim", "msg": f"Terkirim — {key[0]} · dicek ulang: saldo {before} → {real}", "bukti": name, "balance": real}
+            return {"state": "terkirim", "msg": f"Terkirim — {key[0]} (saldo belum terbaca, dihitung {before} → {before - amount if before is not None else '?'})", "bukti": name,
                     "balance": before - amount if before is not None else after}
         if kind == "sukses" and (after is None or dropped):
             return {"state": "terkirim", "msg": f"Terkirim — {key[0]}{bal_txt}", "bukti": name, "balance": after if after is not None else (before - amount if before is not None else None)}
