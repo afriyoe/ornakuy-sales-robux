@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797531378-EA9801BD-F5C17F4A",
+ "action": "auto",
+ "nonce": "mxrw75vu77x6w",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 500,
+ "user": "OMDOYOK_05",
+ "display": "DOYOKsetengahKUPLING",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2300 → 1800",
+ "balance": 1800,
+ "nick": "DOYOKsetengahKUPLING",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "OMDOYOK_05",
+ "to_nick": "DOYOKsetengahKUPLING",
+ "shots": [
+  "auto_01_cari_OMDOYOK_05.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T18:30:25.357266+00:00"
+}
