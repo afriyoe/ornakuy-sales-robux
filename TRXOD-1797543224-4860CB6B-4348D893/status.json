@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797543224-4860CB6B-4348D893",
+ "action": "auto",
+ "nonce": "mxs2ubc9pbou3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
+ "robux": 800,
+ "user": "Elki_Fz",
+ "display": "Elki_Fz",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Elki_Fz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Elki_Fz",
+ "to_nick": "Elki_Fz",
+ "shots": [
+  "auto_01_cari_Elki_Fz.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T21:36:13.658443+00:00"
+}
