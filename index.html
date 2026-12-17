@@ -2563,11 +2563,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const fresh = (f.orders || []).filter(o => !kqDel[o.order] && !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
         if (fresh.length){
           kqAdd(fresh.map(o => ({ ...o, auto: true, added: Date.now() })));
+          ownHookSend('neu', `🛒 **${fresh.length} pesanan baru**\n` + fresh.map(o => `• ${fmtInt(o.robux)} Robux · ${o.display || ''} (@${o.user || ''}) · ${o.order}`).join('\n')).catch(() => {});
         }
         // username tetap tidak cocok setelah 3x → minta Tim Sales mengambil
         const nk = kq.filter(x => nkFinal(x) && !x.nkHook);
         if (nk.length){
           nk.forEach(x => { x.nkHook = Date.now(); }); kqSave();
+          ownHookSend('masalah', `⚠️ **${nk.length} pesanan bermasalah** (username tidak cocok, menunggu Tim Sales)\n` + nk.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}`).join('\n')).catch(() => {});
           timHookSend('masalah', `⚠️ **${nk.length} pesanan perlu diambil Tim Sales** (username tidak cocok)
 ` + nk.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order}`).join('\n')).catch(() => {});
         }
@@ -3182,10 +3184,34 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }); } catch(e){}
     }
   }
+  // webhook PANEL UTAMA (pemilik): pesanan baru + pesanan bermasalah; tidak terlihat di perangkat tim
+  const ownHooks = () => (db.settings.ownHooks = Array.isArray(db.settings.ownHooks) ? db.settings.ownHooks : []);
+  async function ownHookSend(kind, text){
+    for (const h of ownHooks()){
+      if (!h.url || h[kind] === false) continue;
+      try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }); } catch(e){}
+    }
+  }
+  function ownHookHtml(){
+    if (IS_TIM) return '';
+    const L = ownHooks();
+    return `<div class="card" style="padding:12px 14px;margin-bottom:14px;border-color:var(--accent)">
+      <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Webhook panel utama (pemilik)</b><button class="btn sm" data-tim="ohookadd">+ Webhook</button></div>
+      <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Pesanan baru</th><th>Pesanan bermasalah</th><th></th></tr></thead><tbody>${
+        L.map((h, i) => `<tr><td>${esc(h.name || '—')}</td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
+          <td><input type="checkbox" data-ohookk="neu" data-id="${i}" ${h.neu !== false ? 'checked' : ''}></td><td><input type="checkbox" data-ohookk="masalah" data-id="${i}" ${h.masalah !== false ? 'checked' : ''}></td>
+          <td class="actions"><button class="btn sm" data-tim="ohooktest" data-id="${i}">Tes</button> <button class="icon-btn del" data-tim="ohookdel" data-id="${i}" title="Hapus">${TRASH}</button></td></tr>`).join('') ||
+        '<tr><td colspan="5" class="muted">Belum ada. Webhook di sini menerima pesanan baru &amp; pesanan bermasalah.</td></tr>'}</tbody></table></div>
+      <div class="muted" style="font-size:12px;margin-top:6px">Khusus pemilik — tidak terlihat oleh tim. Hasil kirim robot (terkirim / gagal / saldo) tetap lewat webhook robot (secret DISCORD_WEBHOOK_ROBUX).</div></div>`;
+  }
+  document.addEventListener('change', e => {
+    const c = e.target.closest && e.target.closest('[data-ohookk]'); if (!c) return;
+    const h = ownHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.ohookk] = c.checked; save();
+  });
   function timHookHtml(){
     const L = timHooks();
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
-      <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Notifikasi Discord (webhook)</b><button class="btn sm" data-tim="hookadd">+ Webhook</button></div>
+      <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Webhook Tim Sales (admin tambahan)</b><button class="btn sm" data-tim="hookadd">+ Webhook</button></div>
       <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Notifikasi</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}<div class="muted" style="font-size:11px">oleh ${esc(h.by || '')}</div></td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
           <td>⚠️ Pesanan bermasalah</td>
@@ -3215,7 +3241,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function renderTim(){
     const box = $('#timBox'); if (!box || $('#view-tim').hidden) return;
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#timBox [data-ph]')) return;
-    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + timSalesHtml() + timSalesHtml2() + timHpHtml() + timHookHtml() + timLogHtml();
+    box.innerHTML = (IS_TIM ? `<div class="muted" style="margin:-6px 0 10px">Masuk sebagai <b>${esc(timName)}</b> · <a href="#" data-tim="keluar">Keluar</a></div>` : '') + timSalesHtml() + timSalesHtml2() + timHpHtml() + ownHookHtml() + timHookHtml() + timLogHtml();
   }
   // perubahan HP tim tercatat (input data-ph ditangani handler HP yang sama → catat ke log)
   document.addEventListener('change', e => {
@@ -3231,6 +3257,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (k === 'keluar'){ try { sessionStorage.removeItem('ornakuy-timname'); sessionStorage.removeItem('ornakuy-unlock'); } catch(_){} location.reload(); return; }
     if (k === 'salesadd'){ openTimSaleAdd(); return; }
     if (k === 'hookadd'){ openHookAdd(); return; }
+    if (k === 'ohookadd' && !IS_TIM){
+      const name = prompt('Nama webhook (mis. Channel pemilik):', 'Pemilik'); if (name == null) return;
+      const url = (prompt('URL webhook Discord:') || '').trim(); if (!url) return;
+      if (!okHook(url)){ toast('URL webhook Discord tidak valid'); return; }
+      ownHooks().push({ id: uid(), name: name.trim() || 'Pemilik', url, neu: true, masalah: true, at: Date.now() }); save(); renderTim();
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `✅ Webhook **${name}** tersambung ke panel utama ORNA KUY.` }) }).catch(() => {});
+      toast('Webhook panel utama disimpan'); return;
+    }
+    if (k === 'ohooktest'){ const h = ownHooks()[+b.dataset.id]; if (h) fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🔔 Tes notifikasi panel utama ORNA KUY' }) }).then(r => toast(r.ok ? 'Tes terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
+    if (k === 'ohookdel'){ const h = ownHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; ownHooks().splice(+b.dataset.id, 1); save(); renderTim(); return; }
     if (k === 'hooktest'){ const h = timHooks()[+b.dataset.id]; if (h){ fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `🔔 Tes notifikasi ORNA KUY Tim Sales (${timName || 'Pemilik'})` }) }).then(r => toast(r.ok ? 'Tes terkirim ke Discord' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); } return; }
     if (k === 'hookdel'){ const h = timHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; timHooks().splice(+b.dataset.id, 1); save(); renderTim(); timLog(`hapus webhook "${h.name}"`); return; }
     if (k === 'hpadd'){ const manual = b.dataset.mode === 'manual'; phones().push({ id: uid(), pad: '', account: '', saldo: null, tim: true, manual, u: Date.now() }); save(); renderTim(); renderKirim(); timLog(`tambah HP ${manual ? 'manual' : 'otomatis'}`); return; }
