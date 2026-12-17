@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.3
+// @version      3.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -387,7 +387,7 @@
       if (!g.ok) return new Set();
       const j = await g.json();
       const arr = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
-      return new Set(arr.filter(x => x.ok && /^chat-nk/.test(x.step)).map(x => x.step.slice(5) + '|' + x.order));
+      return new Set(arr.filter(x => x.ok && /^chat-(nk|ulang)/.test(x.step)).map(x => x.step.slice(5) + '|' + x.order));
     } catch (e) { return new Set(); }
   }
   async function ghHead() {
@@ -540,6 +540,27 @@
         GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
       }
       const chatQ = GM_getValue('chatQ', {});
+      // id pembeli per pesanan disimpan 7 hari (dipakai untuk chat bukti "Kirim ulang" setelah pesanan hilang dari daftar)
+      const members = GM_getValue('members', {});
+      for (const o of orders) if (o.member) members[o.order] = { m: o.member, t: Date.now() };
+      for (const [k, v] of Object.entries(early)) if (v.o && v.o.member && !members[k]) members[k] = { m: v.o.member, t: Date.now() };
+      for (const k of Object.keys(members)) if (Date.now() - members[k].t > 7 * 864e5) delete members[k];
+      GM_setValue('members', members);
+      // KIRIM ULANG (pesanan tertahan yang dikirim ulang dari panel utama) → setelah terkirim, chat bukti SS terbaru + pesan sukses
+      if (Date.now() - (window.__ornaUlangAt || 0) > 20000) {
+        window.__ornaUlangAt = Date.now();
+        await kqStatus();
+        const ud = GM_getValue('ulangDone', {});
+        for (const x of kqItems.filter(x => x.resend && x.status === 'terkirim' && !x.test && !ud[x.order])) {
+          const st = await statusOf(x.order).catch(() => null);
+          if (!st || st.state !== 'terkirim') continue;
+          ud[x.order] = Date.now();
+          chatQ[x.order + '|ulang'] = { ord: x.order, state: 'terkirim', bukti: st.bukti || '', member: (members[x.order] || {}).m, n: 0, t: Date.now() };
+          note(x.order, 'kirim-ulang', true, 'terkirim setelah kirim ulang → chat bukti terbaru diantrikan');
+        }
+        for (const k of Object.keys(ud)) if (Date.now() - ud[k] > 7 * 864e5) delete ud[k];
+        GM_setValue('ulangDone', ud);
+      }
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
@@ -619,22 +640,24 @@
       // 2) SS bukti + pesan ke pembeli (wajib, dicoba terus)
       if (!GM_getValue('chatOff', false) && Object.keys(chatQ).length) {
         const shared = await chattedShared();
-        for (const [order, q] of Object.entries(chatQ)) {
-          if (shared.has(order)) { delete chatQ[order]; continue; }   // sudah dikirim dari komputer lain
+        const sharedU = Object.keys(chatQ).some(k => /\|ulang$/.test(k)) ? await sharedSteps() : new Set();
+        for (const [key, q] of Object.entries(chatQ)) {
+          const order = q.ord || key, step = q.ord ? 'chat-ulang' : 'chat';
+          if (q.ord ? sharedU.has('ulang|' + order) : shared.has(order)) { delete chatQ[key]; continue; }   // sudah dikirim dari komputer lain
           if (q.next && Date.now() < q.next) continue;
           try {
             const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
             const text = q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF);
             if (q.member) await apiChat(q.member, blob, text);
             else await chatSend(order, blob, text);
-            const c = GM_getValue('chatted', []); c.push(order); GM_setValue('chatted', c.slice(-300));
-            delete chatQ[order];
-            note(order, 'chat', true, blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)');
+            const c = GM_getValue('chatted', []); c.push(key); GM_setValue('chatted', c.slice(-300));
+            delete chatQ[key];
+            note(order, step, true, (q.ord ? 'kirim ulang: ' : '') + (blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)'));
           } catch (e) {
             q.n++; q.next = Date.now() + Math.min(60000, 5000 * q.n);
             const tooLong = Date.now() - q.t > 2 * 3600e3;
-            if (q.n === 1 || q.n % 5 === 0 || tooLong) note(order, 'chat', false, `SS BELUM TERKIRIM (percobaan ${q.n}): ${e.message}` + (tooLong ? ' — sudah 2 jam, kirim manual!' : ' — dicoba lagi otomatis'));
-            if (tooLong) delete chatQ[order];
+            if (q.n === 1 || q.n % 5 === 0 || tooLong) note(order, step, false, `SS BELUM TERKIRIM (percobaan ${q.n}): ${e.message}` + (tooLong ? ' — sudah 2 jam, kirim manual!' : ' — dicoba lagi otomatis'));
+            if (tooLong) delete chatQ[key];
           }
         }
       }
