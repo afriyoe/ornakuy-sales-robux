@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797531755-57818E0F-A7AAD832",
+ "action": "auto",
+ "nonce": "mxrw20qqkrq20",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 1000,
+ "user": "pakdede2",
+ "display": "RBXDUTT",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3300 → 2300",
+ "balance": 2300,
+ "nick": "RBXDUTT",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pakdede2",
+ "to_nick": "RBXDUTT",
+ "shots": [
+  "auto_01_cari_pakdede2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T18:26:56.812885+00:00"
+}
