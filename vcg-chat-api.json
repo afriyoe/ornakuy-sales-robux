@@ -1,0 +1,162 @@
+{
+ "GET apis.vcgamers.com/api/chat/seller/rooms/get-id/:id": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/chat/seller/rooms/get-id/:id",
+  "query": [],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": {
+    "id": "string"
+   }
+  },
+  "at": "2026-12-17T17:00:06.777Z"
+ },
+ "GET apis.vcgamers.com/api/chat/seller/rooms/detail/:id": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/chat/seller/rooms/detail/:id",
+  "query": [],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": {
+    "id": "string",
+    "name": "string",
+    "last_message_id": "string",
+    "icon": "string",
+    "frame": "string",
+    "buyer": {
+     "id": "string"
+    }
+   }
+  },
+  "at": "2026-12-17T17:00:07.418Z"
+ },
+ "GET apis.vcgamers.com/api/chat/seller/rooms": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/chat/seller/rooms",
+  "query": [
+   "page",
+   "limit"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": [
+    {
+     "id": "string",
+     "name": "string",
+     "icon": "string",
+     "frame": "string",
+     "last_message_date": "string",
+     "thumbnail_message": "string",
+     "thumbnail_message_type": "string",
+     "unread_count": "number",
+     "is_verified": "boolean"
+    }
+   ],
+   "paginate": {
+    "page": "number",
+    "limit": "number",
+    "total": "number"
+   }
+  },
+  "at": "2026-12-17T17:00:07.421Z"
+ },
+ "GET apis.vcgamers.com/api/chat/seller/template": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/chat/seller/template",
+  "query": [],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": [
+    {
+     "id": "string",
+     "template_text": "string"
+    }
+   ],
+   "paginate": {
+    "page": "number",
+    "limit": "number",
+    "total": "number"
+   }
+  },
+  "at": "2026-12-17T17:00:07.424Z"
+ },
+ "GET apis.vcgamers.com/api/chat/messages/list/:id": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/chat/messages/list/:id",
+  "query": [
+   "page",
+   "limit"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": [
+    {
+     "id": "string",
+     "message": "string",
+     "type": "string",
+     "sent_at": "string",
+     "sender_id": "string",
+     "is_read": "boolean",
+     "scan_status": "null",
+     "is_auto_reply": "boolean",
+     "is_reported": "boolean"
+    }
+   ],
+   "paginate": {
+    "page": "number",
+    "limit": "number",
+    "total": "number"
+   }
+  },
+  "at": "2026-12-17T17:00:07.425Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3Ab46d6ab0-1f1f-4239-bebb-50039067fa89/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3Ab46d6ab0-1f1f-4239-bebb-50039067fa89/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-17T17:00:08.481Z"
+ }
+}
