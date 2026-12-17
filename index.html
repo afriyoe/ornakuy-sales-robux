@@ -205,7 +205,7 @@
       <a href="#sales" data-view="sales">Sales</a>
       <a href="#payout" data-view="payout">Payout</a>
       <a href="#akun" data-view="akun">Akun</a>
-      <a href="#tim" data-view="tim">Tim</a>
+      <a href="#tim" data-view="tim">Sale</a>
     </nav>
     </div>
   </header>
@@ -2993,10 +2993,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         `<tr><td colspan="${IS_TIM ? 5 : 6}" class="muted">Belum ada penjualan manual.</td></tr>`}</tbody></table></div>
       <div class="muted" style="font-size:12px;margin-top:6px">Hanya penjualan yang dicatat tim secara manual. Penjualan robot tidak ditampilkan di sini.</div></div>`;
   }
+  // pilihan akun pengirim: akun di HP manual tim dulu, lalu semua akun di tab Akun
+  function akunDatalist(id){
+    const man = timRows().filter(p => p.manual && p.account), seen = new Set();
+    const opts = [...man.map(p => [noAt(p.account), `HP manual · stok ${fmtInt(p.saldo || 0)}`]),
+      ...db.accounts.map(a => [noAt(a.username), `${a.status || ''} · saldo ${fmtInt(calcSaldo(a))} · limit ${fmtInt(calcSisa(a))}`])]
+      .filter(([u]) => u && !seen.has(u.toLowerCase()) && seen.add(u.toLowerCase()));
+    return `<datalist id="${id}">${opts.map(([u, d]) => `<option value="${esc(u)}">${esc(d)}</option>`).join('')}</datalist>`;
+  }
   function openTimSaleAdd(){
     openModal('+ Sales manual', `
       <div class="field"><label>Tanggal <span class="req">*</span></label><input class="f num" type="date" id="tsTgl" value="${today()}"></div>
-      <div class="field"><label>Username akun pengirim <span class="req">*</span></label><input class="f" id="tsAkun" list="dl-username" placeholder="akun yang dipakai mengirim"></div>
+      <div class="field"><label>Username akun pengirim <span class="req">*</span></label><input class="f" id="tsAkun" list="dl-tsakun" placeholder="ketik / pilih akun yang dipakai mengirim" autocomplete="off">${akunDatalist('dl-tsakun')}</div>
       <div class="field"><label>Robux <span class="req">*</span></label><input class="f num" type="number" min="1" id="tsRbx"></div>
       <div class="field"><label>ID pesanan</label><input class="f num" id="tsId" placeholder="mis. TRXOD-… (kosongkan kalau tidak ada)"></div>
       <div class="field"><label>Username pembeli <span class="req">*</span></label><input class="f" id="tsTo" placeholder="@username penerima"></div>
@@ -3062,10 +3070,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td><b>${esc(x.display || '')}</b><div class="muted">@${esc(x.user || '')}</div></td><td class="r num">${fmtInt(x.robux)}</td><td>${st}</td><td class="actions">${act}</td></tr>`; }).join('') ||
         '<tr><td colspan="5" class="muted">Tidak ada pesanan bermasalah 🎉</td></tr>'}</tbody></table></div></div>`;
   }
+  let timLogOpen = false;
+  document.addEventListener('toggle', e => { if (e.target && e.target.id === 'timLogBox') timLogOpen = e.target.open; }, true);
   function timLogHtml(){
-    return `<div class="card" style="padding:12px 14px"><b>📝 Log aktivitas tim</b>
-      <div style="max-height:320px;overflow:auto;margin-top:6px;font-size:12.5px">${timLogCache.slice(0, 200).map(e =>
-        `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="muted">${fmtWaktu(e.t)}</span> · <b>${esc(e.by)}</b> — ${esc(e.a)}${e.order ? ` <span class="muted num">(${esc(e.order)})</span>` : ''}</div>`).join('') || '<span class="muted">Belum ada aktivitas.</span>'}</div></div>`;
+    return `<details class="card" id="timLogBox" style="padding:12px 14px" ${timLogOpen ? 'open' : ''}><summary style="cursor:pointer"><b>📝 Log aktivitas tim</b> <span class="muted" style="font-size:12px">(${timLogCache.length} · klik untuk ${timLogOpen ? 'tutup' : 'lihat'})</span></summary>
+      <div style="max-height:250px;overflow:auto;margin-top:6px;font-size:12.5px">${timLogCache.slice(0, 200).map(e =>
+        `<div style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="muted">${fmtWaktu(e.t)}</span> · <b>${esc(e.by)}</b> — ${esc(e.a)}${e.order ? ` <span class="muted num">(${esc(e.order)})</span>` : ''}</div>`).join('') || '<span class="muted">Belum ada aktivitas.</span>'}</div></details>`;
   }
   function renderTim(){
     const box = $('#timBox'); if (!box || $('#view-tim').hidden) return;
@@ -3115,8 +3125,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const man = timRows().filter(p => p.manual && p.account);
     openModal('Proses manual · ' + it.order, `
       <p class="muted" style="margin:0 0 10px">Pembeli <b>${esc(it.display)}</b> (@${esc(it.user)}) · <b>${fmtInt(it.robux)} Robux</b>. Cek screenshot akun dari pembeli di chat VCGamers, kirim manual dari HP manual, lalu unggah fotonya di sini.</p>
-      <div class="field"><label>Username akun pengirim <span class="req">*</span></label><input class="f" id="tpAkun" list="dl-tpakun" value="${esc(man[0] ? man[0].account : '')}" placeholder="akun di HP manual yang dipakai">
-        <datalist id="dl-tpakun">${man.map(p => `<option value="${esc(p.account)}">stok ${fmtInt(p.saldo || 0)} · ${esc(p.pad)}</option>`).join('')}</datalist></div>
+      <div class="field"><label>Username akun pengirim <span class="req">*</span></label><input class="f" id="tpAkun" list="dl-tpakun" autocomplete="off" value="${esc(man[0] ? man[0].account : '')}" placeholder="akun di HP manual yang dipakai">
+        ${akunDatalist('dl-tpakun')}</div>
       <div class="field"><label>Hasil</label><div class="row-gap">
         <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="terkirim" checked> ✅ Terkirim</label>
         <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="tertahan"> ⏸ Limit (akun pembeli)</label></div></div>
