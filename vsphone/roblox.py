@@ -897,6 +897,23 @@ class Robux:
         except Exception:
             self.last_text = ""
         after = self.panel_balance(ls) if ls else None
+        # dialog sukses muncul, tapi saldo di pojok biasanya baru berkurang beberapa detik kemudian →
+        # tunggu (maks ±10 dtk) sampai saldo berkurang, baru ambil screenshot bukti supaya di SS saldonya sudah turun
+        if kind == "sukses" and before is not None and after != before - amount:
+            end = time.time() + 10
+            while time.time() < end:
+                time.sleep(1.5)
+                img3, _ = self.screen()
+                ls3 = self.lines(img3)
+                key3 = next((l for l in ls3 for w in SUCCESS_WORDS if norm(w) in norm(l[0]) and re.search(r"\d", l[0])), None)
+                if not key3:
+                    break   # dialog sudah tertutup → pakai gambar pertama
+                a3 = self.panel_balance(ls3)
+                img, ls, key = img3, ls3, key3
+                if a3 is not None:
+                    after = a3
+                if after == before - amount:
+                    break
         name = None
         if kind == "batas":
             # Robux tidak keluar: tutup popup (OKE) lalu tandai akun limit → dashboard pindah ke akun/HP lain
