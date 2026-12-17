@@ -297,7 +297,7 @@
 
   <!-- TIM -->
   <section id="view-tim" hidden>
-    <div class="toolbar"><h2>Panel Tim</h2><div class="right"><button class="btn" id="btnTimSetup">👥 Akses tim</button></div></div>
+    <div class="toolbar"><h2>Panel Tim</h2><div class="right"><button class="btn" id="btnOwnerPw">🔑 Ganti sandi pemilik</button> <button class="btn" id="btnTimSetup">👥 Akses tim</button></div></div>
     <div id="timBox"></div>
   </section>
 
@@ -1566,6 +1566,36 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const HASH_MAIN = '544587b56e6ff96f1a4f498c35b388985bc0a3014f38368637b64e4935e1ccab';
   const HASH_AKUN = '3ad4aed648da15bee6d21a78e586d75a06fa41bc3e324ec71040fb88d75dea8f';
   const checkPw = (pw, hash) => sha256('ornakuy:' + pw) === hash;
+  // Sandi pemilik bisa diganti dari dashboard: hash tersimpan di robux-status/owner-lock.json (dibaca tanpa token),
+  // disalin di browser sebagai cadangan. Perangkat yang sudah "diingat" (mis. VPS bot) tetap terbuka.
+  let ownerHash = (() => { try { return localStorage.getItem('ornakuy-ownerhash') || HASH_MAIN; } catch(e){ return HASH_MAIN; } })();
+  async function ownerHashRefresh(){
+    try {
+      const r = await fetch('https://api.github.com/repos/afriyoe/ornakuy-sales-robux/contents/owner-lock.json?ref=robux-status&t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok){ const j = JSON.parse(atob((await r.json()).content.replace(/\n/g, ''))); if (j.hash){ ownerHash = j.hash; try { localStorage.setItem('ornakuy-ownerhash', j.hash); } catch(e){} } }
+    } catch(e){}
+  }
+  function openOwnerPw(){
+    openModal('🔑 Ganti sandi pemilik', `<form id="opForm"><div class="field"><label>Sandi lama</label><input class="f" type="password" id="opOld" autocomplete="current-password"></div>
+      <div class="field"><label>Sandi baru (min. 6 karakter)</label><input class="f" type="password" id="opNew" autocomplete="new-password"></div>
+      <div class="field"><label>Ulangi sandi baru</label><input class="f" type="password" id="opNew2" autocomplete="new-password"></div>
+      <p class="muted" style="font-size:12.5px;margin:4px 0 0">Berlaku di semua perangkat. Perangkat yang sudah "diingat" (mis. VPS bot) tetap terbuka.</p><div class="err" id="opErr"></div><button hidden></button></form>`,
+      `<button class="btn" data-close>Batal</button><button class="btn primary" id="opGo">Simpan sandi baru</button>`);
+    const go = async ev => {
+      ev && ev.preventDefault();
+      const o = $('#opOld').value, n = $('#opNew').value, n2 = $('#opNew2').value, err = t => { $('#opErr').textContent = t; };
+      await ownerHashRefresh();
+      if (!checkPw(o, ownerHash)) return err('Sandi lama salah.');
+      if (n.length < 6) return err('Sandi baru minimal 6 karakter.');
+      if (n !== n2) return err('Ulangan sandi baru tidak sama.');
+      if (!kcfg.token) return err('Token GitHub belum diisi di perangkat ini.');
+      const h = sha256('ornakuy:' + n);
+      if (!await ghPutJson('owner-lock.json', { hash: h, at: Date.now() }, 'ganti sandi pemilik')) return err('Gagal menyimpan — GitHub ' + ghLastErr);
+      ownerHash = h; try { localStorage.setItem('ornakuy-ownerhash', h); sessionStorage.setItem('ornakuy-unlock', h); } catch(e){}
+      closeModal(); toast('Sandi pemilik diganti');
+    };
+    $('#opForm').addEventListener('submit', go); $('#opGo').onclick = go;
+  }
   let akunOpen = false;
 
   function setupLock(onOpen){
@@ -1576,13 +1606,16 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (IS_TIM) return setupTimLock(onOpen);
     const form = $('#lockForm'), inp = $('#lockIn'), UNL = 'ornakuy-unlock';
     // sudah dibuka di tab ini (muat ulang/auto-update) atau perangkat ini diingat → langsung terbuka, bot tetap jalan
-    let ok = false; try { ok = sessionStorage.getItem(UNL) === HASH_MAIN || localStorage.getItem(UNL) === HASH_MAIN; } catch(e){}
+    const okH = v => v && (v === HASH_MAIN || v === ownerHash);
+    let ok = false; try { ok = okH(sessionStorage.getItem(UNL)) || okH(localStorage.getItem(UNL)); } catch(e){}
     if (ok){ $('#lock').remove(); $('#app').hidden = false; onOpen(); return; }
     setTimeout(() => inp.focus(), 50);
-    form.addEventListener('submit', e => {
+    ownerHashRefresh();
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (checkPw(inp.value, HASH_MAIN)){
-        try { sessionStorage.setItem(UNL, HASH_MAIN); if ($('#lockRemember').checked) localStorage.setItem(UNL, HASH_MAIN); } catch(e){}
+      await ownerHashRefresh();
+      if (checkPw(inp.value, ownerHash)){
+        try { sessionStorage.setItem(UNL, ownerHash); if ($('#lockRemember').checked) localStorage.setItem(UNL, ownerHash); } catch(e){}
         $('#lock').remove(); $('#app').hidden = false; onOpen();
       } else {
         $('#lockErr').textContent = 'Sandi salah.'; inp.value = '';
@@ -1598,6 +1631,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       document.querySelectorAll('#tabs a').forEach(a => { if (!['tim', 'akun'].includes(a.dataset.view)) a.hidden = true; });
       const rb = $('#rangeBar'); if (rb) rb.hidden = true;
       const bs = $('#btnTimSetup'); if (bs) bs.hidden = true;
+      const bo = $('#btnOwnerPw'); if (bo) bo.hidden = true;
       const qa = document.querySelector('[data-quick="accounts"]'); if (qa) qa.hidden = true;
       document.querySelector('.brand p').textContent = 'Panel Tim Sales';
       onOpen();
@@ -1612,9 +1646,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     $('#lockOwner').onclick = ev => {
       ev.preventDefault();
       const pw = prompt('Sandi pemilik (halaman utama):'); if (pw == null) return;
-      if (!checkPw(pw, HASH_MAIN)){ $('#lockErr').textContent = 'Sandi pemilik salah.'; return; }
+      if (!checkPw(pw, ownerHash)){ $('#lockErr').textContent = 'Sandi pemilik salah.'; return; }
       ['ornakuy-role', 'ornakuy-timpin', 'ornakuy-timdev'].forEach(k => { try { localStorage.removeItem(k); } catch(_){} });
-      try { sessionStorage.setItem('ornakuy-unlock', HASH_MAIN); } catch(_){}
+      try { sessionStorage.setItem('ornakuy-unlock', ownerHash); } catch(_){}
       location.hash = ''; location.reload();
     };
     form.addEventListener('submit', e => {
@@ -3293,6 +3327,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   $('#btnBackup').onclick = openBackup;
   $('#btnTarget').onclick = openTarget;
   $('#btnTimSetup').onclick = openTimSetup;
+  $('#btnOwnerPw').onclick = openOwnerPw;
   window.addEventListener('hashchange', route);
 
   load(); try { phResnap(); } catch(e){} persistLocal(); setSync(connected() ? 'ok' : 'off');
