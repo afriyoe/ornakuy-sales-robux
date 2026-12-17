@@ -2600,6 +2600,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           timHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
         }
       }
+      // 💸 pengingat tambah saldo: akun pemilik saldo 0 sejak hari sebelumnya tapi sisa limit masih ada → tiap hari mulai jam 07.00 WIB, mention pemilik
+      {
+        const wib = new Date(Date.now() + 7 * 3600e3), hari = wib.toISOString().slice(0, 10), tglWib = t => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
+        let chP = false;
+        for (const p of phones()){
+          if (p.saldo != null && +p.saldo <= 0){ if (!p.zeroAt){ p.zeroAt = Date.now(); p.u = Date.now(); chP = true; } }
+          else if (p.zeroAt){ p.zeroAt = 0; p.u = Date.now(); chP = true; }
+        }
+        if (chP) save();
+        if (wib.getUTCHours() >= 7 && db.settings.zeroDay !== hari){
+          const L = phones().filter(p => !p.tim && p.account && p.zeroAt && tglWib(p.zeroAt) < hari)
+            .map(p => ({ p, sisa: (a => a ? Math.round(calcSisa(a)) : 0)(findAcc(p.account)) })).filter(x => x.sisa >= 400);
+          db.settings.zeroDay = hari; save();
+          if (L.length) ownHookSend('masalah', `💸 **Tambah saldo Robux** — ${L.length} akun saldo 0 sejak kemarin tapi sisa limit masih ada:\n` +
+            L.map(({ p, sisa }) => `• ${p.account} · HP ${p.pad || '?'} · saldo 0 · sisa limit ${fmtInt(sisa)}`).join('\n'), OWNER_DC).catch(() => {});
+        }
+      }
       const f = await ghFile('vcg-orders.json');
       if (f && f.at !== lastOrdersAt){
         lastOrdersAt = f.at;
@@ -3256,10 +3273,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // webhook PANEL UTAMA (pemilik): pesanan baru + pesanan bermasalah; tidak terlihat di perangkat tim
   const ownHooks = () => (db.settings.ownHooks = Array.isArray(db.settings.ownHooks) ? db.settings.ownHooks : []);
-  async function ownHookSend(kind, text){
+  const OWNER_DC = '808316680631615528';   // ID Discord pemilik (untuk mention pengingat tambah saldo)
+  async function ownHookSend(kind, text, mention = ''){
     for (const h of ownHooks()){
       if (!h.url || h[kind] === false) continue;
-      try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }); } catch(e){}
+      try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: ((mention ? `<@${mention}> ` : '') + text).slice(0, 1900), allowed_mentions: { parse: [], users: mention ? [mention] : [] } }) }); } catch(e){}
     }
   }
   function ownHookHtml(){
