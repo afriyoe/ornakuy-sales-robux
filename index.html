@@ -1596,7 +1596,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     };
     $('#opForm').addEventListener('submit', go); $('#opGo').onclick = go;
   }
-  let akunOpen = false;
+  let akunOpen = true;   // tab Akun tidak lagi dikunci sandi (pemilik & tim langsung bisa membuka)
 
   function setupLock(onOpen){
     if (timJoin){   // sedang mendaftar lewat tautan undangan → tetap di layar kunci, tidak membuka dashboard pemilik
@@ -3302,8 +3302,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     let v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (IS_TIM ? 'tim' : 'dashboard');
     if (IS_TIM){ akunOpen = true; if (!['tim', 'akun'].includes(v)){ v = 'tim'; location.hash = 'tim'; } }
     if (v === 'akun' && !akunOpen){ v = 'dashboard'; if (location.hash) location.hash = 'dashboard'; }
-    if (v !== 'akun' && akunOpen && !IS_TIM) lockAkun();
-    if (v === 'akun' && IS_TIM) setTimeout(renderAkun, 0);
+    if (v === 'akun') setTimeout(renderAkun, 0);
     VIEWS.forEach(x => $('#view-' + x).hidden = x !== v);
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === v));
     if (v === 'tim'){ renderTim(); timLogPull(); timSalesPull(); }
