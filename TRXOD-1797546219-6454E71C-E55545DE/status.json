@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1797546219-6454E71C-E55545DE",
+ "action": "prepare",
+ "nonce": "mxs4ncw3ji64x",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw211",
+ "robux": 5000,
+ "user": "KenziAseong",
+ "display": "Aseong",
+ "state": "siap",
+ "msg": "Siap kirim 5000 Robux ke Aseong (@KenziAseong)",
+ "balance": 5000,
+ "nick": "Aseong",
+ "retry": false,
+ "to_user": "KenziAseong",
+ "to_nick": "Aseong",
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_KenziAseong.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
+ ],
+ "at": "2026-12-17T22:27:45.596926+00:00"
+}
