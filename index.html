@@ -415,20 +415,58 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 
 <script>
 (() => {
-  // ---------- MODE TIM: tautan pengaturan sekali pakai dari pemilik (#tim-setup=...) ----------
-  // Menyimpan sambungan spreadsheet + token GitHub + PIN tim di perangkat anggota tim, lalu perangkat ini terkunci di mode Tim.
-  (() => {
-    const m = location.hash.match(/^#tim-setup=(.+)$/);
-    if (!m) return;
-    try {
-      const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
-      if (c.url && c.key) localStorage.setItem('ornakuy-sheet-v1', JSON.stringify({ url: c.url, key: c.key }));
-      if (c.token) localStorage.setItem('ornakuy-kirim-cfg', JSON.stringify({ token: c.token }));
-      if (c.pin) localStorage.setItem('ornakuy-timpin', c.pin);
-      localStorage.setItem('ornakuy-role', 'tim');
-      sessionStorage.removeItem('ornakuy-timname');
-    } catch(e){ alert('Tautan tim tidak valid'); }
+  // ---------- MODE TIM: daftar perangkat lewat tautan undangan SEKALI PAKAI (#tim-join=<id>.<kunci>) ----------
+  // Undangan disimpan terenkripsi (AES-GCM) di robux-status/tim-invite/<id>.json; kunci pembukanya hanya ada di tautan.
+  // Begitu dipakai, file undangan dihapus → tautan yang sama tidak bisa dipakai lagi. Pengaturan lalu tersimpan permanen
+  // di browser anggota tim sampai pemilik mematikan perangkat itu atau mengganti PIN (dicek dari tim-devices.json).
+  const TIM_REPO = 'afriyoe/ornakuy-sales-robux';
+  window.addEventListener('hashchange', () => { if (/^#tim-join=/.test(location.hash)) location.reload(); });
+  const timJoin = (() => {
+    const m = location.hash.match(/^#tim-join=([\w-]+)\.([\w-]+)$/);
+    if (!m) return null;
     history.replaceState(null, '', location.pathname + '#tim');
+    return (async () => {
+      const say = t => { const l = document.querySelector('#lockForm p'); if (l) l.textContent = t; };
+      say('Mendaftarkan perangkat ini…');
+      try {
+        const api = `https://api.github.com/repos/${TIM_REPO}/contents/tim-invite/${m[1]}.json`;
+        const g = await fetch(api + '?ref=robux-status&t=' + Date.now(), { cache: 'no-store' });
+        if (!g.ok) throw new Error('Tautan sudah dipakai atau tidak berlaku. Minta tautan baru ke pemilik.');
+        const j = await g.json(), inv = JSON.parse(atob(j.content.replace(/\n/g, '')));
+        if (Date.now() > +inv.exp) throw new Error('Tautan sudah kedaluwarsa (lebih dari 24 jam). Minta tautan baru ke pemilik.');
+        const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+        const key = await crypto.subtle.importKey('raw', b64u(m[2]), 'AES-GCM', false, ['decrypt']);
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u(inv.iv) }, key, b64u(inv.ct));
+        const c = JSON.parse(new TextDecoder().decode(plain));
+        const H = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
+        // hapus undangan dulu → kalau gagal, perangkat tidak didaftarkan (tautan tetap sekali pakai)
+        const d = await fetch(api, { method: 'DELETE', headers: H, body: JSON.stringify({ message: 'undangan tim dipakai', sha: j.sha, branch: 'robux-status' }) });
+        if (!d.ok) throw new Error('Tautan sudah dipakai di perangkat lain.');
+        const dev = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        // catat perangkat di daftar perangkat tim
+        const durl = `https://api.github.com/repos/${TIM_REPO}/contents/tim-devices.json`;
+        let regOk = false;
+        for (let i = 0; i < 4; i++){
+          const cur = await fetch(durl + '?ref=robux-status&t=' + Date.now(), { headers: H, cache: 'no-store' });
+          let reg = { pin: c.pin, devices: [] }, sha;
+          if (cur.ok){ const cj = await cur.json(); sha = cj.sha; try { reg = JSON.parse(decodeURIComponent(escape(atob(cj.content.replace(/\n/g, ''))))); } catch(_){} }
+          reg.devices = (reg.devices || []).concat({ id: dev, label: inv.label || '', at: Date.now(), ua: navigator.userAgent.slice(0, 90), active: true });
+          const r = await fetch(durl, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'perangkat tim baru', branch: 'robux-status', sha,
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(reg)))) }) });
+          if (r.ok){ regOk = true; break; }
+          await new Promise(res => setTimeout(res, 700));
+        }
+        if (!regOk) throw new Error('Gagal mendaftarkan perangkat. Minta tautan baru ke pemilik.');
+        localStorage.setItem('ornakuy-sheet-v1', JSON.stringify({ url: c.url, key: c.key }));
+        localStorage.setItem('ornakuy-kirim-cfg', JSON.stringify({ token: c.token }));
+        localStorage.setItem('ornakuy-timpin', c.pin);
+        localStorage.setItem('ornakuy-timdev', dev);
+        localStorage.setItem('ornakuy-role', 'tim');
+        sessionStorage.removeItem('ornakuy-timname');
+        say('Perangkat terdaftar ✓ Memuat panel tim…');
+        setTimeout(() => location.reload(), 800);
+      } catch(e){ say('❌ ' + e.message); }
+    })();
   })();
   const IS_TIM = (() => { try { return localStorage.getItem('ornakuy-role') === 'tim'; } catch(e){ return false; } })();
   let timName = (() => { try { return sessionStorage.getItem('ornakuy-timname') || ''; } catch(e){ return ''; } })();
@@ -3105,26 +3143,82 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       } catch(err){ $('#tpErr').textContent = 'Gagal: ' + err.message; $('#tpGo').disabled = false; }
     };
   }
-  // tautan pengaturan untuk anggota tim (dibuat pemilik)
+  // ---- akses tim: undangan sekali pakai (24 jam), perangkat berlaku 30 hari, bisa dimatikan / ganti PIN ----
+  const TIM_DAYS = 30;
+  const b64url = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  async function timDevicesGet(){ const d = await ghFile('tim-devices.json').catch(() => null); return d || { pin: '', devices: [] }; }
   function openTimSetup(){
-    openModal('👥 Akses tim', `<p style="margin:0 0 10px">Buat tautan untuk perangkat anggota tim. Perangkat itu akan terkunci di <b>mode Tim</b>: hanya <b>Panel Tim</b> (pesanan bermasalah, HP tim, log) dan <b>Akun</b>. Tim masuk dengan <b>nama</b> + <b>PIN tim</b>.</p>
-      <div class="field"><label>PIN tim (angka, min. 4 digit)</label><input class="f num" type="password" inputmode="numeric" id="tsPin" autocomplete="off"></div>
-      <label class="row-gap" style="gap:6px;font-size:13px;margin:6px 0"><input type="checkbox" id="tsRobot" ${db.settings.timRobot ? 'checked' : ''}> Robot boleh memakai HP otomatis tim (centang setelah kunci API VSPhone tim dipasang)</label>
-      <div class="banner" style="display:block;white-space:normal;margin:8px 0">⚠ Tautan berisi kunci spreadsheet &amp; token GitHub. Kirim hanya ke anggota tim lewat chat pribadi, jangan dibagikan di grup.</div>
-      <textarea class="f" id="tsOut" rows="3" style="width:100%;font-size:11px" readonly placeholder="Tautan muncul di sini"></textarea>`,
-      `<button class="btn" data-close>Tutup</button><button class="btn" id="tsSave">Simpan pengaturan</button><button class="btn primary" id="tsGo">Buat tautan</button>`);
-    $('#tsSave').onclick = () => { db.settings.timRobot = $('#tsRobot').checked; save(); renderKirim(); toast('Disimpan'); };
-    $('#tsGo').onclick = () => {
-      const pin = $('#tsPin').value.trim();
-      if (!/^\d{4,}$/.test(pin)){ toast('PIN minimal 4 angka'); return; }
-      if (!connected() || !kcfg.token){ toast('Sambungkan spreadsheet & isi token GitHub dulu di perangkat ini'); return; }
-      db.settings.timRobot = $('#tsRobot').checked; save();
-      const c = { url: sync.url, key: sync.key, token: kcfg.token, pin: sha256('ornakuy-tim:' + pin) };
-      const link = location.origin + location.pathname + '#tim-setup=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c)))));
-      $('#tsOut').value = link; $('#tsOut').select();
-      navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Tautan disalin'), () => {});
+    openModal('👥 Akses tim', `<div id="tsBox" class="muted">Memuat…</div>`, `<button class="btn" data-close>Tutup</button>`);
+    const draw = async () => {
+      const reg = await timDevicesGet(), now = Date.now();
+      const devs = (reg.devices || []).slice().sort((a, b) => b.at - a.at);
+      $('#tsBox').outerHTML = `<div id="tsBox">
+        <p style="margin:0 0 10px">Buat <b>tautan undangan sekali pakai</b> (berlaku 24 jam untuk diklik). Perangkat yang memakainya masuk <b>mode Tim</b> selama <b>${TIM_DAYS} hari</b>, lalu terkunci otomatis. Tim masuk dengan nama + PIN tim.</p>
+        <div class="field"><label>PIN tim ${reg.pin ? '(kosongkan kalau tidak diganti)' : '(angka, min. 4 digit)'}</label><input class="f num" type="password" inputmode="numeric" id="tsPin" autocomplete="off"></div>
+        <div class="field"><label>Untuk siapa (catatan)</label><input class="f" id="tsLabel" placeholder="mis. Budi - HP Android"></div>
+        <label class="row-gap" style="gap:6px;font-size:13px;margin:6px 0"><input type="checkbox" id="tsRobot" ${db.settings.timRobot ? 'checked' : ''}> Robot boleh memakai HP otomatis tim (centang setelah kunci API VSPhone tim dipasang)</label>
+        <div class="row-gap" style="margin:8px 0"><button class="btn primary" id="tsGo">Buat tautan undangan</button><button class="btn" id="tsPinOnly">Ganti PIN saja</button></div>
+        <textarea class="f" id="tsOut" rows="2" style="width:100%;font-size:11px" readonly placeholder="Tautan muncul di sini"></textarea>
+        <div style="margin-top:12px"><b style="font-size:13px">Perangkat tim</b>
+        <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Untuk</th><th>Didaftarkan</th><th>Berlaku sampai</th><th>Status</th><th></th></tr></thead><tbody>${
+          devs.map(d => { const exp = d.at + TIM_DAYS * 864e5, on = d.active && now < exp;
+            return `<tr><td>${esc(d.label || '—')}<div class="muted" style="font-size:11px">${esc((d.ua || '').slice(0, 50))}</div></td><td>${fmtWaktu(d.at)}</td><td>${fmtWaktu(exp)}</td>
+              <td>${on ? '<span class="pill Selesai">Aktif</span>' : d.active ? '<span class="pill Nonaktif">Kedaluwarsa</span>' : '<span class="pill Nonaktif">Dimatikan</span>'}</td>
+              <td>${on ? `<button class="btn sm danger" data-tsoff="${esc(d.id)}">Matikan</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted">Belum ada perangkat tim.</td></tr>'}</tbody></table></div></div></div>`;
+      $('#tsRobot').onchange = () => { db.settings.timRobot = $('#tsRobot').checked; save(); renderKirim(); toast('Disimpan'); };
+      const putReg = async mut => { const r = await timDevicesGet(); mut(r); return ghPutJson('tim-devices.json', r, 'akses tim'); };
+      $('#tsPinOnly').onclick = async () => {
+        const pin = $('#tsPin').value.trim(); if (!/^\d{4,}$/.test(pin)){ toast('PIN minimal 4 angka'); return; }
+        if (await putReg(r => { r.pin = sha256('ornakuy-tim:' + pin); })){ toast('PIN tim diganti — perangkat tim memakai PIN baru dalam ±1 menit'); timLog('ganti PIN tim'); draw(); }
+      };
+      document.querySelectorAll('[data-tsoff]').forEach(b => b.onclick = async () => {
+        if (!confirm('Matikan akses perangkat ini? Pengaturan di perangkat itu akan dihapus dalam ±1 menit.')) return;
+        if (await putReg(r => { (r.devices || []).forEach(d => { if (d.id === b.dataset.tsoff) d.active = false; }); })){ toast('Perangkat dimatikan'); timLog('matikan perangkat tim ' + b.dataset.tsoff); draw(); }
+      });
+      $('#tsGo').onclick = async () => {
+        const pin = $('#tsPin').value.trim();
+        if (!reg.pin && !/^\d{4,}$/.test(pin)){ toast('Isi PIN tim (min. 4 angka)'); return; }
+        if (pin && !/^\d{4,}$/.test(pin)){ toast('PIN minimal 4 angka'); return; }
+        if (!connected() || !kcfg.token){ toast('Sambungkan spreadsheet & isi token GitHub dulu di perangkat ini'); return; }
+        $('#tsGo').disabled = true;
+        try {
+          const pinHash = pin ? sha256('ornakuy-tim:' + pin) : reg.pin;
+          if (pin) await putReg(r => { r.pin = pinHash; });
+          const raw = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), id = b64url(crypto.getRandomValues(new Uint8Array(9)));
+          const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
+          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ url: sync.url, key: sync.key, token: kcfg.token, pin: pinHash }))));
+          const inv = { iv: b64url(iv), ct: b64url(ct), exp: Date.now() + 864e5, label: $('#tsLabel').value.trim(), at: Date.now() };
+          if (!await ghPutJson(`tim-invite/${id}.json`, inv, 'undangan tim')) throw new Error('gagal menyimpan undangan');
+          const link = location.origin + location.pathname + '#tim-join=' + id + '.' + b64url(raw);
+          $('#tsOut').value = link; $('#tsOut').select();
+          navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Tautan disalin — sekali pakai, berlaku 24 jam'), () => {});
+          timLog('buat undangan tim' + (inv.label ? ' untuk ' + inv.label : ''));
+        } catch(e){ toast('Gagal: ' + e.message); }
+        $('#tsGo').disabled = false;
+      };
     };
+    draw();
   }
+  // perangkat tim: cek tiap menit apakah masih aktif (belum dimatikan, belum lewat 30 hari) & ambil PIN terbaru
+  async function timDeviceCheck(){
+    if (!IS_TIM) return;
+    const dev = localStorage.getItem('ornakuy-timdev') || '';
+    const reg = await ghFile('tim-devices.json').catch(() => undefined);
+    if (reg === undefined) return;                          // jaringan bermasalah → jangan putuskan apa-apa
+    const d = ((reg || {}).devices || []).find(x => x.id === dev);
+    const ok = d && d.active && Date.now() < d.at + TIM_DAYS * 864e5;
+    if (!ok){
+      ['ornakuy-sheet-v1', 'ornakuy-kirim-cfg', 'ornakuy-timpin', 'ornakuy-timdev', 'ornakuy-role', 'ornakuy-sales-v1', 'ornakuy-kirim-q', 'ornakuy-kirim-q-del'].forEach(k => { try { localStorage.removeItem(k); } catch(_){} });
+      try { sessionStorage.clear(); } catch(_){}
+      document.body.innerHTML = `<div style="max-width:420px;margin:80px auto;text-align:center;font-family:system-ui"><h2>Akses tim berakhir</h2><p>${d && d.active ? `Masa berlaku ${TIM_DAYS} hari sudah habis.` : 'Akses perangkat ini dimatikan oleh pemilik.'} Minta tautan undangan baru ke pemilik.</p></div>`;
+      return;
+    }
+    if (reg.pin && reg.pin !== localStorage.getItem('ornakuy-timpin')){
+      localStorage.setItem('ornakuy-timpin', reg.pin);
+      try { sessionStorage.removeItem('ornakuy-timname'); } catch(_){} location.reload();   // PIN diganti → masuk ulang
+    }
+  }
+  if (IS_TIM){ setTimeout(timDeviceCheck, 5000); setInterval(timDeviceCheck, 60000); }
   setInterval(() => { if (!$('#view-tim').hidden){ timLogPull(); timSalesPull(); } }, 30000);
 
   const VIEWS = ['dashboard','sales','payout','akun','tim'];
