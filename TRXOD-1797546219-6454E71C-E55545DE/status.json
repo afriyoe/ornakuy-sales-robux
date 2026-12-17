@@ -1,20 +1,23 @@
 {
  "order": "TRXOD-1797546219-6454E71C-E55545DE",
- "action": "send",
- "nonce": "mxs4uuuvrjuej",
+ "action": "prepare",
+ "nonce": "mxs54zldkhhe1",
  "pad": "APP6C9A3KWOV1L3C",
  "account": "zodfiw211",
  "robux": 5000,
- "user": "Kenziaseong",
+ "user": "KenziAseong",
  "display": "Aseong",
- "state": "tertahan",
- "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
- "bukti": "send_02_bukti.jpg",
+ "state": "siap",
+ "msg": "Siap kirim 5000 Robux ke Aseong (@KenziAseong)",
  "balance": 5000,
+ "nick": "Aseong",
  "retry": false,
+ "to_user": "KenziAseong",
+ "to_nick": "Aseong",
  "shots": [
-  "send_01_setelah_kirim.jpg",
-  "send_02_bukti.jpg"
+  "prepare_01_cari_KenziAseong.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
  ],
- "at": "2026-12-17T22:31:07.566245+00:00"
+ "at": "2026-12-17T22:41:22.434869+00:00"
 }
