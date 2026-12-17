@@ -661,8 +661,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const m = Object.assign({}, remote || {}, local || {});
     const ph = mergePhones(local && local.vsPhones, remote && remote.vsPhones, local && local.vsPhonesDel, remote && remote.vsPhonesDel);
     m.vsPhones = ph.list; m.vsPhonesDel = ph.del;
+    // webhook Discord (tim & pemilik): gabungkan dari semua perangkat (bukan ditimpa versi lokal) + hormati yang dihapus
+    ['timHooks', 'ownHooks'].forEach(k => { const h = mergeHooks(local && local[k], remote && remote[k], local && local[k + 'Del'], remote && remote[k + 'Del']); m[k] = h.list; m[k + 'Del'] = h.del; });
     return m;
   }
+  const hookKey = h => h && (h.id || h.url);
+  function mergeHooks(l, r, ld, rd){
+    const del = Object.assign({}, rd || {}, ld || {}), map = new Map();
+    [...(Array.isArray(r) ? r : []), ...(Array.isArray(l) ? l : [])].forEach(h => { const k = hookKey(h); if (!k || del[k]) return;
+      const o = map.get(k); if (!o || (+h.u || +h.at || 0) >= (+o.u || +o.at || 0)) map.set(k, h); });
+    return { list: [...map.values()], del };
+  }
+  const hookDel = (k, h) => { (db.settings[k + 'Del'] = db.settings[k + 'Del'] || {})[hookKey(h)] = Date.now(); };
   function mergeRemote(d){
     const del = new Set(dirty.del), m = { ...d };
     MERGE_KEYS.forEach(k => {
@@ -1757,7 +1767,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         // ada perubahan lokal yang belum terkirim → gabungkan (data lokal menang), lalu kirim
         applyRemote(mergeRemote(d)); rememberIds(d); await push(); return;
       }
-      const phJ = x => JSON.stringify(((x.settings || {}).vsPhones) || []);
+      const phJ = x => JSON.stringify(['vsPhones', 'timHooks', 'ownHooks'].map(k => ((x.settings || {})[k]) || []));
       if (tablesJson(d) !== tablesJson(db) || phJ(mergeRemote(d)) !== phJ(db)) applyRemote(d);
       rememberIds(d); setSync('ok');
     } catch(e){ setSync('error', netErr(e)); }
@@ -3208,7 +3218,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   document.addEventListener('change', e => {
     const c = e.target.closest && e.target.closest('[data-ohookk]'); if (!c) return;
-    const h = ownHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.ohookk] = c.checked; save();
+    const h = ownHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.ohookk] = c.checked; h.u = Date.now(); save();
   });
   // ---- stok HP tim → webhook Tim Sales: laporan harian + pengingat stok habis (tiap 5 menit sampai tim menambah akun/stok) ----
   const TIM_MIN = 400;   // pesanan terkecil; akun dengan stok / sisa limit di bawah ini dianggap habis
@@ -3318,11 +3328,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   document.addEventListener('change', e => {
     const m = e.target.closest && e.target.closest('[data-hookmention]'); if (!m) return;
     const h = timHooks()[+m.dataset.hookmention]; if (!h) return;
-    h.mention = m.value.trim(); save(); toast('Mention disimpan'); timLog(`ubah mention stok habis webhook "${h.name}"`);
+    h.mention = m.value.trim(); h.u = Date.now(); save(); toast('Mention disimpan'); timLog(`ubah mention stok habis webhook "${h.name}"`);
   });
   document.addEventListener('change', e => {
     const c = e.target.closest && e.target.closest('[data-hookk]'); if (!c) return;
-    const h = timHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.hookk] = c.checked; save();
+    const h = timHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.hookk] = c.checked; h.u = Date.now(); save();
     timLog(`webhook "${h.name}": ${c.dataset.hookk === 'neu' ? 'pesanan baru' : 'username bermasalah'} ${c.checked ? 'aktif' : 'mati'}`);
   });
   function renderTim(){
@@ -3353,9 +3363,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       toast('Webhook panel utama disimpan'); return;
     }
     if (k === 'ohooktest'){ const h = ownHooks()[+b.dataset.id]; if (h) fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: '🔔 Tes notifikasi panel utama ORNA KUY' }) }).then(r => toast(r.ok ? 'Tes terkirim' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); return; }
-    if (k === 'ohookdel'){ const h = ownHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; ownHooks().splice(+b.dataset.id, 1); save(); renderTim(); return; }
+    if (k === 'ohookdel'){ const h = ownHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; hookDel('ownHooks', h); ownHooks().splice(+b.dataset.id, 1); save(); renderTim(); return; }
     if (k === 'hooktest'){ const h = timHooks()[+b.dataset.id]; if (h){ fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `🔔 Tes notifikasi ORNA KUY Tim Sales (${timName || 'Pemilik'})` }) }).then(r => toast(r.ok ? 'Tes terkirim ke Discord' : 'Gagal (' + r.status + ')'), () => toast('Gagal mengirim')); } return; }
-    if (k === 'hookdel'){ const h = timHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; timHooks().splice(+b.dataset.id, 1); save(); renderTim(); timLog(`hapus webhook "${h.name}"`); return; }
+    if (k === 'hookdel'){ const h = timHooks()[+b.dataset.id]; if (!h || !confirm(`Hapus webhook "${h.name}"?`)) return; hookDel('timHooks', h); timHooks().splice(+b.dataset.id, 1); save(); renderTim(); timLog(`hapus webhook "${h.name}"`); return; }
     if (k === 'hpadd'){ const manual = b.dataset.mode === 'manual'; phones().push({ id: uid(), pad: '', account: '', saldo: null, tim: true, manual, u: Date.now() }); save(); renderTim(); renderKirim(); timLog(`tambah HP ${manual ? 'manual' : 'otomatis'}`); return; }
     if (k === 'hpdel'){ const p = phones()[+b.dataset.id]; if (!p || !confirm(`Hapus HP ${p.pad || ''} ${p.account || ''}?`)) return;
       phones().splice(+b.dataset.id, 1); (db.settings.vsPhonesDel = db.settings.vsPhonesDel || {})[phRowId(p)] = Date.now(); save(); renderTim(); renderKirim(); timLog(`hapus HP ${p.pad || '?'} / ${p.account || '-'}`); return; }
