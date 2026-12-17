@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797547382-F25A62F0-EBA3128B",
+ "action": "auto",
+ "nonce": "mxs5bgv4bgpfd",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
+ "robux": 500,
+ "user": "227IQ8",
+ "display": "227IQ8",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4000 → 3500",
+ "balance": 3500,
+ "nick": "227IQ8",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "227IQ8",
+ "to_nick": "227IQ8",
+ "shots": [
+  "auto_01_cari_227IQ8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T22:45:50.060971+00:00"
+}
