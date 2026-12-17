@@ -2600,21 +2600,22 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           timHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
         }
       }
-      // 💸 pengingat tambah saldo: akun pemilik saldo 0 sejak hari sebelumnya tapi sisa limit masih ada → tiap hari mulai jam 07.00 WIB, mention pemilik
+      // 💸 pengingat tambah saldo (tiap hari mulai jam 07.00 WIB, mention pemilik): batas kirim per akun 5.000/hari →
+      //    tambah = min(5.000, sisa limit) − saldo sekarang (≈ yang terpakai kemarin), supaya hari ini bisa kirim penuh lagi
       {
-        const wib = new Date(Date.now() + 7 * 3600e3), hari = wib.toISOString().slice(0, 10), tglWib = t => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
-        let chP = false;
-        for (const p of phones()){
-          if (p.saldo != null && +p.saldo <= 0){ if (!p.zeroAt){ p.zeroAt = Date.now(); p.u = Date.now(); chP = true; } }
-          else if (p.zeroAt){ p.zeroAt = 0; p.u = Date.now(); chP = true; }
-        }
-        if (chP) save();
+        const wib = new Date(Date.now() + 7 * 3600e3), hari = wib.toISOString().slice(0, 10);
+        const kemarin = new Date(Date.now() + 7 * 3600e3 - 864e5).toISOString().slice(0, 10);
         if (wib.getUTCHours() >= 7 && db.settings.zeroDay !== hari){
-          const L = phones().filter(p => !p.tim && p.account && p.zeroAt && tglWib(p.zeroAt) < hari)
-            .map(p => ({ p, sisa: (a => a ? Math.round(calcSisa(a)) : 0)(findAcc(p.account)) })).filter(x => x.sisa >= 400);
+          const HARIAN = 5000;
+          const L = phones().filter(p => !p.tim && !p.manual && p.account && p.saldo != null).map(p => {
+            const a = findAcc(p.account), sisa = a ? Math.round(calcSisa(a)) : 0;
+            const pakai = db.sales.filter(x => x.tanggal === kemarin && ukey(x.pengirim) === ukey(p.account)).reduce((t, x) => t + (+x.robux || 0), 0);
+            return { p, sisa, pakai, tambah: Math.max(0, Math.min(HARIAN, sisa) - Math.max(0, +p.saldo)) };
+          }).filter(x => x.tambah >= 400);
           db.settings.zeroDay = hari; save();
-          if (L.length) ownHookSend('masalah', `💸 **Tambah saldo Robux** — ${L.length} akun saldo 0 sejak kemarin tapi sisa limit masih ada:\n` +
-            L.map(({ p, sisa }) => `• ${p.account} · HP ${p.pad || '?'} · saldo 0 · sisa limit ${fmtInt(sisa)}`).join('\n'), OWNER_DC).catch(() => {});
+          if (L.length) ownHookSend('masalah', `💸 **Tambah saldo Robux hari ini** (batas kirim ${fmtInt(HARIAN)}/akun/hari):\n` +
+            L.map(({ p, sisa, pakai, tambah }) => `• ${p.account} · HP ${p.pad || '?'} · terpakai kemarin ${fmtInt(pakai)} · saldo ${fmtInt(p.saldo)} · sisa limit ${fmtInt(sisa)} → **tambah ${fmtInt(tambah)}**`).join('\n') +
+            `\nTotal tambah: **${fmtInt(L.reduce((t, x) => t + x.tambah, 0))} Robux**`, OWNER_DC).catch(() => {});
         }
       }
       const f = await ghFile('vcg-orders.json');
