@@ -1,7 +1,25 @@
 {
- "at": "2026-12-17T19:43:44.182Z",
+ "at": "2026-12-17T20:08:54.077Z",
  "ver": "2.8",
  "rooms": [
+  {
+   "id": "1b672963-64ec-4695-9366-8e63073fe5b1",
+   "unread": 0,
+   "last": "2026-12-18 03:08:36",
+   "type": "TEXT"
+  },
+  {
+   "id": "ded7727f-7556-431b-a67e-44a71be93073",
+   "unread": 0,
+   "last": "2026-12-18 00:44:03",
+   "type": "TEXT"
+  },
+  {
+   "id": "742ad3be-6eb4-4962-bd96-e0fcb6a5fd94",
+   "unread": 0,
+   "last": "2026-12-18 01:27:06",
+   "type": "TEXT"
+  },
   {
    "id": "4aee860b-3643-4da9-9831-a0f0c3c273db",
    "unread": 0,
@@ -9,21 +27,9 @@
    "type": "TEXT"
   },
   {
-   "id": "742ad3be-6eb4-4962-bd96-e0fcb6a5fd94",
-   "unread": 4,
-   "last": "2026-12-18 01:27:06",
-   "type": "TEXT"
-  },
-  {
    "id": "2f95f5a0-c441-480e-9e4e-45cb47864b6d",
    "unread": 0,
    "last": "2026-12-18 00:58:44",
-   "type": "TEXT"
-  },
-  {
-   "id": "ded7727f-7556-431b-a67e-44a71be93073",
-   "unread": 2,
-   "last": "2026-12-18 00:44:03",
    "type": "TEXT"
   },
   {
@@ -55,38 +61,19 @@
    "unread": 0,
    "last": "2026-12-05 10:18:24",
    "type": "TEXT"
-  },
-  {
-   "id": "cae3ceac-1b3c-4b4c-82c5-7b2cc189cde6",
-   "unread": 0,
-   "last": "2026-12-17 17:57:46",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "742ad3be-6eb4-4962-bd96-e0fcb6a5fd94",
-   "unread": 4,
-   "buyer": "42a2af39-c149-4f30-9f45-b4ba7cc1c913",
+   "room": "1b672963-64ec-4695-9366-8e63073fe5b1",
+   "unread": 0,
+   "buyer": "673efcc2-5c50-4154-9069-7a1e3e201413",
    "seller": null,
    "last": {
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "IMAGE",
+    "type": "TEXT",
     "auto": false,
-    "ageMin": 77
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "ded7727f-7556-431b-a67e-44a71be93073",
-   "unread": 2,
-   "buyer": "1f489122-b9b6-4dde-9422-6bbba07b5241",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "IMAGE",
-    "auto": false,
-    "ageMin": 120
+    "ageMin": 0
    },
    "fromBuyer": false
   }
