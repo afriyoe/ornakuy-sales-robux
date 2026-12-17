@@ -2891,7 +2891,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if ($('#kqGo')) $('#kqGo').onclick = () => {
       openModal('Kirim Robux?', `<p style="margin:0">Kirim <b>${fmtInt(it.robux)} Robux</b> ke <b>${esc(it.display)}</b> (@${esc(it.user)}) dari akun <b>${esc(it.akun)}</b>? Robux yang sudah terkirim tidak bisa ditarik.</p>`,
         `<button class="btn" data-close>Batal</button><button class="btn primary" id="kqYakin">Yakin, kirim</button>`);
-      $('#kqYakin').onclick = () => { closeModal(); kqRun(it, 'send'); };
+      $('#kqYakin').onclick = () => { closeModal(); kqRun(it, 'send'); if (IS_TIM) timLog(`klik Kirim ${fmtInt(it.robux)} Robux ke @${it.user} dari ${it.akun}`, it.order); };
     };
     const want = shots.filter(s => /bukti|konfirmasi|hasil_cari|jumlah|setelah_kirim|saldo_akhir|tidak_ketemu|akun_salah|gagal|saldo|layar_berubah/.test(s));
     const urls = await Promise.all(want.map(s => shotUrl(it, s).catch(() => '')));
@@ -3194,13 +3194,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = kq.filter(timItem).sort((a, b) => kqTime(b) - kqTime(a));
     const me = timName || 'Pemilik';
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah — perlu dicek / dikirim manual</b>
-      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (pantau robot, atau Ambil untuk kirim manual)</div>
+      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (robot menyiapkan → cek screenshot lalu klik Lihat &amp; Kirim)</div>
       <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Status</th><th></th></tr></thead><tbody>${
       L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
           : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
           : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${timKind(x) === 'besar' ? '🤖 Robot: <b>' + esc((KQ_ST[x.status] || [x.status])[0]) + '</b> · ' : ''}${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
-        const act = timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
+        const act = timKind(x) === 'besar' && x.status === 'siap' && !x.test ? `<button class="btn sm primary" data-tim="lihatkirim" data-id="${esc(x.id)}">Lihat &amp; Kirim</button>`
+          : timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
           : timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
           : x.status === 'tim' && (x.timBy === me || !IS_TIM) ? `<button class="btn sm primary" data-tim="proses" data-id="${esc(x.id)}">Proses</button> <button class="btn sm" data-tim="lepas" data-id="${esc(x.id)}">Lepas</button>` : '';
         return `<tr><td class="num" style="font-size:12px">${esc(x.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${t ? `<div class="muted" style="font-family:inherit;font-size:11.5px">🕒 ${fmtWaktu(t)}</div>` : ''}</td>
@@ -3438,6 +3439,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       kqSave(); renderTim(); renderKirim(); timLog(`lepas pesanan (sebelumnya diambil ${by})`, it.order); return;
     }
     if (k === 'proses' && it.status === 'tim') openTimProses(it);
+    if (k === 'lihatkirim' && it.status === 'siap') openKirimView(it);
   });
   function openTimProses(it){
     const man = timRows().filter(p => p.manual && p.account);
