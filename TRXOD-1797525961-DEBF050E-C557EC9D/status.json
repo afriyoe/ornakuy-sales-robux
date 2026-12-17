@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797525961-DEBF050E-C557EC9D",
+ "action": "auto",
+ "nonce": "mxrssguxtehd9",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 1000,
+ "user": "gaktaunamacc",
+ "display": "Adalah",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Adalah",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "gaktaunamacc",
+ "to_nick": "Adalah",
+ "shots": [
+  "auto_01_cari_gaktaunamacc.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-17T16:55:05.753582+00:00"
+}
