@@ -2445,6 +2445,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (n){ save(); renderAll(); }
   }
   function applyRecon(pad, balances){
+    try { timStokNotify(pad, balances); } catch(e){}
     const lines = [];
     for (const [acc, val] of Object.entries(balances || {})){
       if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; continue; }
@@ -3180,7 +3181,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const okHook = u => /^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(String(u || '').trim());
   async function timHookSend(kind, text){
     for (const h of timHooks()){
-      if (!h.url || kind !== 'masalah' || h.masalah === false) continue;   // webhook tim: HANYA pesanan bermasalah
+      if (!h.url || !['masalah', 'stok'].includes(kind) || (kind === 'masalah' && h.masalah === false)) continue;   // webhook tim: pesanan bermasalah + stok HP tim
       try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text.slice(0, 1900), allowed_mentions: { parse: [] } }) }); } catch(e){}
     }
   }
@@ -3208,16 +3209,25 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const c = e.target.closest && e.target.closest('[data-ohookk]'); if (!c) return;
     const h = ownHooks()[+c.dataset.id]; if (!h) return; h[c.dataset.ohookk] = c.checked; save();
   });
+  // stok HP tim (hanya baris bertanda Tim) → webhook Tim Sales setiap kali robot selesai cek saldo HP tim
+  function timStokNotify(pad, balances){
+    const rows = phones().filter(p => p.tim && p.account);
+    if (!rows.some(p => p.pad === pad)) return;   // cek saldo HP pemilik tidak dikirim ke tim
+    const L = rows.map(p => { const a = findAcc(p.account), real = balances && typeof balances[p.account] === 'number' ? balances[p.account] : null;
+      return `• ${p.account}${p.manual ? ' (HP manual)' : ''} · stok ${fmtInt(real ?? p.saldo ?? 0)}${real == null && p.pad === pad && !p.manual ? ' (gagal dibaca)' : ''} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
+    const total = rows.reduce((t, p) => t + (+((balances && typeof balances[p.account] === 'number') ? balances[p.account] : p.saldo) || 0), 0);
+    timHookSend('stok', `📦 **Stok HP tim** (cek saldo ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})\n${L.join('\n')}\nTotal stok: **${fmtInt(total)} Robux**`).catch(() => {});
+  }
   function timHookHtml(){
     const L = timHooks();
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px">
       <div class="row-gap" style="justify-content:space-between;margin-bottom:6px"><b>🔔 Webhook Tim Sales (admin tambahan)</b><button class="btn sm" data-tim="hookadd">+ Webhook</button></div>
       <div class="table-wrap"><table style="font-size:12.5px"><thead><tr><th>Nama</th><th>Webhook</th><th>Notifikasi</th><th></th></tr></thead><tbody>${
         L.map((h, i) => `<tr><td>${esc(h.name || '—')}<div class="muted" style="font-size:11px">oleh ${esc(h.by || '')}</div></td><td class="num" style="font-size:11px">…${esc(String(h.url).slice(-6))}</td>
-          <td>⚠️ Pesanan bermasalah</td>
+          <td>⚠️ Pesanan bermasalah · 📦 Stok HP tim</td>
           <td class="actions"><button class="btn sm" data-tim="hooktest" data-id="${i}">Tes</button>${IS_TIM && h.by !== timName ? '' : ` <button class="icon-btn del" data-tim="hookdel" data-id="${i}" title="Hapus">${TRASH}</button>`}</td></tr>`).join('') ||
         '<tr><td colspan="4" class="muted">Belum ada webhook. Tambahkan supaya dapat notifikasi saat ada pesanan bermasalah.</td></tr>'}</tbody></table></div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini <b>hanya pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot, perlu diambil Tim Sales).</div></div>`;
+      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini hanya: <b>pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot) dan <b>stok HP tim</b> (akun bertanda Tim, setiap robot selesai cek saldo HP tim).</div></div>`;
   }
   function openHookAdd(){
     openModal('+ Webhook Discord', `<div class="field"><label>Nama (mis. Grup Tim Sales)</label><input class="f" id="hkName"></div>
