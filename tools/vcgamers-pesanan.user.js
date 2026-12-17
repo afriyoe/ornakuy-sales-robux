@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      2.7
+// @version      2.8
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -49,6 +49,16 @@
       ws.addEventListener('message', ev => { try { rec('WSMSG', String(url) + '#' + (JSON.parse(ev.data).type || JSON.parse(ev.data).event || 'msg'), null, 0, JSON.parse(ev.data)); } catch (e) {} }); } catch (e) {} return ws; };
     if (OWS) { W.WebSocket.prototype = OWS.prototype; Object.assign(W.WebSocket, OWS); }
   })();
+  async function saveChatApiPath(path, obj) {
+    try {
+      const tok = GM_getValue('token', ''); if (!tok) return;
+      const api = `https://api.github.com/repos/afriyoe/ornakuy-sales-robux/contents/${path}`;
+      const cur = await fetch(api + '?ref=robux-status&t=' + Date.now(), { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' });
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'diagnosa chat', branch: 'robux-status', sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 1)))) }) });
+    } catch (e) {}
+  }
   async function saveChatApi(all) {
     try {
       const tok = GM_getValue('token', ''); if (!tok) return;
@@ -288,10 +298,17 @@
   const apiProcess = o => vreq(`/seller/transaction/transaction/process?transaction_detail_id=${encodeURIComponent(o.tdid)}`,
     { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delivery_data: [''] }) });
   // Chat ke pembeli: room → upload gambar bukti → kirim gambar → kirim teks
+  // kirim chat + pelajari ID pengirim milik toko (dipakai membedakan pesan pembeli vs pesan kita)
+  async function vreqSend(path, opt) {
+    const j = await vreq(path, opt), d = (j && j.data) || {};
+    const sid = d.sender_id || (d.message && d.message.sender_id) || (d.data && d.data.sender_id);
+    if (sid && sid !== GM_getValue('sellerId', '')) GM_setValue('sellerId', String(sid));
+    return j;
+  }
   async function apiChat(member, blob, text) {
     const room = ((await vreq('/api/chat/seller/rooms/get-id/' + encodeURIComponent(member))).data || {}).id;
     if (!room) throw new Error('room chat pembeli tidak ditemukan');
-    const send = b => vreq('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, requester: 'SELLER', room_id: room, receiver: member }) });
+    const send = b => vreqSend('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, requester: 'SELLER', room_id: room, receiver: member }) });
     if (blob) {
       const fd = new FormData(); fd.append('file', new File([blob], 'bukti.jpg', { type: blob.type || 'image/jpeg' })); fd.append('module', 'chat');
       const key = ((await vreq('/api/storage/upload', { method: 'POST', body: fd })).data || {}).key;
@@ -391,6 +408,7 @@
     if (!GM_getValue('autoReply', true) || Date.now() - replyAt < 20000) return;
     replyAt = Date.now();
     const rooms = ((await vreq('/api/chat/seller/rooms?page=1&limit=20')).data || []);
+    const diag = [];
     const state = GM_getValue('roomState', {});
     let kqm = null, tpl = null, n = 0;
     for (const r of rooms) {
@@ -402,11 +420,15 @@
       const msgs = ((await vreq(`/api/chat/messages/list/${r.id}?page=1&limit=15`)).data || [])
         .slice().sort((a, b) => (Date.parse(a.sent_at) || 0) - (Date.parse(b.sent_at) || 0));
       const last = msgs[msgs.length - 1];
-      if (!last || !buyer) continue;
-      if (last.sender_id !== buyer || last.id === st.done) { state[r.id] = { ...st, date: r.last_message_date, done: last.sender_id !== buyer ? last.id : st.done }; continue; }
+      if (!last) continue;
+      // pesan pembeli = pengirimnya bukan toko (ID toko dipelajari dari pesan yang kita kirim); cadangan: sama dengan buyer.id room
+      const seller = GM_getValue('sellerId', '');
+      const fromBuyer = m => seller ? String(m.sender_id) !== seller : (buyer ? String(m.sender_id) === String(buyer) : false);
+      diag.push({ room: r.id, unread: r.unread_count, buyer: buyer || null, seller: seller || null, last: { sender: last.sender_id, type: last.type, auto: last.is_auto_reply, ageMin: Math.round((Date.now() - (Date.parse(last.sent_at) || 0)) / 60000) }, fromBuyer: fromBuyer(last) });
+      if (!fromBuyer(last) || last.id === st.done) { state[r.id] = { ...st, date: r.last_message_date, done: !fromBuyer(last) ? last.id : st.done }; continue; }
       if (Date.now() - (Date.parse(last.sent_at) || 0) < 60000) continue;         // beri waktu 1 menit (mungkin masih mengetik / dibalas manual)
       // pesan pembeli sejak balasan penjual terakhir
-      const tail = []; for (let i = msgs.length - 1; i >= 0 && msgs[i].sender_id === buyer; i--) tail.unshift(msgs[i]);
+      const tail = []; for (let i = msgs.length - 1; i >= 0 && fromBuyer(msgs[i]); i--) tail.unshift(msgs[i]);
       const text = tail.filter(m => m.type === 'TEXT').map(m => m.message).join(' '), hasImage = tail.some(m => m.type === 'IMAGE');
       // konteks pesanan pembeli ini (pesanan terbaru miliknya)
       kqm = kqm || await kqStatus();
@@ -416,8 +438,8 @@
       const cat = classify(text, hasImage, ctx);
       tpl = tpl || await replyTemplates();
       const reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
-      await vreq('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer }) });
+      await vreqSend('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer || last.sender_id }) });
       state[r.id] = { date: r.last_message_date, done: last.id, at: Date.now() };
       note(ctx ? ctx.order : 'chat-' + (r.name || r.id), 'balas-chat', true, `${cat}: ${reply}`);
       if (cat === 'lainnya') alertDc(`💬 Chat dari **${r.name || 'pembeli'}**: "${String(text || (hasImage ? '[gambar]' : '')).slice(0, 120)}" — sudah dibalas "${reply}", cek & jawab manual bila perlu`, 'chat-' + last.id, 1);
@@ -425,6 +447,12 @@
     }
     for (const k of Object.keys(state)) if (Date.now() - (state[k].at || Date.parse(state[k].date || '') || 0) > 3 * 864e5) delete state[k];
     GM_setValue('roomState', state);
+    say(`balas chat: ${diag.length} room dicek, ${n} dibalas`);
+    // catatan diagnosa (tanpa isi chat) tiap 10 menit → vcg-chat-debug.json
+    if (diag.length && Date.now() - GM_getValue('diagAt', 0) > 10 * 60000) {
+      GM_setValue('diagAt', Date.now());
+      saveChatApiPath('vcg-chat-debug.json', { at: new Date().toISOString(), ver: '2.8', rooms: rooms.slice(0, 10).map(r => ({ id: r.id, unread: r.unread_count, last: r.last_message_date, type: r.thumbnail_message_type })), diag });
+    }
   }
   async function tick() {
     try {
