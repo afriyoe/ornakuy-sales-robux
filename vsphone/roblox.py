@@ -902,7 +902,7 @@ class Robux:
         if kind == "sukses" and before is not None and after != before - amount:
             end = time.time() + 10
             while time.time() < end:
-                time.sleep(1.5)
+                time.sleep(2)   # cek tiap 2 dtk; begitu saldo turun langsung lanjut
                 img3, _ = self.screen()
                 ls3 = self.lines(img3)
                 key3 = next((l for l in ls3 for w in SUCCESS_WORDS if norm(w) in norm(l[0]) and re.search(r"\d", l[0])), None)
