@@ -139,7 +139,14 @@ def main():
     if other_alive():
         print("worker lain masih jalan untuk HP ini, keluar", flush=True)
         return
-    vs = VSPhone(provider="vsphone")
+    # HP milik akun VSPhone tim memakai kunci API tim (GitHub Secrets VSPHONE_TIM_AK / VSPHONE_TIM_SK)
+    if os.environ.get("A_ACCT") == "tim":
+        if not os.environ.get("VSPHONE_TIM_AK") or not os.environ.get("VSPHONE_TIM_SK"):
+            raise RuntimeError("VSPHONE_TIM_AK / VSPHONE_TIM_SK belum diisi di GitHub Secrets")
+        vs = VSPhone(ak=os.environ["VSPHONE_TIM_AK"], sk=os.environ["VSPHONE_TIM_SK"], provider="vsphone")
+        print("akun VSPhone: tim", flush=True)
+    else:
+        vs = VSPhone(provider="vsphone")
     done, etag, last = set(), None, time.time()
     # tandai worker hidup (dashboard memakai ini untuk tahu worker sudah jalan)
     heartbeat()

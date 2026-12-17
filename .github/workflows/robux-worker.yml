@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       pad: { description: "padCode HP VSPhone", required: true }
+      acct: { description: "akun VSPhone (kosong = pemilik, tim = akun VSPhone tim)", required: false, default: "" }
 
 permissions:
   contents: write
@@ -29,6 +30,9 @@ jobs:
         env:
           VSPHONE_AK: ${{ secrets.VSPHONE_AK }}
           VSPHONE_SK: ${{ secrets.VSPHONE_SK }}
+          VSPHONE_TIM_AK: ${{ secrets.VSPHONE_TIM_AK }}
+          VSPHONE_TIM_SK: ${{ secrets.VSPHONE_TIM_SK }}
+          A_ACCT: ${{ inputs.acct }}
           VSPHONE_HOST: ${{ vars.VSPHONE_HOST }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_ROBUX }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
