@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T03:58:27.589Z",
-  "order": "chat-Alhafis Riskal",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih kak, bantu bintang 5 nya ya 🙏"
- },
- {
   "at": "2026-12-18T03:59:34.847Z",
   "order": "TRXOD-1797566312-B0C5B485-F821CF11",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "terima_kasih: makasih udh order kak, sukses terus ya"
+ },
+ {
+  "at": "2026-12-18T07:00:52.270Z",
+  "order": "chat-Adin Dhika",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
