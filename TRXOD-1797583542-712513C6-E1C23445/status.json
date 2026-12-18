@@ -1,15 +1,17 @@
 {
  "order": "TRXOD-1797583542-712513C6-E1C23445",
  "action": "auto",
- "nonce": "mxsrd7i6qt7ks",
+ "nonce": "mxsrdpmy42c30",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Zodfiw237",
  "robux": 500,
  "user": "PadliXCR77",
  "display": "PadliXCR77",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
- "retry": true,
- "shots": [],
- "at": "2026-12-18T09:01:01.651016+00:00"
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-18T09:08:59.973363+00:00"
 }
