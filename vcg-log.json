@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-18T06:05:57.808Z",
-  "order": "TRXOD-1797573822-5554E857-E6A22295",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
-  "at": "2026-12-18T06:06:38.856Z",
-  "order": "TRXOD-1797573816-F0B6A316-03056186",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T06:11:19.790Z",
   "order": "chat-Adin Dhika",
   "step": "balas-chat",
@@ -418,5 +404,19 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-18T08:49:40.722Z",
+  "order": "chat-Adinda Permata",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "terima_kasih: makasih kak, bantu bintang 5 nya ya 🙏"
+ },
+ {
+  "at": "2026-12-18T08:49:40.969Z",
+  "order": "TRXOD-1797582710-F377085D-1CBF2881",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
  }
 ]
