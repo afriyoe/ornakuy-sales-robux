@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797590159-29DA1295-AD15CA6D",
+ "action": "auto",
+ "nonce": "mxsw5efa8feos",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 400,
+ "user": "JIxzSAWR",
+ "display": "XieeTH",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4500 → 4100",
+ "balance": 4100,
+ "nick": "XieeTH",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "JIxzSAWR",
+ "to_nick": "XieeTH",
+ "shots": [
+  "auto_01_cari_JIxzSAWR.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:17:00.746016+00:00"
+}
