@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797594533-AEF621C2-1BBB263A",
- "action": "auto",
- "nonce": "mxsxu9lw6kv1h",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
- "robux": 400,
- "user": "hanny_4o",
- "display": "hanny_4o",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@hanny_4o / hanny_4o) tidak cocok dengan akun Roblox mana pun — @hanny_4o: display 'iyaa';  — minta data yang benar ke pembeli",
- "retry": false,
- "shots": [],
- "at": "2026-12-18T12:02:28.703377+00:00"
-}
+{"order":"TRXOD-1797594533-AEF621C2-1BBB263A","state":"terkirim","bukti":"bukti_tim.png","account":"Zodfiw236","pad":"ACP250919FVDP89W","manual":true,"by":"Pemilik","at":"2026-12-18T12:15:32.816Z","to_user":"hanny_4o","user":"hanny_4o","display":"hanny_4o","amount":400,"msg":"Dikirim manual oleh tim (Pemilik) ke @hanny_4o"}
