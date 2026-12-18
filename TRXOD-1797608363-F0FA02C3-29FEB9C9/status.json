@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1797608363-F0FA02C3-29FEB9C9",
+ "action": "auto",
+ "nonce": "mxt928r3jw9km",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 1000,
+ "user": "Thoriq_alrasid",
+ "display": "NT_Thoriq",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "NT_Thoriq",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Thoriq_alrasid",
+ "to_nick": "NT_Thoriq",
+ "shots": [
+  "auto_01_cari_Thoriq_alrasid.jpg",
+  "auto_02_cari_horiq_alrasid.jpg",
+  "auto_03_cari_NT_Thoriq.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:20:20.922846+00:00"
+}
