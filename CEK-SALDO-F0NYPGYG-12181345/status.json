@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-F0NYPGYG-12181345",
+ "action": "saldo_all",
+ "nonce": "cekmxt1izz7",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw238": null
+ },
+ "msg": "Cek saldo: Zodfiw238 None\n\n📊 **Rekap**\n• Zodfiw238 · saldo gagal dibaca · limit 5.000",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-18T13:46:47.131191+00:00"
+}
