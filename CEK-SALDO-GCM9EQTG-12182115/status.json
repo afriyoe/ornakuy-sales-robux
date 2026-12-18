@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-GCM9EQTG-12182115",
+ "action": "saldo_all",
+ "nonce": "cekmxthmb5g",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw249": "gagal: Akun Zodfiw249 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+  "Zodfiw244": "gagal: Akun Zodfiw244 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+  "Zodfiw239": "gagal: Akun Zodfiw239 tidak ada di daftar Beralih Akun HP ini (terbaca: )"
+ },
+ "msg": "Cek saldo: Zodfiw249 gagal: Akun Zodfiw249 tidak ada di daftar Beralih Akun HP ini (terbaca: ), Zodfiw244 gagal: Akun Zodfiw244 tidak ada di daftar Beralih Akun HP ini (terbaca: ), Zodfiw239 gagal: Akun Zodfiw239 tidak ada di daftar Beralih Akun HP ini (terbaca: )\n\n📊 **Rekap**\n• Zodfiw249 · saldo gagal dibaca · limit 5.100\n• Zodfiw244 · saldo gagal dibaca · limit 5.000\n• Zodfiw239 · saldo gagal dibaca · limit 5.700",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_daftar_akun.jpg"
+ ],
+ "at": "2026-12-18T21:19:04.226820+00:00"
+}
