@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T12:43:36.127Z",
-  "order": "chat-Rina",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-18T13:01:48.478Z",
   "order": "chat-Aoxellealesha Handoyo",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T17:44:10.066Z",
+  "order": "TRXOD-1797608692-C69F69FB-C2AAD195",
+  "step": "chat-nk1",
+  "ok": true,
+  "msg": "chat: username tidak ketemu, minta screenshot akun"
  }
 ]
