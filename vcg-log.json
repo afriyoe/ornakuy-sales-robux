@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T12:30:50.302Z",
-  "order": "chat-Rina",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
- },
- {
   "at": "2026-12-18T12:31:35.405Z",
   "order": "TRXOD-1797594608-783A8C97-E2B2F80A",
   "step": "chat-nk1",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T17:31:24.661Z",
+  "order": "chat-Hata Sip",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
  }
 ]
