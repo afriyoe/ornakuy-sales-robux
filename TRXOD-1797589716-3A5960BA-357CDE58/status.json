@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797589716-3A5960BA-357CDE58",
+ "action": "auto",
+ "nonce": "mxsw0wnkjiyg5",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "x1nnerr",
+ "display": "N1x",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5000 → 4500",
+ "balance": 4500,
+ "nick": "N1x",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "x1nnerr",
+ "to_nick": "N1x",
+ "shots": [
+  "auto_01_cari_x1nnerr.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:14:26.787495+00:00"
+}
