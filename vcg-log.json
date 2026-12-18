@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T08:15:46.431Z",
-  "order": "TRXOD-1797581625-783820AE-B237385D",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T08:17:35.604Z",
   "order": "chat-Asw Anjg",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T10:21:20.976Z",
+  "order": "chat-Pernanda Sena",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
  }
 ]
