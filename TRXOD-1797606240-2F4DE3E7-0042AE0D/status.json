@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797606240-2F4DE3E7-0042AE0D",
+ "action": "auto",
+ "nonce": "mxt4f8dmjzui5",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 800,
+ "user": "imang369",
+ "display": "imang369",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5000 → 4200",
+ "balance": 4200,
+ "nick": "imang369",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "imang369",
+ "to_nick": "imang369",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_imang369.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T15:09:22.348285+00:00"
+}
