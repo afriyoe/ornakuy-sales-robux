@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T05:19:52.045Z",
-  "order": "chat-bryanbryaan2244",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
- },
- {
   "at": "2026-12-18T05:20:48.600Z",
   "order": "TRXOD-1797570955-AE4FBD4E-69631B6D",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat-nk1",
   "ok": true,
   "msg": "chat: username tidak ketemu, minta screenshot akun"
+ },
+ {
+  "at": "2026-12-18T08:21:04.927Z",
+  "order": "TRXOD-1797581883-F297A6D1-40AC434F",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
