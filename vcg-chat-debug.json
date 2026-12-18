@@ -1,7 +1,13 @@
 {
- "at": "2026-12-18T22:46:23.102Z",
+ "at": "2026-12-18T22:56:28.373Z",
  "ver": "2.8",
  "rooms": [
+  {
+   "id": "6cd00df8-d78e-4219-b745-82cd5b76bddd",
+   "unread": 0,
+   "last": "2026-12-10 01:48:48",
+   "type": "TEXT"
+  },
   {
    "id": "2f95f5a0-c441-480e-9e4e-45cb47864b6d",
    "unread": 1,
@@ -55,12 +61,6 @@
    "unread": 15,
    "last": "2026-12-19 00:31:24",
    "type": "TEXT"
-  },
-  {
-   "id": "05f1dd12-bc34-45d8-84ab-34de0e6a5578",
-   "unread": 1,
-   "last": "2026-12-19 00:30:44",
-   "type": "TEXT"
   }
  ],
  "diag": [
@@ -73,7 +73,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 310
+    "ageMin": 321
    },
    "fromBuyer": false
   },
@@ -86,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 272
+    "ageMin": 282
    },
    "fromBuyer": false
   },
@@ -99,7 +99,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 278
+    "ageMin": 289
    },
    "fromBuyer": false
   },
@@ -112,7 +112,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 317
+    "ageMin": 327
    },
    "fromBuyer": false
   },
@@ -125,7 +125,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 315
+    "ageMin": 325
    },
    "fromBuyer": false
   },
@@ -138,7 +138,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 316
+    "ageMin": 326
    },
    "fromBuyer": false
   },
@@ -151,7 +151,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 323
+    "ageMin": 333
    },
    "fromBuyer": false
   },
@@ -164,7 +164,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 331
+    "ageMin": 341
    },
    "fromBuyer": false
   }
