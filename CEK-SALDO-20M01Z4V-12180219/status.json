@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12180219",
+ "action": "saldo_all",
+ "nonce": "cekmxsd1t01",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Arsja41": null
+ },
+ "msg": "Cek saldo: Arsja41 None\n\n📊 **Rekap**\n• Arsja41 · saldo gagal dibaca · limit 900",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-18T02:21:32.218562+00:00"
+}
