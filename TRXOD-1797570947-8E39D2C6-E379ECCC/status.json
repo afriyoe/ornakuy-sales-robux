@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797570947-8E39D2C6-E379ECCC",
- "action": "auto",
- "nonce": "mxsjkljrrghx0",
- "pad": "APP6C9A3KWOV1L3C",
- "account": "zodfiw235",
- "robux": 400,
- "user": "San_di1000",
- "display": "San_di1000",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@San_di1000 / San_di1000) tidak cocok dengan akun Roblox mana pun — @San_di1000: display 'sandiii';  — minta data yang benar ke pembeli",
- "retry": false,
- "shots": [],
- "at": "2026-12-18T05:23:08.865747+00:00"
-}
+{"order":"TRXOD-1797570947-8E39D2C6-E379ECCC","state":"tertahan","bukti":"bukti_tim.png","account":"Zodfiw238","pad":"ACP6C3A0F0NYPGYG","manual":true,"by":"yori","at":"2026-12-18T05:52:13.417Z","to_user":"San_di1000","user":"San_di1000","display":"San_di1000","amount":400,"msg":"Limit akun pembeli (dicek manual oleh yori)"}
