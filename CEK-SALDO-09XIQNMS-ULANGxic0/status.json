@@ -1,0 +1,15 @@
+{
+ "order": "CEK-SALDO-09XIQNMS-ULANGxic0",
+ "action": "saldo_all",
+ "nonce": "cekmxsnxic0",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "zodfiw211",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-18T07:24:38.521938+00:00"
+}
