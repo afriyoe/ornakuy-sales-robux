@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-17T20:53:08.103Z",
-  "order": "TRXOD-1797540680-CEED63B7-99C72689",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
- },
- {
   "at": "2026-12-17T20:54:44.708Z",
   "order": "TRXOD-1797540680-CEED63B7-99C72689",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T04:39:13.457Z",
+  "order": "chat-Aisyah Asysyakirah",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
