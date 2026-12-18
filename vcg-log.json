@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T07:21:53.999Z",
-  "order": "TRXOD-1797578395-24D1D77F-699972F5",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
- },
- {
   "at": "2026-12-18T07:27:06.657Z",
   "order": "TRXOD-1797578395-24D1D77F-699972F5",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T09:28:45.833Z",
+  "order": "chat-Lana Ilham",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: noted kak, sebentar ya 🙏"
  }
 ]
