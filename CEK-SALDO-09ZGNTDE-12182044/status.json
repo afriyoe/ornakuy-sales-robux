@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12182044",
+ "action": "saldo_all",
+ "nonce": "cekmxtgieom",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw237": 200
+ },
+ "msg": "Cek saldo: Zodfiw237 200\n\n📊 **Rekap**\n• Zodfiw237 · saldo 200 · limit 5.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-18T20:45:47.342391+00:00"
+}
