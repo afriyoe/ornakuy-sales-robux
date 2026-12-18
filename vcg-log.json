@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T03:48:16.280Z",
-  "order": "chat-brahmastaboy",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, ditunggu sebentar ya"
- },
- {
   "at": "2026-12-18T03:52:10.793Z",
   "order": "chat-zahkevv",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
+ },
+ {
+  "at": "2026-12-18T06:57:04.557Z",
+  "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
+  "step": "chat-nk1",
+  "ok": true,
+  "msg": "chat: username tidak ketemu, minta screenshot akun"
  }
 ]
