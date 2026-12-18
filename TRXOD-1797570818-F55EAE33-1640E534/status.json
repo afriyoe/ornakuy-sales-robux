@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797570818-F55EAE33-1640E534",
+ "action": "auto",
+ "nonce": "mxsjahluxe6k7",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "beraye543",
+ "display": "Thestongers",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1900 → 1500",
+ "balance": 1500,
+ "nick": "Thestongers",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "beraye543",
+ "to_nick": "Thestongers",
+ "shots": [
+  "auto_01_cari_beraye543.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T05:17:11.453392+00:00"
+}
