@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.4
+// @version      3.5
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -10,6 +10,7 @@
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
+// @require      https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
 // @run-at       document-idle
 // ==/UserScript==
 (function () {
@@ -156,6 +157,25 @@
   const b64 = s => btoa(unescape(encodeURIComponent(s)));
   async function gh(path, opt) {
     return fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { ...opt, headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github+json' } });
+  }
+  // BUKTI PESANAN: screenshot kotak "Username Roblox / Display Name" dari halaman Daftar Penjualan → <order>/vcg.png
+  // (dipakai dashboard sebagai bukti asli data dari pembeli, untuk pesanan yang username salah / terkendala)
+  async function vcgShot(order) {
+    const flat = t => String(t || '').replace(/\s+/g, '');
+    const hit = [...document.querySelectorAll('td, div, span, p, a')].filter(e => flat(e.innerText).includes(order) && flat(e.innerText).length < 400);
+    if (!hit.length) return 'tidak tampil di halaman';
+    let row = hit.sort((a, b) => flat(a.innerText).length - flat(b.innerText).length)[0];
+    while (row && !/Username Roblox/i.test(row.innerText || '')) row = row.parentElement;
+    if (!row || flat(row.innerText).length > 3000) return 'baris pesanan tidak ketemu';
+    const box = [...row.querySelectorAll('*')].filter(e => /Username Roblox/i.test(e.innerText || '') && /Display Name/i.test(e.innerText || ''))
+      .sort((a, b) => (a.innerText || '').length - (b.innerText || '').length)[0];
+    if (!box) return 'kotak username tidak ketemu';
+    const target = box.parentElement && (box.parentElement.innerText || '').length < (box.innerText || '').length + 120 ? box.parentElement : box;
+    const cv = await html2canvas(target, { backgroundColor: '#ffffff', scale: 2, logging: false, useCORS: true });
+    const data = cv.toDataURL('image/png').split(',')[1];
+    const r = await gh(`${safeId(order)}/vcg.png`, { method: 'PUT', body: JSON.stringify({ message: 'bukti pesanan ' + order, content: data, branch: BRANCH }) });
+    if (!r.ok && r.status !== 422) throw new Error('upload ' + r.status);
+    return 'ok';
   }
   async function write(orders) {
     const body = JSON.stringify({ at: new Date().toISOString(), orders }, null, 1);
@@ -527,6 +547,21 @@
       if (!(await vcgLeader())) { say('bot VCGamers di komputer lain sedang bekerja — di sini diam'); setTimeout(tick, 15000); return; }
 
       const orders = await apiOrders();
+      // bukti pesanan (screenshot data username dari pembeli) — sekali per pesanan, maks 3 per putaran
+      try {
+        const vs = GM_getValue('vcgShot', {});
+        let n = 0;
+        for (const o of orders) {
+          if (n >= 3) break;
+          const v = vs[o.order];
+          if (v && (v.ok || (v.tries || 0) >= 20)) continue;
+          n++;
+          const res = await vcgShot(o.order).catch(e => e.message);
+          vs[o.order] = { ok: res === 'ok', tries: ((v && v.tries) || 0) + 1, t: Date.now() };
+        }
+        for (const k of Object.keys(vs)) if (Date.now() - vs[k].t > 7 * 864e5) delete vs[k];
+        GM_setValue('vcgShot', vs);
+      } catch (e) {}
       // pesanan yang SUDAH diproses lebih awal (saat robot mulai menyiapkan) tapi Robux-nya belum selesai:
       // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
       let early = GM_getValue('early', {});
