@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T09:23:51.702Z",
-  "order": "chat-Kenzo Smith",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: sama2 kak, ditunggu order berikutnya 🙏"
- },
- {
   "at": "2026-12-18T09:27:02.886Z",
   "order": "TRXOD-1797583952-1BECF585-D973B2A1",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T11:47:19.693Z",
+  "order": "TRXOD-1797594296-C00C1135-3913E891",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
