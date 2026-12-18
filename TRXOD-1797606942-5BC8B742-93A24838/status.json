@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797606942-5BC8B742-93A24838",
+ "action": "auto",
+ "nonce": "mxt91dvelwsop",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "",
+ "recovered": true,
+ "robux": "400",
+ "user": "gizel123165",
+ "display": "gizel123165",
+ "state": "terkirim",
+ "bukti": "auto_05_bukti.jpg",
+ "shots": [
+  "auto_05_bukti.jpg"
+ ],
+ "msg": "Terkirim \u2014 dipulihkan dari foto bukti robot (status sempat gagal tersimpan). JANGAN kirim ulang",
+ "at": "2026-12-18T17:16:00+00:00"
+}
