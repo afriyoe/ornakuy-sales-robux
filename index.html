@@ -188,8 +188,8 @@
   .vshots{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
   .vshot{display:block;position:relative;width:64px;cursor:zoom-in}
   .vshot>img:first-child{width:64px;height:30px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;display:block;background:#fff}
-  .vshot .big{display:none;position:absolute;left:0;top:34px;z-index:50;width:340px;max-width:70vw;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff}
-  .vshot:hover .big{display:block}
+  .vshot-tip{position:fixed;z-index:9998;pointer-events:none;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  .vshot-tip img{width:100%;display:block;border-radius:6px;background:#fff}
   .vshot-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
   .vshot-box{position:relative;background:var(--card,#fff);border-radius:12px;padding:14px;max-width:92vw;max-height:90vh;overflow:auto}
   .vshot-box img{max-width:min(720px,86vw);display:block;border-radius:6px;background:#fff}
@@ -3306,13 +3306,32 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // 🧾 bukti pesanan asli dari VCGamers (screenshot kotak Username/Display Name, dibuat Tampermonkey) — hanya untuk pesanan bermasalah
   const VSHOT_ST = ['tidak_ketemu', 'periksa', 'tertahan', 'gagal', 'akun_salah', 'tim', 'saldo_kurang'];
-  const vthumb = (u, label) => `<span class="vshot" data-vshot="${esc(u)}" data-vlabel="${esc(label)}" title="${esc(label)} (klik untuk perbesar)"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><img class="big" src="${esc(u)}" alt=""></span>`;
+  const vthumb = (u, label) => `<span class="vshot" data-vshot="${esc(u)}" data-vlabel="${esc(label)}"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`;
+  // pratinjau saat kursor di atas thumbnail: melayang (position:fixed) supaya tidak terpotong tabel
+  (() => {
+    let tip = null;
+    document.addEventListener('mouseover', e => {
+      const v = e.target.closest && e.target.closest('[data-vshot]');
+      if (!v){ if (tip && !(e.target.closest && e.target.closest('.vshot-tip'))) { tip.remove(); tip = null; } return; }
+      if (tip && tip.dataset.src === v.dataset.vshot) return;
+      if (tip) tip.remove();
+      tip = document.createElement('div'); tip.className = 'vshot-tip'; tip.dataset.src = v.dataset.vshot;
+      tip.innerHTML = `<div class="muted" style="font-size:11.5px;margin-bottom:4px">${esc(v.dataset.vlabel || '')} · klik untuk perbesar</div><img src="${v.dataset.vshot}" alt="">`;
+      document.body.appendChild(tip);
+      const r = v.getBoundingClientRect(), W = Math.min(360, innerWidth - 24);
+      tip.style.width = W + 'px';
+      tip.style.left = Math.max(12, Math.min(r.left, innerWidth - W - 12)) + 'px';
+      const below = r.bottom + 8, h = tip.offsetHeight;
+      tip.style.top = (below + h < innerHeight - 8 ? below : Math.max(8, r.top - h - 8)) + 'px';
+    });
+    document.addEventListener('scroll', () => { if (tip){ tip.remove(); tip = null; } }, true);
+  })();
   const vshot = x => { if (!x || x.test || !(VSHOT_ST.includes(x.status) || (typeof timKind === 'function' && timKind(x)))) return '';
     const base = `https://raw.githubusercontent.com/${GH_REPO}/robux-status/${safeId(x.order)}/`;
     return `<div class="vshots">${vthumb(base + 'vcg.png', '🧾 Bukti pesanan — data dari pembeli di VCGamers')}${[1, 2, 3].map(n => vthumb(base + `ss_akun_${n}.jpg`, `👤 SS akun dari chat pembeli #${n}`)).join('')}</div>`; };
   document.addEventListener('click', e => {
     const v = e.target.closest && e.target.closest('[data-vshot]'); if (!v) return;
-    e.preventDefault(); e.stopPropagation();
+    e.preventDefault(); e.stopPropagation(); document.querySelectorAll('.vshot-tip').forEach(t => t.remove());
     const ov = document.createElement('div'); ov.className = 'vshot-ov';
     ov.innerHTML = `<div class="vshot-box"><button class="vshot-x" title="Tutup">✕</button><div class="muted" style="font-size:12px;margin:0 0 6px">${esc(v.dataset.vlabel || '')}</div><img src="${v.dataset.vshot}" alt=""></div>`;
     ov.onclick = ev => { if (ev.target === ov || ev.target.closest('.vshot-x')) ov.remove(); };
