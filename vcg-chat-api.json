@@ -718,5 +718,39 @@
    }
   },
   "at": "2026-12-18T05:50:48.540Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3Acae3ceac-1b3c-4b4c-82c5-7b2cc189cde6/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3Acae3ceac-1b3c-4b4c-82c5-7b2cc189cde6/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-18T05:57:09.367Z"
  }
 }
