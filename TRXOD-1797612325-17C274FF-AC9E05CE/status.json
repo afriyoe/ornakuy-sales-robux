@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797612325-17C274FF-AC9E05CE",
+ "action": "auto",
+ "nonce": "mxt9d88zp26ps",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 500,
+ "user": "Rukaezy22",
+ "display": "YT_Rukaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1800 → 1300",
+ "balance": 1300,
+ "nick": "YT_Rukaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rukaezy22",
+ "to_nick": "YT_Rukaa",
+ "shots": [
+  "auto_01_cari_Rukaezy22.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:27:39.634072+00:00"
+}
