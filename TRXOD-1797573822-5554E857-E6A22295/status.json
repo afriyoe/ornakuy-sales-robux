@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1797573822-5554E857-E6A22295",
  "action": "auto",
- "nonce": "mxslw6rpbaxd2",
+ "nonce": "mxslzizylp5t6",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "Zodfiw238",
  "robux": 500,
  "user": "Nugzz_064",
  "display": "dhot_design",
- "state": "gagal",
- "msg": "Jumlah 500 tidak terlihat di layar",
- "balance": 4600,
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4600 → 4100",
+ "balance": 4100,
+ "nick": "dhot_design",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "to_user": "Nugzz_064",
  "to_nick": "dhot_design",
  "shots": [
   "auto_01_cari_Nugzz_064.jpg",
   "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-18T06:29:56.753287+00:00"
+ "at": "2026-12-18T06:33:28.094091+00:00"
 }
