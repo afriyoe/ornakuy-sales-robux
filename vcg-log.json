@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T05:14:57.262Z",
-  "order": "TRXOD-1797570818-F55EAE33-1640E534",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T05:16:02.567Z",
   "order": "chat-Rich Nr",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
+ },
+ {
+  "at": "2026-12-18T08:11:16.414Z",
+  "order": "chat-Adin Dhika",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: noted kak, sebentar ya 🙏"
  }
 ]
