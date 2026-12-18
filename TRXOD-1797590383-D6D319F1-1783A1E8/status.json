@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797590383-D6D319F1-1783A1E8",
+ "action": "auto",
+ "nonce": "mxswbv27nvz41",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "roblox_user_1790385986",
+ "display": "RAMADAN",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (roblox_user_1790385986 / Ramadan)",
+ "balance": 3600,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_roblox_user_17903859.jpg",
+  "auto_02_cari_oblox_user_179038598.jpg",
+  "auto_03_cari_Ramadan.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T11:22:45.092710+00:00"
+}
