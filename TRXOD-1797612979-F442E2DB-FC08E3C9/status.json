@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797612979-F442E2DB-FC08E3C9",
+ "action": "auto",
+ "nonce": "mxt989lc2qjgk",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 500,
+ "user": "CubistGrotto3528",
+ "display": "norauww",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2300 → 1800",
+ "balance": 1800,
+ "nick": "norauww",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CubistGrotto3528",
+ "to_nick": "norauww",
+ "shots": [
+  "auto_01_cari_CubistGrotto3528.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:24:29.464527+00:00"
+}
