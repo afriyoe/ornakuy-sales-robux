@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797564079-51A17E55-A7AC83EB",
  "action": "auto",
- "nonce": "mxsfkn9ejyag5",
- "pad": "APP6C9A3KWOV1L3C",
- "account": "zodfiw235",
+ "nonce": "mxsfpltl7fei4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
  "robux": 400,
  "user": "Stel_larrt",
  "display": "気ま・ま星",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Stel_larrt / 気ま・ま星)",
- "balance": 400,
+ "balance": 700,
  "retry": false,
  "shots": [
   "auto_01_cari_Stel_larrt.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_気まま星.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-18T03:34:13.923063+00:00"
+ "at": "2026-12-18T03:38:33.306726+00:00"
 }
