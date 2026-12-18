@@ -2110,6 +2110,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     for (const x of kq){ const h = kqHash(x); if (kqSnap[x.order] !== h){ x.u = now; kqSnap[x.order] = h; } }
     try { localStorage.setItem(KQ_KEY, JSON.stringify(kq)); localStorage.setItem(KQ_KEY + '-del', JSON.stringify(kqDel)); } catch(e){}
     clearTimeout(kqT); kqT = setTimeout(() => kqSync(), 1500);
+    setTimeout(() => { try { manLocalTick(); } catch(e){} }, 0);   // banner "harus dikirim manual" ikut diperbarui langsung
   };
   const kqRemove = it => { kq = kq.filter(x => x !== it); kqDel[it.order] = Date.now(); delete kqSnap[it.order]; kqSave(); };
   let kqSyncing = false, ghTokErr = 0;   // 401/403 = token GitHub di perangkat ini ditolak
@@ -3091,7 +3092,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'tim', ...KQ_RUN].includes(x.status)) ? 'vcg'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
   const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'] };
-  const timItem = x => !!timKind(x) || x.status === 'tim' || (x.timBy && x.timDoneAt && Date.now() - x.timDoneAt < 3 * 864e5);
+  const timItem = x => !!timKind(x) || x.status === 'tim';   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
   const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
   async function ghCreateJson(path, obj, msg){   // berhasil hanya kalau file BELUM ada (kunci atomik)
