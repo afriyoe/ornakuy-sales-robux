@@ -432,6 +432,29 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 <div class="toast" id="toast"></div>
 
 <script>
+  // ---------- Hemat kuota GitHub: semua GET ke api.github.com memakai ETag ----------
+  // GitHub tidak menghitung jawaban 304 "tidak berubah" ke kuota 5.000/jam. Parameter ?t=… (pemecah cache) diabaikan untuk kunci cache.
+  (() => {
+    const of = window.fetch.bind(window), cache = new Map();
+    window.fetch = async (input, init = {}) => {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      const method = (init.method || (input && input.method) || 'GET').toUpperCase();
+      if (method !== 'GET' || !/^https:\/\/api\.github\.com\//.test(url)) return of(input, init);
+      const h = new Headers(init.headers || {});
+      if (h.has('If-None-Match')) return of(input, init);   // pemanggil mengurus ETag sendiri (sinkron daftar HP)
+      const key = url.replace(/([?&])t=\d+&?/, '$1').replace(/[?&]$/, '');
+      const c = cache.get(key);
+      if (c) h.set('If-None-Match', c.etag);
+      const r = await of(url, { ...init, headers: h, cache: 'no-store' });
+      if (r.status === 304 && c) return new Response(c.body, { status: 200, headers: c.headers });
+      const et = r.headers.get('etag');
+      if (r.ok && et){
+        const body = await r.clone().text();
+        if (body.length < 3e6){ cache.set(key, { etag: et, body, headers: { 'content-type': r.headers.get('content-type') || 'application/json', etag: et } }); if (cache.size > 400) cache.delete(cache.keys().next().value); }
+      }
+      return r;
+    };
+  })();
 (() => {
   // ---------- MODE TIM: daftar perangkat lewat tautan undangan SEKALI PAKAI (#tim-join=<id>.<kunci>) ----------
   // Undangan disimpan terenkripsi (AES-GCM) di robux-status/tim-invite/<id>.json; kunci pembukanya hanya ada di tautan.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.7
+// @version      3.8
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -157,8 +157,18 @@
   }
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b64 = s => btoa(unescape(encodeURIComponent(s)));
+  // GET memakai ETag → jawaban 304 tidak memakan kuota GitHub (?t=… diabaikan untuk kunci cache)
+  const ghCache = new Map();
   async function gh(path, opt) {
-    return fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { ...opt, headers: { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github+json' } });
+    const url = `https://api.github.com/repos/${REPO}/contents/${path}`, H = { Authorization: 'Bearer ' + GM_getValue('token', ''), Accept: 'application/vnd.github+json' };
+    if (opt && opt.method && opt.method !== 'GET') return fetch(url, { ...opt, headers: H });
+    const key = url.replace(/([?&])t=\d+&?/, '$1').replace(/[?&]$/, ''), c = ghCache.get(key);
+    if (c) H['If-None-Match'] = c.etag;
+    const r = await fetch(url, { ...(opt || {}), headers: H, cache: 'no-store' });
+    if (r.status === 304 && c) return new Response(c.body, { status: 200, headers: { 'content-type': 'application/json' } });
+    const et = r.headers.get('etag');
+    if (r.ok && et) { const body = await r.clone().text(); if (body.length < 3e6) { ghCache.set(key, { etag: et, body }); if (ghCache.size > 300) ghCache.delete(ghCache.keys().next().value); } }
+    return r;
   }
   // BUKTI PESANAN: screenshot kotak "Username Roblox / Display Name" dari halaman Daftar Penjualan → <order>/vcg.png
   // (dipakai dashboard sebagai bukti asli data dari pembeli, untuk pesanan yang username salah / terkendala)
