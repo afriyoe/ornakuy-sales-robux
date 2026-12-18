@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.6
+// @version      3.7
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -215,7 +215,9 @@
     }
     for (const k of Object.keys(done)) if (Date.now() - done[k].t > 7 * 864e5) delete done[k];
     GM_setValue('ssAkun', done);
-    if (dbg.length) {   // diagnosa (tanpa isi chat teks): bentuk pesan gambar yang belum bisa diunduh
+    const sig = JSON.stringify(dbg.map(d => [d.order, d.err || d.sample]));
+    if (dbg.length && sig !== GM_getValue('ssAkunSig', '')) {   // diagnosa (tanpa isi chat teks) — hanya kalau berubah, hemat kuota GitHub
+      GM_setValue('ssAkunSig', sig);
       GM_setValue('ssAkunDbg', dbg.slice(-10));
       try {
         const g = await gh(`vcg-ssakun-debug.json?ref=${BRANCH}&t=${Date.now()}`); const sha = g.ok ? (await g.json()).sha : undefined;
