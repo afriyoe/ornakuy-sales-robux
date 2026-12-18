@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12180016",
+ "action": "saldo_all",
+ "nonce": "cekmxs8nmpc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Arsja41": 1700
+ },
+ "msg": "Cek saldo: Arsja41 1700\n\n📊 **Rekap**\n• Arsja41 · saldo 1.700 · limit 1.900",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-18T00:18:13.902633+00:00"
+}
