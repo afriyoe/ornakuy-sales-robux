@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797581625-783820AE-B237385D",
- "action": "auto",
- "nonce": "mxsptpg9ljhnh",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Zodfiw238",
- "robux": 400,
- "user": "frosrama443",
- "display": "frosrama443",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@frosrama443 / frosrama443) tidak cocok dengan akun Roblox mana pun — @frosrama443: display 'bacon';  — minta data yang benar ke pembeli",
- "retry": false,
- "shots": [],
- "at": "2026-12-18T08:18:11.153402+00:00"
-}
+{"order":"TRXOD-1797581625-783820AE-B237385D","state":"terkirim","bukti":"bukti_tim.png","account":"Zodfiw236","pad":"ACP250919FVDP89W","manual":true,"by":"Yori","at":"2026-12-18T08:58:01.024Z","to_user":"frosrama443","user":"frosrama443","display":"frosrama443","amount":400,"msg":"Dikirim manual oleh tim (Yori) ke @frosrama443"}
