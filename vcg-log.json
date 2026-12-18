@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T07:59:55.252Z",
-  "order": "TRXOD-1797580609-A1DE9A04-D92F188E",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T08:01:24.053Z",
   "order": "chat-Aoxellealesha Handoyo",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T09:45:10.638Z",
+  "order": "TRXOD-1797586753-D4456B86-2991CC1A",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
