@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797594608-783A8C97-E2B2F80A",
- "action": "prepare",
- "nonce": "mxsygkruvui43",
+ "action": "auto",
+ "nonce": "mxsyk2f25scvd",
  "pad": "APP6AR9HGCM9EQTG",
  "account": "Zodfiw244",
  "robux": 400,
@@ -12,10 +12,10 @@
  "balance": 3500,
  "retry": false,
  "shots": [
-  "prepare_01_cari_AysaBeee.jpg",
-  "prepare_02_cari_ysaBeee.jpg",
-  "prepare_03_cari_cez.jpg",
-  "prepare_04_tidak_ketemu.jpg"
+  "auto_01_cari_AysaBeee.jpg",
+  "auto_02_cari_ysaBeee.jpg",
+  "auto_03_cari_cez.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-18T12:21:52.099303+00:00"
+ "at": "2026-12-18T12:24:52.675399+00:00"
 }
