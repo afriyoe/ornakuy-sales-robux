@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797612380-10D4EB14-68821461",
+ "action": "auto",
+ "nonce": "mxt9bwjwkiq4z",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 1000,
+ "user": "cilla_vir",
+ "display": "jeruk",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3500 → 2500",
+ "balance": 2500,
+ "nick": "jeruk",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "cilla_vir",
+ "to_nick": "jeruk",
+ "shots": [
+  "auto_01_cari_cilla_vir.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:26:18.998884+00:00"
+}
