@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797573816-F0B6A316-03056186",
+ "action": "auto",
+ "nonce": "mxsl6iew98fud",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw211",
+ "robux": 500,
+ "user": "gamers",
+ "display": "vcgamers123",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-18T06:09:28.969480+00:00"
+}
