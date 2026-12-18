@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797588388-8AFCEC94-018D7BEA",
+ "action": "auto",
+ "nonce": "mxsty9hdbr8hp",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 800,
+ "user": "mayoIess",
+ "display": "mayoIess",
+ "state": "gagal",
+ "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_paket_robux.jpg"
+ ],
+ "at": "2026-12-18T10:14:29.709989+00:00"
+}
