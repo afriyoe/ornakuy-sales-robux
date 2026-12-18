@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T04:27:34.616Z",
-  "order": "TRXOD-1797567980-B48FD314-4595AC7D",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T04:29:23.829Z",
   "order": "TRXOD-1797567980-B48FD314-4595AC7D",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "nk_sudah_ss: oke kak ss nya udh masuk, lg kita cek ya 🙏"
+ },
+ {
+  "at": "2026-12-18T07:38:59.390Z",
+  "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "nk_belum_ss: kak ss akunnya dulu ya biar bisa kita cek, yg keliatan username + nickname"
  }
 ]
