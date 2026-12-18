@@ -1,15 +1,21 @@
 {
  "order": "TRXOD-1797583952-1BECF585-D973B2A1",
  "action": "auto",
- "nonce": "mxsr4onqkvbbl",
+ "nonce": "mxsroetbv537n",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw237",
+ "account": "zodfiw211",
  "robux": 500,
  "user": "MATTSUN100086",
  "display": "ケビンナル",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
- "retry": true,
- "shots": [],
- "at": "2026-12-18T08:54:15.602606+00:00"
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (MATTSUN100086 / ケビンナル)",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_MATTSUN100086.jpg",
+  "auto_03_cari_ATTSUN100086.jpg",
+  "auto_04_cari_ケビンナル.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T09:13:37.834121+00:00"
 }
