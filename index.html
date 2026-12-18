@@ -2114,7 +2114,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     setTimeout(() => { try { manLocalTick(); } catch(e){} }, 0);   // banner "harus dikirim manual" ikut diperbarui langsung
   };
   const kqRemove = it => { kq = kq.filter(x => x !== it); kqDel[it.order] = Date.now(); delete kqSnap[it.order]; kqSave(); };
-  let kqSyncing = false, ghTokErr = 0;   // 401/403 = token GitHub di perangkat ini ditolak
+  let kqSyncing = false, ghTokErr = 0, ghRate = 0;   // 401/403 = token GitHub di perangkat ini ditolak
   async function kqSync(){
     if (!kcfg.token || kqSyncing) return;
     kqSyncing = true;
@@ -2123,7 +2123,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       for (let i = 0; i < 3; i++){
         const g = await fetch(`${url}?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' });
         let remote = { items: [], del: {} }, sha, rawRemote = '';
-        ghTokErr = (g.status === 401 || g.status === 403) ? g.status : 0;
+        // 403 + sisa kuota 0 = batas kuota GitHub per jam habis (bukan token rusak) → tampilkan jam pulihnya
+        const rlLeft = g.headers.get('x-ratelimit-remaining'), rlReset = +g.headers.get('x-ratelimit-reset') || 0;
+        ghRate = (g.status === 403 || g.status === 429) && (rlLeft === '0' || g.status === 429) ? (rlReset ? rlReset * 1000 : Date.now() + 600000) : 0;
+        ghTokErr = !ghRate && (g.status === 401 || g.status === 403) ? g.status : 0;
         if (g.ok){ const j = await g.json(); sha = j.sha; rawRemote = b64d(j.content); try { remote = JSON.parse(rawRemote); } catch(e){} }
         else if (g.status !== 404){ renderKirim(); return; }
         const del = { ...(remote.del || {}) };
@@ -2619,11 +2622,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       }
       // 👥 pesanan yang sudah diselesaikan tim (status.json manual terkirim/tertahan) tapi di antrian masih "Diambil tim"
       //    (salinan lama dari perangkat lain bisa menimpa) → pulihkan otomatis tiap 30 dtk
-      if (Date.now() - (window.__timHeal || 0) > 30000){
+      if (Date.now() - (window.__timHeal || 0) > 60000 && !ghRate){
         window.__timHeal = Date.now();
         const heal = kq.filter(x => !x.test && (x.status === 'tim' || ['gagal', 'tidak_ketemu', 'periksa', 'baru', 'saldo_kurang', 'akun_salah'].includes(x.status) && (VCG_DONE(x) || x.timBy)));
         window.__healI = ((window.__healI || 0) + 5) % Math.max(1, heal.length);
-        for (const it of heal.slice(window.__healI, window.__healI + 5).concat(heal.filter(x => x.status === 'tim')).slice(0, 8)){
+        for (const it of heal.filter(x => x.status === 'tim').concat(heal.slice(window.__healI, window.__healI + 3)).slice(0, 4)){
           const st = await ghFile(`${safeId(it.order)}/status.json`).catch(() => null);
           if (!st || !st.manual || !['terkirim', 'tertahan'].includes(st.state)) continue;
           Object.assign(it, { status: st.state, akun: st.state === 'terkirim' ? st.account : '', pad: st.pad || it.pad, msg: st.msg || '', timDoneAt: Date.parse(st.at) || Date.now(),
@@ -2901,6 +2904,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const KQF = kqFilters(), f = KQF.find(x => x.k === kqF) || KQF[0];
     const rows = all.filter(f.fn).slice(0, f.k === 'selesai' ? 150 : 1000);
     const tokBanner = !kcfg.token ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub belum diisi di perangkat ini — antrian tidak bisa dibaca. Klik ⚙ Pengaturan lalu tempel token.</div>`
+      : ghRate ? `<div class="banner" style="display:block;margin:0 0 10px;background:#78350f33;color:#fbbf24">⏳ <b>Kuota GitHub per jam habis</b> (token masih benar). Antrian dari perangkat ini berhenti sementara, pulih otomatis sekitar jam <b>${new Date(ghRate).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</b>. Tidak perlu ganti token.</div>`
       : ghTokErr ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub di perangkat ini <b>ditolak GitHub (${ghTokErr})</b> — sudah kedaluwarsa / diganti. Antrian &amp; robot tidak jalan dari perangkat ini. Klik ⚙ Pengaturan lalu tempel token baru.</div>` : '';
     const chips = `<div class="row-gap" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">${KQF.map(x => { const n = all.filter(x.fn).length;
       return `<button class="btn sm ${x.k === f.k ? 'primary' : ''}" data-kqf="${x.k}" style="${x.col && x.k !== f.k && n ? 'color:' + x.col : ''}">${x.l} <b>${n}</b></button>`; }).join('')}
