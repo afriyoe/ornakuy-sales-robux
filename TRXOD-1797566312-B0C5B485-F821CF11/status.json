@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797566312-B0C5B485-F821CF11",
+ "action": "auto",
+ "nonce": "mxsglqghzlfk4",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 1000,
+ "user": "shinsaisarutobi",
+ "display": "ZYA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4400 → 3400",
+ "balance": 3400,
+ "nick": "ZYA",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "shinsaisarutobi",
+ "to_nick": "ZYA",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_shinsaisarutobi.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T04:02:47.825563+00:00"
+}
