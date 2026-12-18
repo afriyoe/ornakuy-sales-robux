@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797594608-783A8C97-E2B2F80A",
+ "action": "auto",
+ "nonce": "mxsxkh4oj9w9j",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 400,
+ "user": "AysaBeee",
+ "display": "cez",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (AysaBeee / cez)",
+ "balance": 4000,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_AysaBeee.jpg",
+  "auto_02_cari_ysaBeee.jpg",
+  "auto_03_cari_cez.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T11:57:15.807086+00:00"
+}
