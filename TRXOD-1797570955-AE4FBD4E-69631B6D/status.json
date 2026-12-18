@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797570955-AE4FBD4E-69631B6D",
+ "action": "auto",
+ "nonce": "mxsjf7pd2e2nb",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 500,
+ "user": "debiaja2",
+ "display": "ycca1_bibi",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1500 → 1000",
+ "balance": 1000,
+ "nick": "YCCA1_bibi",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "debiaja2",
+ "to_nick": "YCCA1_bibi",
+ "shots": [
+  "auto_01_cari_debiaja2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T05:20:35.298802+00:00"
+}
