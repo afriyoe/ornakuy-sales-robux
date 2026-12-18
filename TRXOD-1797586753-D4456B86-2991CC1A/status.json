@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797586753-D4456B86-2991CC1A",
+ "action": "auto",
+ "nonce": "mxssyaxar91uj",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 400,
+ "user": "RC_Riyan",
+ "display": "yandipanggilnyaut",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4600 → 4200",
+ "balance": 4200,
+ "nick": "yandipanggilnyaut",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "RC_Riyan",
+ "to_nick": "yandipanggilnyaut",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_RC_Riyan.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T09:48:22.114683+00:00"
+}
