@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.0
+// @version      4.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -644,6 +644,7 @@
         for (const k of Object.keys(ud)) if (Date.now() - ud[k] > 7 * 864e5) delete ud[k];
         GM_setValue('ulangDone', ud);
       }
+      try { await ssAkunTick(); } catch (e) {}   // SS akun dari chat pembeli (hanya pesanan username bermasalah, tiap 1 menit)
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');

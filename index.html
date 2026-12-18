@@ -3392,10 +3392,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     });
     document.addEventListener('scroll', () => { if (tip){ tip.remove(); tip = null; } }, true);
   })();
-  const vshot = x => ''; // fitur screenshot bukti pesanan & SS akun dimatikan (berat)
-  const vshotOld = x => { if (!x || x.test || !(VSHOT_ST.includes(x.status) || (typeof timKind === 'function' && timKind(x)))) return '';
+  // hanya SS akun dari chat pembeli (screenshot bukti pesanan VCGamers dimatikan — berat)
+  const vshot = x => { if (!x || x.test || !(VSHOT_ST.includes(x.status) || (typeof timKind === 'function' && timKind(x)))) return '';
     const base = `https://raw.githubusercontent.com/${GH_REPO}/robux-status/${safeId(x.order)}/`;
-    return `<div class="vshots">${vthumb(base + 'vcg.png', '🧾 Bukti pesanan — data dari pembeli di VCGamers')}${[1, 2, 3].map(n => vthumb(base + `ss_akun_${n}.jpg`, `👤 SS akun dari chat pembeli #${n}`)).join('')}</div>`; };
+    return `<div class="vshots">${[1, 2, 3].map(n => vthumb(base + `ss_akun_${n}.jpg`, `👤 SS akun dari chat pembeli #${n}`)).join('')}</div>`; };
   document.addEventListener('click', e => {
     const v = e.target.closest && e.target.closest('[data-vshot]'); if (!v) return;
     e.preventDefault(); e.stopPropagation(); document.querySelectorAll('.vshot-tip').forEach(t => t.remove());
