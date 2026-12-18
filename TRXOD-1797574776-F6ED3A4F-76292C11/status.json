@@ -1,21 +1,15 @@
 {
  "order": "TRXOD-1797574776-F6ED3A4F-76292C11",
  "action": "auto",
- "nonce": "mxsm652ts2tuo",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Zodfiw238",
+ "nonce": "mxsmal9nn2061",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "zodfiw211",
  "robux": 500,
  "user": "Dineu_16",
  "display": "168",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Dineu_16 / 168)",
- "balance": 4100,
- "retry": false,
- "shots": [
-  "auto_01_cari_Dineu_16.jpg",
-  "auto_02_cari_ineu_16.jpg",
-  "auto_03_cari_168.jpg",
-  "auto_04_tidak_ketemu.jpg"
- ],
- "at": "2026-12-18T06:38:37.805006+00:00"
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-18T06:38:58.949817+00:00"
 }
