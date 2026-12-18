@@ -1,17 +1,15 @@
 {
  "order": "TRXOD-1797573816-F0B6A316-03056186",
  "action": "auto",
- "nonce": "mxsl97mvavj7m",
- "pad": "APP6C9A3KWOV1L3C",
- "account": "zodfiw211",
+ "nonce": "mxsm3z5gv7dl2",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
  "robux": 500,
  "user": "gamers",
  "display": "vcgamers123",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
- "shots": [
-  "auto_01_gagal_beranda.jpg"
- ],
- "at": "2026-12-18T06:11:29.920733+00:00"
+ "state": "tidak_ketemu",
+ "msg": "Username & display name pesanan (@gamers / vcgamers123) tidak cocok dengan akun Roblox mana pun — @gamers: display 'Gamers'; @vcgamers123: display 'vcgamers123' — minta data yang benar ke pembeli",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-18T06:34:23.497158+00:00"
 }
