@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797608692-C69F69FB-C2AAD195",
+ "action": "auto",
+ "nonce": "mxt91dw0qgyn7",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 400,
+ "user": "raziq123231",
+ "display": "arsen",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (raziq123231 / arsen)",
+ "balance": 2300,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_raziq123231.jpg",
+  "auto_02_cari_aziq123231.jpg",
+  "auto_03_cari_arsen.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T17:20:37.884347+00:00"
+}
