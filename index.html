@@ -442,7 +442,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (method !== 'GET' || !/^https:\/\/api\.github\.com\//.test(url)) return of(input, init);
       const h = new Headers(init.headers || {});
       if (h.has('If-None-Match')) return of(input, init);   // pemanggil mengurus ETag sendiri (sinkron daftar HP)
-      const key = url.replace(/([?&])t=\d+&?/, '$1').replace(/[?&]$/, '');
+      // kunci cache WAJIB menyertakan Accept: versi "raw" dan versi JSON (dengan sha) dari file yang sama berbeda isinya
+      const key = (h.get('Accept') || '') + ' ' + url.replace(/([?&])t=\d+&?/, '$1').replace(/[?&]$/, '');
       const c = cache.get(key);
       if (c) h.set('If-None-Match', c.etag);
       const r = await of(url, { ...init, headers: h, cache: 'no-store' });
