@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797603180-B9884474-E174A48A",
+ "action": "auto",
+ "nonce": "mxt2nczm3bnk6",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 800,
+ "user": "Ganteng050919",
+ "display": "@ganteng050919",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3500 → 2700",
+ "balance": 2700,
+ "nick": "Ganteng050919",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Ganteng050919",
+ "to_nick": "Ganteng050919",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Ganteng050919.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T14:22:38.484191+00:00"
+}
