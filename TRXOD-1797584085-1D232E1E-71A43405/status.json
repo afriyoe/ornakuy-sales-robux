@@ -1,15 +1,26 @@
 {
  "order": "TRXOD-1797584085-1D232E1E-71A43405",
  "action": "auto",
- "nonce": "mxsr82c21w3lk",
+ "nonce": "mxsru0fquvc2x",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw237",
+ "account": "zodfiw211",
  "robux": 500,
  "user": "Alby_0062",
  "display": "Leonardo",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
- "retry": true,
- "shots": [],
- "at": "2026-12-18T08:56:56.304044+00:00"
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2300 → 1800",
+ "balance": 1800,
+ "nick": "Leonardo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Alby_0062",
+ "to_nick": "Leonardo",
+ "shots": [
+  "auto_01_cari_Alby_0062.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T09:16:31.100044+00:00"
 }
