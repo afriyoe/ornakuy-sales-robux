@@ -2444,7 +2444,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
             Object.assign(it, { status: 'gagal', msg: `Sisa limit ${acc.username} tinggal ${fmtInt(calcSisa(acc))}` }); it.skip.push(it.pad + '|' + ukey(it.akun));
             if (pickPad(it.robux, it.skip)){ kqSave(); kqRun(it, 'prepare', it.manual); continue; }
           }
-          if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
+          if (st.recovered && !st.account) it.msg += ' · akun pengirim tidak tercatat — cek & sesuaikan akun di Sales';
+          if (st.state === 'terkirim'){ if (ph && st.balance == null && ph.saldo != null && !st.recovered) { ph.saldo = Math.max(0, ph.saldo - it.robux); save(); } kqRecord(it); toast(`✅ ${it.robux} Robux terkirim ke ${it.display || it.user}`); }
           if (st.state === 'siap') toast(`🟡 Pesanan ${it.display || it.user} siap dikirim — cek screenshot lalu klik Kirim`);
           const accNow = st.account || it.akun;
           if (st.state === 'saldo_kurang') markAkun(it.pad, accNow, 'saldo_habis', st.msg);

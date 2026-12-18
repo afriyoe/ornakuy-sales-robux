@@ -52,13 +52,13 @@ RUN = os.environ.get("GITHUB_RUN_ID", "lokal")
 LOCK_TTL = 20 * 60   # detik
 
 
-def claim(order_id, nonce, force=False):
+def claim(order_id, nonce, force=False, account=""):
     """Kunci pesanan untuk HP ini (lock/<order>.json di branch status). Dibuat secara atomik: GitHub menolak
     membuat file yang sudah ada tanpa sha, jadi dua HP tidak mungkin sama-sama mendapat kunci pesanan yang sama.
     → True kalau HP ini boleh mengerjakan pesanan."""
     path = f"lock/{order_id}.json"
     body = lambda sha=None: dict({"message": f"kunci {order_id}", "branch": BR, "content": base64.b64encode(
-        json.dumps({"pad": PAD, "nonce": nonce, "at": int(time.time()), "run": RUN}).encode()).decode()}, **({"sha": sha} if sha else {}))
+        json.dumps({"pad": PAD, "nonce": nonce, "at": int(time.time()), "run": RUN, "account": account}).encode()).decode()}, **({"sha": sha} if sha else {}))
     for _ in range(3):
         r = requests.put(API + path, json=body(), headers=H, timeout=30)   # tanpa sha = hanya berhasil kalau belum ada
         if r.ok:
@@ -223,7 +223,7 @@ def main():
                     print("dilewati (mode Stop)", job.get("order"), flush=True)
                     continue
                 lockable = job.get("action") in ("prepare", "auto", "send")
-                if lockable and not claim(order_id, n, force=bool(job.get("resend"))):
+                if lockable and not claim(order_id, n, force=bool(job.get("resend")), account=job.get("account") or ""):
                     # pesanan ini sedang/sudah dikerjakan HP lain → jangan sentuh (cegah kirim dobel)
                     print("dilewati, dikunci HP lain / sudah final:", job.get("order"), flush=True)
                     try:
@@ -232,8 +232,22 @@ def main():
                         if lk.get("final"):
                             old, _ = get(f"{order_id}/status.json")
                             o = json.loads(base64.b64decode(old["content"])) if old and old.get("content") else {}
+                            # status hilang tapi foto bukti sukses robot ada di folder pesanan → pasti sudah terkirim
+                            bukti = []
+                            if o.get("state") not in ("terkirim", "tertahan", "periksa"):
+                                try:
+                                    ls = requests.get(API + f"{order_id}?ref={BR}", headers=H, timeout=20).json()
+                                    bukti = sorted(f["name"] for f in ls if isinstance(f, dict) and f.get("name", "").endswith("_bukti.jpg"))
+                                except Exception:
+                                    bukti = []
                             if o.get("state") in ("terkirim", "tertahan", "periksa"):
                                 o["nonce"] = n   # hasil lama dipakai ulang untuk pekerjaan ini → dashboard langsung tahu
+                            elif bukti:
+                                o = {"order": order_id, "action": job.get("action"), "nonce": n, "pad": lk.get("pad") or PAD, "account": lk.get("account") or "",
+                                     "recovered": True, "robux": job.get("amount"), "user": job.get("user"), "display": job.get("display"), "state": "terkirim",
+                                     "bukti": bukti[-1], "shots": [bukti[-1]],
+                                     "msg": "Terkirim — dipulihkan dari foto bukti robot (status sempat gagal tersimpan). JANGAN kirim ulang",
+                                     "at": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())}
                             else:
                                 o = {"order": order_id, "action": job.get("action"), "nonce": n, "pad": lk.get("pad") or PAD, "account": job.get("account"),
                                      "robux": job.get("amount"), "user": job.get("user"), "display": job.get("display"), "state": "periksa", "shots": [],
