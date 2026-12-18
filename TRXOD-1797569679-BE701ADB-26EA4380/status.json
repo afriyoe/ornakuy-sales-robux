@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797569679-BE701ADB-26EA4380",
+ "action": "auto",
+ "nonce": "mxsin2t7vuams",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "Dlh_bohong44",
+ "display": "zeus",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Dlh_bohong44 / zeus)",
+ "balance": 2300,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Dlh_bohong44.jpg",
+  "auto_02_cari_lh_bohong44.jpg",
+  "auto_03_cari_zeus.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T04:59:31.043350+00:00"
+}
