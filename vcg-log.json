@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T09:22:06.192Z",
-  "order": "TRXOD-1797585142-465BE0CE-0BDA6EB0",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-18T09:23:51.702Z",
   "order": "chat-Kenzo Smith",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-18T11:45:27.082Z",
+  "order": "TRXOD-1797593712-D7949167-36A287A9",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
