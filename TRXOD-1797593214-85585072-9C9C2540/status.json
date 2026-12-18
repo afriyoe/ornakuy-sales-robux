@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797593214-85585072-9C9C2540",
- "action": "auto",
- "nonce": "mxsyd3r79agmc",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
- "robux": 500,
- "user": "gamon9821",
- "display": "gamon9821",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@gamon9821 / gamon9821) tidak cocok dengan akun Roblox mana pun — @gamon9821: display 'Kaizen';  — minta data yang benar ke pembeli",
- "retry": false,
- "shots": [],
- "at": "2026-12-18T12:17:15.659637+00:00"
-}
+{"order":"TRXOD-1797593214-85585072-9C9C2540","state":"terkirim","bukti":"bukti_tim.png","account":"Zodfiw236","pad":"ACP250919FVDP89W","manual":true,"by":"Pemilik","at":"2026-12-18T12:20:15.697Z","to_user":"gamon9821","user":"gamon9821","display":"gamon9821","amount":500,"msg":"Dikirim manual oleh tim (Pemilik) ke @gamon9821"}
