@@ -2608,6 +2608,19 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           timHookSend('masalah', `🔧 **${am.length} akun/HP perlu tindakan manual**\n` + txt).catch(() => {});
         }
       }
+      // 👥 pesanan yang sudah diselesaikan tim (status.json manual terkirim/tertahan) tapi di antrian masih "Diambil tim"
+      //    (salinan lama dari perangkat lain bisa menimpa) → pulihkan otomatis tiap 30 dtk
+      if (Date.now() - (window.__timHeal || 0) > 30000){
+        window.__timHeal = Date.now();
+        for (const it of kq.filter(x => x.status === 'tim').slice(0, 5)){
+          const st = await ghFile(`${safeId(it.order)}/status.json`).catch(() => null);
+          if (!st || !st.manual || !['terkirim', 'tertahan'].includes(st.state)) continue;
+          Object.assign(it, { status: st.state, akun: st.state === 'terkirim' ? st.account : '', pad: st.pad || it.pad, msg: st.msg || '', timDoneAt: Date.parse(st.at) || Date.now(),
+            shots: [st.bukti], bukti: st.bukti, timFrom: st.account, timTo: st.to_user });
+          if (st.state === 'terkirim') kqRecord(it);
+          kqSave(); renderKirim(); if (typeof renderTim === 'function') renderTim();
+        }
+      }
       // 💸 pengingat tambah saldo tiap hari mulai jam 07.00 WIB (lihat saldoReminderText)
       {
         const hari = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
