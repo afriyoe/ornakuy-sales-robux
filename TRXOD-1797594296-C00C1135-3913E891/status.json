@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797594296-C00C1135-3913E891",
+ "action": "auto",
+ "nonce": "mxsxa4oipq87p",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "tartarr563",
+ "display": "Tiramissyou",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "Tiramissyou",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "tartarr563",
+ "to_nick": "Tiramissyou",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_tartarr563.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:49:09.975720+00:00"
+}
