@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797565104-00AF9A19-17CB3073",
+ "action": "auto",
+ "nonce": "mxsfww2k4rt2y",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw211",
+ "robux": 1000,
+ "user": "raffi126445",
+ "display": "StarsTuned",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3500 → 3500",
+ "balance": 3500,
+ "nick": "StarsTuned",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raffi126445",
+ "to_nick": "StarsTuned",
+ "shots": [
+  "auto_01_cari_raffi126445.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T03:42:23.054988+00:00"
+}
