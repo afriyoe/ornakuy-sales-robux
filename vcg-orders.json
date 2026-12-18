@@ -1,14 +1,6 @@
 {
- "at": "2026-12-18T06:33:49.911Z",
+ "at": "2026-12-18T06:43:19.334Z",
  "orders": [
-  {
-   "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
-   "user": "Starszz012",
-   "display": "Starszz012",
-   "robux": 400,
-   "pendapatan": 47328,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
@@ -26,11 +18,11 @@
    "deadline": 0
   },
   {
-   "order": "TRXOD-1797574776-F6ED3A4F-76292C11",
-   "user": "Dineu_16",
-   "display": "168",
-   "robux": 500,
-   "pendapatan": 58848,
+   "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
+   "user": "Starszz012",
+   "display": "Starszz012",
+   "robux": 400,
+   "pendapatan": 47328,
    "deadline": 0
   }
  ]
