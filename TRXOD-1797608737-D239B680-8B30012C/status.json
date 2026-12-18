@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797608737-D239B680-8B30012C",
+ "action": "auto",
+ "nonce": "mxt7ayi1vkhff",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 1000,
+ "user": "Heezstor",
+ "display": "Dreamsky",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3300 → 2300",
+ "balance": 2300,
+ "nick": "Dreamsky",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Heezstor",
+ "to_nick": "Dreamsky",
+ "shots": [
+  "auto_01_cari_Heezstor.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T16:30:06.995675+00:00"
+}
