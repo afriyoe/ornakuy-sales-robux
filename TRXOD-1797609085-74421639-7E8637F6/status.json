@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797609085-74421639-7E8637F6",
+ "action": "auto",
+ "nonce": "mxt6w6em551jl",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 500,
+ "user": "Vallyrenn",
+ "display": "Valrenn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3800 → 3300",
+ "balance": 3300,
+ "nick": "Valrenn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Vallyrenn",
+ "to_nick": "Valrenn",
+ "shots": [
+  "auto_01_cari_Vallyrenn.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T16:18:31.382260+00:00"
+}
