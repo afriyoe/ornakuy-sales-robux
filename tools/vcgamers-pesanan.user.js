@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.9
+// @version      4.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -12,7 +12,6 @@
 // @grant        unsafeWindow
 // @grant        GM_xmlhttpRequest
 // @connect      *
-// @require      https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
 // @run-at       document-idle
 // ==/UserScript==
 (function () {
@@ -611,21 +610,6 @@
       if (!(await vcgLeader())) { say('bot VCGamers di komputer lain sedang bekerja — di sini diam'); setTimeout(tick, 15000); return; }
 
       const orders = await apiOrders();
-      // bukti pesanan (screenshot data username dari pembeli) — sekali per pesanan, maks 3 per putaran
-      try {
-        const vs = GM_getValue('vcgShot', {});
-        let n = 0;
-        for (const o of orders) {
-          if (n >= 3) break;
-          const v = vs[o.order];
-          if (v && (v.ok || (v.tries || 0) >= 20)) continue;
-          n++;
-          const res = await vcgShot(o.order).catch(e => e.message);
-          vs[o.order] = { ok: res === 'ok', tries: ((v && v.tries) || 0) + 1, t: Date.now() };
-        }
-        for (const k of Object.keys(vs)) if (Date.now() - vs[k].t > 7 * 864e5) delete vs[k];
-        GM_setValue('vcgShot', vs);
-      } catch (e) {}
       // pesanan yang SUDAH diproses lebih awal (saat robot mulai menyiapkan) tapi Robux-nya belum selesai:
       // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
       let early = GM_getValue('early', {});
@@ -660,7 +644,6 @@
         for (const k of Object.keys(ud)) if (Date.now() - ud[k] > 7 * 864e5) delete ud[k];
         GM_setValue('ulangDone', ud);
       }
-      try { await ssAkunTick(); } catch (e) {}
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
