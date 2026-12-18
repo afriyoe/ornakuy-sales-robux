@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797593712-D7949167-36A287A9",
+ "action": "auto",
+ "nonce": "mxsx61q279wkk",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 800,
+ "user": "Jowazons",
+ "display": "idoyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1400 → 600",
+ "balance": 600,
+ "nick": "idoyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Jowazons",
+ "to_nick": "idoyy",
+ "shots": [
+  "auto_01_cari_Jowazons.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:45:08.927841+00:00"
+}
