@@ -1,22 +1,27 @@
 {
  "order": "TRXOD-1797582758-8DCC8873-8BB32017",
  "action": "auto",
- "nonce": "mxsqe6lx824sr",
+ "nonce": "mxsqgyu3yqbk6",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "Zodfiw238",
  "robux": 400,
  "user": "Nadandaaaa",
  "display": "Spider",
- "state": "gagal",
- "msg": "Jumlah 400 tidak terlihat di layar",
- "balance": 400,
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "Spider",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "to_user": "Nadandaaaa",
  "to_nick": "Spider",
  "shots": [
   "auto_01_cari_Nadandaaaa.jpg",
   "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
  ],
- "at": "2026-12-18T08:35:25.151727+00:00"
+ "at": "2026-12-18T08:39:25.133509+00:00"
 }
