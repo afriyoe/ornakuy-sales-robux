@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:33:00.392Z",
+ "at": "2026-12-18T06:33:49.911Z",
  "orders": [
   {
    "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
@@ -15,14 +15,6 @@
    "display": "Baby",
    "robux": 400,
    "pendapatan": 47904,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797573822-5554E857-E6A22295",
-   "user": "Nugzz_064",
-   "display": "dhot_design",
-   "robux": 500,
-   "pendapatan": 59040,
    "deadline": 0
   },
   {
