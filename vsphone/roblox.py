@@ -40,9 +40,9 @@ HOLD_WORDS = ["can't receive", "cant receive", "cannot receive", "try sending le
 
 
 class Fail(Exception):
-    def __init__(self, state, msg):
+    def __init__(self, state, msg, extra=None):
         super().__init__(msg)
-        self.state, self.msg = state, msg
+        self.state, self.msg, self.extra = state, msg, extra or {}
 
 
 def ocr_ready(img):
@@ -71,7 +71,7 @@ def same_name(a, b):
     return bool(c(a)) and c(a) == c(b)
 
 
-def resolve_target(uname, disp):
+def resolve_target(uname, disp, accept_user=False):
     """Akun tujuan dari pesanan, dicek ke server Roblox. WAJIB username & display name sama:
     normal  → @uname yang display name-nya = disp
     terbalik→ @disp yang display name-nya = uname
@@ -92,6 +92,14 @@ def resolve_target(uname, disp):
         return dict(b, swapped=True)
     if isinstance(a, dict) and same_name(a.get("displayName"), uname) and same_name(disp, uname):
         return a
+    # username di pesanan ADA persis di Roblox (cuma 1 akun), tapi display name-nya beda →
+    # minta konfirmasi Tim Sales; kalau tim klik "Sesuai", robot kirim ke akun ini (accept_user)
+    if isinstance(a, dict):
+        if accept_user:
+            return dict(a, confirmed=True)
+        raise Fail("konfirmasi", f"Username @{a.get('name')} ADA di Roblox, tapi display name-nya '{a.get('displayName')}' — di pesanan '{disp}'. "
+                   "Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+                   {"rbx_id": a.get("id"), "rbx_name": a.get("name"), "rbx_display": a.get("displayName")})
     info = lambda n, x: f"@{n}: " + (f"display '{x.get('displayName')}'" if isinstance(x, dict) else "tidak ada")
     raise Fail("tidak_ketemu", f"Username & display name pesanan (@{uname} / {disp}) tidak cocok dengan akun Roblox mana pun — "
                f"{info(uname, a)}; {info(disp, b) if disp and not same_name(disp, uname) else ''} — minta data yang benar ke pembeli")
@@ -764,7 +772,7 @@ class Robux:
         # cek ke server Roblox dulu (data persis, tanpa baca layar): username DAN display name harus cocok.
         # Kalau pembeli menulisnya terbalik, akun dengan username = display name pesanan & display name = username pesanan
         # yang dipakai — tetap harus sama keduanya.
-        t = resolve_target(uname, disp)
+        t = resolve_target(uname, disp, accept_user=getattr(self, "accept_user", False))
         self._api_user = t
         self.log(f"server Roblox: tujuan @{t['name']} (display {t.get('displayName')})" + (" — username & display name di pesanan TERBALIK" if t.get("swapped") else ""))
         uname, disp = t["name"], t.get("displayName") or disp
@@ -997,6 +1005,7 @@ def run_job(job, vs=None, allow_send=None):
         rb = Robux(vs, g("pad"), order, prefix=action + "_")
         rb.known = [k.strip() for k in g("known").split(",") if k.strip()]
         rb.cancel_check = job.get("_cancel")
+        rb.accept_user = bool(job.get("confirmUser"))   # tim sudah konfirmasi: username benar walau display name beda
         if action == "prepare":
             st.update(rb.prepare(g("account"), g("user"), g("display"), amount))
         elif action == "auto":  # siapkan lalu langsung kirim dalam satu kali jalan (mode Mulai)
@@ -1067,7 +1076,7 @@ def run_job(job, vs=None, allow_send=None):
         else:
             raise Fail("gagal", f"Aksi tidak dikenal: {action}")
     except Fail as e:
-        st.update(state=e.state, msg=e.msg)
+        st.update(state=e.state, msg=e.msg, **(getattr(e, "extra", None) or {}))
         if rb is not None and getattr(rb, "account", ""):
             st["account"] = rb.account
         if rb is not None and getattr(rb, "balance", None) is not None:
