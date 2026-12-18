@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797569333-12E320CA-58A4F961",
+ "action": "auto",
+ "nonce": "mxsidnca8jelo",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 800,
+ "user": "Elki_Fz",
+ "display": "Elki_Fz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3100 → 2300",
+ "balance": 2300,
+ "nick": "Elki_Fz",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Elki_Fz",
+ "to_nick": "Elki_Fz",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Elki_Fz.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T04:52:44.296234+00:00"
+}
