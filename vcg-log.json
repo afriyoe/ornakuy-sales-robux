@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-17T22:24:57.099Z",
-  "order": "TRXOD-1797546219-6454E71C-E55545DE",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-17T22:25:06.097Z",
   "order": "chat-Aisyah Asysyakirah",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-18T05:17:38.859Z",
+  "order": "TRXOD-1797570947-8E39D2C6-E379ECCC",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
