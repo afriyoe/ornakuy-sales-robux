@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T07:36:41.487Z",
-  "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_sudah_ss: oke kak ss nya udh masuk, lg kita cek ya 🙏"
- },
- {
   "at": "2026-12-18T07:38:59.390Z",
   "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-18T09:37:44.598Z",
+  "order": "chat-Ayanokoji Itu gw",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: siap kak, bentar ya"
  }
 ]
