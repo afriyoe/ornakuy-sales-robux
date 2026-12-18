@@ -3110,11 +3110,20 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const timItem = x => !!timKind(x) || x.status === 'tim';   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
   const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
-  async function ghCreateJson(path, obj, msg){   // berhasil hanya kalau file BELUM ada (kunci atomik)
-    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { method: 'PUT',
-      headers: { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' },
-      body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(obj)), branch: 'robux-status' }) });
-    return r.ok;
+  // berhasil hanya kalau file BELUM ada (kunci atomik). Hasil: true | 'ada' (file sudah ada = sudah diambil) | 'kuota' | 'gagal'
+  // Branch robux-status sangat sibuk → bentrok 409 / error sementara diulang otomatis (dulu dianggap "sudah diambil orang lain")
+  async function ghCreateJson(path, obj, msg, sha){
+    for (let i = 0; i < 6; i++){
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { method: 'PUT',
+        headers: { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify({ message: msg, content: b64e(JSON.stringify(obj)), branch: 'robux-status', ...(sha ? { sha } : {}) }) }).catch(() => null);
+      if (r && r.ok) return true;
+      if (r && r.status === 422 && !sha) return 'ada';
+      if (r && (r.status === 403 || r.status === 429) && r.headers.get('x-ratelimit-remaining') === '0') return 'kuota';
+      if (r && (r.status === 401 || r.status === 404)) return 'gagal';
+      await new Promise(res => setTimeout(res, 700 + i * 600));
+    }
+    return 'gagal';
   }
   async function ghPutBin(path, b64, msg){
     const url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`, H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
@@ -3539,8 +3548,17 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
       b.disabled = true;
       const me = timName || 'Pemilik';
-      const ok = await ghCreateJson(`tim/${it.order}.json`, { by: me, at: Date.now() }, 'ambil ' + it.order);
-      if (!ok){ const cur = await ghFile(`tim/${it.order}.json`).catch(() => null); toast(`Sudah diambil ${cur && cur.by ? cur.by : 'orang lain'}`); b.disabled = false; return; }
+      let ok = await ghCreateJson(`tim/${it.order}.json`, { by: me, at: Date.now() }, 'ambil ' + it.order);
+      if (ok === 'ada'){
+        // kunci lama: diambil diri sendiri, atau sisa ambil sebelumnya (pesanan sudah tidak berstatus "Diambil tim" > 10 menit) → boleh diambil ulang
+        const H = { Authorization: 'Bearer ' + kcfg.token, Accept: 'application/vnd.github+json' };
+        const j = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/tim/${it.order}.json?ref=robux-status&t=${Date.now()}`, { headers: H, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        let cur = null; try { cur = j ? JSON.parse(b64d(j.content)) : null; } catch(e){}
+        const basi = cur && (cur.by === me || (it.status !== 'tim' && Date.now() - (+cur.at || 0) > 10 * 60e3));
+        if (j && basi) ok = await ghCreateJson(`tim/${it.order}.json`, { by: me, at: Date.now() }, 'ambil ulang ' + it.order, j.sha);
+        else { toast(`Sudah diambil ${cur && cur.by ? cur.by : 'anggota lain'} — tunggu sebentar / refresh`); b.disabled = false; return; }
+      }
+      if (ok !== true){ toast(ok === 'kuota' ? 'Kuota GitHub habis — coba lagi sebentar lagi' : 'Gagal mengambil (koneksi GitHub) — coba klik Ambil lagi'); b.disabled = false; return; }
       Object.assign(it, { prevStatus: it.status, status: 'tim', timBy: me, timAt: Date.now(), msg: `Diambil tim (${me}) — dikirim manual` });
       kqSave(); renderTim(); renderKirim(); timLog(`ambil pesanan ${fmtInt(it.robux)} Robux untuk @${it.user}`, it.order); return;
     }
