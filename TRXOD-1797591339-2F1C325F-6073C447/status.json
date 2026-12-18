@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797591339-2F1C325F-6073C447",
+ "action": "auto",
+ "nonce": "mxswqtv3waehe",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "ench26803",
+ "display": "ench26803",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2800 → 2300",
+ "balance": 2300,
+ "nick": "ench26803",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ench26803",
+ "to_nick": "ench26803",
+ "shots": [
+  "auto_01_cari_ench26803.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:33:33.788089+00:00"
+}
