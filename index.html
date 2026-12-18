@@ -2134,7 +2134,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         for (const x of (remote.items || [])){
           const l = local[x.order];
           if (!l){ local[x.order] = { ...x }; kq.push(local[x.order]); }
-          else if ((+x.u || 0) > (+l.u || 0) || ((+x.u || 0) === (+l.u || 0) && kqRank(x) > kqRank(l))) Object.assign(l, x);
+          else {
+            // hasil final tidak boleh tertimpa salinan lama dari perangkat lain: "terkirim" tidak pernah mundur;
+            // "tertahan" hanya boleh diganti oleh Kirim ulang yang dibuat sesudahnya
+            const fin = y => y.status === 'terkirim' || y.status === 'tertahan';
+            const kalah = (a, b) => fin(a) && !fin(b) && (a.status === 'terkirim' || !(+b.resendAt > (+a.u || 0)));   // a final tidak boleh diganti b
+            if (kalah(l, x)) continue;
+            if (kalah(x, l) || (+x.u || 0) > (+l.u || 0) || ((+x.u || 0) === (+l.u || 0) && kqRank(x) > kqRank(l))) Object.assign(l, x);
+          }
         }
         kq = kq.filter(x => !(del[x.order] && del[x.order] >= (+x.u || 0)));
         kqDel = del;
@@ -2614,11 +2621,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       //    (salinan lama dari perangkat lain bisa menimpa) → pulihkan otomatis tiap 30 dtk
       if (Date.now() - (window.__timHeal || 0) > 30000){
         window.__timHeal = Date.now();
-        for (const it of kq.filter(x => x.status === 'tim').slice(0, 5)){
+        const heal = kq.filter(x => !x.test && (x.status === 'tim' || ['gagal', 'tidak_ketemu', 'periksa', 'baru', 'saldo_kurang', 'akun_salah'].includes(x.status) && (VCG_DONE(x) || x.timBy)));
+        window.__healI = ((window.__healI || 0) + 5) % Math.max(1, heal.length);
+        for (const it of heal.slice(window.__healI, window.__healI + 5).concat(heal.filter(x => x.status === 'tim')).slice(0, 8)){
           const st = await ghFile(`${safeId(it.order)}/status.json`).catch(() => null);
           if (!st || !st.manual || !['terkirim', 'tertahan'].includes(st.state)) continue;
           Object.assign(it, { status: st.state, akun: st.state === 'terkirim' ? st.account : '', pad: st.pad || it.pad, msg: st.msg || '', timDoneAt: Date.parse(st.at) || Date.now(),
-            shots: [st.bukti], bukti: st.bukti, timFrom: st.account, timTo: st.to_user });
+            shots: [st.bukti], bukti: st.bukti, timFrom: st.account, timTo: st.to_user, timBy: st.by || it.timBy || '' });
           if (st.state === 'terkirim') kqRecord(it);
           kqSave(); renderKirim(); if (typeof renderTim === 'function') renderTim();
         }
@@ -3026,7 +3035,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     else if (k === 'resend' && IS_TIM){ toast('Kirim ulang hanya dari panel utama (pemilik)'); }
     else if (k === 'resend' && it && it.status === 'tertahan'){
       if (!confirm(`Kirim ulang ${fmtInt(it.robux)} Robux ke ${it.display || ''} (@${it.user})?\n\nRobux sebelumnya TIDAK keluar (ditolak Roblox). Robot menyiapkan ulang sampai layar konfirmasi — lalu kamu cek screenshot dan klik "Lihat & Kirim".`)) return;
-      it.resend = true; it.skip = []; it.nkTries = 0; it.failBy = {}; it.prevStatus = 'tertahan';
+      it.resend = true; it.resendAt = Date.now(); it.skip = []; it.nkTries = 0; it.failBy = {}; it.prevStatus = 'tertahan';
       if (!it.padFixed && !pickRow(it.robux, [])){ const w = whyNoPad(it.robux); it.msg = w; kqSave(); renderKirim(); toast('⚠ ' + w); return; }
       kqRun(it, 'prepare');
     }
