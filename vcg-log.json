@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T09:27:02.886Z",
-  "order": "TRXOD-1797583952-1BECF585-D973B2A1",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-18T09:28:45.833Z",
   "order": "chat-Lana Ilham",
   "step": "balas-chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-18T11:47:19.693Z",
   "order": "TRXOD-1797594296-C00C1135-3913E891",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-18T11:49:46.370Z",
+  "order": "TRXOD-1797594453-23188CFA-7206DB56",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
