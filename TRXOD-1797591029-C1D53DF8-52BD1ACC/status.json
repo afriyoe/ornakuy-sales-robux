@@ -1,21 +1,26 @@
 {
  "order": "TRXOD-1797591029-C1D53DF8-52BD1ACC",
  "action": "auto",
- "nonce": "mxswjyzoomllo",
+ "nonce": "mxsxog8gfgm6e",
  "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw249",
+ "account": "Zodfiw244",
  "robux": 500,
  "user": "Fayday443",
  "display": "Fayy",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Fayday443 / Fayy)",
- "balance": 3200,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4000 → 3500",
+ "balance": 3500,
+ "nick": "Fayy",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Fayday443",
+ "to_nick": "Fayy",
  "shots": [
   "auto_01_cari_Fayday443.jpg",
-  "auto_02_cari_ayday443.jpg",
-  "auto_03_cari_Fayy.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-18T11:28:48.476368+00:00"
+ "at": "2026-12-18T11:59:33.450157+00:00"
 }
