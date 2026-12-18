@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797591029-C1D53DF8-52BD1ACC",
+ "action": "auto",
+ "nonce": "mxswjyzoomllo",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "Fayday443",
+ "display": "Fayy",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Fayday443 / Fayy)",
+ "balance": 3200,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Fayday443.jpg",
+  "auto_02_cari_ayday443.jpg",
+  "auto_03_cari_Fayy.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-18T11:28:48.476368+00:00"
+}
