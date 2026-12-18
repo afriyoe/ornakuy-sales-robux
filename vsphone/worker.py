@@ -34,7 +34,7 @@ def get(path, etag=None):
 
 
 def put(path, data, msg):
-    for _ in range(4):
+    for i in range(12):
         cur, _ = get(path)
         body = {"message": msg, "content": base64.b64encode(data).decode(), "branch": BR}
         if cur and cur.get("sha"):
@@ -42,7 +42,7 @@ def put(path, data, msg):
         r = requests.put(API + path, json=body, headers=H, timeout=60)
         if r.ok:
             return True
-        time.sleep(1.5)
+        time.sleep(1 + min(i, 5))   # bentrok 409 / sibuk → coba lagi (status pesanan TIDAK boleh hilang)
     print("gagal unggah", path, r.status_code, r.text[:200], flush=True)
     return False
 
@@ -226,6 +226,22 @@ def main():
                 if lockable and not claim(order_id, n, force=bool(job.get("resend"))):
                     # pesanan ini sedang/sudah dikerjakan HP lain → jangan sentuh (cegah kirim dobel)
                     print("dilewati, dikunci HP lain / sudah final:", job.get("order"), flush=True)
+                    try:
+                        lkf, _ = get(f"lock/{order_id}.json")
+                        lk = json.loads(base64.b64decode(lkf["content"])) if lkf and lkf.get("content") else {}
+                        if lk.get("final"):
+                            old, _ = get(f"{order_id}/status.json")
+                            o = json.loads(base64.b64decode(old["content"])) if old and old.get("content") else {}
+                            if o.get("state") in ("terkirim", "tertahan", "periksa"):
+                                o["nonce"] = n   # hasil lama dipakai ulang untuk pekerjaan ini → dashboard langsung tahu
+                            else:
+                                o = {"order": order_id, "action": job.get("action"), "nonce": n, "pad": lk.get("pad") or PAD, "account": job.get("account"),
+                                     "robux": job.get("amount"), "user": job.get("user"), "display": job.get("display"), "state": "periksa", "shots": [],
+                                     "msg": "Pesanan ini SUDAH pernah diselesaikan robot (dikunci final) tapi statusnya tidak tersimpan — cek screenshot/bukti di folder pesanan, jangan kirim ulang",
+                                     "at": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())}
+                            put(f"{order_id}/status.json", json.dumps(o, indent=1).encode(), f"status {order_id}")
+                    except Exception as e:
+                        print("kabar kunci final gagal:", e, flush=True)
                     continue
                 print("kerjakan", job.get("order"), job.get("action"), flush=True)
                 t0 = time.time()
@@ -259,8 +275,12 @@ def main():
             try:
                 head = requests.get(f"https://api.github.com/repos/{REPO}/commits/main", headers=H, timeout=20).json().get("sha")
                 if head and os.environ.get("GITHUB_SHA") and head != os.environ["GITHUB_SHA"]:
-                    print("ada kode baru, worker berhenti", flush=True)
-                    break
+                    cmp = requests.get(f"https://api.github.com/repos/{REPO}/compare/{os.environ['GITHUB_SHA']}...{head}", headers=H, timeout=20).json()
+                    robot = [f.get("filename", "") for f in (cmp.get("files") or []) if f.get("filename", "").startswith(("vsphone/", ".github/"))]
+                    if robot or not cmp.get("files"):
+                        print("ada kode robot baru, worker berhenti:", robot[:5], flush=True)
+                        break
+                    os.environ["GITHUB_SHA"] = head   # cuma dashboard/Tampermonkey yang berubah → worker tetap jalan
             except Exception:
                 pass
         if time.time() - beat > 60:

@@ -2770,22 +2770,28 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (c.auto !== kAuto){ kAuto = c.auto; try { localStorage.setItem(KQ_AUTO, kAuto ? '1' : '0'); } catch(e){} renderKirim(); }
   }
   // Dashboard yang dibiarkan terbuka (mis. di VPS) otomatis memuat versi terbaru setelah ada update di GitHub
+  // cek versi lewat GitHub Pages (BUKAN API → tidak memakan kuota & tetap jalan saat kuota habis)
   let bootSha = '';
+  const pageSig = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; };
   async function checkUpdate(){
     try {
-      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/commits/main?t=${Date.now()}`, { headers: { Accept: 'application/vnd.github.sha', ...(kcfg.token ? { Authorization: 'Bearer ' + kcfg.token } : {}) }, cache: 'no-store' });
+      if (!bootSha){   // versi yang sedang terbuka = salinan halaman ini di cache browser
+        const b = await fetch(location.href.split('#')[0], { cache: 'force-cache' });
+        if (b.ok) bootSha = pageSig(await b.text());
+        return;
+      }
+      const r = await fetch(location.pathname + '?vcek=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
-      const sha = (await r.text()).trim();
-      if (!bootSha){ bootSha = sha; return; }
-      if (sha !== bootSha && !overlay.classList.contains('open') && !kq.some(x => x.status === 'mengirim')){
-        // tunggu 2 menit supaya GitHub Pages selesai menerbitkan versi baru, lalu muat ulang
-        setTimeout(() => location.reload(), 120000); bootSha = sha;
-        toast('Ada versi dashboard baru — halaman dimuat ulang otomatis dalam 2 menit');
+      const sig = pageSig(await r.text());
+      if (sig !== bootSha && !overlay.classList.contains('open') && !kq.some(x => x.status === 'mengirim')){
+        bootSha = sig;
+        toast('Ada versi dashboard baru — halaman dimuat ulang otomatis');
+        setTimeout(() => { location.replace(location.pathname + '?v=' + Date.now() + location.hash); }, 20000);
       }
     } catch(e){}
   }
   setTimeout(checkUpdate, 5000);
-  setInterval(checkUpdate, 5 * 60000);
+  setInterval(checkUpdate, 2 * 60000);
   setTimeout(pullControl, 1500);
   setInterval(pullControl, 15000);
 
