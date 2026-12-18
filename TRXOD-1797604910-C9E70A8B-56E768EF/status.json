@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797604910-C9E70A8B-56E768EF",
+ "action": "auto",
+ "nonce": "mxt3lfto260gx",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 800,
+ "user": "FINZ2_0",
+ "display": "Chloe",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2200 → 1400",
+ "balance": 1400,
+ "nick": "Chloe",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "FINZ2_0",
+ "to_nick": "Chloe",
+ "shots": [
+  "auto_01_cari_FINZ2_0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T14:44:58.084655+00:00"
+}
