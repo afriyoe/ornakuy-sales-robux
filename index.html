@@ -3423,10 +3423,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // ---- stok HP tim → webhook Tim Sales: laporan harian + pengingat stok habis (tiap 5 menit sampai tim menambah akun/stok) ----
   const TIM_MIN = 400;   // pesanan terkecil; akun dengan stok / sisa limit di bawah ini dianggap habis
   function timStokText(title){
-    const rows = phones().filter(p => p.tim && p.account);
+    // hanya HP OTOMATIS (HP manual tidak dihitung & tidak ditampilkan); total = stok yang benar-benar bisa dipakai robot
+    const rows = phones().filter(p => p.tim && !p.manual && p.account);
     const L = rows.map(p => { const a = findAcc(p.account);
-      return `• ${p.account}${p.manual ? ' (HP manual)' : ''} · stok ${fmtInt(p.saldo || 0)} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
-    const total = rows.filter(p => !p.st || p.st === 'aktif').reduce((t, p) => t + (+p.saldo || 0), 0);
+      return `• ${p.account} · stok ${fmtInt(p.saldo || 0)} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
+    const total = timUsable().reduce((t, p) => t + (+p.saldo || 0), 0);
     return `${title}\n${L.join('\n') || '• (belum ada akun di HP tim)'}\nTotal stok aktif: **${fmtInt(total)} Robux**`;
   }
   const timStokOk = () => phones().some(p => p.tim && !p.manual && p.account && (!p.st || p.st === 'aktif')
@@ -3439,7 +3440,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (!isLeader || !timHooks().length) return;
     const st8 = db.settings.timStok = db.settings.timStok || {};
     // laporan stok tiap 1 jam
-    if (Date.now() - (+st8.hourly || 0) >= 3600e3){ st8.hourly = Date.now(); save(); timHookSend('stok', timStokText('📦 **Cek stok HP tim (per jam)**')).catch(() => {}); }
+    // laporan per jam hanya dikirim kalau stok berubah sejak laporan terakhir (tidak spam)
+    if (Date.now() - (+st8.hourly || 0) >= 3600e3){
+      const sig = phones().filter(p => p.tim && !p.manual && p.account).map(p => p.account + ':' + (p.saldo || 0) + ':' + (p.st || '')).join('|');
+      st8.hourly = Date.now();
+      if (sig !== st8.hourlySig){ st8.hourlySig = sig; timHookSend('stok', timStokText('📦 **Stok HP tim otomatis (per jam)**')).catch(() => {}); }
+      save();
+    }
     // stok habis → ingatkan tiap 5 menit sampai ada akun dengan stok & limit cukup
     if (!phones().some(p => p.tim)) return;
     // persiapan: tinggal 1 akun yang bisa dipakai & stoknya < 3.000 → ingatkan siapkan akun baru (tiap 30 menit)
