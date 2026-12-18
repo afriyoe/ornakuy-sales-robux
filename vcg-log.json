@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T10:21:20.976Z",
-  "order": "chat-Pernanda Sena",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
- },
- {
   "at": "2026-12-18T10:22:40.045Z",
   "order": "TRXOD-1797589188-5779ABB4-805B0D9C",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "terima_kasih: siap kak sama2, kalo butuh robux lg langsung chat aja"
+ },
+ {
+  "at": "2026-12-18T12:36:34.981Z",
+  "order": "chat-Rina",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
  }
 ]
