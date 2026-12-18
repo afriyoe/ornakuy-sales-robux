@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-17T22:53:00.736Z",
-  "order": "chat-Bang DIDI",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-17T22:56:20.189Z",
   "order": "chat-Bang DIDI",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "nk_sudah_ss: noted kak, bentar ya lg diproses ulang"
+ },
+ {
+  "at": "2026-12-18T05:42:16.672Z",
+  "order": "TRXOD-1797569679-BE701ADB-26EA4380",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "nk_belum_ss: kak ss akunnya dulu ya biar bisa kita cek, yg keliatan username + nickname"
  }
 ]
