@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797606066-7584A7D1-3B442DE8",
+ "action": "auto",
+ "nonce": "mxt4ab4f42fxy",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 400,
+ "user": "raziq_star7",
+ "display": "raziq_star7",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "raziq_star7",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raziq_star7",
+ "to_nick": "raziq_star7",
+ "shots": [
+  "auto_01_cari_raziq_star7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-18T15:05:58.527596+00:00"
+}
