@@ -1194,5 +1194,73 @@
    }
   },
   "at": "2026-12-18T09:35:18.296Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3A79541556-d38a-46fd-98a4-1347b2e9afa2/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3A79541556-d38a-46fd-98a4-1347b2e9afa2/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-18T10:01:19.181Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3Aeb51fc33-9173-4e27-a301-5ffdc674c205/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3Aeb51fc33-9173-4e27-a301-5ffdc674c205/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-18T10:15:20.869Z"
  }
 }
