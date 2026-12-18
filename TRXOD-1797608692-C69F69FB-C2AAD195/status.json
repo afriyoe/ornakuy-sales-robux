@@ -1,21 +1,22 @@
 {
  "order": "TRXOD-1797608692-C69F69FB-C2AAD195",
  "action": "auto",
- "nonce": "mxt9q2ixw85gh",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw239",
+ "nonce": "mxt9vlgeuafb9",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
  "robux": 400,
  "user": "raziq123231",
  "display": "arsen",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (raziq123231 / arsen)",
- "balance": 800,
+ "balance": 500,
  "retry": false,
  "shots": [
-  "auto_01_cari_raziq123231.jpg",
-  "auto_02_cari_aziq123231.jpg",
-  "auto_03_cari_arsen.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_raziq123231.jpg",
+  "auto_03_cari_aziq123231.jpg",
+  "auto_04_cari_arsen.jpg",
+  "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-18T17:38:40.533084+00:00"
+ "at": "2026-12-18T17:43:15.323342+00:00"
 }
