@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797582758-8DCC8873-8BB32017",
+ "action": "auto",
+ "nonce": "mxsqe6lx824sr",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "Nadandaaaa",
+ "display": "Spider",
+ "state": "gagal",
+ "msg": "Jumlah 400 tidak terlihat di layar",
+ "balance": 400,
+ "retry": true,
+ "to_user": "Nadandaaaa",
+ "to_nick": "Spider",
+ "shots": [
+  "auto_01_cari_Nadandaaaa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
+ ],
+ "at": "2026-12-18T08:35:25.151727+00:00"
+}
