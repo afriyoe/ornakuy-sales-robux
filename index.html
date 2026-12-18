@@ -954,15 +954,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const totalSemua = sisa;
     const aktif = A.filter(a => aktifPada(a, today()));
     const sisaAktif = aktif.reduce((t,a) => t + calcSisa(a), 0);
-    // Akun siap pakai = sudah 15 hari join dan limit belum habis
-    const siap = aktif.filter(a => calcSisa(a) > 0).length;
+    // Akun siap pakai = sudah 15 hari join dan sisa limit ≥ 400 (di bawah 400 tidak bisa dipakai kirim → tidak siap)
+    const siap = aktif.filter(a => calcSisa(a) >= 400).length;
     const tunggu = A.filter(a => !aktifPada(a, today())).sort((x,y) => tglAktif(x).localeCompare(tglAktif(y)));
     const next = tunggu[0] ? tglAktif(tunggu[0]) : '';
     const nextN = tunggu.filter(a => tglAktif(a) === next).length;
     const sisaBesok = A.filter(a => aktifPada(a, besok)).reduce((t,a) => t + calcSisaAt(a, besok), 0), balik = sisaBesok - sisaAktif;
     const card = (l, v, sub, hl) => `<div class="card kpi ${hl?'hl':''}"><div class="lbl">${l}</div><div class="val num">${v}</div><div class="sub">${sub}</div></div>`;
     $('#akunRecap').innerHTML =
-      card('Akun siap pakai', `${fmtInt(siap)}<span style="font-size:14px" class="muted"> / ${fmtInt(A.length)}</span>`, 'sudah 15 hari join & limit belum habis' + (tunggu.length ? `<br>${fmtInt(tunggu.length)} akun belum 15 hari` : ''), true) +
+      card('Akun siap pakai', `${fmtInt(siap)}<span style="font-size:14px" class="muted"> / ${fmtInt(A.length)}</span>`, 'sudah 15 hari join & sisa limit ≥ 400' + (tunggu.length ? `<br>${fmtInt(tunggu.length)} akun belum 15 hari` : ''), true) +
       card('Total saldo Robux', fmtInt(saldo), 'payout masuk − terjual') +
       card('Total sisa limit', fmtInt(sisaAktif), `${fmtInt(aktif.length)} akun sudah 15 hari join` +
         (next ? `<br>+${fmtInt(nextN)} akun aktif ${fmtDate(next)}${tunggu.length > nextN ? ` (${fmtInt(tunggu.length - nextN)} lagi menyusul)` : ''}` : '')) +
@@ -1012,12 +1012,12 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       (next ? `<span class="lim-next">↺ +${fmtInt(next.jumlah)} · ${fmtDate(next.r)}${act.length > 1 ? ` (+${act.length - 1} lagi)` : ''}</span>` : '');
   }
   // Status siap pakai: 0 = siap, angka = hari lagi, -1 = limit habis
-  const siapVal = a => { const h = hariLagi(a); return h > 0 ? h : (calcSisa(a) > 0 ? 0 : -1); };
+  const siapVal = a => { const h = hariLagi(a); return h > 0 ? h : (calcSisa(a) >= 400 ? 0 : -1); };
   function siapCell(a){
     const h = hariLagi(a);
     if (h > 0) return `<span class="pill wait" title="Siap pakai ${fmtDate(tglAktif(a))}">${h} hari lagi</span>`;
     const sisa = calcSisa(a);
-    return sisa >= 1000 ? '<span class="pill st-lp">Siap pakai</span>' : sisa > 0 ? `<span class="pill wait" title="Sisa limit ${fmtInt(sisa)} (di bawah 1.000)">Sisa dikit</span>` : '<span class="pill empty">Limit habis</span>';
+    return sisa >= 1000 ? '<span class="pill st-lp">Siap pakai</span>' : sisa >= 400 ? `<span class="pill wait" title="Sisa limit ${fmtInt(sisa)} (di bawah 1.000)">Sisa dikit</span>` : `<span class="pill empty" title="Sisa limit ${fmtInt(Math.max(0, sisa))} — di bawah 400, tidak bisa dipakai">Limit habis</span>`;
   }
   const AKUN_COLS = [
     { k:'username', l:'Username', v: a => (a.username||'').toLowerCase() },
