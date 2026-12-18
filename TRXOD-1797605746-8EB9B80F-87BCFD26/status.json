@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797605746-8EB9B80F-87BCFD26",
+ "action": "auto",
+ "nonce": "mxt44y2svafhv",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "latteice_01",
+ "display": "poyyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1400 → 400",
+ "balance": 400,
+ "nick": "poyyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "latteice_01",
+ "to_nick": "poyyy",
+ "shots": [
+  "auto_01_cari_latteice_01.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T15:00:10.953342+00:00"
+}
