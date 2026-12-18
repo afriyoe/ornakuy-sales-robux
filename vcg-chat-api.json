@@ -34,7 +34,7 @@
     }
    }
   },
-  "at": "2026-12-17T22:56:36.344Z"
+  "at": "2026-12-18T04:18:38.235Z"
  },
  "GET apis.vcgamers.com/api/chat/seller/rooms": {
   "method": "GET",
@@ -90,7 +90,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-17T22:56:36.363Z"
+  "at": "2026-12-18T04:18:38.258Z"
  },
  "GET apis.vcgamers.com/api/chat/messages/list/:id": {
   "method": "GET",
@@ -123,7 +123,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-17T22:56:36.390Z"
+  "at": "2026-12-18T04:18:38.247Z"
  },
  "GET main.realtime.ably.net/channels/chat%3Aroom%3Ab46d6ab0-1f1f-4239-bebb-50039067fa89/messages": {
   "method": "GET",
@@ -173,7 +173,7 @@
    "status": "string",
    "data": "boolean"
   },
-  "at": "2026-12-17T22:56:36.370Z"
+  "at": "2026-12-18T04:18:38.164Z"
  },
  "GET main.realtime.ably.net/channels/chat%3Aroom%3A4aee860b-3643-4da9-9831-a0f0c3c273db/messages": {
   "method": "GET",
@@ -514,5 +514,39 @@
    }
   },
   "at": "2026-12-18T04:03:17.758Z"
+ },
+ "GET main.realtime.ably.net/channels/chat%3Aroom%3A6fe76fa5-3532-4997-88f3-5c80f47b8cc2/messages": {
+  "method": "GET",
+  "path": "main.realtime.ably.net/channels/chat%3Aroom%3A6fe76fa5-3532-4997-88f3-5c80f47b8cc2/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-18T04:18:40.162Z"
  }
 }
