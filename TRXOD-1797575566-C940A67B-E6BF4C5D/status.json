@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797575566-C940A67B-E6BF4C5D",
  "action": "auto",
- "nonce": "mxsm58ixzmlqp",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Zodfiw238",
+ "nonce": "mxsm6y3ipq1kd",
+ "pad": "ACP67P8509XIQNMS",
+ "account": "zodfiw211",
  "robux": 400,
  "user": "Starszz012",
  "display": "Starszz012",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@Starszz012 / Starszz012) tidak cocok dengan akun Roblox mana pun — @Starszz012: display 'HANYATEMAN';  — minta data yang benar ke pembeli",
- "retry": false,
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
  "shots": [],
- "at": "2026-12-18T06:35:05.934439+00:00"
+ "at": "2026-12-18T06:36:06.144447+00:00"
 }
