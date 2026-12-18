@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797573131-D4AB8081-64401084",
+ "action": "auto",
+ "nonce": "mxsknuyi1ujty",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "ngawur_le",
+ "display": "ngawur_le",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "Atnes",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "ngawur_le",
+ "to_nick": "Atnes",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_ngawur_le.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T05:56:06.327593+00:00"
+}
