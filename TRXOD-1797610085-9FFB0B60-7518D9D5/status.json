@@ -1,21 +1,26 @@
 {
  "order": "TRXOD-1797610085-9FFB0B60-7518D9D5",
  "action": "auto",
- "nonce": "mxt6w0vfoqvlo",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "aktafiw07",
+ "nonce": "mxt9hbc7nbmpe",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
  "robux": 500,
  "user": "Dineu_16",
  "display": "168",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Dineu_16 / 168)",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1300 → 800",
+ "balance": 800,
+ "nick": "168",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Dineu_16",
+ "to_nick": "168",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_Dineu_16.jpg",
-  "auto_03_cari_ineu_16.jpg",
-  "auto_04_cari_168.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_cari_Dineu_16.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-18T16:20:01.879718+00:00"
+ "at": "2026-12-18T17:30:31.910929+00:00"
 }
