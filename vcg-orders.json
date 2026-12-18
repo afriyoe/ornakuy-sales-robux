@@ -1,14 +1,6 @@
 {
- "at": "2026-12-18T14:58:03.789Z",
+ "at": "2026-12-18T15:01:11.131Z",
  "orders": [
-  {
-   "order": "TRXOD-1797605746-8EB9B80F-87BCFD26",
-   "user": "latteice_01",
-   "display": "poyyy",
-   "robux": 1000,
-   "pendapatan": 118368,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
