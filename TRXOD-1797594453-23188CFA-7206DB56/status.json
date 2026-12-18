@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797594453-23188CFA-7206DB56",
+ "action": "auto",
+ "nonce": "mxsxe6vx76wus",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "alimuza27",
+ "display": "Rizky_Drpepper",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 600 → 100",
+ "balance": 100,
+ "nick": "Rizky_Drpepper",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "alimuza27",
+ "to_nick": "Rizky_Drpepper",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_alimuza27.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-18T11:52:23.850116+00:00"
+}
