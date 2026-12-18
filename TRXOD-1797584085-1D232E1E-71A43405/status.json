@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1797584085-1D232E1E-71A43405",
+ "action": "auto",
+ "nonce": "mxsr6t2gatkt2",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "zodfiw211",
+ "robux": 500,
+ "user": "Alby_0062",
+ "display": "Leonardo",
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-18T08:55:55.524962+00:00"
+}
