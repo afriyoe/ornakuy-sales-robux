@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797614415-4BA5CD62-CBF891CA",
+ "action": "auto",
+ "nonce": "mxt9fk7odwpqy",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 2000,
+ "user": "jyuseika",
+ "display": "justinkotak",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 2500 → 500",
+ "balance": 500,
+ "nick": "justinkotak",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "jyuseika",
+ "to_nick": "justinkotak",
+ "shots": [
+  "auto_01_cari_jyuseika.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:29:18.054509+00:00"
+}
