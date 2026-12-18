@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T08:48:41.576Z",
-  "order": "TRXOD-1797583542-712513C6-E1C23445",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-18T08:49:40.722Z",
   "order": "chat-Adinda Permata",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-18T11:01:35.389Z",
+  "order": "TRXOD-1797591029-C1D53DF8-52BD1ACC",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
