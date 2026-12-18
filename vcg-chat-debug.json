@@ -1,7 +1,13 @@
 {
- "at": "2026-12-18T18:27:58.410Z",
+ "at": "2026-12-18T18:38:48.522Z",
  "ver": "2.8",
  "rooms": [
+  {
+   "id": "7e0699a9-bf95-4b28-a448-9252037e6d5f",
+   "unread": 0,
+   "last": "2026-12-18 15:17:35",
+   "type": "TEXT"
+  },
   {
    "id": "2f95f5a0-c441-480e-9e4e-45cb47864b6d",
    "unread": 1,
@@ -55,12 +61,6 @@
    "unread": 1,
    "last": "2026-12-19 00:30:44",
    "type": "TEXT"
-  },
-  {
-   "id": "c0d0b9d4-5623-44d0-94e0-772dd7fd352d",
-   "unread": 0,
-   "last": "2026-12-19 00:24:44",
-   "type": "TEXT"
   }
  ],
  "diag": [
@@ -73,7 +73,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 52
+    "ageMin": 63
    },
    "fromBuyer": false
   },
@@ -86,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 14
+    "ageMin": 25
    },
    "fromBuyer": false
   },
@@ -99,7 +99,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 20
+    "ageMin": 31
    },
    "fromBuyer": false
   },
@@ -112,7 +112,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 58
+    "ageMin": 69
    },
    "fromBuyer": false
   },
@@ -125,7 +125,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 57
+    "ageMin": 67
    },
    "fromBuyer": false
   },
@@ -138,7 +138,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 57
+    "ageMin": 68
    },
    "fromBuyer": false
   },
@@ -151,7 +151,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 64
+    "ageMin": 75
    },
    "fromBuyer": false
   },
@@ -164,7 +164,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 73
+    "ageMin": 84
    },
    "fromBuyer": false
   }
