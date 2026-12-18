@@ -153,6 +153,28 @@ def main():
         print("akun VSPhone: tim", flush=True)
     else:
         vs = VSPhone(provider="vsphone")
+    # cek HP benar-benar ada di akun VSPhone ini; kalau tidak ("Instance not found" — mis. HP pemilik ditandai Tim,
+    # atau sebaliknya), otomatis pakai kunci akun VSPhone yang lain supaya pesanan tidak gagal berulang
+    def owns(v):
+        try:
+            d = v.infos(pad_codes=[PAD]) or {}
+            rows = d.get("pageData") or d.get("list") or d.get("records") or (d if isinstance(d, list) else [])
+            return any((r or {}).get("padCode") == PAD for r in rows) if isinstance(rows, list) else None
+        except Exception as e:
+            return False if "2020" in str(e) or "not found" in str(e).lower() else None
+    try:
+        mine = owns(vs)
+        if mine is False:
+            alt = None
+            if os.environ.get("A_ACCT") == "tim":
+                alt = VSPhone(provider="vsphone"); nm = "pemilik"
+            elif os.environ.get("VSPHONE_TIM_AK") and os.environ.get("VSPHONE_TIM_SK"):
+                alt = VSPhone(ak=os.environ["VSPHONE_TIM_AK"], sk=os.environ["VSPHONE_TIM_SK"], provider="vsphone"); nm = "tim"
+            if alt is not None and owns(alt):
+                vs = alt
+                print(f"HP {PAD} tidak ada di akun VSPhone yang dipilih → pakai akun VSPhone {nm}", flush=True)
+    except Exception as e:
+        print("cek akun VSPhone dilewati:", e, flush=True)
     done, etag, last = set(), None, time.time()
     # tandai worker hidup (dashboard memakai ini untuk tahu worker sudah jalan)
     heartbeat()
