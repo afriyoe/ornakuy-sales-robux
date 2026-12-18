@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797554704-5EF4B6FA-D02F3A2F",
+ "action": "auto",
+ "nonce": "mxs9p48yua87z",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Arsja41",
+ "robux": 1000,
+ "user": "Smotee_wesley",
+ "display": "Est",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 1700 → 700",
+ "balance": 700,
+ "nick": "Est",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Smotee_wesley",
+ "to_nick": "Est",
+ "shots": [
+  "auto_01_cari_Smotee_wesley.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T00:48:17.221667+00:00"
+}
