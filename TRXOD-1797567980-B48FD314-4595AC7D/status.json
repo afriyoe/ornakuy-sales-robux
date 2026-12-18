@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797567980-B48FD314-4595AC7D",
+ "action": "auto",
+ "nonce": "mxshlkgu7ejpy",
+ "pad": "APP6C9A3KWOV1L3C",
+ "account": "zodfiw235",
+ "robux": 400,
+ "user": "YOWESLAH1116",
+ "display": "YOWESLAH1116",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "YOWESLAH1116",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "YOWESLAH1116",
+ "to_nick": "YOWESLAH1116",
+ "shots": [
+  "auto_01_cari_YOWESLAH1116.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T04:29:13.708932+00:00"
+}
