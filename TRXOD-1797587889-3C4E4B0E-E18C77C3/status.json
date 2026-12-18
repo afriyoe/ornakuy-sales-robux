@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797587889-3C4E4B0E-E18C77C3",
+ "action": "auto",
+ "nonce": "mxsti0m3g6r1l",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 400,
+ "user": "senzfold",
+ "display": "sepibenerman",
+ "state": "gagal",
+ "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_paket_robux.jpg"
+ ],
+ "at": "2026-12-18T10:01:53.678495+00:00"
+}
