@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797581362-7D18F200-2CFA30B4",
- "action": "auto",
- "nonce": "mxsqmgut9prb4",
- "pad": "ACP67P8509ZGNTDE",
- "account": "zodfiw211",
- "robux": 1000,
- "user": "moureina",
- "display": "moou",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
- "retry": true,
- "shots": [],
- "at": "2026-12-18T08:40:07.759346+00:00"
-}
+{"order":"TRXOD-1797581362-7D18F200-2CFA30B4","state":"terkirim","bukti":"bukti_tim.png","account":"Zodfiw236","pad":"ACP250919FVDP89W","manual":true,"by":"Yori","at":"2026-12-18T08:45:29.305Z","to_user":"moureina","user":"moureina","display":"moou","amount":1000,"msg":"Dikirim manual oleh tim (Yori) ke @moureina"}
