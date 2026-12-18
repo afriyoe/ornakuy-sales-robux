@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797615584-99914F9A-D02E27F2",
+ "action": "auto",
+ "nonce": "mxt9xr0lr5dse",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw239",
+ "robux": 500,
+ "user": "mincesfairys",
+ "display": "najelwup",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 800 → 300",
+ "balance": 300,
+ "nick": "najelwup",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "mincesfairys",
+ "to_nick": "najelwup",
+ "shots": [
+  "auto_01_cari_mincesfairys.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T17:43:24.604202+00:00"
+}
