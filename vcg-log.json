@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T05:16:02.567Z",
-  "order": "chat-Rich Nr",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih udh order kak, sukses terus ya"
- },
- {
   "at": "2026-12-18T05:17:22.800Z",
   "order": "TRXOD-1797570818-F55EAE33-1640E534",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: noted kak, sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-18T08:11:46.850Z",
+  "order": "TRXOD-1797581271-DF905898-5DD00233",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
