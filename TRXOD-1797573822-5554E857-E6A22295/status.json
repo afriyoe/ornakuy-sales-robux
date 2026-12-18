@@ -1,17 +1,22 @@
 {
  "order": "TRXOD-1797573822-5554E857-E6A22295",
  "action": "auto",
- "nonce": "mxsl45vh7324h",
- "pad": "APP6C9A3KWOV1L3C",
- "account": "zodfiw211",
+ "nonce": "mxslw6rpbaxd2",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
  "robux": 500,
  "user": "Nugzz_064",
  "display": "dhot_design",
  "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
+ "msg": "Jumlah 500 tidak terlihat di layar",
+ "balance": 4600,
  "retry": true,
+ "to_user": "Nugzz_064",
+ "to_nick": "dhot_design",
  "shots": [
-  "auto_01_gagal_beranda.jpg"
+  "auto_01_cari_Nugzz_064.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
  ],
- "at": "2026-12-18T06:07:31.298072+00:00"
+ "at": "2026-12-18T06:29:56.753287+00:00"
 }
