@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797594533-AEF621C2-1BBB263A",
+ "action": "auto",
+ "nonce": "mxsxi9kf705us",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 400,
+ "user": "hanny_4o",
+ "display": "hanny_4o",
+ "state": "tidak_ketemu",
+ "msg": "Username & display name pesanan (@hanny_4o / hanny_4o) tidak cocok dengan akun Roblox mana pun — @hanny_4o: display 'iyaa';  — minta data yang benar ke pembeli",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-18T11:54:12.409385+00:00"
+}
