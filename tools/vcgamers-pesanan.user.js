@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.8
+// @version      3.9
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -83,7 +83,13 @@
   };
   // seller ter-logout → spam webhook utama tiap 5 menit + mention pemilik sampai login lagi
   const OWNER_DC = '808316680631615528';
-  const logoutAlert = msg => alertDc('⚠️ ' + msg, 'logout', 5, OWNER_DC);
+  // tiap 5 menit tetap dikirim, tapi mention pemilik paling sering 1x tiap 30 menit (tidak spam)
+  const logoutAlert = msg => {
+    const m = Date.now() - GM_getValue('logoutMentionAt', 0) >= 30 * 60000;
+    const sent = GM_getValue('alerted', {}); if (Date.now() - (sent.logout || 0) < 5 * 60000 - 5000) return;
+    if (m) GM_setValue('logoutMentionAt', Date.now());
+    alertDc('⚠️ ' + msg, 'logout', 5, m ? OWNER_DC : '');
+  };
 
   GM_registerMenuCommand('Tandai chat dibaca otomatis (tab Percakapan): ON/OFF', () => { const v = !GM_getValue('autoRead', true); GM_setValue('autoRead', v); alert('Tandai dibaca otomatis: ' + (v ? 'ON' : 'OFF')); });
   async function readClicker() { await readOnce(); setTimeout(readClicker, 45000); }

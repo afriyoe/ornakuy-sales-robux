@@ -3335,7 +3335,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   async function timHookSend(kind, text){
     for (const h of timHooks()){
       if (!h.url || !['masalah', 'stok', 'stokhabis', 'ingat'].includes(kind) || ((kind === 'masalah' || kind === 'ingat') && h.masalah === false)) continue;   // webhook tim: pesanan bermasalah + pengingat kirim manual + stok HP tim
-      const ids = (kind === 'stokhabis' || kind === 'ingat') ? String(h.mention || '').split(/[\s,;]+/).map(x => x.replace(/[^\d]/g, '')).filter(x => x.length >= 15) : [];
+      // mention paling sering 1x tiap 30 menit per webhook & jenis; pengingat lain di antaranya tetap terkirim tanpa mention
+      const mk = 'ornakuy-mention-' + kind + '-' + String(h.url).slice(-12);
+      const bolehMention = Date.now() - (+localStorage.getItem(mk) || 0) >= 30 * 60e3;
+      const ids = (kind === 'stokhabis' || kind === 'ingat') && bolehMention ? String(h.mention || '').split(/[\s,;]+/).map(x => x.replace(/[^\d]/g, '')).filter(x => x.length >= 15) : [];
+      if (ids.length) try { localStorage.setItem(mk, String(Date.now())); } catch(e){}
       const body = { content: (ids.map(i => `<@${i}>`).join(' ') + (ids.length ? ' ' : '') + text).slice(0, 1900), allowed_mentions: { parse: [], users: ids } };
       try { await fetch(h.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch(e){}
     }
