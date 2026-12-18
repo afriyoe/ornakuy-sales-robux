@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797577875-8CF8EEAF-E1695AD3",
  "action": "auto",
- "nonce": "mxsniyvziwav0",
+ "nonce": "mxsnl3ltn73oj",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "Zodfiw238",
  "robux": 500,
  "user": "dedesyah_Fz",
  "display": "dedesyah",
- "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3100 → 2600",
+ "balance": 2600,
+ "nick": "dedesyah",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dedesyah_Fz",
+ "to_nick": "dedesyah",
  "shots": [
-  "auto_01_gagal_panel_kirim.jpg"
+  "auto_01_cari_dedesyah_Fz.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-18T07:14:41.714148+00:00"
+ "at": "2026-12-18T07:17:17.853640+00:00"
 }
