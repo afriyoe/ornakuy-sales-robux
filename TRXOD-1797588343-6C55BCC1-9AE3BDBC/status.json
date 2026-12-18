@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797588343-6C55BCC1-9AE3BDBC",
+ "action": "auto",
+ "nonce": "mxsttyn49ogp0",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 500,
+ "user": "Abyan09033",
+ "display": "Shinji",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3300 → 2800",
+ "balance": 2800,
+ "nick": "Shinji",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Abyan09033",
+ "to_nick": "Shinji",
+ "shots": [
+  "auto_01_cari_Abyan09033.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-18T10:12:27.630328+00:00"
+}
