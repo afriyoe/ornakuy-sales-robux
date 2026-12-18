@@ -1,15 +1,17 @@
 {
  "order": "TRXOD-1797577875-8CF8EEAF-E1695AD3",
  "action": "auto",
- "nonce": "mxsnij3ih0ydd",
- "pad": "ACP67P8509XIQNMS",
- "account": "zodfiw211",
+ "nonce": "mxsniyvziwav0",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
  "robux": 500,
  "user": "dedesyah_Fz",
  "display": "dedesyah",
  "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
  "retry": true,
- "shots": [],
- "at": "2026-12-18T07:13:04.906143+00:00"
+ "shots": [
+  "auto_01_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-18T07:14:41.714148+00:00"
 }
