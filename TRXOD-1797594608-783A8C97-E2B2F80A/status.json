@@ -1,21 +1,18 @@
 {
  "order": "TRXOD-1797594608-783A8C97-E2B2F80A",
  "action": "auto",
- "nonce": "mxt048fl9044a",
+ "nonce": "mxt08apbgz9ee",
  "pad": "APP6AR9HGCM9EQTG",
  "account": "Zodfiw244",
  "robux": 400,
  "user": "AysaBeee",
  "display": "cez",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (AysaBeee / cez)",
+ "state": "dihentikan",
+ "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
  "balance": 3500,
  "retry": false,
  "shots": [
-  "auto_01_cari_AysaBeee.jpg",
-  "auto_02_cari_ysaBeee.jpg",
-  "auto_03_cari_cez.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_cari_AysaBeee.jpg"
  ],
- "at": "2026-12-18T13:08:42.315841+00:00"
+ "at": "2026-12-18T13:10:31.539720+00:00"
 }
