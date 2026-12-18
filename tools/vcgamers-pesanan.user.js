@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      3.5
+// @version      3.6
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -10,6 +10,8 @@
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
+// @grant        GM_xmlhttpRequest
+// @connect      *
 // @require      https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
 // @run-at       document-idle
 // ==/UserScript==
@@ -176,6 +178,50 @@
     const r = await gh(`${safeId(order)}/vcg.png`, { method: 'PUT', body: JSON.stringify({ message: 'bukti pesanan ' + order, content: data, branch: BRANCH }) });
     if (!r.ok && r.status !== 422) throw new Error('upload ' + r.status);
     return 'ok';
+  }
+  // SS AKUN DARI CHAT PEMBELI: untuk pesanan username bermasalah, gambar yang dikirim pembeli di chat (setelah pesanan dibuat)
+  // diunggah ke <order>/ss_akun_1..3.jpg → tampil di dashboard sebagai bukti akun asli
+  const gmBlob = url => new Promise((ok, no) => GM_xmlhttpRequest({ method: 'GET', url, responseType: 'blob', timeout: 30000,
+    onload: r => r.status < 400 && r.response ? ok(r.response) : no(new Error('unduh ' + r.status)), onerror: () => no(new Error('unduh gagal')), ontimeout: () => no(new Error('unduh timeout')) }));
+  const blobB64 = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(b); });
+  async function ssAkunTick() {
+    if (Date.now() - (window.__ssAkunAt || 0) < 60000) return;
+    window.__ssAkunAt = Date.now();
+    const members = GM_getValue('members', {}), done = GM_getValue('ssAkun', {}), seller = GM_getValue('sellerId', '');
+    const want = kqItems.filter(x => !x.test && (['tidak_ketemu', 'tim', 'periksa'].includes(x.status) || /tidak (ketemu|cocok)/i.test(x.msg || '')) && members[x.order]);
+    const dbg = [];
+    for (const x of want.slice(0, 4)) {
+      const d = done[x.order] || { ids: [], t: Date.now() };
+      if (d.ids.length >= 3) continue;
+      try {
+        const room = ((await vreq('/api/chat/seller/rooms/get-id/' + encodeURIComponent(members[x.order].m))).data || {}).id;
+        if (!room) continue;
+        const ts = +((x.order.match(/-(\d{9,11})-/) || [])[1] || 0) * 1000;
+        const msgs = ((await vreq(`/api/chat/messages/list/${room}?page=1&limit=30`)).data || [])
+          .filter(m => m.type === 'IMAGE' && (!seller || String(m.sender_id) !== seller) && (Date.parse(m.sent_at) || 0) >= ts - 600000 && !d.ids.includes(m.id))
+          .sort((a, b) => (Date.parse(a.sent_at) || 0) - (Date.parse(b.sent_at) || 0));
+        for (const m of msgs) {
+          if (d.ids.length >= 3) break;
+          const url = /^https?:/i.test(m.message || '') ? m.message : (m.attachment || m.url || '');
+          if (!/^https?:/i.test(url)) { dbg.push({ order: x.order, msgKeys: Object.keys(m), sample: String(m.message || '').slice(0, 40) }); d.ids.push(m.id); continue; }
+          const b64 = await blobB64(await gmBlob(url));
+          const n = d.ids.length + 1;
+          const r = await gh(`${safeId(x.order)}/ss_akun_${n}.jpg`, { method: 'PUT', body: JSON.stringify({ message: 'ss akun pembeli ' + x.order, content: b64, branch: BRANCH }) });
+          if (!r.ok && r.status !== 422) throw new Error('upload ' + r.status);
+          d.ids.push(m.id); note(x.order, 'ss-akun', true, `SS akun dari chat pembeli tersimpan (#${n})`);
+        }
+      } catch (e) { dbg.push({ order: x.order, err: e.message }); }
+      d.t = Date.now(); done[x.order] = d;
+    }
+    for (const k of Object.keys(done)) if (Date.now() - done[k].t > 7 * 864e5) delete done[k];
+    GM_setValue('ssAkun', done);
+    if (dbg.length) {   // diagnosa (tanpa isi chat teks): bentuk pesan gambar yang belum bisa diunduh
+      GM_setValue('ssAkunDbg', dbg.slice(-10));
+      try {
+        const g = await gh(`vcg-ssakun-debug.json?ref=${BRANCH}&t=${Date.now()}`); const sha = g.ok ? (await g.json()).sha : undefined;
+        await gh('vcg-ssakun-debug.json', { method: 'PUT', body: JSON.stringify({ message: 'diagnosa ss akun', content: b64(JSON.stringify({ at: new Date().toISOString(), dbg }, null, 1)), branch: BRANCH, sha }) });
+      } catch (e) {}
+    }
   }
   async function write(orders) {
     const body = JSON.stringify({ at: new Date().toISOString(), orders }, null, 1);
@@ -596,6 +642,7 @@
         for (const k of Object.keys(ud)) if (Date.now() - ud[k] > 7 * 864e5) delete ud[k];
         GM_setValue('ulangDone', ud);
       }
+      try { await ssAkunTick(); } catch (e) {}
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');

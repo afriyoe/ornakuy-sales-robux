@@ -185,7 +185,8 @@
   #kpop{position:fixed;z-index:70;display:none;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
   #kpop img{display:block;max-width:300px;max-height:70vh;border-radius:8px}
   .rule-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
-  .vshot{display:block;position:relative;width:64px;margin-top:5px;cursor:zoom-in}
+  .vshots{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .vshot{display:block;position:relative;width:64px;cursor:zoom-in}
   .vshot>img:first-child{width:64px;height:30px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;display:block;background:#fff}
   .vshot .big{display:none;position:absolute;left:0;top:34px;z-index:50;width:340px;max-width:70vw;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff}
   .vshot:hover .big{display:block}
@@ -3305,14 +3306,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // 🧾 bukti pesanan asli dari VCGamers (screenshot kotak Username/Display Name, dibuat Tampermonkey) — hanya untuk pesanan bermasalah
   const VSHOT_ST = ['tidak_ketemu', 'periksa', 'tertahan', 'gagal', 'akun_salah', 'tim', 'saldo_kurang'];
-  const vshot = x => x && !x.test && (VSHOT_ST.includes(x.status) || (typeof timKind === 'function' && timKind(x))) ? (u =>
-    `<span class="vshot" data-vshot="${esc(u)}" title="Bukti pesanan VCGamers (klik untuk perbesar)"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><img class="big" src="${esc(u)}" alt=""></span>`)(
-    `https://raw.githubusercontent.com/${GH_REPO}/robux-status/${safeId(x.order)}/vcg.png`) : '';
+  const vthumb = (u, label) => `<span class="vshot" data-vshot="${esc(u)}" data-vlabel="${esc(label)}" title="${esc(label)} (klik untuk perbesar)"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><img class="big" src="${esc(u)}" alt=""></span>`;
+  const vshot = x => { if (!x || x.test || !(VSHOT_ST.includes(x.status) || (typeof timKind === 'function' && timKind(x)))) return '';
+    const base = `https://raw.githubusercontent.com/${GH_REPO}/robux-status/${safeId(x.order)}/`;
+    return `<div class="vshots">${vthumb(base + 'vcg.png', '🧾 Bukti pesanan — data dari pembeli di VCGamers')}${[1, 2, 3].map(n => vthumb(base + `ss_akun_${n}.jpg`, `👤 SS akun dari chat pembeli #${n}`)).join('')}</div>`; };
   document.addEventListener('click', e => {
     const v = e.target.closest && e.target.closest('[data-vshot]'); if (!v) return;
     e.preventDefault(); e.stopPropagation();
     const ov = document.createElement('div'); ov.className = 'vshot-ov';
-    ov.innerHTML = `<div class="vshot-box"><button class="vshot-x" title="Tutup">✕</button><div class="muted" style="font-size:12px;margin:0 0 6px">🧾 Bukti pesanan — data dari pembeli di VCGamers</div><img src="${v.dataset.vshot}" alt=""></div>`;
+    ov.innerHTML = `<div class="vshot-box"><button class="vshot-x" title="Tutup">✕</button><div class="muted" style="font-size:12px;margin:0 0 6px">${esc(v.dataset.vlabel || '')}</div><img src="${v.dataset.vshot}" alt=""></div>`;
     ov.onclick = ev => { if (ev.target === ov || ev.target.closest('.vshot-x')) ov.remove(); };
     document.body.appendChild(ov);
   }, true);
