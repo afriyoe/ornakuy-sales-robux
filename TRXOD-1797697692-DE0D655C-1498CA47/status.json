@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797697692-DE0D655C-1498CA47",
+ "action": "auto",
+ "nonce": "mxuojpqrcqztp",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "botohi181",
+ "robux": 1000,
+ "user": "adians49",
+ "display": "iann",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan botohi181",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-19T17:19:58.867951+00:00"
+}
