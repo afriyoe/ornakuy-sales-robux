@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
+ "action": "auto",
+ "nonce": "mxtx32659w3bs",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "shark_12416",
+ "display": "Nanaaa",
+ "state": "gagal",
+ "msg": "Jumlah 1000 tidak terlihat di layar",
+ "retry": true,
+ "to_user": "shark_12416",
+ "to_nick": "Nanaaa",
+ "shots": [
+  "auto_01_cari_shark_12416.jpg",
+  "auto_02_cari_hark_12416.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_jumlah.jpg"
+ ],
+ "at": "2026-12-19T04:32:25.123621+00:00"
+}
