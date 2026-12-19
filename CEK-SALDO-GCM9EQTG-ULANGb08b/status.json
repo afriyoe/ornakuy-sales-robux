@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-GCM9EQTG-ULANGb08b",
+ "action": "saldo_all",
+ "nonce": "cekmxu2b08b",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw244": 2999
+ },
+ "msg": "Cek saldo: Zodfiw244 2999\n\n📊 **Rekap**\n• Zodfiw244 · saldo 2.999 · limit 3.000",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T06:56:11.460668+00:00"
+}
