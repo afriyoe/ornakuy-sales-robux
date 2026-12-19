@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797652573-44CA776F-BDC287B3",
+ "action": "auto",
+ "nonce": "mxtvy4dhjjc7d",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "Castelofusa2929",
+ "display": "Castelofusa",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Castelofusa2929 / Castelofusa)",
+ "balance": 400,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Castelofusa2929.jpg",
+  "auto_03_cari_astelofusa2929.jpg",
+  "auto_04_cari_Castelofusa.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-19T04:00:49.855513+00:00"
+}
