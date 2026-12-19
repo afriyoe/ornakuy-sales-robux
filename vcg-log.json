@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:37:06.504Z",
-  "order": "TRXOD-1797658119-70309CB3-FE4E1000",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-19T05:38:51.284Z",
   "order": "chat-Zidan Mobile",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "nk_belum_ss: ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏"
+ },
+ {
+  "at": "2026-12-19T06:36:27.334Z",
+  "order": "TRXOD-1797662062-CD2043BB-61A16A69",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
