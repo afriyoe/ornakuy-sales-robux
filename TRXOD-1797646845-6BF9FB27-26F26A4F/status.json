@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797646845-6BF9FB27-26F26A4F",
+ "action": "auto",
+ "nonce": "mxtsknb9lpdla",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 800,
+ "user": "dimasbatkun",
+ "display": "Dimdim",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2100 → 1300",
+ "balance": 1300,
+ "nick": "Dimdim",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dimasbatkun",
+ "to_nick": "Dimdim",
+ "shots": [
+  "auto_01_cari_dimasbatkun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:24:34.602061+00:00"
+}
