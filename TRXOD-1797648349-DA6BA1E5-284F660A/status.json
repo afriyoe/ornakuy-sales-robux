@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1797648349-DA6BA1E5-284F660A",
  "action": "auto",
- "nonce": "mxttkbjlgshkt",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Zodfiw237",
+ "nonce": "mxtujqq3vwvmb",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
  "robux": 500,
  "user": "michal_mX",
  "display": "michal_mX",
- "state": "konfirmasi",
- "msg": "Username @michal_mX ADA di Roblox, tapi display name-nya 'myworld_ex' — di pesanan 'michal_mX'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10038113921,
- "rbx_name": "michal_mX",
- "rbx_display": "myworld_ex",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5499 → 4999",
+ "balance": 4999,
+ "nick": "myworld_ex",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-19T02:50:39.337768+00:00"
+ "to_user": "michal_mX",
+ "to_nick": "myworld_ex",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_michal_mX.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T03:20:40.143143+00:00"
 }
