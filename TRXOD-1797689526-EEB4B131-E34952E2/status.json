@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797689526-EEB4B131-E34952E2",
+ "action": "auto",
+ "nonce": "mxuhyr8yd9l58",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "Gundam_0wen",
+ "display": "Gohan",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "Gohan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Gundam_0wen",
+ "to_nick": "Gohan",
+ "shots": [
+  "auto_01_cari_Gundam_0wen.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T14:16:50.436869+00:00"
+}
