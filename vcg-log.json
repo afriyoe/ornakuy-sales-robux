@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T03:14:56.439Z",
-  "order": "TRXOD-1797649850-12DA775A-296B73C2",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-19T03:17:33.368Z",
   "order": "TRXOD-1797649246-A01BBB5D-01796039",
   "step": "chat-nk1",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T05:27:49.928Z",
+  "order": "chat-Farenda Cahaya fikta",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "terima_kasih: makasih udh order kak, sukses terus ya"
  }
 ]
