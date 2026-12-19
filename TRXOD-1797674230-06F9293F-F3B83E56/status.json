@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797674230-06F9293F-F3B83E56",
+ "action": "auto",
+ "nonce": "mxu9kb9sif3p6",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw249",
+ "robux": 1500,
+ "user": "SAPURAA27",
+ "display": "KD_ItzAGGGGGGGGGGGG",
+ "state": "konfirmasi",
+ "msg": "Username @SAPURAA27 ADA di Roblox, tapi display name-nya 'KD_ItzAGGGGGGGGGGGGG' — di pesanan 'KD_ItzAGGGGGGGGGGGG'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11585532016,
+ "rbx_name": "SAPURAA27",
+ "rbx_display": "KD_ItzAGGGGGGGGGGGGG",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-19T10:19:29.543932+00:00"
+}
