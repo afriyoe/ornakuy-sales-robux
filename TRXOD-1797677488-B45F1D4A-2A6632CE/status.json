@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797677488-B45F1D4A-2A6632CE",
+ "action": "auto",
+ "nonce": "mxub4z4t7u19p",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Zodfiw244",
+ "robux": 500,
+ "user": "arahetta7",
+ "display": "bocil_kematian",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2799 → 2299",
+ "balance": 2299,
+ "nick": "bocil_kematian",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "arahetta7",
+ "to_nick": "bocil_kematian",
+ "shots": [
+  "auto_01_cari_arahetta7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T11:04:43.226125+00:00"
+}
