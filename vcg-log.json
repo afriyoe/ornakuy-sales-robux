@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:03:16.368Z",
-  "order": "chat-yosiirosita53",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
- },
- {
   "at": "2026-12-19T05:04:02.953Z",
   "order": "TRXOD-1797656461-808C536D-1AA7A2B3",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T06:20:20.966Z",
+  "order": "TRXOD-1797661025-6D38DC47-4500BD4E",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
