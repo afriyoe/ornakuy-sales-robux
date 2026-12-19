@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797667723-3DBA644A-9D604DE7",
+ "action": "auto",
+ "nonce": "mxu4yumq1mcdv",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 400,
+ "user": "Rblx_Jumbo1169",
+ "display": "fabyanfanny@gmail.com",
+ "state": "konfirmasi",
+ "msg": "Username @Rblx_Jumbo1169 ADA di Roblox, tapi display name-nya 'Rblx_Jumbo1169' — di pesanan 'fabyanfanny@gmail.com'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 12226332636,
+ "rbx_name": "Rblx_Jumbo1169",
+ "rbx_display": "Rblx_Jumbo1169",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-19T08:10:30.537470+00:00"
+}
