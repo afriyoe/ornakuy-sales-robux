@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:55:29.638Z",
-  "order": "chat-pratamarion40",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-19T05:55:29.842Z",
   "order": "chat-Fuja Fuja",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T06:55:26.785Z",
+  "order": "TRXOD-1797663241-CC6CD3A7-D8CEA90F",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
