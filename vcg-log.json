@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T12:38:02.191Z",
-  "order": "chat-pratamarion40",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
- },
- {
   "at": "2026-12-19T12:47:02.959Z",
   "order": "TRXOD-1797684234-3554AD11-2523ECD6",
   "step": "proses",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-19T17:38:51.109Z",
   "order": "TRXOD-1797698756-B45FEF55-2AACAA5D",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
+ },
+ {
+  "at": "2026-12-19T17:44:18.446Z",
+  "order": "TRXOD-1797700449-86CD2CB3-DF963DFC",
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: ditunggu ya kak, gak lama kok"
