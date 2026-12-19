@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797644029-00867C35-6D21DAE8",
+ "action": "auto",
+ "nonce": "mxtqwu23dams0",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "Hendra00997",
+ "display": "Hen_HVEN",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Hen_HVEN",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Hendra00997",
+ "to_nick": "Hen_HVEN",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Hendra00997.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T01:38:57.944424+00:00"
+}
