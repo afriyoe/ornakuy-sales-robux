@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797648196-EAEA357F-CA656BD1",
  "action": "auto",
- "nonce": "mxttc8bwzit1e",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Zodfiw238",
+ "nonce": "mxtujqonkywbe",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
  "robux": 800,
  "user": "6aimnoob9",
  "display": "AimaR",
- "state": "konfirmasi",
- "msg": "Username @6aimnoob9 ADA di Roblox, tapi display name-nya 'GOJO_SATORU' — di pesanan 'AimaR'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10152585662,
- "rbx_name": "6aimnoob9",
- "rbx_display": "GOJO_SATORU",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1599 → 1599",
+ "balance": 1599,
+ "nick": "GOJO_SATORU",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-19T02:44:10.354761+00:00"
+ "to_user": "6aimnoob9",
+ "to_nick": "GOJO_SATORU",
+ "shots": [
+  "auto_01_cari_6aimnoob9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T03:19:54.981569+00:00"
 }
