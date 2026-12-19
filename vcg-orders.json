@@ -1,14 +1,6 @@
 {
- "at": "2026-12-19T04:49:50.712Z",
+ "at": "2026-12-19T04:59:52.149Z",
  "orders": [
-  {
-   "order": "TRXOD-1797655779-249B400B-D503B37D",
-   "user": "Uculshiu",
-   "display": "ADM_UCULxADF",
-   "robux": 400,
-   "pendapatan": 47904,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
