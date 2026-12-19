@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797645152-FBD43E44-324BB822",
+ "action": "auto",
+ "nonce": "mxtrk1cm762ky",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 400,
+ "user": "sammy_spider9099",
+ "display": "DONKEY",
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw237 200 Robux, kurang dari 400",
+ "balance": 200,
+ "retry": false,
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-19T01:54:14.060201+00:00"
+}
