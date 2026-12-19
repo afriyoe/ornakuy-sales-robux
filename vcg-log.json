@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T07:38:24.116Z",
-  "order": "chat-rahmannagita76",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, ditunggu sebentar ya"
- },
- {
   "at": "2026-12-19T07:40:58.864Z",
   "order": "chat-warungcantiksr1209",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-19T09:57:40.026Z",
+  "order": "TRXOD-1797671007-CC2F5410-89FC37D3",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
