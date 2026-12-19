@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:57:45.940Z",
-  "order": "chat-Zidan Mobile",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T05:58:19.308Z",
   "order": "chat-pratamarion40",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T06:57:21.589Z",
+  "order": "chat-Aoxellealesha Handoyo",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
