@@ -1,14 +1,6 @@
 {
- "at": "2026-12-19T11:30:13.343Z",
+ "at": "2026-12-19T11:32:47.255Z",
  "orders": [
-  {
-   "order": "TRXOD-1797679686-087B952F-2BDD552A",
-   "user": "Zero_DPO",
-   "display": "JESTER",
-   "robux": 1000,
-   "pendapatan": 119808,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
