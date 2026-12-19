@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797662062-CD2043BB-61A16A69",
+ "action": "auto",
+ "nonce": "mxu1me7vg86ie",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "babydino_5555",
+ "display": "babydino_5555",
+ "state": "konfirmasi",
+ "msg": "Username @babydino_5555 ADA di Roblox, tapi display name-nya 'bab4dino_5555' — di pesanan 'babydino_5555'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 4034872090,
+ "rbx_name": "babydino_5555",
+ "rbx_display": "bab4dino_5555",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-19T06:37:17.972386+00:00"
+}
