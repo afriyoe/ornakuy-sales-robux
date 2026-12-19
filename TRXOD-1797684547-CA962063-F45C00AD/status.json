@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797684547-CA962063-F45C00AD",
+ "action": "auto",
+ "nonce": "mxufv4ocmfccd",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 800,
+ "user": "armzz2014",
+ "display": "Gshskeb",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 2600 → 1800",
+ "balance": 1800,
+ "nick": "Gshskeb",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "armzz2014",
+ "to_nick": "Gshskeb",
+ "shots": [
+  "auto_01_cari_armzz2014.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T13:16:27.842718+00:00"
+}
