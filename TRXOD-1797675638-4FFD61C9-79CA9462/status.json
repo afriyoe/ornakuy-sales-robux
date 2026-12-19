@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797675638-4FFD61C9-79CA9462",
+ "action": "auto",
+ "nonce": "mxu9pwksonsdg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw249",
+ "robux": 500,
+ "user": "Ganesha1945",
+ "display": "TRXmcan",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2600 → 2100",
+ "balance": 2100,
+ "nick": "TRXmcan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ganesha1945",
+ "to_nick": "TRXmcan",
+ "shots": [
+  "auto_01_cari_Ganesha1945.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T10:24:28.178361+00:00"
+}
