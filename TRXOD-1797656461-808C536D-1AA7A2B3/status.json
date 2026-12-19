@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797656461-808C536D-1AA7A2B3",
+ "action": "auto",
+ "nonce": "mxty9i9ievp9p",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 1000,
+ "user": "st4rluviiee",
+ "display": "catlyn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2399 → 1399",
+ "balance": 1399,
+ "nick": "catlyn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "st4rluviiee",
+ "to_nick": "catlyn",
+ "shots": [
+  "auto_01_cari_st4rluviiee.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:03:49.011504+00:00"
+}
