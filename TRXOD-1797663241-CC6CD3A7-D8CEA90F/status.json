@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797663241-CC6CD3A7-D8CEA90F",
+ "action": "auto",
+ "nonce": "mxu2bgv3uti16",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 400,
+ "user": "aldkif1",
+ "display": "aldkif1",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1099 → 699",
+ "balance": 699,
+ "nick": "aldkif1",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "aldkif1",
+ "to_nick": "aldkif1",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_aldkif1.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T06:58:42.115866+00:00"
+}
