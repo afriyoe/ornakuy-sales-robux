@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797662831-2D4ACDBE-D895921B",
+ "action": "auto",
+ "nonce": "mxu25ftb30ay4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 800,
+ "user": "salsa_02354",
+ "display": "@salsa_02354",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3899 → 3899",
+ "balance": 3899,
+ "nick": "salsa_02354",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "salsa_02354",
+ "to_nick": "salsa_02354",
+ "shots": [
+  "auto_01_cari_salsa_02354.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T06:52:27.719472+00:00"
+}
