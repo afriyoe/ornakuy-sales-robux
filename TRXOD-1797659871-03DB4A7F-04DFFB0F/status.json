@@ -1,21 +1,20 @@
 {
  "order": "TRXOD-1797659871-03DB4A7F-04DFFB0F",
  "action": "auto",
- "nonce": "mxu23qpfe69jo",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
+ "nonce": "mxu288q8pa5ka",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
  "robux": 400,
  "user": "Nataturuuu",
  "display": "Nataturuuu",
- "state": "gagal",
- "msg": "Jumlah 400 tidak terlihat di layar",
- "retry": true,
- "to_user": "Nataturuuu",
- "to_nick": "Nataturuuu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nataturuuu / Nataturuuu)",
+ "balance": 1099,
+ "retry": false,
  "shots": [
   "auto_01_cari_Nataturuuu.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_02_cari_ataturuuu.jpg",
+  "auto_03_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T06:51:42.102923+00:00"
+ "at": "2026-12-19T06:55:01.073888+00:00"
 }
