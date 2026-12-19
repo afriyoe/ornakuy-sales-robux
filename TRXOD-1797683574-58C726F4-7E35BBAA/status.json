@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1797683574-58C726F4-7E35BBAA",
+ "action": "auto",
+ "nonce": "mxufd3ary8ocj",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "IamZen_226",
+ "display": "IamZen_226",
+ "state": "gagal",
+ "msg": "Error: task: [timeout] task 1650467783 belum selesai",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-19T13:02:24.217539+00:00"
+}
