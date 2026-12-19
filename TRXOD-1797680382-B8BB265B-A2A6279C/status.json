@@ -1,15 +1,23 @@
 {
  "order": "TRXOD-1797680382-B8BB265B-A2A6279C",
  "action": "auto",
- "nonce": "mxuf1xrgz8c53",
+ "nonce": "mxuf4zqrmpwey",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "botohi180",
  "robux": 1500,
  "user": "haaisee16",
  "display": "haaisee",
- "state": "gagal",
- "msg": "Error: task: [timeout] task 1650442980 belum selesai",
- "retry": true,
- "shots": [],
- "at": "2026-12-19T12:53:44.802255+00:00"
+ "state": "periksa",
+ "msg": "Hasil kirim tidak jelas & saldo tidak terbaca (sebelum 5000, sekarang None) — cek manual",
+ "balance": 5000,
+ "nick": "haaisee",
+ "retry": false,
+ "to_user": "haaisee16",
+ "to_nick": "haaisee",
+ "shots": [
+  "auto_01_cari_haaisee16.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-19T13:00:03.723773+00:00"
 }
