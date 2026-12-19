@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797655779-249B400B-D503B37D",
+ "action": "auto",
+ "nonce": "mxtxuhj74hlz7",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 400,
+ "user": "uculshiu",
+ "display": "ADM_UCULxADF",
+ "state": "gagal",
+ "msg": "Layar konfirmasi kirim sudah berubah — siapkan ulang pesanan ini",
+ "balance": 2999,
+ "nick": "ADM_UCULxADF",
+ "retry": true,
+ "to_user": "uculshiu",
+ "to_nick": "ADM_UCULxADF",
+ "shots": [
+  "auto_01_cari_uculshiu.jpg",
+  "auto_02_cari_culshiu.jpg",
+  "auto_03_cari_ADM_UCULxADF.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_layar_berubah.jpg"
+ ],
+ "at": "2026-12-19T04:54:42.819639+00:00"
+}
