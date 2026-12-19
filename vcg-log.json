@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T11:43:15.108Z",
-  "order": "chat-Aoxellealesha Handoyo",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T11:45:48.664Z",
   "order": "chat-Fatimah Az",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-19T17:07:50.656Z",
+  "order": "chat-Ade Suparman",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
