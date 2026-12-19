@@ -1,17 +1,17 @@
 {
  "order": "TRXOD-1797648349-DA6BA1E5-284F660A",
  "action": "auto",
- "nonce": "mxttgilcdwwen",
+ "nonce": "mxtti58yjmxwi",
  "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw249",
+ "account": "Zodfiw244",
  "robux": 500,
  "user": "michal_mX",
  "display": "michal_mX",
  "state": "akun_salah",
- "msg": "Akun Zodfiw249 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "msg": "Tombol Beralih Akun tidak ketemu",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_gagal_beralih.jpg"
  ],
- "at": "2026-12-19T02:48:15.215203+00:00"
+ "at": "2026-12-19T02:49:59.444666+00:00"
 }
