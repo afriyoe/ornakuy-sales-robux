@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-GCM9EQTG-12190015",
+ "action": "saldo_all",
+ "nonce": "cekmxto1sd6",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw249",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Zodfiw249": "gagal: Beranda Roblox tidak terbuka",
+  "Zodfiw244": "gagal: Tombol Beralih Akun tidak ketemu",
+  "Zodfiw239": "gagal: Tombol Beralih Akun tidak ketemu"
+ },
+ "msg": "Cek saldo: Zodfiw249 gagal: Beranda Roblox tidak terbuka, Zodfiw244 gagal: Tombol Beralih Akun tidak ketemu, Zodfiw239 gagal: Tombol Beralih Akun tidak ketemu\n\n📊 **Rekap**\n• Zodfiw249 · saldo gagal dibaca · limit 5.100\n• Zodfiw244 · saldo gagal dibaca · limit 5.000\n• Zodfiw239 · saldo gagal dibaca · limit 5.700",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_gagal_beranda.jpg",
+  "saldo_all_02_gagal_beralih.jpg",
+  "saldo_all_03_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-19T00:18:58.725476+00:00"
+}
