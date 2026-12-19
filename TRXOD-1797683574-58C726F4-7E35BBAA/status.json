@@ -1,18 +1,17 @@
 {
  "order": "TRXOD-1797683574-58C726F4-7E35BBAA",
  "action": "auto",
- "nonce": "mxufjar0r0yrd",
- "pad": "ACP6C3A0F0NYPGYG",
+ "nonce": "mxug2fco9j600",
+ "pad": "APP6AR9HGCM9EQTG",
  "account": "botohi181",
  "robux": 400,
  "user": "IamZen_226",
  "display": "IamZen_226",
  "state": "akun_salah",
- "msg": "HP ini login sebagai @botohi18g1, bukan botohi181",
+ "msg": "Akun botohi181 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-19T13:07:09.409760+00:00"
+ "at": "2026-12-19T13:21:29.246275+00:00"
 }
