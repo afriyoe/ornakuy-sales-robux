@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-19T03:46:12.371Z",
-  "order": "chat-ekaziazola",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
- },
- {
-  "at": "2026-12-19T03:48:23.617Z",
-  "order": "chat-ekaziazola",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
- },
- {
   "at": "2026-12-19T03:48:23.788Z",
   "order": "TRXOD-1797651128-682EC8E9-2A4FD08C",
   "step": "balas-chat",
@@ -418,5 +404,19 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T05:51:28.205Z",
+  "order": "TRXOD-1797659302-570F2312-F416B4D9",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T05:51:31.495Z",
+  "order": "TRXOD-1797659333-5E6537B8-95D6E4E9",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
