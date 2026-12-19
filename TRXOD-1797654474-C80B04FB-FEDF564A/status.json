@@ -1,22 +1,20 @@
 {
  "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
  "action": "auto",
- "nonce": "mxtx32659w3bs",
+ "nonce": "mxtx872f69bg4",
  "pad": "APP6AR9HGCM9EQTG",
  "account": "Zodfiw244",
  "robux": 1000,
  "user": "shark_12416",
  "display": "Nanaaa",
- "state": "gagal",
- "msg": "Jumlah 1000 tidak terlihat di layar",
- "retry": true,
- "to_user": "shark_12416",
- "to_nick": "Nanaaa",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (shark_12416 / Nanaaa)",
+ "retry": false,
  "shots": [
   "auto_01_cari_shark_12416.jpg",
   "auto_02_cari_hark_12416.jpg",
-  "auto_03_hasil_cari.jpg",
-  "auto_04_jumlah.jpg"
+  "auto_03_cari_Nanaaa.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T04:32:25.123621+00:00"
+ "at": "2026-12-19T04:36:26.946637+00:00"
 }
