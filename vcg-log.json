@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T09:08:26.844Z",
-  "order": "TRXOD-1797671007-CC2F5410-89FC37D3",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T09:08:39.006Z",
   "order": "TRXOD-1797671080-5DEE3EBC-355E9B39",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: siap kak, bentar ya"
+ },
+ {
+  "at": "2026-12-19T10:41:15.030Z",
+  "order": "chat-afifaimar1",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, ditunggu sebentar ya"
  }
 ]
