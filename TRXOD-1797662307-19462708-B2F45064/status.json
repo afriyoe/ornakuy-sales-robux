@@ -1,22 +1,17 @@
 {
  "order": "TRXOD-1797662307-19462708-B2F45064",
  "action": "auto",
- "nonce": "mxu1xycwtvqtn",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "akbafiw12",
+ "nonce": "mxu276dg5147x",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
  "robux": 800,
  "user": "SPEED4T_bismillah2",
  "display": "theLEGEND",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (SPEED4T_bismillah2 / theLEGEND)",
- "balance": 1099,
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw244 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_SPEED4T_bismillah2.jpg",
-  "auto_03_cari_PEED4T_bismillah2.jpg",
-  "auto_04_cari_theLEGEND.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-19T06:50:11.517427+00:00"
+ "at": "2026-12-19T06:53:59.062744+00:00"
 }
