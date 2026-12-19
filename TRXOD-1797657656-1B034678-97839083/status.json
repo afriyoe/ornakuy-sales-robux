@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797657656-1B034678-97839083",
+ "action": "auto",
+ "nonce": "mxtyzfmmecl4k",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 1000,
+ "user": "jehan_o8",
+ "display": "JEHANxBLACK",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4999 → 3999",
+ "balance": 3999,
+ "nick": "JEHANxBLACK",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "jehan_o8",
+ "to_nick": "JEHANxBLACK",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_jehan_o8.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:24:50.750505+00:00"
+}
