@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:01:53.996Z",
-  "order": "TRXOD-1797652720-EEB0D9B2-9F199F24",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
-  "at": "2026-12-19T04:02:19.017Z",
-  "order": "TRXOD-1797652573-44CA776F-BDC287B3",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
- },
- {
   "at": "2026-12-19T04:03:53.412Z",
   "order": "TRXOD-1797652586-C5AFB672-9362E346",
   "step": "balas-chat",
@@ -418,5 +404,19 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: ditunggu ya kak, gak lama kok"
+ },
+ {
+  "at": "2026-12-19T05:58:19.308Z",
+  "order": "chat-pratamarion40",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: noted kak, sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-19T05:58:19.579Z",
+  "order": "chat-Fuja Fuja",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: noted kak, sebentar ya 🙏"
  }
 ]
