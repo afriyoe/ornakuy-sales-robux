@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T07:40:58.864Z",
-  "order": "chat-warungcantiksr1209",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
- },
- {
   "at": "2026-12-19T07:41:51.938Z",
   "order": "TRXOD-1797666043-81DDF1D8-1D1B1F22",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
+ },
+ {
+  "at": "2026-12-19T09:58:00.864Z",
+  "order": "TRXOD-1797673863-DCDF8374-FEEF3C21",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
