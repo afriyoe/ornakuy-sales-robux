@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797677427-51C11DC3-76118FAA",
+ "action": "auto",
+ "nonce": "mxuar0golj83c",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw236",
+ "robux": 400,
+ "user": "Tryzxx4lov",
+ "display": "76_apelxFajar",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2099 → 1699",
+ "balance": 1699,
+ "nick": "76_apelxFajar",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Tryzxx4lov",
+ "to_nick": "76_apelxFajar",
+ "shots": [
+  "auto_01_cari_Tryzxx4lov.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T10:53:39.887232+00:00"
+}
