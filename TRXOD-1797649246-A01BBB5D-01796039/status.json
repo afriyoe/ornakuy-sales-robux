@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1797649246-A01BBB5D-01796039",
  "action": "auto",
- "nonce": "mxtudb9b5irhj",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw239",
+ "nonce": "mxtuelsdqrptg",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
  "robux": 400,
  "user": "Sri_sultan1",
  "display": "Sri_sultan1",
- "state": "akun_salah",
- "msg": "Akun Zodfiw239 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (sri_sultan1 / sri_sultan1)",
+ "balance": 400,
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_sri_sultan1.jpg",
+  "auto_02_cari_ri_sultan1.jpg",
+  "auto_03_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T03:13:22.318841+00:00"
+ "at": "2026-12-19T03:16:58.258682+00:00"
 }
