@@ -1,20 +1,28 @@
 {
  "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
  "action": "auto",
- "nonce": "mxtx872f69bg4",
+ "nonce": "mxtxdh0m9nzau",
  "pad": "APP6AR9HGCM9EQTG",
  "account": "Zodfiw244",
  "robux": 1000,
  "user": "shark_12416",
  "display": "Nanaaa",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (shark_12416 / Nanaaa)",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3999 → 2999",
+ "balance": 2999,
+ "nick": "Nanaaa",
+ "bukti": "auto_07_bukti.jpg",
  "retry": false,
+ "to_user": "shark_12416",
+ "to_nick": "Nanaaa",
  "shots": [
-  "auto_01_cari_shark_12416.jpg",
-  "auto_02_cari_hark_12416.jpg",
-  "auto_03_cari_Nanaaa.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_shark_12416.jpg",
+  "auto_03_cari_hark_12416.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
  ],
- "at": "2026-12-19T04:36:26.946637+00:00"
+ "at": "2026-12-19T04:41:56.331551+00:00"
 }
