@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1797671007-CC2F5410-89FC37D3",
  "action": "auto",
- "nonce": "mxu8opht10mk5",
+ "nonce": "mxua06audkq1h",
  "pad": "ACP6B19K20M01Z4V",
- "account": "akbafiw13",
+ "account": "Zodfiw249",
  "robux": 1000,
  "user": "Gheaatp",
  "display": "Ghee",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Gheaatp / Ghee)",
- "balance": 1500,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1700 → 700",
+ "balance": 700,
+ "nick": "Ghee",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Gheaatp",
+ "to_nick": "Ghee",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_Gheaatp.jpg",
-  "auto_03_cari_heaatp.jpg",
-  "auto_04_cari_Ghee.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_cari_Gheaatp.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T09:57:32.083497+00:00"
+ "at": "2026-12-19T10:32:27.793734+00:00"
 }
