@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797671080-5DEE3EBC-355E9B39",
+ "action": "auto",
+ "nonce": "mxu8udwa8v7rg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 400,
+ "user": "ArxioVarell",
+ "display": "Auren",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · dicek ulang: saldo 1500 → 11100",
+ "balance": 11100,
+ "nick": "Auren",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ArxioVarell",
+ "to_nick": "Auren",
+ "shots": [
+  "auto_01_cari_ArxioVarell.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T10:05:07.317859+00:00"
+}
