@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797659575-B01D94C4-E82F2211",
+ "action": "auto",
+ "nonce": "mxu05nibmavdq",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 800,
+ "user": "imam_10970",
+ "display": "imamggimang",
+ "state": "konfirmasi",
+ "msg": "Username @imam_10970 ADA di Roblox, tapi display name-nya 'imam_10970' — di pesanan 'imamggimang'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9619422300,
+ "rbx_name": "imam_10970",
+ "rbx_display": "imam_10970",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-19T05:54:58.925105+00:00"
+}
