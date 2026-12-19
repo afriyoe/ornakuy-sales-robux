@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797657360-A551E7C6-440210FE",
+ "action": "auto",
+ "nonce": "mxtyt7lm6vo0u",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 400,
+ "user": "raaa4y0uu",
+ "display": "NeraachennCLAW",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1399 → 999",
+ "balance": 999,
+ "nick": "NeraachennCLAW",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raaa4y0uu",
+ "to_nick": "NeraachennCLAW",
+ "shots": [
+  "auto_01_cari_raaa4y0uu.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:19:08.696605+00:00"
+}
