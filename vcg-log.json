@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:56:03.588Z",
-  "order": "chat-Ade Suparman",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
- },
- {
   "at": "2026-12-19T05:01:46.893Z",
   "order": "TRXOD-1797656461-808C536D-1AA7A2B3",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-19T06:16:38.834Z",
+  "order": "chat-wirawira",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
  }
 ]
