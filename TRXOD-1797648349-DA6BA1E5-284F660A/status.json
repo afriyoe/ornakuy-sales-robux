@@ -1,17 +1,18 @@
 {
  "order": "TRXOD-1797648349-DA6BA1E5-284F660A",
  "action": "auto",
- "nonce": "mxtti58yjmxwi",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
+ "nonce": "mxttkbjlgshkt",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
  "robux": 500,
  "user": "michal_mX",
  "display": "michal_mX",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "konfirmasi",
+ "msg": "Username @michal_mX ADA di Roblox, tapi display name-nya 'myworld_ex' — di pesanan 'michal_mX'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10038113921,
+ "rbx_name": "michal_mX",
+ "rbx_display": "myworld_ex",
  "retry": false,
- "shots": [
-  "auto_01_gagal_beralih.jpg"
- ],
- "at": "2026-12-19T02:49:59.444666+00:00"
+ "shots": [],
+ "at": "2026-12-19T02:50:39.337768+00:00"
 }
