@@ -1,21 +1,17 @@
 {
  "order": "TRXOD-1797668125-12E52817-261AFF99",
  "action": "auto",
- "nonce": "mxu5bfzzysp87",
+ "nonce": "mxu5h25j3v1td",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw239",
  "robux": 400,
  "user": "Indomie_75076",
  "display": "Priamahal",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Indomie_75076 / PriaMahal)",
- "balance": 1499,
- "retry": false,
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
  "shots": [
-  "auto_01_cari_Indomie_75076.jpg",
-  "auto_02_cari_ndomie_75076.jpg",
-  "auto_03_cari_PriaMahal.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_gagal_beranda.jpg"
  ],
- "at": "2026-12-19T08:23:14.165828+00:00"
+ "at": "2026-12-19T08:25:10.846458+00:00"
 }
