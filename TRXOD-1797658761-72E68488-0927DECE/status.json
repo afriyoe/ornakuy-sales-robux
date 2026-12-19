@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797658761-72E68488-0927DECE",
+ "action": "auto",
+ "nonce": "mxtzn0aoy38xe",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 800,
+ "user": "lenlen5780",
+ "display": "RenuY",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3999 → 3999",
+ "balance": 3999,
+ "nick": "RenuY",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "lenlen5780",
+ "to_nick": "RenuY",
+ "shots": [
+  "auto_01_cari_lenlen5780.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:42:17.699772+00:00"
+}
