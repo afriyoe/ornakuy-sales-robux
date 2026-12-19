@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T16:25:06.742Z",
-  "order": "TRXOD-1797610527-9219F582-3596C34E",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
- },
- {
   "at": "2026-12-18T16:26:33.232Z",
   "order": "TRXOD-1797610527-9219F582-3596C34E",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T02:15:20.314Z",
+  "order": "chat-Aji LINGGAR SAPUTRA",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
