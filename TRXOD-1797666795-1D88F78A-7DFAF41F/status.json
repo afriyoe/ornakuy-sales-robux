@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797666795-1D88F78A-7DFAF41F",
+ "action": "auto",
+ "nonce": "mxu4g73ajda5h",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 400,
+ "user": "ozzy_gaming24",
+ "display": "ZYX",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1899 → 1499",
+ "balance": 1499,
+ "nick": "ZYX",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ozzy_gaming24",
+ "to_nick": "ZYX",
+ "shots": [
+  "auto_01_cari_ozzy_gaming24.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T07:56:42.938502+00:00"
+}
