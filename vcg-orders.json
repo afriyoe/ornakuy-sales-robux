@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T10:23:06.977Z",
+ "at": "2026-12-19T10:24:48.320Z",
  "orders": [
   {
    "order": "TRXOD-1797675719-93201C47-FF3D3042",
@@ -7,14 +7,6 @@
    "display": "Dapanteq",
    "robux": 400,
    "pendapatan": 47904,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797675638-4FFD61C9-79CA9462",
-   "user": "Ganesha1945",
-   "display": "TRXmcan",
-   "robux": 500,
-   "pendapatan": 59904,
    "deadline": 0
   },
   {
