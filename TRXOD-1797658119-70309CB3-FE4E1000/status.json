@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797658119-70309CB3-FE4E1000",
+ "action": "auto",
+ "nonce": "mxtz94am84fzj",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "aldkif1",
+ "display": "aldkif1",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (aldkif1 / aldkif1)",
+ "balance": 2999,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_aldkif1.jpg",
+  "auto_02_cari_ldkif1.jpg",
+  "auto_03_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-19T05:31:47.886873+00:00"
+}
