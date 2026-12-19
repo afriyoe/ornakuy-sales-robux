@@ -1,20 +1,24 @@
 {
  "order": "TRXOD-1797659871-03DB4A7F-04DFFB0F",
  "action": "auto",
- "nonce": "mxu0mdce13fzf",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "aktafiw07",
+ "nonce": "mxu20b6oqe9me",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
  "robux": 400,
  "user": "Nataturuuu",
  "display": "Nataturuuu",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nataturuuu / Nataturuuu)",
- "balance": 599,
- "retry": false,
+ "state": "gagal",
+ "msg": "Layar konfirmasi kirim sudah berubah — siapkan ulang pesanan ini",
+ "balance": 2999,
+ "nick": "Nataturuuu",
+ "retry": true,
+ "to_user": "Nataturuuu",
+ "to_nick": "Nataturuuu",
  "shots": [
   "auto_01_cari_Nataturuuu.jpg",
-  "auto_02_cari_ataturuuu.jpg",
-  "auto_03_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_layar_berubah.jpg"
  ],
- "at": "2026-12-19T06:10:11.044075+00:00"
+ "at": "2026-12-19T06:49:00.552120+00:00"
 }
