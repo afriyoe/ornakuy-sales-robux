@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797650737-83B1CE56-57F39183",
+ "action": "auto",
+ "nonce": "mxtuuw2scs07c",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 1000,
+ "user": "Inexorable21",
+ "display": "unlicensedsaint",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1199 → 199",
+ "balance": 199,
+ "nick": "unlicensedsaint",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Inexorable21",
+ "to_nick": "unlicensedsaint",
+ "shots": [
+  "auto_01_cari_Inexorable21.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T03:28:23.402063+00:00"
+}
