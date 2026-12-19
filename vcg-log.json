@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T11:42:23.158Z",
-  "order": "TRXOD-1797680354-5C8A231F-DDD340A0",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
- },
- {
   "at": "2026-12-19T11:42:50.739Z",
   "order": "TRXOD-1797680382-B8BB265B-A2A6279C",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: ditunggu ya kak, gak lama kok"
+ },
+ {
+  "at": "2026-12-19T16:58:38.329Z",
+  "order": "TRXOD-1797697692-DE0D655C-1498CA47",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
