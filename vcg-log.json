@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:05:02.359Z",
-  "order": "TRXOD-1797652573-44CA776F-BDC287B3",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T04:06:38.633Z",
   "order": "chat-Ardy",
   "step": "balas-chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-19T05:59:23.793Z",
   "order": "chat-Yanti nuraeni",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: siap kak, bentar ya"
+ },
+ {
+  "at": "2026-12-19T06:00:39.711Z",
+  "order": "chat-Fuja Fuja",
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: siap kak, bentar ya"
