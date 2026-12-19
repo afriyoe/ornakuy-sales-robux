@@ -1,20 +1,26 @@
 {
  "order": "TRXOD-1797659871-03DB4A7F-04DFFB0F",
  "action": "auto",
- "nonce": "mxu288q8pa5ka",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "akbafiw12",
+ "nonce": "mxu2d2jdoax15",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
  "robux": 400,
  "user": "Nataturuuu",
  "display": "Nataturuuu",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nataturuuu / Nataturuuu)",
- "balance": 1099,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3899 → 3499",
+ "balance": 3499,
+ "nick": "Nataturuuu",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Nataturuuu",
+ "to_nick": "Nataturuuu",
  "shots": [
   "auto_01_cari_Nataturuuu.jpg",
-  "auto_02_cari_ataturuuu.jpg",
-  "auto_03_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T06:55:01.073888+00:00"
+ "at": "2026-12-19T06:58:30.659735+00:00"
 }
