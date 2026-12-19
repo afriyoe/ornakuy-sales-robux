@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797661025-6D38DC47-4500BD4E",
+ "action": "auto",
+ "nonce": "mxu12173nduns",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 1000,
+ "user": "Xz_BUILDERVBHYPERZBL",
+ "display": "Bonoy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2099 → 1099",
+ "balance": 1099,
+ "nick": "Bonoy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Xz_BUILDERVBHYPERZBL",
+ "to_nick": "Bonoy",
+ "shots": [
+  "auto_01_cari_Xz_BUILDERVBHYPERZBL.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T06:21:57.078495+00:00"
+}
