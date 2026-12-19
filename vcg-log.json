@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:10:50.424Z",
-  "order": "chat-ekaziazola",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: siap kak, bentar ya"
- },
- {
-  "at": "2026-12-19T04:12:19.307Z",
-  "order": "TRXOD-1797652720-EEB0D9B2-9F199F24",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-19T04:14:41.917Z",
   "order": "chat-ekaziazola",
   "step": "balas-chat",
@@ -418,5 +404,19 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-19T06:03:17.732Z",
+  "order": "chat-pratamarion40",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-19T06:03:17.914Z",
+  "order": "chat-wirawira",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
