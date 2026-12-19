@@ -1,14 +1,6 @@
 {
- "at": "2026-12-19T06:19:37.671Z",
+ "at": "2026-12-19T06:22:24.048Z",
  "orders": [
-  {
-   "order": "TRXOD-1797661025-6D38DC47-4500BD4E",
-   "user": "Xz_BUILDERVBHYPERZBL",
-   "display": "Bonoy",
-   "robux": 1000,
-   "pendapatan": 119808,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
