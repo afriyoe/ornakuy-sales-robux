@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797659871-03DB4A7F-04DFFB0F",
+ "action": "auto",
+ "nonce": "mxu0al2gf7gyg",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 400,
+ "user": "Nataturuuu",
+ "display": "Nataturuuu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nataturuuu / Nataturuuu)",
+ "balance": 599,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Nataturuuu.jpg",
+  "auto_03_cari_ataturuuu.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-19T06:01:42.831168+00:00"
+}
