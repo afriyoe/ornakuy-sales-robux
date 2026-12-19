@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797660523-7ED2E120-AF810971",
+ "action": "auto",
+ "nonce": "mxu0ptorqpjdh",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 400,
+ "user": "f2347ag",
+ "display": "Void",
+ "state": "akun_limit",
+ "msg": "Akun aktafiw07 melampaui batas harian kirim Robux (popup Roblox) · saldo 599 → 599",
+ "balance": 599,
+ "nick": "Void",
+ "retry": false,
+ "to_user": "f2347ag",
+ "to_nick": "Void",
+ "shots": [
+  "auto_01_cari_f2347ag.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T06:13:44.672045+00:00"
+}
