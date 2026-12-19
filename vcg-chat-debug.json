@@ -1,7 +1,13 @@
 {
- "at": "2026-12-19T12:38:34.457Z",
+ "at": "2026-12-19T12:48:48.416Z",
  "ver": "2.8",
  "rooms": [
+  {
+   "id": "4ed941ab-56aa-4cc8-96ad-b513b721fa7f",
+   "unread": 3,
+   "last": "2026-12-19 18:53:22",
+   "type": "TEXT"
+  },
   {
    "id": "5c22c87a-2b87-41cd-90bb-d95681fa5094",
    "unread": 7,
@@ -12,12 +18,6 @@
    "id": "2ae104ff-ce75-4ebd-a565-d451904fc0a9",
    "unread": 4,
    "last": "2026-12-19 19:37:27",
-   "type": "TEXT"
-  },
-  {
-   "id": "4ed941ab-56aa-4cc8-96ad-b513b721fa7f",
-   "unread": 3,
-   "last": "2026-12-19 18:53:22",
    "type": "TEXT"
   },
   {
@@ -65,6 +65,19 @@
  ],
  "diag": [
   {
+   "room": "4ed941ab-56aa-4cc8-96ad-b513b721fa7f",
+   "unread": 3,
+   "buyer": "19eaeeb2-00f2-4467-9fa0-edb31866d912",
+   "seller": null,
+   "last": {
+    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
+    "type": "TEXT",
+    "auto": false,
+    "ageMin": 55
+   },
+   "fromBuyer": false
+  },
+  {
    "room": "5c22c87a-2b87-41cd-90bb-d95681fa5094",
    "unread": 7,
    "buyer": "63d3111c-3fda-44be-982c-601c288fc8b5",
@@ -73,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 1
+    "ageMin": 11
    },
    "fromBuyer": false
   },
@@ -86,20 +99,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 1
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "4ed941ab-56aa-4cc8-96ad-b513b721fa7f",
-   "unread": 3,
-   "buyer": "19eaeeb2-00f2-4467-9fa0-edb31866d912",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 45
+    "ageMin": 11
    },
    "fromBuyer": false
   },
@@ -112,7 +112,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 14
+    "ageMin": 24
    },
    "fromBuyer": false
   },
@@ -125,7 +125,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 143
+    "ageMin": 153
    },
    "fromBuyer": false
   },
@@ -138,7 +138,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 35
+    "ageMin": 45
    },
    "fromBuyer": false
   },
@@ -151,7 +151,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 43
+    "ageMin": 53
    },
    "fromBuyer": false
   },
@@ -164,7 +164,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 53
+    "ageMin": 63
    },
    "fromBuyer": false
   },
@@ -177,7 +177,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 53
+    "ageMin": 63
    },
    "fromBuyer": false
   },
@@ -190,7 +190,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 55
+    "ageMin": 66
    },
    "fromBuyer": false
   },
@@ -203,7 +203,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 66
+    "ageMin": 76
    },
    "fromBuyer": false
   },
@@ -216,7 +216,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 107
+    "ageMin": 118
    },
    "fromBuyer": false
   },
@@ -229,7 +229,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 116
+    "ageMin": 126
    },
    "fromBuyer": false
   },
@@ -242,7 +242,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 117
+    "ageMin": 128
    },
    "fromBuyer": false
   }
