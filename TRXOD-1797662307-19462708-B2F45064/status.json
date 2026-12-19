@@ -1,17 +1,21 @@
 {
  "order": "TRXOD-1797662307-19462708-B2F45064",
  "action": "auto",
- "nonce": "mxu1r4zuaobz8",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
+ "nonce": "mxu1sidxita3p",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
  "robux": 800,
  "user": "SPEED4T_bismillah2",
  "display": "theLEGEND",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (SPEED4T_bismillah2 / theLEGEND)",
+ "balance": 1099,
  "retry": false,
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_cari_SPEED4T_bismillah2.jpg",
+  "auto_02_cari_PEED4T_bismillah2.jpg",
+  "auto_03_cari_theLEGEND.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T06:40:13.771441+00:00"
+ "at": "2026-12-19T06:44:24.583972+00:00"
 }
