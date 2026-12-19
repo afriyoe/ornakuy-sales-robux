@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T07:08:38.555Z",
-  "order": "chat-Adin Dhika",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
- },
- {
   "at": "2026-12-19T07:09:48.142Z",
   "order": "TRXOD-1797663789-B3A10619-1054ADD5",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T09:47:41.163Z",
+  "order": "TRXOD-1797671216-1306AA44-970A6722",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
