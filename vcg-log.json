@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:22:58.783Z",
-  "order": "TRXOD-1797657656-1B034678-97839083",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
- },
- {
   "at": "2026-12-19T05:25:55.522Z",
   "order": "TRXOD-1797657656-1B034678-97839083",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: iya kak siap, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-19T06:24:46.016Z",
+  "order": "chat-Kizsenimamaghe Kizsen",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
  }
 ]
