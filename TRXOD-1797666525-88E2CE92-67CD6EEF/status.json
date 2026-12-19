@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797666525-88E2CE92-67CD6EEF",
+ "action": "auto",
+ "nonce": "mxu49z81ozsv5",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 400,
+ "user": "Chr_45653",
+ "display": "Phoenix_456",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "Phoenix_456",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Chr_45653",
+ "to_nick": "Phoenix_456",
+ "shots": [
+  "auto_01_cari_Chr_45653.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T07:52:34.959665+00:00"
+}
