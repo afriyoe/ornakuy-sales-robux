@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T02:13:01.348Z",
-  "order": "chat-Aji LINGGAR SAPUTRA",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, ditunggu sebentar ya"
- },
- {
   "at": "2026-12-19T02:13:49.375Z",
   "order": "TRXOD-1797646366-E15657B6-9758D4A1",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T04:14:41.917Z",
+  "order": "chat-ekaziazola",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
  }
 ]
