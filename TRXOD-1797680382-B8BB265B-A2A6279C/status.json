@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797680382-B8BB265B-A2A6279C",
  "action": "auto",
- "nonce": "mxuew60bw0q1h",
+ "nonce": "mxuewsirfr8wi",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "botohi180",
  "robux": 1500,
  "user": "haaisee16",
  "display": "haaisee",
  "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/padTaskDetail: [500] System is busy, please try again later",
+ "msg": "Error: task: [timeout] task 1650426307 belum selesai",
  "retry": true,
  "shots": [],
- "at": "2026-12-19T12:47:26.558463+00:00"
+ "at": "2026-12-19T12:49:17.847591+00:00"
 }
