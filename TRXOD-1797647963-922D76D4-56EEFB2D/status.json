@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797647963-922D76D4-56EEFB2D",
+ "action": "auto",
+ "nonce": "mxtt7dilaxksx",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "pinnpinnn_18",
+ "display": "mbulll",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1300 → 900",
+ "balance": 900,
+ "nick": "mbulll",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pinnpinnn_18",
+ "to_nick": "mbulll",
+ "shots": [
+  "auto_01_cari_pinnpinnn_18.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:42:12.118824+00:00"
+}
