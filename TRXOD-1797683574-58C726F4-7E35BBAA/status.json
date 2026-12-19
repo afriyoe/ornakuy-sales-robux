@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797683574-58C726F4-7E35BBAA",
  "action": "auto",
- "nonce": "mxug2fco9j600",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "botohi181",
+ "nonce": "mxug4iplzpgze",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
  "robux": 400,
  "user": "IamZen_226",
  "display": "IamZen_226",
- "state": "akun_salah",
- "msg": "Akun botohi181 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1300 → 900",
+ "balance": 900,
+ "nick": "IamZen_226",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "IamZen_226",
+ "to_nick": "IamZen_226",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_IamZen_226.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T13:21:29.246275+00:00"
+ "at": "2026-12-19T13:23:49.786506+00:00"
 }
