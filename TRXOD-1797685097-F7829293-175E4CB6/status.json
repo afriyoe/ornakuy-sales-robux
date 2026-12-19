@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797685097-F7829293-175E4CB6",
+ "action": "auto",
+ "nonce": "mxug1dte57o6c",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "afz_nyeni33",
+ "display": "fabian_maseh",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 1300 → 1300",
+ "balance": 1300,
+ "nick": "fabian_maseh",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "afz_nyeni33",
+ "to_nick": "fabian_maseh",
+ "shots": [
+  "auto_01_cari_afz_nyeni33.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T13:21:19.807737+00:00"
+}
