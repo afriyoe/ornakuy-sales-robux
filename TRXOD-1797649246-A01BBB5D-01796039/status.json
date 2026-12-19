@@ -1,20 +1,26 @@
 {
  "order": "TRXOD-1797649246-A01BBB5D-01796039",
  "action": "auto",
- "nonce": "mxtuelsdqrptg",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Zodfiw238",
+ "nonce": "mxtumxug46rw1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
  "robux": 400,
- "user": "Sri_sultan1",
+ "user": "sri_sultan1",
  "display": "Sri_sultan1",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (sri_sultan1 / sri_sultan1)",
- "balance": 400,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1599 → 1199",
+ "balance": 1199,
+ "nick": "sri_sultan1",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "sri_sultan1",
+ "to_nick": "sri_sultan1",
  "shots": [
   "auto_01_cari_sri_sultan1.jpg",
-  "auto_02_cari_ri_sultan1.jpg",
-  "auto_03_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T03:16:58.258682+00:00"
+ "at": "2026-12-19T03:22:21.486826+00:00"
 }
