@@ -1,17 +1,29 @@
 {
  "order": "TRXOD-1797668621-27BD2CBF-3B5A2F2C",
  "action": "auto",
- "nonce": "mxu7cshsyhmwy",
+ "nonce": "mxu7ynjmwkhh5",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw236",
+ "account": "Zodfiw249",
  "robux": 1700,
  "user": "TASYATARIGAN65",
  "display": "VOIDxCAL",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.700 Robux · saldo 5100 → 3400",
+ "balance": 3400,
+ "nick": "VOIDxCAL",
+ "bukti": "auto_08_bukti.jpg",
+ "retry": false,
+ "to_user": "TASYATARIGAN65",
+ "to_nick": "VOIDxCAL",
  "shots": [
-  "auto_01_gagal_beranda.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_TASYATARIGAN65.jpg",
+  "auto_03_cari_ASYATARIGAN65.jpg",
+  "auto_04_cari_VOIDxCAL.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_konfirmasi.jpg",
+  "auto_07_setelah_kirim.jpg",
+  "auto_08_bukti.jpg"
  ],
- "at": "2026-12-19T09:17:46.939049+00:00"
+ "at": "2026-12-19T09:37:45.466505+00:00"
 }
