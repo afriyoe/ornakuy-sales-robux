@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T08:19:01.392Z",
-  "order": "chat-Waduk Gaming",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T08:25:31.594Z",
   "order": "TRXOD-1797668621-27BD2CBF-3B5A2F2C",
   "step": "proses",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-19T10:23:23.998Z",
   "order": "TRXOD-1797675638-4FFD61C9-79CA9462",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T10:25:01.459Z",
+  "order": "TRXOD-1797675719-93201C47-FF3D3042",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
