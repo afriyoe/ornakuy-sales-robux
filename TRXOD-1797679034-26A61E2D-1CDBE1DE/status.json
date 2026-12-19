@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797679034-26A61E2D-1CDBE1DE",
+ "action": "auto",
+ "nonce": "mxubpakk7884d",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw236",
+ "robux": 500,
+ "user": "introvert0962",
+ "display": "Boyy_stecuu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1699 → 1199",
+ "balance": 1199,
+ "nick": "Boyy_stecuu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "introvert0962",
+ "to_nick": "Boyy_stecuu",
+ "shots": [
+  "auto_01_cari_introvert0962.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T11:20:10.223931+00:00"
+}
