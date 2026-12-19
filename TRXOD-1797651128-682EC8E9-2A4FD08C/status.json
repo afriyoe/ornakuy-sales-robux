@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797651128-682EC8E9-2A4FD08C",
+ "action": "auto",
+ "nonce": "mxtv3z6ctyoem",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "BREMBOZZUWUUU",
+ "display": "chibu_cahan",
+ "state": "konfirmasi",
+ "msg": "Username @BREMBOZZUWUUU ADA di Roblox, tapi display name-nya 'chibi_cahan' — di pesanan 'chibu_cahan'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11718901934,
+ "rbx_name": "BREMBOZZUWUUU",
+ "rbx_display": "chibi_cahan",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-19T03:34:41.817005+00:00"
+}
