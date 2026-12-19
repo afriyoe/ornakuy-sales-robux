@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797653926-0519A617-43E83021",
+ "action": "auto",
+ "nonce": "mxtwrhoynnjb2",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
+ "robux": 1000,
+ "user": "belutgaming8",
+ "display": "Seilax33",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4999 → 3999",
+ "balance": 3999,
+ "nick": "Seilax33",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "belutgaming8",
+ "to_nick": "Seilax33",
+ "shots": [
+  "auto_01_cari_belutgaming8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T04:23:17.557552+00:00"
+}
