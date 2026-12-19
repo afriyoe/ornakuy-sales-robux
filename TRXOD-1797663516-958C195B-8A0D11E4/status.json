@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797663516-958C195B-8A0D11E4",
+ "action": "auto",
+ "nonce": "mxu2hw2oj1mct",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 800,
+ "user": "muarfa13",
+ "display": "Feronkong",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3499 → 3499",
+ "balance": 3499,
+ "nick": "FERONKONG",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "muarfa13",
+ "to_nick": "FERONKONG",
+ "shots": [
+  "auto_01_cari_muarfa13.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T07:02:03.026273+00:00"
+}
