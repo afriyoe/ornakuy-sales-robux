@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T11:45:48.664Z",
-  "order": "chat-Fatimah Az",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
- },
- {
   "at": "2026-12-19T11:45:48.899Z",
   "order": "chat-Suci Tri",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: iya kak siap, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-19T17:08:23.544Z",
+  "order": "TRXOD-1797697692-DE0D655C-1498CA47",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
  }
 ]
