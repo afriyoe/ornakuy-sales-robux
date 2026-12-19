@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797654163-ADF5FC16-9ABA6718",
+ "action": "auto",
+ "nonce": "mxtww70e13jd0",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 1000,
+ "user": "soo_fat6",
+ "display": "agus",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3799 → 3799",
+ "balance": 3799,
+ "nick": "agus",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "soo_fat6",
+ "to_nick": "agus",
+ "shots": [
+  "auto_01_cari_soo_fat6.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T04:25:30.960702+00:00"
+}
