@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1797684234-3554AD11-2523ECD6",
+ "action": "auto",
+ "nonce": "mxufm3rp0t7q7",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "keboin_aja",
+ "display": "KING_DONXX",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · dicek ulang: saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "KING_DONXX",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "keboin_aja",
+ "to_nick": "KING_DONXX",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_keboin_aja.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T13:10:57.031174+00:00"
+}
