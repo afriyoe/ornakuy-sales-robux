@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797657884-1B6E7525-8CE32640",
+ "action": "auto",
+ "nonce": "mxtz4ktrlfekb",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 400,
+ "user": "Arsakha0297",
+ "display": "Arsakha0297",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 999 → 599",
+ "balance": 599,
+ "nick": "Arsakha0297",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Arsakha0297",
+ "to_nick": "Arsakha0297",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Arsakha0297.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:28:51.040705+00:00"
+}
