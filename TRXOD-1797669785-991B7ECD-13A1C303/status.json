@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797669785-991B7ECD-13A1C303",
  "action": "auto",
- "nonce": "mxu70sehp5dsq",
+ "nonce": "mxu8fl8d9qkpt",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw249",
+ "account": "Zodfiw236",
  "robux": 400,
  "user": "Rafif_gacor67",
  "display": "Rafif_gacor67",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3999 → 3599",
+ "balance": 3599,
+ "nick": "Rafif_gacor67",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rafif_gacor67",
+ "to_nick": "Rafif_gacor67",
  "shots": [
-  "auto_01_gagal_beranda.jpg"
+  "auto_01_cari_Rafif_gacor67.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T09:10:18.387713+00:00"
+ "at": "2026-12-19T09:48:41.846349+00:00"
 }
