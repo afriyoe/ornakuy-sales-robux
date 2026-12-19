@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797645066-200F516F-B0947C12",
+ "action": "auto",
+ "nonce": "mxtrmc727hvtn",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 400,
+ "user": "fisg978",
+ "display": "SERVER",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5199 → 4799",
+ "balance": 4799,
+ "nick": "SERVER",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fisg978",
+ "to_nick": "SERVER",
+ "shots": [
+  "auto_01_cari_fisg978.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T01:57:45.018804+00:00"
+}
