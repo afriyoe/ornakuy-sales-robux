@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T18:05:55.689Z",
-  "order": "chat-nca nca",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-18T18:07:55.969Z",
   "order": "TRXOD-1797617076-C24779CD-D1AA36A0",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke kak, bentar aku cek dulu ya"
+ },
+ {
+  "at": "2026-12-19T03:37:44.185Z",
+  "order": "TRXOD-1797651128-682EC8E9-2A4FD08C",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
