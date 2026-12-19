@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1797700563-2A2B2040-1660772C",
+ "action": "prepare",
+ "nonce": "mxupkpk3ib3hq",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Zodfiw244",
+ "robux": 500,
+ "user": "rismassylia8",
+ "display": "ciyy",
+ "state": "siap",
+ "msg": "Siap kirim 500 Robux ke ciyy (@rismassylia8)",
+ "balance": 500,
+ "nick": "ciyy",
+ "retry": false,
+ "to_user": "rismassylia8",
+ "to_nick": "ciyy",
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_rismassylia8.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
+ ],
+ "at": "2026-12-19T17:48:40.820673+00:00"
+}
