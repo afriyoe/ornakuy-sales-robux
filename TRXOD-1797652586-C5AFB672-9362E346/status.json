@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797652586-C5AFB672-9362E346",
+ "action": "auto",
+ "nonce": "mxtw3omgya0w9",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "AlfernoV2",
+ "display": "AlfernoV2",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "AlfernoV2",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "AlfernoV2",
+ "to_nick": "AlfernoV2",
+ "shots": [
+  "auto_01_cari_AlfernoV2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T04:04:42.934371+00:00"
+}
