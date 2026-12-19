@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797648773-4ED9038F-FFE1B43E",
+ "action": "auto",
+ "nonce": "mxttoxcm4033l",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 1000,
+ "user": "adenglia67",
+ "display": "Rosietta",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3599 → 2599",
+ "balance": 2599,
+ "nick": "Rosietta",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "adenglia67",
+ "to_nick": "Rosietta",
+ "shots": [
+  "auto_01_cari_adenglia67.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:55:49.902356+00:00"
+}
