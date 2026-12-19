@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T06:21:29.458Z",
-  "order": "chat-Zidan Mobile",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-19T06:22:14.696Z",
   "order": "TRXOD-1797661025-6D38DC47-4500BD4E",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke kak, bentar aku cek dulu ya"
+ },
+ {
+  "at": "2026-12-19T07:48:15.682Z",
+  "order": "chat-Praja Akbar",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak siap, tunggu bentar ya"
  }
 ]
