@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797659333-5E6537B8-95D6E4E9",
+ "action": "auto",
+ "nonce": "mxtzyu6hzgk7b",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 500,
+ "user": "enengsunda12",
+ "display": "Vlxeneng",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4899 → 4899",
+ "balance": 4899,
+ "nick": "VLxEneng",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "enengsunda12",
+ "to_nick": "VLxEneng",
+ "shots": [
+  "auto_01_cari_enengsunda12.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:51:18.818682+00:00"
+}
