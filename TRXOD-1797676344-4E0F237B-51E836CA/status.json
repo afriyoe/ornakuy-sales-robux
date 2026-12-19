@@ -1,21 +1,18 @@
 {
  "order": "TRXOD-1797676344-4E0F237B-51E836CA",
  "action": "auto",
- "nonce": "mxuajownxbkub",
+ "nonce": "mxuaufaxje0f0",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw236",
  "robux": 400,
  "user": "jesslyn12063",
  "display": "jesslyn_fiqqq",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (jesslyn12063 / jesslyn_fiqqq)",
- "balance": 3599,
+ "state": "saldo_kurang",
+ "msg": "Saldo Zodfiw236 9 Robux, kurang dari 400",
+ "balance": 9,
  "retry": false,
  "shots": [
-  "auto_01_cari_jesslyn12063.jpg",
-  "auto_02_cari_esslyn12063.jpg",
-  "auto_03_cari_jesslyn_fiqqq.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_saldo.jpg"
  ],
- "at": "2026-12-19T10:48:35.184002+00:00"
+ "at": "2026-12-19T10:54:37.817856+00:00"
 }
