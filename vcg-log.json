@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T07:03:01.377Z",
-  "order": "chat-Rhaka Crp",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
- },
- {
   "at": "2026-12-19T07:03:20.820Z",
   "order": "TRXOD-1797663716-4C197CBF-9E27729E",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-19T09:27:35.959Z",
+  "order": "TRXOD-1797671216-1306AA44-970A6722",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
