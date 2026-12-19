@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797679686-087B952F-2BDD552A",
+ "action": "auto",
+ "nonce": "mxuc5cdzc9fyg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw236",
+ "robux": 1000,
+ "user": "Zero_DPO",
+ "display": "JESTER",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1199 → 199",
+ "balance": 199,
+ "nick": "JESTER",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Zero_DPO",
+ "to_nick": "JESTER",
+ "shots": [
+  "auto_01_cari_Zero_DPO.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T11:32:14.922961+00:00"
+}
