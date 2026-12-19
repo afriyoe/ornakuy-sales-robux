@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797676344-4E0F237B-51E836CA",
+ "action": "auto",
+ "nonce": "mxua6ialkizco",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw236",
+ "robux": 400,
+ "user": "jesslyn12063",
+ "display": "jesslyn_fiqqq",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (jesslyn12063 / jesslyn_fiqqq)",
+ "balance": 3599,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_jesslyn12063.jpg",
+  "auto_03_cari_esslyn12063.jpg",
+  "auto_04_cari_jesslyn_fiqqq.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-19T10:38:54.459348+00:00"
+}
