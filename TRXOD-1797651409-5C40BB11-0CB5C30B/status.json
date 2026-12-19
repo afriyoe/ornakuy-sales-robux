@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797651409-5C40BB11-0CB5C30B",
+ "action": "auto",
+ "nonce": "mxtvaqxtf5695",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 800,
+ "user": "piuXiup",
+ "display": "nailongAlim_khasjaWa",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4999 → 4999",
+ "balance": 4999,
+ "nick": "nailongAlim_khasJaWa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "piuXiup",
+ "to_nick": "nailongAlim_khasJaWa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_piuXiup.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T03:41:42.877921+00:00"
+}
