@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797662307-19462708-B2F45064",
  "action": "auto",
- "nonce": "mxu276dg5147x",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
+ "nonce": "mxu2a4nrqwgrm",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
  "robux": 800,
  "user": "SPEED4T_bismillah2",
  "display": "theLEGEND",
- "state": "akun_salah",
- "msg": "Akun Zodfiw244 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3899 → 3899",
+ "balance": 3899,
+ "nick": "theLEGEND",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "SPEED4T_bismillah2",
+ "to_nick": "theLEGEND",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_SPEED4T_bismillah2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T06:53:59.062744+00:00"
+ "at": "2026-12-19T06:56:02.564930+00:00"
 }
