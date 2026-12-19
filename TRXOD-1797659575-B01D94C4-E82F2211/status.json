@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797659575-B01D94C4-E82F2211",
  "action": "auto",
- "nonce": "mxu05nibmavdq",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "akbafiw12",
+ "nonce": "mxu0tquyee6sm",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
  "robux": 800,
  "user": "imam_10970",
  "display": "imamggimang",
- "state": "konfirmasi",
- "msg": "Username @imam_10970 ADA di Roblox, tapi display name-nya 'imam_10970' — di pesanan 'imamggimang'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9619422300,
- "rbx_name": "imam_10970",
- "rbx_display": "imam_10970",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4899 → 4899",
+ "balance": 4899,
+ "nick": "imam_10970",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-19T05:54:58.925105+00:00"
+ "to_user": "imam_10970",
+ "to_nick": "imam_10970",
+ "shots": [
+  "auto_01_cari_imam_10970.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T06:15:20.099324+00:00"
 }
