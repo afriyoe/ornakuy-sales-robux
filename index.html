@@ -3143,9 +3143,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const TIM_BESAR = 2000;   // pesanan di atas 2.000 Robux langsung tampil di Tim Sales untuk dipantau / diambil manual
   const KQ_RUN = ['menyiapkan', 'mengirim', 'siap'];
   const timKind = x => x.test ? '' : x.status === 'konfirmasi' ? 'konf' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
+    : x.periksaNo && x.status === 'gagal' ? 'vcg'
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'tim', ...KQ_RUN].includes(x.status)) ? 'vcg'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
-  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux mungkin sudah keluar', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'] };
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'] };
   const timItem = x => !!timKind(x) || x.status === 'tim';   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
   const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
@@ -3309,7 +3310,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
           : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
           : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${timKind(x) === 'konf' && x.rbxId ? `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><img src="https://www.roblox.com/headshot-thumbnail/image?userId=${encodeURIComponent(x.rbxId)}&width=60&height=60&format=png" alt="" style="width:42px;height:42px;border-radius:50%;background:#333"><div style="font-size:12.5px;line-height:1.35">Akun Roblox: <b>${esc(x.rbxDisplay || '')}</b> <span class="muted">@${esc(x.rbxName || '')}</span><br><span class="muted">Pesanan: ${esc(x.display || '')} @${esc(x.user || '')}</span> · <a href="https://www.roblox.com/users/${encodeURIComponent(x.rbxId)}/profile" target="_blank" rel="noopener">buka profil ↗</a></div></div>` : ''}${timKind(x) === 'besar' ? '🤖 Robot: <b>' + esc((KQ_ST[x.status] || [x.status])[0]) + '</b> · ' : ''}${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
-        const act = timKind(x) === 'konf' ? `<button class="btn sm primary" data-tim="konfok" data-id="${esc(x.id)}" title="Akun ini benar milik pembeli → robot kirim otomatis">✓ Sesuai, kirim</button><button class="btn sm" data-tim="konfno" data-id="${esc(x.id)}" title="Bukan akun pembeli → minta username yang benar">✗ Bukan</button>`
+        const act = timKind(x) === 'periksa' ? `<button class="btn sm primary" data-tim="cekriwayat" data-id="${esc(x.id)}" title="Robot sudah menekan Kirim — cek riwayat akun robot dulu, JANGAN langsung kirim manual">🔎 Cek riwayat</button>`
+          : timKind(x) === 'konf' ? `<button class="btn sm primary" data-tim="konfok" data-id="${esc(x.id)}" title="Akun ini benar milik pembeli → robot kirim otomatis">✓ Sesuai, kirim</button><button class="btn sm" data-tim="konfno" data-id="${esc(x.id)}" title="Bukan akun pembeli → minta username yang benar">✗ Bukan</button>`
           : timKind(x) === 'besar' && x.status === 'siap' && !x.test ? `<button class="btn sm primary" data-tim="lihatkirim" data-id="${esc(x.id)}">Lihat &amp; Kirim</button>`
           : timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
           : timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
@@ -3596,6 +3598,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (k === 'ambil'){
       if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
       if (KQ_RUN.includes(it.status)){ toast('Robot sedang menyiapkan/mengirim pesanan ini — tunggu hasilnya dulu'); return; }
+      if (it.status === 'periksa'){ toast('Robot sudah menekan Kirim — klik 🔎 Cek riwayat dulu, jangan langsung kirim manual'); return; }
       if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
       b.disabled = true;
       const me = timName || 'Pemilik';
@@ -3623,6 +3626,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     if (k === 'proses' && it.status === 'tim') openTimProses(it);
     if (k === 'lihatkirim' && it.status === 'siap') openKirimView(it);
+    if (k === 'cekriwayat' && it.status === 'periksa') openCekRiwayat(it);
     if (k === 'konfok' && it.status === 'konfirmasi'){
       if (!confirm(`Akun @${it.rbxName || it.user} (display "${it.rbxDisplay || ''}") benar milik pembeli?\nRobot akan langsung mengirim ${fmtInt(it.robux)} Robux ke akun ini.`)) return;
       Object.assign(it, { confirmUser: true, konfBy: (timName || (IS_TIM ? "tim" : "Pemilik")), msg: `Dikonfirmasi ${(timName || (IS_TIM ? "tim" : "Pemilik"))}: akun @${it.rbxName || it.user} benar — robot kirim otomatis`, status: 'baru', auto: true, skip: [], failBy: {} });
@@ -3681,6 +3685,51 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         timLog(hasil === 'terkirim' ? `kirim manual ${fmtInt(it.robux)} Robux dari ${akun} ke @${to} + unggah bukti` : `tandai LIMIT akun pembeli @${to} (dicoba dari ${akun}) + unggah screenshot limit`, it.order);
         toast(hasil === 'terkirim' ? '✅ Tersimpan — foto & chat terima kasih dikirim otomatis ke pembeli' : '⏸ Tersimpan — screenshot & chat limit dikirim otomatis ke pembeli');
       } catch(err){ $('#tpErr').textContent = 'Gagal: ' + err.message; $('#tpGo').disabled = false; }
+    };
+  }
+  // ---- Cek manual (robot sudah menekan Kirim, hasil tidak jelas): WAJIB cek riwayat akun robot sebelum apa pun ----
+  // Kasus 19 Des: robot sudah mengirim 1.500 dari botohi180 (hasil tidak terbaca), tim langsung kirim manual lagi → dobel.
+  function openCekRiwayat(it){
+    const ph = phones().find(p => p.pad === it.pad);
+    openModal('Cek riwayat · ' + it.order, `
+      <div class="banner" style="display:block;background:#7f1d1d33;color:#fca5a5;margin:0 0 10px">⚠️ Robot <b>sudah menekan Kirim</b> ${fmtInt(it.robux)} Robux dari akun <b>${esc(it.akun || '-')}</b>${it.pad ? ' (HP ' + esc(it.pad) + ')' : ''}, tapi hasilnya tidak terbaca. <b>Robux kemungkinan SUDAH keluar.</b> Jangan kirim manual sebelum cek.</div>
+      <ol style="margin:0 0 10px 18px;font-size:13.5px;line-height:1.55">
+        <li>Buka HP ${esc(it.pad || 'robot')} → Roblox akun <b>${esc(it.akun || '-')}</b> → <b>Riwayat Transaksi</b> (Robux).</li>
+        <li>Cari <b>"Mengirim Robux kepada ${esc(it.display || it.user)}"</b> sebesar ${fmtInt(it.robux)} sekitar ${fmtWaktu(it.started || it.u)}.</li>
+        <li>Screenshot riwayatnya (tanggal, nama penerima & jumlah harus kelihatan).</li>
+      </ol>
+      <label style="display:block;margin:6px 0"><input type="radio" name="crHasil" value="ada" checked> ✅ <b>ADA</b> di riwayat → sudah terkirim (selesai, tidak dikirim lagi)</label>
+      <label style="display:block;margin:6px 0"><input type="radio" name="crHasil" value="tidak"> ❌ <b>TIDAK ADA</b> di riwayat → belum terkirim, boleh dikirim manual</label>
+      <div style="margin-top:10px"><b>Screenshot riwayat akun ${esc(it.akun || '')}</b> (wajib)<br><input type="file" id="crFoto" accept="image/*"></div>
+      <label style="display:block;margin-top:10px;font-size:13px"><input type="checkbox" id="crYakin"> Saya sudah membuka riwayat akun <b>${esc(it.akun || '-')}</b> dan hasilnya sesuai pilihan di atas</label>
+      <div id="crErr" class="muted" style="color:#f87171;margin-top:6px"></div>`,
+      `<button class="btn" data-close>Batal</button><button class="btn primary" id="crGo">Simpan</button>`);
+    $('#crGo').onclick = async () => {
+      const hasil = document.querySelector('[name="crHasil"]:checked').value, f = $('#crFoto').files[0];
+      if (!f){ $('#crErr').textContent = 'Screenshot riwayat wajib diunggah.'; return; }
+      if (!$('#crYakin').checked){ $('#crErr').textContent = 'Centang dulu konfirmasi sudah cek riwayat.'; return; }
+      if (f.size > 8e6){ $('#crErr').textContent = 'Foto terlalu besar (maks 8 MB).'; return; }
+      $('#crGo').disabled = true; $('#crErr').textContent = 'Mengunggah…';
+      try {
+        const me = timName || 'Pemilik', dir = it.order, name = `riwayat_cek.${fileExt(f)}`;
+        if (!await ghPutBin(`${dir}/${name}`, await fileB64(f), 'riwayat cek ' + it.order)) throw new Error('unggah foto gagal');
+        if (hasil === 'ada'){
+          await ghPutJson(`lock/${dir}.json`, { pad: it.pad || 'TIM', by: me, final: true, at: Math.floor(Date.now() / 1000) }, 'kunci final cek riwayat ' + it.order);
+          const st = { order: it.order, state: 'terkirim', bukti: name, account: it.akun, pad: it.pad, manual: true, by: me, at: new Date().toISOString(),
+            to_user: it.user, user: it.user, display: it.display, amount: it.robux, msg: `Terkirim oleh robot dari ${it.akun} — dikonfirmasi dari riwayat oleh ${me}` };
+          if (!await ghPutJson(`${dir}/status.json`, st, 'cek riwayat terkirim ' + it.order)) throw new Error('simpan status gagal');
+          Object.assign(it, { status: 'terkirim', msg: st.msg, timDoneAt: Date.now(), shots: [name], bukti: name, timBy: me });
+          if (ph && ph.saldo != null && it.balance != null){ ph.saldo = Math.max(0, +it.balance - +it.robux); ph.u = Date.now(); }
+          kqRecord(it);
+          timLog(`cek riwayat ${it.akun}: ADA pengiriman ${fmtInt(it.robux)} ke @${it.user} → terkirim (tidak dikirim lagi)`, it.order);
+          toast('✅ Tercatat terkirim — bukti dikirim otomatis ke pembeli');
+        } else {
+          Object.assign(it, { status: 'gagal', retryable: false, periksaNo: me, msg: `Dicek ${me}: TIDAK ada di riwayat ${it.akun} → belum terkirim, silakan Ambil & kirim manual` });
+          timLog(`cek riwayat ${it.akun}: TIDAK ada pengiriman ke @${it.user} → boleh kirim manual`, it.order);
+          toast('Belum terkirim — sekarang bisa diambil & dikirim manual');
+        }
+        kqSave(); save(); closeModal(); renderTim(); renderKirim();
+      } catch(err){ $('#crErr').textContent = 'Gagal: ' + err.message; $('#crGo').disabled = false; }
     };
   }
   // ---- akses tim: undangan sekali pakai (24 jam), perangkat berlaku 30 hari, bisa dimatikan / ganti PIN ----

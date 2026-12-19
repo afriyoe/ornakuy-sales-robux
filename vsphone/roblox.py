@@ -537,11 +537,17 @@ class Robux:
     def verify_sent(self, amount):
         """Setelah tombol Kirim ditekan tapi hasilnya tidak jelas/error: bandingkan saldo sebelum & sesudah."""
         before = getattr(self, "bal_before", None)
-        try:
-            after = self.robux_page_balance()
-        except Exception as e:
-            self.log(f"cek saldo gagal: {e}")
-            after = None
+        after = None
+        # VSPhone sering "System is busy" / timeout → saldo dicoba dibaca sampai 4x (jeda makin lama) sebelum menyerah ke Cek manual
+        for i in range(4):
+            try:
+                after = self.robux_page_balance()
+            except Exception as e:
+                self.log(f"cek saldo gagal ({i + 1}/4): {e}")
+                after = None
+            if after is not None:
+                break
+            time.sleep(15 + 15 * i)
         self.log(f"cek saldo: sebelum {before}, sekarang {after}")
         if before is None or after is None:
             return {"state": "periksa", "msg": f"Hasil kirim tidak jelas & saldo tidak terbaca (sebelum {before}, sekarang {after}) — cek manual"}
