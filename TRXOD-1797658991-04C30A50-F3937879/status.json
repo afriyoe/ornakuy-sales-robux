@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797658991-04C30A50-F3937879",
+ "action": "auto",
+ "nonce": "mxtzskxskyz1k",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 1500,
+ "user": "DYROTALIM",
+ "display": "fantazz71",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.500 Robux · saldo 3999 → 2499",
+ "balance": 2499,
+ "nick": "Fantazz71",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "DYROTALIM",
+ "to_nick": "Fantazz71",
+ "shots": [
+  "auto_01_cari_DYROTALIM.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T05:46:37.710758+00:00"
+}
