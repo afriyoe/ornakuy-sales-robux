@@ -1,20 +1,17 @@
 {
  "order": "TRXOD-1797662948-54993CD6-56CA6ACF",
  "action": "auto",
- "nonce": "mxu25fqkj25dt",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "akbafiw12",
+ "nonce": "mxu2jtkzze386",
+ "pad": "APP6AR9HGCM9EQTG",
+ "account": "Zodfiw244",
  "robux": 800,
  "user": "Woodrow_Haverford95",
  "display": "RayyMaxx",
- "state": "konfirmasi",
- "msg": "Username @Woodrow_Haverford95 ADA di Roblox, tapi display name-nya 'Rayymaxxx' — di pesanan 'RayyMaxx'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10669929396,
- "rbx_name": "Woodrow_Haverford95",
- "rbx_display": "Rayymaxxx",
+ "state": "akun_salah",
+ "msg": "Akun Zodfiw244 tidak ada di daftar Beralih Akun HP ini (terbaca: )",
  "retry": false,
  "shots": [
   "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-19T06:52:21.817240+00:00"
+ "at": "2026-12-19T07:02:45.555777+00:00"
 }
