@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T06:16:16.723Z",
-  "order": "chat-rahmannagita76",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
- },
- {
   "at": "2026-12-19T06:16:16.929Z",
   "order": "chat-Zidan Mobile",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke kak, ditunggu sebentar ya"
+ },
+ {
+  "at": "2026-12-19T07:40:58.864Z",
+  "order": "chat-warungcantiksr1209",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
  }
 ]
