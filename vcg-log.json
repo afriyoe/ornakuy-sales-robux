@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T06:36:37.746Z",
-  "order": "chat-Fuja Fuja",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
- },
- {
   "at": "2026-12-19T06:36:38.012Z",
   "order": "chat-Zidan Mobile",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T08:19:01.392Z",
+  "order": "chat-Waduk Gaming",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
