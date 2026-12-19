@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:37:52.188Z",
-  "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
- },
- {
   "at": "2026-12-19T04:40:24.096Z",
   "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T06:11:02.976Z",
+  "order": "chat-Zidan Mobile",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, ditunggu sebentar ya"
  }
 ]
