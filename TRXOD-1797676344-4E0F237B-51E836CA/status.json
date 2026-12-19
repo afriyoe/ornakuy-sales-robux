@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797676344-4E0F237B-51E836CA",
  "action": "auto",
- "nonce": "mxua6ialkizco",
+ "nonce": "mxuaflwr3z9k8",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Zodfiw236",
  "robux": 400,
@@ -12,11 +12,10 @@
  "balance": 3599,
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_jesslyn12063.jpg",
-  "auto_03_cari_esslyn12063.jpg",
-  "auto_04_cari_jesslyn_fiqqq.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_cari_jesslyn12063.jpg",
+  "auto_02_cari_esslyn12063.jpg",
+  "auto_03_cari_jesslyn_fiqqq.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T10:38:54.459348+00:00"
+ "at": "2026-12-19T10:45:16.482048+00:00"
 }
