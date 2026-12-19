@@ -1,21 +1,26 @@
 {
  "order": "TRXOD-1797652573-44CA776F-BDC287B3",
  "action": "auto",
- "nonce": "mxtwnubeninbv",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "aktafiw07",
+ "nonce": "mxtwtmezljjsi",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
  "robux": 400,
  "user": "Castelofusa2929",
  "display": "Castelofusa",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Castelofusa2929 / Castelofusa)",
- "balance": 3799,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5299 → 4899",
+ "balance": 4899,
+ "nick": "Castelofusa",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Castelofusa2929",
+ "to_nick": "Castelofusa",
  "shots": [
   "auto_01_cari_Castelofusa2929.jpg",
-  "auto_02_cari_astelofusa2929.jpg",
-  "auto_03_cari_Castelofusa.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T04:21:02.635533+00:00"
+ "at": "2026-12-19T04:23:51.540397+00:00"
 }
