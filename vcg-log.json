@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T07:04:45.771Z",
-  "order": "chat-Muarfa Emput",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: siap kak, bentar ya"
- },
- {
   "at": "2026-12-19T07:05:04.189Z",
   "order": "TRXOD-1797663646-D119884F-F8440976",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-19T09:36:41.743Z",
+  "order": "TRXOD-1797671362-D162A98B-0845D30A",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
