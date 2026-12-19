@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T02:44:18.669Z",
-  "order": "chat-Aji LINGGAR SAPUTRA",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih kak, bantu bintang 5 nya ya 🙏"
- },
- {
   "at": "2026-12-19T02:45:10.606Z",
   "order": "TRXOD-1797648172-5B8F59CC-4267AB7A",
   "step": "proses",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-19T04:42:09.425Z",
   "order": "TRXOD-1797654474-C80B04FB-FEDF564A",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T04:42:34.644Z",
+  "order": "TRXOD-1797655194-E1C15468-CBFEBC58",
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
