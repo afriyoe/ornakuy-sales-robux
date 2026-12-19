@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T10:36:30.413Z",
-  "order": "chat-Ade Suparman",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T10:36:30.621Z",
   "order": "chat-ghea putri",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "nk_belum_ss: ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏"
+ },
+ {
+  "at": "2026-12-19T13:59:09.564Z",
+  "order": "TRXOD-1797685550-0AD11FBB-DE643AFA",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
