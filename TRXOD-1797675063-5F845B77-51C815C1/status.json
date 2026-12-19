@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797675063-5F845B77-51C815C1",
+ "action": "auto",
+ "nonce": "mxu9mgiuv6l6k",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw249",
+ "robux": 800,
+ "user": "6aimnoob9",
+ "display": "GOJO_SATORU",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2600 → 2600",
+ "balance": 2600,
+ "nick": "GOJO_SATORU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "6aimnoob9",
+ "to_nick": "GOJO_SATORU",
+ "shots": [
+  "auto_01_cari_6aimnoob9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T10:22:00.488774+00:00"
+}
