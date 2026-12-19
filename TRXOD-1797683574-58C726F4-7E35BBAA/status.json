@@ -1,15 +1,18 @@
 {
  "order": "TRXOD-1797683574-58C726F4-7E35BBAA",
  "action": "auto",
- "nonce": "mxufg312922hj",
+ "nonce": "mxufjar0r0yrd",
  "pad": "ACP6C3A0F0NYPGYG",
- "account": "botohi180",
+ "account": "botohi181",
  "robux": 400,
  "user": "IamZen_226",
  "display": "IamZen_226",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/padTaskDetail: [500] System is busy, please try again later",
- "retry": true,
- "shots": [],
- "at": "2026-12-19T13:05:00.122280+00:00"
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @botohi18g1, bukan botohi181",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-19T13:07:09.409760+00:00"
 }
