@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797648196-EAEA357F-CA656BD1",
+ "action": "auto",
+ "nonce": "mxttc8bwzit1e",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 800,
+ "user": "6aimnoob9",
+ "display": "AimaR",
+ "state": "konfirmasi",
+ "msg": "Username @6aimnoob9 ADA di Roblox, tapi display name-nya 'GOJO_SATORU' — di pesanan 'AimaR'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10152585662,
+ "rbx_name": "6aimnoob9",
+ "rbx_display": "GOJO_SATORU",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-19T02:44:10.354761+00:00"
+}
