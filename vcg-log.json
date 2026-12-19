@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T04:09:21.741Z",
-  "order": "TRXOD-1797651128-682EC8E9-2A4FD08C",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-19T04:10:50.424Z",
   "order": "chat-ekaziazola",
   "step": "balas-chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-19T06:01:11.142Z",
   "order": "chat-Zidan Mobile",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-19T06:02:10.576Z",
+  "order": "chat-Fuja Fuja",
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
