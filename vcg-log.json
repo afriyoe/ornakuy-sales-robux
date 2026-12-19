@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T02:11:34.278Z",
-  "order": "chat-Aji LINGGAR SAPUTRA",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T02:13:01.151Z",
   "order": "chat-Kizsenimamaghe Kizsen",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-19T04:10:50.424Z",
+  "order": "chat-ekaziazola",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: siap kak, bentar ya"
  }
 ]
