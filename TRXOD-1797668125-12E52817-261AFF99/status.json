@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797668125-12E52817-261AFF99",
+ "action": "auto",
+ "nonce": "mxu57w730evse",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 400,
+ "user": "Indomie_75076",
+ "display": "Priamahal",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Indomie_75076 / PriaMahal)",
+ "balance": 1499,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Indomie_75076.jpg",
+  "auto_02_cari_ndomie_75076.jpg",
+  "auto_03_cari_PriaMahal.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-19T08:18:54.816068+00:00"
+}
