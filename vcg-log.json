@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T01:57:54.711Z",
-  "order": "chat-Reyza Putra",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-19T01:58:04.743Z",
   "order": "TRXOD-1797645066-200F516F-B0947C12",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
+ },
+ {
+  "at": "2026-12-19T04:04:53.997Z",
+  "order": "TRXOD-1797652586-C5AFB672-9362E346",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
