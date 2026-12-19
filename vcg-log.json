@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T05:26:12.271Z",
-  "order": "TRXOD-1797657884-1B6E7525-8CE32640",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-19T05:27:49.928Z",
   "order": "chat-Farenda Cahaya fikta",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-19T06:29:04.312Z",
+  "order": "chat-wirawira",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
  }
 ]
