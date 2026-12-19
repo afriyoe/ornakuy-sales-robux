@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-18T18:11:39.600Z",
-  "order": "TRXOD-1797617156-C6C4083C-85525862",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-18T18:14:13.940Z",
   "order": "chat-nca nca",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-19T03:46:12.371Z",
+  "order": "chat-ekaziazola",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
  }
 ]
