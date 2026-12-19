@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T06:36:38.012Z",
-  "order": "chat-Zidan Mobile",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
- },
- {
   "at": "2026-12-19T06:39:06.511Z",
   "order": "chat-wirawira",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: ditunggu ya kak, gak lama kok"
+ },
+ {
+  "at": "2026-12-19T08:25:31.594Z",
+  "order": "TRXOD-1797668621-27BD2CBF-3B5A2F2C",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
