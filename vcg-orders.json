@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T03:15:04.623Z",
+ "at": "2026-12-19T03:22:02.915Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -71,22 +71,6 @@
    "display": "arsen",
    "robux": 400,
    "pendapatan": 48096,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797648196-EAEA357F-CA656BD1",
-   "user": "6aimnoob9",
-   "display": "AimaR",
-   "robux": 800,
-   "pendapatan": 95904,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797648349-DA6BA1E5-284F660A",
-   "user": "michal_mX",
-   "display": "michal_mX",
-   "robux": 500,
-   "pendapatan": 57408,
    "deadline": 0
   },
   {
