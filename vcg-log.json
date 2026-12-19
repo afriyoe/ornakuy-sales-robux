@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T10:39:54.263Z",
-  "order": "chat-Fatimah Az",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: siap kak, bentar ya"
- },
- {
   "at": "2026-12-19T10:41:15.030Z",
   "order": "chat-afifaimar1",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-19T14:17:11.279Z",
+  "order": "TRXOD-1797689526-EEB4B131-E34952E2",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
