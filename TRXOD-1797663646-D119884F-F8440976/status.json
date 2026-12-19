@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797663646-D119884F-F8440976",
+ "action": "auto",
+ "nonce": "mxu2k8xdm9n6g",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
+ "robux": 400,
+ "user": "bombard523",
+ "display": "SHADOW",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 699 → 299",
+ "balance": 299,
+ "nick": "SHADOW",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bombard523",
+ "to_nick": "SHADOW",
+ "shots": [
+  "auto_01_cari_bombard523.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T07:04:09.255105+00:00"
+}
