@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797646366-E15657B6-9758D4A1",
+ "action": "auto",
+ "nonce": "mxts99o314o27",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 500,
+ "user": "MapkUser",
+ "display": "Mapkbusuk",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2600 → 2100",
+ "balance": 2100,
+ "nick": "MapkBusuk",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "MapkUser",
+ "to_nick": "MapkBusuk",
+ "shots": [
+  "auto_01_cari_MapkUser.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:15:38.451270+00:00"
+}
