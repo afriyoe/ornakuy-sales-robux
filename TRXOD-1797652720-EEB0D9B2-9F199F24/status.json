@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797652720-EEB0D9B2-9F199F24",
+ "action": "auto",
+ "nonce": "mxtwehwy73ow1",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "aktafiw07",
+ "robux": 800,
+ "user": "ZushiKuroya",
+ "display": "Zushi",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 4599 → 3799",
+ "balance": 3799,
+ "nick": "Zushi",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ZushiKuroya",
+ "to_nick": "Zushi",
+ "shots": [
+  "auto_01_cari_ZushiKuroya.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T04:12:01.710737+00:00"
+}
