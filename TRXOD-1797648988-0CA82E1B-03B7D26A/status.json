@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797648988-0CA82E1B-03B7D26A",
+ "action": "auto",
+ "nonce": "mxtttlfzxa0gb",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Zodfiw237",
+ "robux": 1000,
+ "user": "29Nanainhere",
+ "display": "NANAE",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2599 → 1599",
+ "balance": 1599,
+ "nick": "NANAE",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "29Nanainhere",
+ "to_nick": "NANAE",
+ "shots": [
+  "auto_01_cari_29Nanainhere.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:59:18.975932+00:00"
+}
