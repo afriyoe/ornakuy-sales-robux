@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797645376-4F318A1D-F1D20F69",
+ "action": "auto",
+ "nonce": "mxtro9ukdvf5q",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 400,
+ "user": "SIPALING_8314",
+ "display": "SIPALING_8314",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3800 → 3400",
+ "balance": 3400,
+ "nick": "SIPALING_8314",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SIPALING_8314",
+ "to_nick": "SIPALING_8314",
+ "shots": [
+  "auto_01_cari_SIPALING_8314.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T01:59:18.620281+00:00"
+}
