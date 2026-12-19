@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797671362-D162A98B-0845D30A",
+ "action": "auto",
+ "nonce": "mxu97btlkyuv1",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw249",
+ "robux": 800,
+ "user": "Woodrow_Haverford95",
+ "display": "Rayymaxxx",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3400 → 2600",
+ "balance": 2600,
+ "nick": "Rayymaxxx",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Woodrow_Haverford95",
+ "to_nick": "Rayymaxxx",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Woodrow_Haverford95.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-19T10:11:12.456956+00:00"
+}
