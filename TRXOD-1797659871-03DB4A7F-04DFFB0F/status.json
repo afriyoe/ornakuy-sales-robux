@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797659871-03DB4A7F-04DFFB0F",
  "action": "auto",
- "nonce": "mxu0al2gf7gyg",
+ "nonce": "mxu0evfx1plrp",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "aktafiw07",
  "robux": 400,
@@ -12,10 +12,9 @@
  "balance": 599,
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_Nataturuuu.jpg",
-  "auto_03_cari_ataturuuu.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_cari_Nataturuuu.jpg",
+  "auto_02_cari_ataturuuu.jpg",
+  "auto_03_tidak_ketemu.jpg"
  ],
- "at": "2026-12-19T06:01:42.831168+00:00"
+ "at": "2026-12-19T06:04:38.188488+00:00"
 }
