@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797684569-264027D0-58749721",
+ "action": "auto",
+ "nonce": "mxufr0rtz76dd",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 500,
+ "user": "rexxy_0010",
+ "display": "UPS_Rexxy",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · dicek ulang: saldo 300 → 2600",
+ "balance": 2600,
+ "nick": "UPS_Rexxy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rexxy_0010",
+ "to_nick": "UPS_Rexxy",
+ "shots": [
+  "auto_01_cari_rexxy_0010.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T13:14:01.230103+00:00"
+}
