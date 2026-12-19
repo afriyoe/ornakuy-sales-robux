@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1797671007-CC2F5410-89FC37D3",
+ "action": "auto",
+ "nonce": "mxu8j2fvc8qsp",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 1000,
+ "user": "Gheaatp",
+ "display": "Ghee",
+ "state": "akun_limit",
+ "msg": "Akun Zodfiw239 melampaui batas harian kirim Robux (popup Roblox) · saldo 1099 → 1099",
+ "balance": 1099,
+ "nick": "Ghee",
+ "retry": false,
+ "to_user": "Gheaatp",
+ "to_nick": "Ghee",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Gheaatp.jpg",
+  "auto_03_cari_heaatp.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_limit_harian.jpg",
+  "auto_08_cek_saldo.jpg"
+ ],
+ "at": "2026-12-19T09:53:14.588930+00:00"
+}
