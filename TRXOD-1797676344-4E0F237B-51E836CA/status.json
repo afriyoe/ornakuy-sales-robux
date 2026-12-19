@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797676344-4E0F237B-51E836CA",
  "action": "auto",
- "nonce": "mxuaufaxje0f0",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Zodfiw236",
+ "nonce": "mxub8taf6b0vi",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Zodfiw244",
  "robux": 400,
  "user": "jesslyn12063",
  "display": "jesslyn_fiqqq",
- "state": "saldo_kurang",
- "msg": "Saldo Zodfiw236 9 Robux, kurang dari 400",
- "balance": 9,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "jesslyn_fiqqq",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "jesslyn12063",
+ "to_nick": "jesslyn_fiqqq",
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_cari_jesslyn12063.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-19T10:54:37.817856+00:00"
+ "at": "2026-12-19T11:07:15.267707+00:00"
 }
