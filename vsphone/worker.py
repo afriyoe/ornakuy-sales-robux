@@ -223,6 +223,12 @@ def main():
                     print("dilewati (mode Stop)", job.get("order"), flush=True)
                     continue
                 lockable = job.get("action") in ("prepare", "auto", "send")
+                # pesanan sudah diambil Tim Sales (kirim manual) → robot TIDAK boleh mengerjakan (cegah dobel)
+                if lockable:
+                    tf, _ = get(f"tim/{order_id}.json")
+                    if tf and tf.get("content"):
+                        print("dilewati, sudah diambil Tim Sales:", job.get("order"), flush=True)
+                        continue
                 if lockable and not claim(order_id, n, force=bool(job.get("resend")), account=job.get("account") or ""):
                     # pesanan ini sedang/sudah dikerjakan HP lain → jangan sentuh (cegah kirim dobel)
                     print("dilewati, dikunci HP lain / sudah final:", job.get("order"), flush=True)

@@ -3144,7 +3144,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const KQ_RUN = ['menyiapkan', 'mengirim', 'siap'];
   const timKind = x => x.test ? '' : x.status === 'konfirmasi' ? 'konf' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
     : x.periksaNo && x.status === 'gagal' ? 'vcg'
-    : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && !['terkirim', 'tertahan', 'tim', ...KQ_RUN].includes(x.status)) ? 'vcg'
+    // hanya kalau robot sudah MENYERAH (gagal/dihentikan/saldo habis/akun bermasalah) — pesanan yang masih antre ("baru")
+    // atau sedang dikerjakan robot TIDAK masuk Tim Sales (dulu antrian menumpuk ikut masuk → risiko kirim dobel)
+    : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && ['gagal', 'dihentikan', 'saldo_kurang', 'akun_salah', 'akun_limit'].includes(x.status) && !(x.status === 'gagal' && x.retryable)) ? 'vcg'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
   const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'] };
   const timItem = x => !!timKind(x) || x.status === 'tim';   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
@@ -3314,6 +3316,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           : timKind(x) === 'konf' ? `<button class="btn sm primary" data-tim="konfok" data-id="${esc(x.id)}" title="Akun ini benar milik pembeli → robot kirim otomatis">✓ Sesuai, kirim</button><button class="btn sm" data-tim="konfno" data-id="${esc(x.id)}" title="Bukan akun pembeli → minta username yang benar">✗ Bukan</button>`
           : timKind(x) === 'besar' && x.status === 'siap' && !x.test ? `<button class="btn sm primary" data-tim="lihatkirim" data-id="${esc(x.id)}">Lihat &amp; Kirim</button>`
           : timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
+          : timKind(x) === 'besar' && x.status === 'baru' ? '<span class="muted" style="font-size:12px">Antre di robot — pantau</span>'
           : timKind(x) ? `<button class="btn sm primary" data-tim="ambil" data-id="${esc(x.id)}">Ambil</button>`
           : x.status === 'tim' && (x.timBy === me || !IS_TIM) ? `<button class="btn sm primary" data-tim="proses" data-id="${esc(x.id)}">Proses</button> <button class="btn sm" data-tim="lepas" data-id="${esc(x.id)}">Lepas</button>` : '';
         return `<tr><td class="num" style="font-size:12px">${esc(x.order).replace(/^([A-Z]+-\d+-)/, '$1<br>')}${t ? `<div class="muted" style="font-family:inherit;font-size:11.5px">🕒 ${fmtWaktu(t)}</div>` : ''}</td>
@@ -3599,6 +3602,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
       if (KQ_RUN.includes(it.status)){ toast('Robot sedang menyiapkan/mengirim pesanan ini — tunggu hasilnya dulu'); return; }
       if (it.status === 'periksa'){ toast('Robot sudah menekan Kirim — klik 🔎 Cek riwayat dulu, jangan langsung kirim manual'); return; }
+      if (it.status === 'baru' && !it.periksaNo){ toast('Pesanan masih antre di robot — tunggu robot, jangan diambil'); return; }
       if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
       b.disabled = true;
       const me = timName || 'Pemilik';
