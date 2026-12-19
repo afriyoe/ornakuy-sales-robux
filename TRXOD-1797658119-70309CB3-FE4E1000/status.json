@@ -1,17 +1,27 @@
 {
  "order": "TRXOD-1797658119-70309CB3-FE4E1000",
  "action": "auto",
- "nonce": "mxtzcilnml10m",
- "pad": "APP6AR9HGCM9EQTG",
- "account": "Zodfiw244",
+ "nonce": "mxtzepvsnclhs",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "akbafiw12",
  "robux": 1000,
  "user": "aldkif1",
  "display": "aldkif1",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3999 → 3999",
+ "balance": 3999,
+ "nick": "aldkif1",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "aldkif1",
+ "to_nick": "aldkif1",
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_aldkif1.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-19T05:33:31.889944+00:00"
+ "at": "2026-12-19T05:36:51.009747+00:00"
 }
