@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797646595-13E4C076-E7A1A9B3",
+ "action": "auto",
+ "nonce": "mxtsef7jd5g11",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Zodfiw238",
+ "robux": 1000,
+ "user": "Efanz0124",
+ "display": "Efanz0124",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2100 → 2100",
+ "balance": 2100,
+ "nick": "Efanz0124",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Efanz0124",
+ "to_nick": "Efanz0124",
+ "shots": [
+  "auto_01_cari_Efanz0124.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-19T02:19:36.171545+00:00"
+}
