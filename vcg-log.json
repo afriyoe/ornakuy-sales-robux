@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T14:32:32.179Z",
-  "order": "chat-nazrilnazrilnizam",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
- },
- {
   "at": "2026-12-19T15:04:49.726Z",
   "order": "chat-rendicakep2019",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-20T05:10:29.863Z",
+  "order": "chat-ARIS PRATAMA",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: noted kak, sebentar ya 🙏"
  }
 ]
