@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797750526-10D2768F-254E22AE",
+ "action": "auto",
+ "nonce": "mxvi9ppdy6s51",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 800,
+ "user": "Schplarbo",
+ "display": "jii",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 3799 → 2999",
+ "balance": 2999,
+ "nick": "jii",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Schplarbo",
+ "to_nick": "jii",
+ "shots": [
+  "auto_01_cari_Schplarbo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T07:11:18.279053+00:00"
+}
