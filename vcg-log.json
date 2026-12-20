@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T03:53:36.707Z",
-  "order": "chat-Adriansyah",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: sama2 kak, ditunggu order berikutnya 🙏"
- },
- {
   "at": "2026-12-20T04:02:06.724Z",
   "order": "TRXOD-1797737740-4F2158CE-97CA62D0",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: iya kak siap, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-20T07:47:26.226Z",
+  "order": "chat-bayuimanalakbar",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
  }
 ]
