@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797750931-C1858167-EB0D6344",
+ "action": "auto",
+ "nonce": "mxvikvqabm98g",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "DaNimationStories",
+ "display": "DNS",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2599 → 2199",
+ "balance": 2199,
+ "nick": "DNS",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "DaNimationStories",
+ "to_nick": "DNS",
+ "shots": [
+  "auto_01_cari_DaNimationStories.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T07:20:21.168518+00:00"
+}
