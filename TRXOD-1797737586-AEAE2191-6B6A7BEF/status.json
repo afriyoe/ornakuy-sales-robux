@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797737586-AEAE2191-6B6A7BEF",
+ "action": "auto",
+ "nonce": "mxvasxdceivzh",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 2000,
+ "user": "Fiine01",
+ "display": "Elysie",
+ "state": "saldo_kurang",
+ "msg": "Saldo botohi180 0 Robux, kurang dari 2000",
+ "balance": 0,
+ "retry": false,
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-20T03:41:11.938542+00:00"
+}
