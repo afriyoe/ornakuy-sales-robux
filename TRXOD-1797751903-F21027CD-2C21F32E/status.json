@@ -1,21 +1,28 @@
 {
  "order": "TRXOD-1797751903-F21027CD-2C21F32E",
  "action": "auto",
- "nonce": "mxvj3izb15z4b",
+ "nonce": "mxvj7d5ducx9l",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "botohi180",
  "robux": 400,
  "user": "mrafidpop",
  "display": "saya_WNI",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (mrafidpop / saya_WNI)",
- "balance": 2199,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1799 → 1399",
+ "balance": 1399,
+ "nick": "saya_WNI",
+ "bukti": "auto_07_bukti.jpg",
  "retry": false,
+ "to_user": "mrafidpop",
+ "to_nick": "saya_WNI",
  "shots": [
   "auto_01_cari_mrafidpop.jpg",
   "auto_02_cari_rafidpop.jpg",
   "auto_03_cari_saya_WNI.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
  ],
- "at": "2026-12-20T07:35:22.857804+00:00"
+ "at": "2026-12-20T07:39:16.757326+00:00"
 }
