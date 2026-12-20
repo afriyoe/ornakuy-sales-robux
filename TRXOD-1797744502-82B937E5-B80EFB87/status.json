@@ -1,18 +1,20 @@
 {
  "order": "TRXOD-1797744502-82B937E5-B80EFB87",
  "action": "auto",
- "nonce": "mxveogrdbrzyk",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "botohi180",
+ "nonce": "mxvhbmscwqdmq",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
  "robux": 400,
  "user": "digam490wad",
  "display": "Diprosesnya cepat ya mas",
- "state": "konfirmasi",
- "msg": "Username @digam490wad ADA di Roblox, tapi display name-nya 'digam490wad' — di pesanan 'Diprosesnya cepat ya mas'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11789725461,
- "rbx_name": "digam490wad",
- "rbx_display": "digam490wad",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (digam490wad / digam490wad)",
+ "balance": 500,
  "retry": false,
- "shots": [],
- "at": "2026-12-20T05:29:43.118203+00:00"
+ "shots": [
+  "auto_01_cari_digam490wad.jpg",
+  "auto_02_cari_igam490wad.jpg",
+  "auto_03_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-20T06:48:36.087440+00:00"
 }
