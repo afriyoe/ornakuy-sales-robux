@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-21MCGKKD-12202302",
+ "action": "saldo_all",
+ "nonce": "cekmxwgbk9s",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "botohi181": null
+ },
+ "msg": "Cek saldo: botohi181 None\n\n📊 **Rekap**\n• botohi181 · saldo gagal dibaca · limit 5.300",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-20T23:04:00.139491+00:00"
+}
