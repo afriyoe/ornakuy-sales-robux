@@ -1,18 +1,10 @@
 {
- "at": "2026-12-20T07:16:05.975Z",
+ "at": "2026-12-20T07:18:16.954Z",
  "orders": [
   {
    "order": "TRXOD-1797750931-C1858167-EB0D6344",
    "user": "DaNimationStories",
    "display": "DNS",
-   "robux": 400,
-   "pendapatan": 47520,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797750894-2567304E-26E862F2",
-   "user": "StevenCorps99",
-   "display": "Rbr_Famous",
    "robux": 400,
    "pendapatan": 47520,
    "deadline": 0
