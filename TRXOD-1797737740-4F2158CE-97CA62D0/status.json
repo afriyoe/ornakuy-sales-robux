@@ -1,18 +1,18 @@
 {
  "order": "TRXOD-1797737740-4F2158CE-97CA62D0",
  "action": "auto",
- "nonce": "mxvasi05jly2b",
- "pad": "ACP6B19K21MCGKKD",
- "account": "botohi181",
+ "nonce": "mxvbnl6rlr09u",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
  "robux": 1000,
  "user": "dscuygeuhw",
  "display": "dscuygwuhw",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @botohi18g1, bukan botohi181",
+ "state": "konfirmasi",
+ "msg": "Username @dscuygeuhw ADA di Roblox, tapi display name-nya 'Ronangdo' — di pesanan 'dscuygwuhw'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11459935828,
+ "rbx_name": "dscuygeuhw",
+ "rbx_display": "Ronangdo",
  "retry": false,
- "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
- ],
- "at": "2026-12-20T03:41:58.851984+00:00"
+ "shots": [],
+ "at": "2026-12-20T04:04:41.601738+00:00"
 }
