@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797747206-7E2BD98C-D0221321",
+ "action": "auto",
+ "nonce": "mxvgau5pfla3t",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 800,
+ "user": "Lokkon_06",
+ "display": "Lokkon_06",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 4599 → 4599",
+ "balance": 4599,
+ "nick": "Lokkon_06",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Lokkon_06",
+ "to_nick": "Lokkon_06",
+ "shots": [
+  "auto_01_cari_Lokkon_06.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T06:16:12.538424+00:00"
+}
