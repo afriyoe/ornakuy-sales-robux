@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-19T23:34:58.285Z",
-  "order": "chat-Kizsenimamaghe Kizsen",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
- },
- {
-  "at": "2026-12-20T02:27:28.525Z",
-  "order": "chat-Kizsenimamaghe Kizsen",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
- },
- {
   "at": "2026-12-20T02:52:30.575Z",
   "order": "chat-Adin Dhika",
   "step": "balas-chat",
@@ -415,6 +401,20 @@
  {
   "at": "2026-12-20T07:16:50.686Z",
   "order": "TRXOD-1797750894-2567304E-26E862F2",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-20T07:18:16.673Z",
+  "order": "TRXOD-1797748356-E36C5650-71C968CF",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "nk_belum_ss: kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏"
+ },
+ {
+  "at": "2026-12-20T07:19:03.080Z",
+  "order": "TRXOD-1797750931-C1858167-EB0D6344",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
