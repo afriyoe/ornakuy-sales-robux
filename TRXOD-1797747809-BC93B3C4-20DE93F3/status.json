@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797747809-BC93B3C4-20DE93F3",
+ "action": "auto",
+ "nonce": "mxvgmzt5b85k7",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 400,
+ "user": "legi0iuqu",
+ "display": "ellgiivaa",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (legi0iuqu / ellgiivaa)",
+ "balance": 500,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_legi0iuqu.jpg",
+  "auto_02_cari_egi0iuqu.jpg",
+  "auto_03_cari_ellgiivaa.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-20T06:28:06.647280+00:00"
+}
