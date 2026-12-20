@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797744982-3970FD6D-77C350AE",
+ "action": "auto",
+ "nonce": "mxvez6w13h3qz",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 400,
+ "user": "fanzdarn",
+ "display": "fanzdarn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1900 → 1500",
+ "balance": 1500,
+ "nick": "fanzdarn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fanzdarn",
+ "to_nick": "fanzdarn",
+ "shots": [
+  "auto_01_cari_fanzdarn.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T05:39:26.987816+00:00"
+}
