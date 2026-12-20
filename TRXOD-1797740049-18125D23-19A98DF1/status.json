@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797740049-18125D23-19A98DF1",
+ "action": "auto",
+ "nonce": "mxvc0voznbcjn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Zodfiw239",
+ "robux": 1000,
+ "user": "rtfrian477",
+ "display": "rtfrian477",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1099 → 99",
+ "balance": 99,
+ "nick": "rtfrian477",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "rtfrian477",
+ "to_nick": "rtfrian477",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_rtfrian477.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-20T04:17:39.251394+00:00"
+}
