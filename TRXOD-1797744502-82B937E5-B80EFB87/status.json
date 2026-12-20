@@ -1,20 +1,20 @@
 {
  "order": "TRXOD-1797744502-82B937E5-B80EFB87",
  "action": "auto",
- "nonce": "mxvhbmscwqdmq",
- "pad": "ACP6B19K20M01Z4V",
- "account": "akbafiw13",
+ "nonce": "mxvhj4td29qsd",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
  "robux": 400,
  "user": "digam490wad",
  "display": "Diprosesnya cepat ya mas",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (digam490wad / digam490wad)",
- "balance": 500,
+ "balance": 3799,
  "retry": false,
  "shots": [
   "auto_01_cari_digam490wad.jpg",
   "auto_02_cari_igam490wad.jpg",
   "auto_03_tidak_ketemu.jpg"
  ],
- "at": "2026-12-20T06:48:36.087440+00:00"
+ "at": "2026-12-20T06:51:13.867849+00:00"
 }
