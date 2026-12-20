@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797753077-2665D856-FA1082F7",
+ "action": "auto",
+ "nonce": "mxvjsl5yl89d2",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 800,
+ "user": "RIFF_OFC07",
+ "display": "Bilzz",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 1399 → 599",
+ "balance": 599,
+ "nick": "Bilzz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RIFF_OFC07",
+ "to_nick": "Bilzz",
+ "shots": [
+  "auto_01_cari_RIFF_OFC07.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T07:54:14.613665+00:00"
+}
