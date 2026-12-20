@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797750894-2567304E-26E862F2",
+ "action": "auto",
+ "nonce": "mxvii2n5uxdwd",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "StevenCorps99",
+ "display": "Rbr_Famous",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2999 → 2599",
+ "balance": 2599,
+ "nick": "Rbr_Famous",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "StevenCorps99",
+ "to_nick": "Rbr_Famous",
+ "shots": [
+  "auto_01_cari_StevenCorps99.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T07:17:54.607545+00:00"
+}
