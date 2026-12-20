@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T13:54:18.342Z",
-  "order": "chat-Arif SluuD",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-19T13:55:37.645Z",
   "order": "chat-Ade Suparman",
   "step": "balas-chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-20T04:10:41.938Z",
   "order": "TRXOD-1797737740-4F2158CE-97CA62D0",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-20T04:14:24.293Z",
+  "order": "TRXOD-1797739528-53198CEA-1F04EFA5",
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
