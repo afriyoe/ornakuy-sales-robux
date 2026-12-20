@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797737740-4F2158CE-97CA62D0",
+ "action": "auto",
+ "nonce": "mxvasi05jly2b",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 1000,
+ "user": "dscuygeuhw",
+ "display": "dscuygwuhw",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @botohi18g1, bukan botohi181",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-20T03:41:58.851984+00:00"
+}
