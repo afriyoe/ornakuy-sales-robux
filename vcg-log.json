@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T02:52:30.575Z",
-  "order": "chat-Adin Dhika",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
- },
- {
   "at": "2026-12-20T02:54:07.790Z",
   "order": "chat-Adin Dhika",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-20T07:20:38.778Z",
+  "order": "TRXOD-1797750931-C1858167-EB0D6344",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
