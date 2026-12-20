@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1797737586-AEAE2191-6B6A7BEF",
  "action": "auto",
- "nonce": "mxvasxdceivzh",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "botohi180",
+ "nonce": "mxvaug84vtago",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
  "robux": 2000,
- "user": "Fiine01",
+ "user": "fiine01",
  "display": "Elysie",
- "state": "saldo_kurang",
- "msg": "Saldo botohi180 0 Robux, kurang dari 2000",
- "balance": 0,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 5300 → 3300",
+ "balance": 3300,
+ "nick": "Elysie",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "fiine01",
+ "to_nick": "Elysie",
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_fiine01.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-20T03:41:11.938542+00:00"
+ "at": "2026-12-20T03:45:41.265155+00:00"
 }
