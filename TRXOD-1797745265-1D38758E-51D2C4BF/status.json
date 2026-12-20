@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797745265-1D38758E-51D2C4BF",
+ "action": "auto",
+ "nonce": "mxvf6hbdoxtd8",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 400,
+ "user": "HBN1567",
+ "display": "HBN",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4999 → 4599",
+ "balance": 4599,
+ "nick": "HBN",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HBN1567",
+ "to_nick": "HBN",
+ "shots": [
+  "auto_01_cari_HBN1567.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T05:44:52.063664+00:00"
+}
