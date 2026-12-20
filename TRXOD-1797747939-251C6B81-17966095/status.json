@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797747939-251C6B81-17966095",
+ "action": "auto",
+ "nonce": "mxvgqn1nrcdcn",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "botohi180",
+ "robux": 800,
+ "user": "Stussyboys8",
+ "display": "Cleon",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 4599 → 3799",
+ "balance": 3799,
+ "nick": "Cleon",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Stussyboys8",
+ "to_nick": "Cleon",
+ "shots": [
+  "auto_01_cari_Stussyboys8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T06:28:29.520449+00:00"
+}
