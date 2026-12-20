@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797737740-4F2158CE-97CA62D0",
  "action": "auto",
- "nonce": "mxvbnl6rlr09u",
+ "nonce": "mxvbsy11abcoc",
  "pad": "ACP6B19K20M01Z4V",
  "account": "akbafiw13",
  "robux": 1000,
  "user": "dscuygeuhw",
  "display": "dscuygwuhw",
- "state": "konfirmasi",
- "msg": "Username @dscuygeuhw ADA di Roblox, tapi display name-nya 'Ronangdo' — di pesanan 'dscuygwuhw'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11459935828,
- "rbx_name": "dscuygeuhw",
- "rbx_display": "Ronangdo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3300 → 2300",
+ "balance": 2300,
+ "nick": "Ronangdo",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-20T04:04:41.601738+00:00"
+ "to_user": "dscuygeuhw",
+ "to_nick": "Ronangdo",
+ "shots": [
+  "auto_01_cari_dscuygeuhw.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-20T04:10:30.894232+00:00"
 }
