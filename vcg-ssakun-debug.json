@@ -1,13 +1,9 @@
 {
- "at": "2026-12-20T07:09:00.240Z",
+ "at": "2026-12-20T07:10:44.645Z",
  "dbg": [
   {
-   "order": "TRXOD-1797744502-82B937E5-B80EFB87",
-   "err": "VCGamers 429:"
-  },
-  {
    "order": "TRXOD-1797748356-E36C5650-71C968CF",
-   "err": "VCGamers 429:"
+   "err": "unduh gagal"
   }
  ]
 }
