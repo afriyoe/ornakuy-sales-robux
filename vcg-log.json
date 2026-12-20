@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T15:04:49.726Z",
-  "order": "chat-rendicakep2019",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: siap kak, bentar ya"
- },
- {
   "at": "2026-12-19T16:15:19.984Z",
   "order": "chat-Asw Anjg",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: noted kak, sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-20T05:18:55.720Z",
+  "order": "chat-ARIS PRATAMA",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
  }
 ]
