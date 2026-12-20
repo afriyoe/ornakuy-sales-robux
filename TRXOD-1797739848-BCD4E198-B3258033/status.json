@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797739848-BCD4E198-B3258033",
+ "action": "auto",
+ "nonce": "mxvc439ftneji",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Zodfiw244",
+ "robux": 400,
+ "user": "pandi88937",
+ "display": "WANGLIN",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "wanglin",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "pandi88937",
+ "to_nick": "wanglin",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_pandi88937.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-20T04:20:11.708378+00:00"
+}
