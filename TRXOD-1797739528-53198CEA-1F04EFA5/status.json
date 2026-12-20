@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797739528-53198CEA-1F04EFA5",
+ "action": "auto",
+ "nonce": "mxvbqt9ne97yx",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 800,
+ "user": "agazora_zodiag",
+ "display": "agazora_zodiag",
+ "state": "konfirmasi",
+ "msg": "Username @agazora_zodiag ADA di Roblox, tapi display name-nya 'pro_player' — di pesanan 'agazora_zodiag'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 6183721197,
+ "rbx_name": "agazora_zodiag",
+ "rbx_display": "pro_player",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-20T04:07:36.056369+00:00"
+}
