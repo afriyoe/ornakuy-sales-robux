@@ -3687,7 +3687,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!f){ $('#tpErr').textContent = 'Foto wajib diunggah.'; return; }
       if (f.size > 8e6){ $('#tpErr').textContent = 'Foto terlalu besar (maks 8 MB).'; return; }
       const fh = $('#tpHist') && $('#tpHist').files[0];
-      if (kompPerlu(it) && hasil === 'terkirim' && (!fh || !kompCekOk())){ $('#tpErr').textContent = 'Pesanan dikomplain: SS history wajib diunggah & semua centang diisi.'; return; }
+      if (kompPerlu(it) && hasil === 'terkirim' && (!fh || !kompCekOk())){ $('#tpErr').textContent = 'Pesanan dikomplain: SS history wajib diunggah & dicentang.'; return; }
       $('#tpGo').disabled = true; $('#tpErr').textContent = 'Mengunggah…';
       try {
         const b64 = await fileB64(f);
@@ -3718,7 +3718,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     };
   }
   const KOMP_CEK = ['Tanggal & jam transaksi kelihatan', 'Foto profil penerima kelihatan', 'Nama/username penerima kelihatan', 'Jumlah Robux kelihatan', 'Akun pengirim (yang login) kelihatan'];
-  const kompCekHtml = () => KOMP_CEK.map((t, i) => `<label style="display:block;font-size:13px;margin:3px 0"><input type="checkbox" class="kompCek" data-i="${i}"> ${t}</label>`).join('');
+  // 1 centang saja, tapi isinya menegaskan ke-5 data harus kelihatan di screenshot
+  const kompCekHtml = () => `<label style="display:block;font-size:13px;margin:6px 0;line-height:1.5"><input type="checkbox" class="kompCek"> Saya pastikan di screenshot kelihatan: <b>${KOMP_CEK.map(t => t.replace(/ kelihatan$/, '')).join(' · ')}</b></label>`;
   const kompCekOk = () => [...document.querySelectorAll('.kompCek')].every(c => c.checked);
   async function kompSimpan(it, f){
     const name = `history_komplain.${fileExt(f)}`, me = timName || 'Pemilik';
@@ -3734,13 +3735,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         Dikirim dari akun: <b>${esc(pengirim)}</b>${it.pad ? ' · HP ' + esc(it.pad) : ''}<br>
         Buka Roblox akun <b>${esc(pengirim)}</b> → <b>Riwayat Transaksi</b> → screenshot baris <i>"Mengirim Robux kepada ${esc(it.display || it.user)}"</i>.</div>
       <div class="field"><label>Screenshot history <span class="req">*</span></label><input class="f" type="file" accept="image/*" id="khFoto"></div>
-      <div style="margin:6px 0 2px"><b>Di screenshot wajib kelihatan:</b></div>${kompCekHtml()}
+      ${kompCekHtml()}
       <div class="err" id="khErr"></div>`,
       `<button class="btn" data-close>Batal</button><button class="btn primary" id="khGo">Simpan</button>`);
     $('#khGo').onclick = async () => {
       const f = $('#khFoto').files[0];
       if (!f){ $('#khErr').textContent = 'Screenshot history wajib diunggah.'; return; }
-      if (!kompCekOk()){ $('#khErr').textContent = 'Centang semua — pastikan semua data kelihatan di screenshot.'; return; }
+      if (!kompCekOk()){ $('#khErr').textContent = 'Centang dulu — pastikan 5 data itu kelihatan di screenshot.'; return; }
       $('#khGo').disabled = true; $('#khErr').textContent = 'Mengunggah…';
       try { await kompSimpan(it, f); kqSave(); closeModal(); renderTim(); renderKirim(); toast('SS history komplain tersimpan'); }
       catch(e){ $('#khErr').textContent = 'Gagal: ' + e.message; $('#khGo').disabled = false; }
