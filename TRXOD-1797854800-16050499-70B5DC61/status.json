@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797854800-16050499-70B5DC61",
+ "action": "auto",
+ "nonce": "mxx8xw088j6fw",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 2000,
+ "user": "HizamaruA",
+ "display": "@HizamaruA",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 2,000 Robux · saldo 3200 → 1200",
+ "balance": 1200,
+ "nick": "HizamaruA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HizamaruA",
+ "to_nick": "HizamaruA",
+ "shots": [
+  "auto_01_cari_HizamaruA.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T12:26:29.062654+00:00"
+}
