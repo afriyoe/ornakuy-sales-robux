@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797847451-218D4727-709E72AB",
+ "action": "auto",
+ "nonce": "mxx3zplzqtx0c",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 800,
+ "user": "kaligah3",
+ "display": "kaligah3",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3300 → 3300",
+ "balance": 3300,
+ "nick": "kaligah3",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kaligah3",
+ "to_nick": "kaligah3",
+ "shots": [
+  "auto_01_cari_kaligah3.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T10:07:15.728220+00:00"
+}
