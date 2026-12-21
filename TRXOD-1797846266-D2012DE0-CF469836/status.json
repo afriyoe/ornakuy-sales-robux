@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797846266-D2012DE0-CF469836",
+ "action": "auto",
+ "nonce": "mxx3b5wfhng29",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 500,
+ "user": "LilyRaaina",
+ "display": "Lyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3800 → 3300",
+ "balance": 3300,
+ "nick": "Lyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LilyRaaina",
+ "to_nick": "Lyy",
+ "shots": [
+  "auto_01_cari_LilyRaaina.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T09:48:43.386524+00:00"
+}
