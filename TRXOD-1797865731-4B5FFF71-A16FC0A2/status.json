@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797865731-4B5FFF71-A16FC0A2",
+ "action": "auto",
+ "nonce": "mxxfe283ru4a7",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 400,
+ "user": "Amba_1222222",
+ "display": "JHARD",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2200 → 1800",
+ "balance": 1800,
+ "nick": "JHARD",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Amba_1222222",
+ "to_nick": "JHARD",
+ "shots": [
+  "auto_01_cari_Amba_1222222.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T15:27:07.117480+00:00"
+}
