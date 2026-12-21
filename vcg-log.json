@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-12-20T06:33:32.038Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
-  "at": "2026-12-20T06:43:13.057Z",
-  "order": "TRXOD-1797747809-BC93B3C4-20DE93F3",
-  "step": "chat-nk1",
-  "ok": true,
-  "msg": "chat: username tidak ketemu, minta screenshot akun"
- },
- {
   "at": "2026-12-20T06:45:44.883Z",
   "order": "TRXOD-1797747809-BC93B3C4-20DE93F3",
   "step": "chat",
@@ -418,5 +404,19 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke kak, bentar aku cek dulu ya"
+ },
+ {
+  "at": "2026-12-21T03:59:15.124Z",
+  "order": "chat-Tri stya Bakti",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
+ },
+ {
+  "at": "2026-12-21T03:59:32.191Z",
+  "order": "TRXOD-1797825225-E4CD48DA-BF694170",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
