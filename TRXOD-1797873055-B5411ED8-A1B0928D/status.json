@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797873055-B5411ED8-A1B0928D",
+ "action": "auto",
+ "nonce": "mxxj7wloxdqg8",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 1000,
+ "user": "Robloxiano6j1g4y2e",
+ "display": "AbiNisa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2700 → 1700",
+ "balance": 1700,
+ "nick": "AbiNisa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Robloxiano6j1g4y2e",
+ "to_nick": "AbiNisa",
+ "shots": [
+  "auto_01_cari_Robloxiano6j1g4y2e.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:13:38.323091+00:00"
+}
