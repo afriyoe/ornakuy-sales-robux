@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797868607-669027EB-88DA3E10",
  "action": "auto",
- "nonce": "mxxiv2v5zneqq",
+ "nonce": "mxxj12f6qabz4",
  "pad": "ACP6C3A0B8URC0EH",
  "account": "Ldofiw23",
  "robux": 400,
  "user": "ravael_lion",
  "display": "ravael_lion",
- "state": "konfirmasi",
- "msg": "Username @ravael_lion ADA di Roblox, tapi display name-nya 'king_ceo' — di pesanan 'ravael_lion'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10170852873,
- "rbx_name": "ravael_lion",
- "rbx_display": "king_ceo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3100 → 2700",
+ "balance": 2700,
+ "nick": "king_ceo",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-21T17:03:22.448750+00:00"
+ "to_user": "ravael_lion",
+ "to_nick": "king_ceo",
+ "shots": [
+  "auto_01_cari_ravael_lion.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:08:57.445684+00:00"
 }
