@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797845796-EC4FBF68-2E7CCD2A",
+ "action": "auto",
+ "nonce": "mxx39zocngwmc",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "Kmal",
+ "display": "@Kmal09770",
+ "state": "konfirmasi",
+ "msg": "Username @KMAL ADA di Roblox, tapi display name-nya 'KMAL' — di pesanan '@Kmal09770'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 24752384,
+ "rbx_name": "KMAL",
+ "rbx_display": "KMAL",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T09:45:56.519195+00:00"
+}
