@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797864809-0DC64DD5-B3C934E7",
+ "action": "auto",
+ "nonce": "mxxecza14b667",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 500,
+ "user": "Papoy_022",
+ "display": "Papoy022",
+ "state": "konfirmasi",
+ "msg": "Username @papoy_022 ADA di Roblox, tapi display name-nya 'papoy_022' — di pesanan 'Papoy022'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 7279145956,
+ "rbx_name": "papoy_022",
+ "rbx_display": "papoy_022",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T14:56:25.340395+00:00"
+}
