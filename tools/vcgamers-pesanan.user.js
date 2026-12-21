@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.0
+// @version      5.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -559,7 +559,8 @@
       const g = await gh(`vcg-leader.json?ref=${BRANCH}&t=${Date.now()}`, { cache: 'no-store' });
       let cur = null, sha;
       if (g.ok) { const j = await g.json(); sha = j.sha; try { cur = JSON.parse(atob(j.content.replace(/\n/g, ''))); } catch (e) {} }
-      if (cur && cur.id !== BOT_ID && Date.now() - (+cur.at || 0) < 150000) return (leadOk = false);
+      if (cur && cur.id !== BOT_ID && Date.now() - (+cur.at || 0) < 300000) return (leadOk = false);
+      if (cur && cur.id === BOT_ID && Date.now() - (+cur.at || 0) < 150000) return (leadOk = true);   // hemat kuota: tanda hidup cukup tiap ±2,5 menit
       const p = await gh('vcg-leader.json', { method: 'PUT', body: JSON.stringify({ message: 'bot VCGamers aktif', branch: BRANCH, sha, content: b64(JSON.stringify({ id: BOT_ID, at: Date.now(), ua: navigator.userAgent.slice(0, 60) })) }) });
       leadOk = p.ok;
     } catch (e) { leadOk = false; }

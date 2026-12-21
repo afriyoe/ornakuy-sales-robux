@@ -2191,7 +2191,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       }
     } catch(e){} finally { kqSyncing = false; }
   }
-  setInterval(() => kqSync(), 15000);
+  // pengendali sinkron tiap 15 dtk; perangkat lain (hanya memantau) tiap 30 dtk — hemat kuota GitHub
+  setInterval(() => { if (isLeader || Date.now() - (window.__kqSyncAt || 0) > 30000){ window.__kqSyncAt = Date.now(); kqSync(); } }, 15000);
 
   // ---------- Sinkron CEPAT daftar HP & saldo lewat GitHub (phones.json) ----------
   // Google Sheets lambat (diambil tiap 30 dtk + Apps Script beberapa detik). Saldo HP berubah tiap kirim, jadi
@@ -2411,7 +2412,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       await enqueue(it.pad, { action, order: safeId(it.order), account: it.akun, user: it.user, display: it.display || '',
         amount: String(it.robux), balance: it.balance != null ? String(it.balance) : '', nonce: it.nonce, t: Date.now(), manual: !!it.manual, resend: !!it.resend, confirmUser: !!it.confirmUser,
         // username tidak cocok: Discord + screenshot daftar akun hanya dikirim di percobaan terakhir
-        nk: it.nkTries || 0, nkFinal: !(it.auto && !it.test) || (it.nkTries || 0) >= 3,
+        nk: it.nkTries || 0, nkFinal: !(it.auto && !it.test) || (it.nkTries || 0) >= 1,
         known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
       if (await ensureWorker(it.pad)){ it.msg += ' (robot dinyalakan, ±40 dtk untuk pesanan pertama)'; kqSave(); renderKirim(); }
     } catch(e){ Object.assign(it, { status: 'gagal', msg: e.message }); kqSave(); renderKirim(); }
@@ -2600,7 +2601,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (Date.now() - leaderAt < 60000) return isLeader;
     leaderAt = Date.now();
     const cur = await ghFile('leader.json').catch(() => null);
-    if (!cur || cur.id === DASH_ID || Date.now() - (+cur.at || 0) > 180000){
+    if (cur && cur.id === DASH_ID && Date.now() - (+cur.at || 0) < 150000){ isLeader = true; return true; }   // hemat kuota: tanda hidup tiap ±2,5 menit
+    if (!cur || cur.id === DASH_ID || Date.now() - (+cur.at || 0) > 300000){
       isLeader = await ghPutJson('leader.json', { id: DASH_ID, at: Date.now(), ua: navigator.userAgent.slice(0, 80) }, 'pengendali dashboard').catch(() => false);
     } else isLeader = false;
     $('#kqFeed') && !isLeader && ($('#kqFeed').textContent = 'Dashboard lain (perangkat lain) sedang menjadi pengendali otomatis — di sini hanya memantau');
@@ -2744,19 +2746,23 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // username tidak cocok: bisa karena layar salah terbaca → coba lagi otomatis 3x (aman, belum ada yang dikirim).
     // Dicari ulang SETELAH pesanan lain di antrian jalan dulu; percobaan ke-3 pindah ke HP lain.
     // Setelah itu berhenti (kemungkinan besar pembeli salah menulis username) → Discord menerima screenshot akun yang keluar.
-    for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 3){
+    // MAKS 2 PERCOBAAN: 1x awal + 1x ulang (di HP lain kalau ada) → setelah itu masuk Tim Sales (kirim manual)
+    for (const x of kq) if (x.status === 'tidak_ketemu' && x.auto && !x.test && (x.nkTries || 0) < 1){
       x.nkTries = (x.nkTries || 0) + 1; x.status = 'baru'; x.nkAt = Date.now(); x.skip = [];
       if (x.pad) x.nkPads = [...new Set([...(x.nkPads || []), x.pad])];
       let lain = '';
-      if (x.nkTries >= 3 && (x.nkPads || []).length){
+      if (x.nkTries >= 1 && (x.nkPads || []).length){
         const sk = phones().filter(p => x.nkPads.includes(p.pad)).map(rowKey);
         const adaLain = phones().some(p => !sk.includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
           && (p.saldo == null || +p.saldo >= x.robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= x.robux));
         if (adaLain){ x.skip = sk; x.padFixed = ''; lain = ' di HP lain'; }
       }
-      x.msg = `Dicari ulang otomatis (ke-${x.nkTries}/3${lain}) — sebelumnya username tidak cocok`;
+      x.msg = `Dicari ulang otomatis (percobaan ke-2/2${lain}) — sebelumnya username tidak cocok`;
     }
     for (const x of kq) if (x.status === 'gagal' && x.retryable && x.auto && !x.test){
+      if ((x.tries || 0) >= 1){   // sudah 2x gagal (1x awal + 1x ulang) → berhenti, serahkan ke Tim Sales
+        x.retryable = false; x.giveUp = true; x.msg = `Robot gagal 2x — kirim manual (Tim Sales) · ${x.msg}`; continue;
+      }
       x.tries = (x.tries || 0) + 1; x.status = 'baru'; x.retryable = false;
       // gagal 2x di akun yang sama → pindah ke akun/HP lain yang saldonya cukup, dan akun tadi dicek saldonya lagi
       const k = x.pad && x.akun ? x.pad + '|' + ukey(x.akun) : '';
@@ -2789,7 +2795,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const baru = kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test).sort((a, b) => isNk(a) - isNk(b) || kqT(a) - kqT(b));
     for (const x of baru){
       if (isNk(x) && baru.some(y => !isNk(y) && y.status === 'baru')){
-        const w = `Menunggu antrian lain jalan dulu, lalu dicari ulang (ke-${x.nkTries}/3)`;
+        const w = `Menunggu antrian lain jalan dulu, lalu dicari ulang (percobaan ke-2/2)`;
         if (x.msg !== w){ x.msg = w; kqSave(); }
         continue;
       }
@@ -3174,7 +3180,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   //  • Semua aksi tim dicatat di tim-log.json (siapa, kapan, apa).
   // =====================================================================================================
   const timRows = () => phones().filter(p => p.tim);
-  const nkFinal = x => x.status === 'tidak_ketemu' && !x.test && (!x.auto || (+x.nkTries || 0) >= 3);
+  const nkFinal = x => x.status === 'tidak_ketemu' && !x.test && (!x.auto || (+x.nkTries || 0) >= 1);
   // pesanan yang perlu tindakan manual Tim Sales:
   //  nk = username tidak cocok setelah 3x · periksa = Cek manual (Robux mungkin sudah keluar, saldo sudah dicek ulang robot)
   //  vcg = sudah diproses di VCGamers tapi Robux belum terkirim (>2 menit tidak sedang dikerjakan robot)
@@ -3184,13 +3190,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // 🚨 KOMPLAIN pembeli (dideteksi bot VCGamers): terkirim → wajib SS history; masih di robot → tunggu robot dulu;
   //    gagal/butuh manual → tetap jenis aslinya (diutamakan, Proses wajib + SS history); tertahan (limit pembeli) → tidak masuk (refund)
   const kompPerlu = x => x.komplain && !x.komplainDone && x.status !== 'tertahan';
-  const timKind = x => x.test ? '' : (kompPerlu(x) && x.status === 'terkirim') ? 'komp' : x.status === 'konfirmasi' ? 'konf' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
+  const timKind = x => x.test ? '' : (kompPerlu(x) && x.status === 'terkirim') ? 'komp' : x.status === 'konfirmasi' ? 'konf'
+    : (x.giveUp && x.status === 'gagal') ? 'gagal2' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
     : x.periksaNo && x.status === 'gagal' ? 'vcg'
     // hanya kalau robot sudah MENYERAH (gagal/dihentikan/saldo habis/akun bermasalah) — pesanan yang masih antre ("baru")
     // atau sedang dikerjakan robot TIDAK masuk Tim Sales (dulu antrian menumpuk ikut masuk → risiko kirim dobel)
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && ['gagal', 'dihentikan', 'saldo_kurang', 'akun_salah', 'akun_limit'].includes(x.status) && !(x.status === 'gagal' && x.retryable)) ? 'vcg'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
-  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'], komp: ['🚨 Komplain — upload SS history', 'Pending'] };
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'], gagal2: ['Robot gagal 2x — kirim manual', 'Pending'], komp: ['🚨 Komplain — upload SS history', 'Pending'] };
   const timItem = x => !!timKind(x) || x.status === 'tim';
   const timUrut = x => kompPerlu(x) ? 0 : 1;   // pesanan dikomplain selalu paling atas   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
@@ -3349,7 +3356,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const L = kq.filter(timItem).sort((a, b) => timUrut(a) - timUrut(b) || kqTime(b) - kqTime(a));
     const me = timName || 'Pemilik';
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah — perlu dicek / dikirim manual</b>
-      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (robot menyiapkan → cek screenshot lalu klik Lihat &amp; Kirim)</div>
+      <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (2x dicoba) · Robot gagal 2x · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (robot menyiapkan → cek screenshot lalu klik Lihat &amp; Kirim)</div>
       <div class="table-wrap" style="margin-top:8px"><table style="font-size:13px"><thead><tr><th>Pesanan</th><th>Pembeli</th><th class="r">Robux</th><th>Status</th><th></th></tr></thead><tbody>${
       L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
@@ -3574,7 +3581,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td><input class="f num" style="width:190px;padding:3px 8px;font-size:12px" data-hookmention="${i}" value="${esc(h.mention || '')}" placeholder="mis. 123456789012345678"></td>
           <td class="actions"><button class="btn sm" data-tim="hooktest" data-id="${i}">Tes</button>${IS_TIM && h.by !== timName ? '' : ` <button class="icon-btn del" data-tim="hookdel" data-id="${i}" title="Hapus">${TRASH}</button>`}</td></tr>`).join('') ||
         '<tr><td colspan="5" class="muted">Belum ada webhook. Tambahkan supaya dapat notifikasi saat ada pesanan bermasalah.</td></tr>'}</tbody></table></div>
-      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini hanya: <b>pesanan bermasalah</b> (username tidak cocok setelah 3x dicoba robot), <b>cek stok tiap 1 jam</b> HP tim, <b>pengingat stok menipis</b> (tinggal 1 akun &amp; stok &lt; 3.000, tiap 30 menit), dan <b>pengingat stok habis</b> tiap 5 menit — berhenti otomatis begitu ada akun Tim aktif dengan stok &amp; sisa limit ≥ 400. Hanya akun bertanda Tim. <b>ID Discord</b> untuk mention: Discord → Pengaturan → Lanjutan → Mode Pengembang ON → klik kanan nama orangnya → Salin ID Pengguna.</div></div>`;
+      <div class="muted" style="font-size:12px;margin-top:6px">Discord: Pengaturan server → Integrasi → Webhook → Webhook baru → Salin URL. Yang dikirim ke webhook ini hanya: <b>pesanan bermasalah</b> (username tidak cocok / robot gagal setelah 2x percobaan), <b>cek stok tiap 1 jam</b> HP tim, <b>pengingat stok menipis</b> (tinggal 1 akun &amp; stok &lt; 3.000, tiap 30 menit), dan <b>pengingat stok habis</b> tiap 5 menit — berhenti otomatis begitu ada akun Tim aktif dengan stok &amp; sisa limit ≥ 400. Hanya akun bertanda Tim. <b>ID Discord</b> untuk mention: Discord → Pengaturan → Lanjutan → Mode Pengembang ON → klik kanan nama orangnya → Salin ID Pengguna.</div></div>`;
   }
   function openHookAdd(){
     openModal('+ Webhook Discord', `<div class="field"><label>Nama (mis. Grup Tim Sales)</label><input class="f" id="hkName"></div>
