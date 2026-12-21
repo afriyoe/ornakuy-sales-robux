@@ -117,6 +117,18 @@ def ukey(s):
     return re.sub(r"[_.]", "", norm(s))
 
 
+def lev(a, b):
+    """Jarak edit (Levenshtein) antar dua teks."""
+    a, b = a or "", b or ""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
 def similar(a, b):
     """Nama akun dianggap sama kalau beda paling banyak 1 karakter (OCR kadang salah baca 6/3, 1/l)."""
     a, b = norm(a), norm(re.sub(r"[^\w.]", "", b or ""))
@@ -428,6 +440,20 @@ class Robux:
     def same_account(self, a, b):
         return bool(a) and norm(a) == norm(b)
 
+    def ocr_match(self, uname, account):
+        """Nama di menu salah baca OCR (mis. botohi181 terbaca 'botohi18g1'): dianggap akun ini kalau jaraknya ≤1 huruf
+        DAN akun lain yang dikenal di HP ini (mis. botohi180) jelas lebih jauh — supaya tidak tertukar antar akun mirip."""
+        if not uname or not account:
+            return False
+        if self.same_account(uname, account):
+            return True
+        a, u = norm(account), norm(re.sub(r"[^\w.]", "", uname))
+        d = lev(u, a)
+        if d > 1 or len(a) < 6:
+            return False
+        others = [norm(k) for k in (getattr(self, "known", None) or []) if norm(k) != a]
+        return all(lev(u, k) >= d + 1 for k in others)
+
     def switch_account(self, target):
         """Menu ☰ (sudah terbuka) → Beralih Akun → pilih akun target (akun yang pernah login di HP ini)."""
         self.log(f"beralih ke akun {target}")
@@ -477,12 +503,16 @@ class Robux:
             if similar(account, uname) and not any(self.same_account(uname, k) for k in self.known):
                 self.close_menu()
                 uname, bal, img, ls = self.menu_info()
-            if not self.same_account(uname, account):
+            if self.ocr_match(uname, account) and not self.same_account(uname, account):
+                self.log(f"nama akun terbaca '{uname}' — dianggap {account} (salah baca OCR)")
+            elif not self.same_account(uname, account):
                 self.switch_account(account)
                 uname, bal, img, ls = self.menu_info()
-                if not self.same_account(uname, account):
+                if not self.same_account(uname, account) and not self.ocr_match(uname, account):
                     self.screen("akun_salah")
                     raise Fail("akun_salah", f"HP ini login sebagai @{uname}, bukan {account}")
+                if not self.same_account(uname, account):
+                    self.log(f"nama akun terbaca '{uname}' — dianggap {account} (salah baca OCR)")
         self.close_menu()
         return (account or uname), bal
 
@@ -1052,7 +1082,7 @@ def run_job(job, vs=None, allow_send=None):
                         rb.switch_account(acc)
                         rb.ensure_home()
                         uname, bal, img, ls = rb.menu_info()
-                    if not rb.same_account(uname, acc):
+                    if not rb.same_account(uname, acc) and not rb.ocr_match(uname, acc):
                         raise Fail("akun_salah", f"setelah beralih, HP login sebagai @{uname}" if uname else "beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)")
                     rb.screen(f"saldo_{acc}")
                     rb.close_menu()
