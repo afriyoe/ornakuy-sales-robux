@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797850609-882A157F-792175AE",
+ "action": "auto",
+ "nonce": "mxx61ng4ech45",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 400,
+ "user": "RulDLaw",
+ "display": "RulDLaw",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "RulDLaw",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RulDLaw",
+ "to_nick": "RulDLaw",
+ "shots": [
+  "auto_01_cari_RulDLaw.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T11:04:52.017780+00:00"
+}
