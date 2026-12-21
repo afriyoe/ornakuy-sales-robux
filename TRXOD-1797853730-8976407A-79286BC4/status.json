@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797853730-8976407A-79286BC4",
+ "action": "auto",
+ "nonce": "mxx8gq7zzjwea",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 1000,
+ "user": "salza1705",
+ "display": "Vania_GQC",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2200 → 1200",
+ "balance": 1200,
+ "nick": "Vania_GQC",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "salza1705",
+ "to_nick": "Vania_GQC",
+ "shots": [
+  "auto_01_cari_salza1705.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T12:12:33.019760+00:00"
+}
