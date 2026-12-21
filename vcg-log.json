@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T12:17:17.013Z",
-  "order": "chat-Azka Eka",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
- },
- {
   "at": "2026-12-21T12:17:35.761Z",
   "order": "TRXOD-1797852093-54F84DF7-9A07D70F",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-21T15:39:44.886Z",
+  "order": "TRXOD-1797856110-FC0C7C67-BA50D7B6",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
