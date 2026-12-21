@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797856554-8363FFB3-12799A34",
+ "action": "auto",
+ "nonce": "mxxcm6cp3u41c",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 500,
+ "user": "uzumyyo",
+ "display": "alip_ganteng",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4200 → 3700",
+ "balance": 3700,
+ "nick": "alip_ganteng",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "uzumyyo",
+ "to_nick": "alip_ganteng",
+ "shots": [
+  "auto_01_cari_uzumyyo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T14:09:55.552834+00:00"
+}
