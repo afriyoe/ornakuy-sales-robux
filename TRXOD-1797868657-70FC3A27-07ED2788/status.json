@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797868657-70FC3A27-07ED2788",
+ "action": "auto",
+ "nonce": "mxxixmel05xlf",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 1000,
+ "user": "VannyaVin",
+ "display": "Van",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4100 → 3100",
+ "balance": 3100,
+ "nick": "Van",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "VannyaVin",
+ "to_nick": "Van",
+ "shots": [
+  "auto_01_cari_VannyaVin.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:05:55.003591+00:00"
+}
