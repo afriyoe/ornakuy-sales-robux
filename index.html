@@ -2782,8 +2782,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
     for (const x of kq.filter(x => x.status === 'siap' && !x.test && +x.robux <= autoMax())) kqRun(x, 'send', false);
     // pesanan yang dicari ulang (username tidak cocok) dikerjakan PALING AKHIR: tunggu pesanan lain di antrian jalan dulu
-    const isNk = x => (x.nkTries || 0) > 0;
-    const baru = kq.filter(x => x.status === 'baru' && x.auto && !x.test).sort((a, b) => isNk(a) - isNk(b) || (a.nkAt || 0) - (b.nkAt || 0));
+    // URUTAN: pesanan PALING LAMA dulu (dulu pesanan baru bisa terus menyalip yang menunggu sejak sore).
+    // Pesanan "cari ulang" (username tidak cocok) menunggu di belakang, tapi kalau sudah > 30 menit ikut urutan waktu biasa.
+    const kqT = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.added || +x.u || 0;
+    const isNk = x => (x.nkTries || 0) > 0 && Date.now() - kqT(x) < 30 * 60e3;
+    const baru = kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test).sort((a, b) => isNk(a) - isNk(b) || kqT(a) - kqT(b));
     for (const x of baru){
       if (isNk(x) && baru.some(y => !isNk(y) && y.status === 'baru')){
         const w = `Menunggu antrian lain jalan dulu, lalu dicari ulang (ke-${x.nkTries}/3)`;
