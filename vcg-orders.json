@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T12:22:00.721Z",
+ "at": "2026-12-21T12:24:50.161Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -135,14 +135,6 @@
    "display": "Butterscotch",
    "robux": 500,
    "pendapatan": 55584,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797853742-EC3CB2DA-88AAB0E0",
-   "user": "XXKILLERBOYNIGHTX",
-   "display": "arda_gullerrrr",
-   "robux": 800,
-   "pendapatan": 103872,
    "deadline": 0
   },
   {
