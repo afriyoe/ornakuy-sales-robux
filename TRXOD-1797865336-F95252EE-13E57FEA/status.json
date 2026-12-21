@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797865336-F95252EE-13E57FEA",
  "action": "auto",
- "nonce": "mxxettt61hwx4",
+ "nonce": "mxxhz8hi3al55",
  "pad": "ACP6C3A0B8URC0EH",
  "account": "Ldofiw22",
  "robux": 1000,
  "user": "cosundkarawang",
  "display": "cosundkarawang",
- "state": "konfirmasi",
- "msg": "Username @cosundkarawang ADA di Roblox, tapi display name-nya 'RomaSandwichCoklat' — di pesanan 'cosundkarawang'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10429544246,
- "rbx_name": "cosundkarawang",
- "rbx_display": "RomaSandwichCoklat",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 1300 → 300",
+ "balance": 300,
+ "nick": "RomaSandwichCoklat",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-21T15:09:18.280824+00:00"
+ "to_user": "cosundkarawang",
+ "to_nick": "RomaSandwichCoklat",
+ "shots": [
+  "auto_01_cari_cosundkarawang.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T16:40:40.735533+00:00"
 }
