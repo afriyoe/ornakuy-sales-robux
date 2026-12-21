@@ -1,18 +1,17 @@
 {
  "order": "TRXOD-1797854794-F09E8E2C-0F91FBDA",
  "action": "auto",
- "nonce": "mxxbr7qscqim3",
+ "nonce": "mxxbtmo07w24m",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "account": "Ldofiw22",
  "robux": 800,
  "user": "Rizki_bakso",
  "display": "rizkiaulia548",
- "state": "saldo_kurang",
- "msg": "Saldo Ldofiw21 0 Robux, kurang dari 800",
- "balance": 0,
+ "state": "akun_salah",
+ "msg": "Akun Ldofiw22 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 21.45 @, Ldofiw21 ©, @Ldofiw21, Pengalih akun dipindahkan, X, ©) 1 Sekarang kamu bisa beralih akun di, sini., ©))",
  "retry": false,
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-21T13:43:31.048860+00:00"
+ "at": "2026-12-21T13:45:07.567951+00:00"
 }
