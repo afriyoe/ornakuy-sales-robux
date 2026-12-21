@@ -2669,6 +2669,22 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           kqSave(); renderKirim(); if (typeof renderTim === 'function') renderTim();
         }
       }
+      // 🚨 komplain dari bot VCGamers (komplain.json) → tandai pesanan; notif tim saat butuh tindakan
+      if (Date.now() - (window.__kompAt || 0) > 60000){
+        window.__kompAt = Date.now();
+        const kf = await ghFile('komplain.json').catch(() => null), km = (kf && kf.items) || {};
+        let chK = false;
+        for (const x of kq){ const k = km[String(x.order).toUpperCase()]; if (k && !x.komplain){ x.komplain = k.at || Date.now(); chK = true; } }
+        const butuh = kq.filter(x => kompPerlu(x) && !['baru', ...KQ_RUN].includes(x.status) && x.kompHook !== x.status);
+        if (butuh.length){
+          butuh.forEach(x => { x.kompHook = x.status; }); chK = true;
+          const txt = butuh.map(x => `• ${fmtInt(x.robux)} Robux · ${x.display || ''} (@${x.user || ''}) · ${x.order} — ` +
+            (x.status === 'terkirim' ? `**terkirim dari ${x.akun || x.timFrom || '?'}** → upload SS history` : `**belum terkirim** → kirim manual + SS history`)).join('\n');
+          timHookSend('ingat', `🚨 **${butuh.length} pesanan DIKOMPLAIN pembeli** — buka Tim Sales\n` + txt).catch(() => {});
+          ownHookSend('masalah', `🚨 **${butuh.length} pesanan dikomplain**\n` + txt).catch(() => {});
+        }
+        if (chK) kqSave();
+      }
       // 💸 pengingat tambah saldo tiap hari mulai jam 07.00 WIB (lihat saldoReminderText)
       {
         const hari = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -3142,14 +3158,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const VCG_DONE = x => /Proses VCG ✓/.test(x.vcg || '');
   const TIM_BESAR = 2000;   // pesanan di atas 2.000 Robux langsung tampil di Tim Sales untuk dipantau / diambil manual
   const KQ_RUN = ['menyiapkan', 'mengirim', 'siap'];
-  const timKind = x => x.test ? '' : x.status === 'konfirmasi' ? 'konf' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
+  // 🚨 KOMPLAIN pembeli (dideteksi bot VCGamers): terkirim → wajib SS history; masih di robot → tunggu robot dulu;
+  //    gagal/butuh manual → tetap jenis aslinya (diutamakan, Proses wajib + SS history); tertahan (limit pembeli) → tidak masuk (refund)
+  const kompPerlu = x => x.komplain && !x.komplainDone && x.status !== 'tertahan';
+  const timKind = x => x.test ? '' : (kompPerlu(x) && x.status === 'terkirim') ? 'komp' : x.status === 'konfirmasi' ? 'konf' : nkFinal(x) ? 'nk' : x.status === 'periksa' ? 'periksa'
     : x.periksaNo && x.status === 'gagal' ? 'vcg'
     // hanya kalau robot sudah MENYERAH (gagal/dihentikan/saldo habis/akun bermasalah) — pesanan yang masih antre ("baru")
     // atau sedang dikerjakan robot TIDAK masuk Tim Sales (dulu antrian menumpuk ikut masuk → risiko kirim dobel)
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && ['gagal', 'dihentikan', 'saldo_kurang', 'akun_salah', 'akun_limit'].includes(x.status) && !(x.status === 'gagal' && x.retryable)) ? 'vcg'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
-  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'] };
-  const timItem = x => !!timKind(x) || x.status === 'tim';   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'], komp: ['🚨 Komplain — upload SS history', 'Pending'] };
+  const timItem = x => !!timKind(x) || x.status === 'tim';
+  const timUrut = x => kompPerlu(x) ? 0 : 1;   // pesanan dikomplain selalu paling atas   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
   const akunMasalah = () => phones().map((p, i) => ({ p, i })).filter(({ p }) => p.st === 'login' || p.st === 'cek' || (p.cekErr && Date.now() - p.cekErr.at < 2 * 864e5));
   // berhasil hanya kalau file BELUM ada (kunci atomik). Hasil: true | 'ada' (file sudah ada = sudah diambil) | 'kuota' | 'gagal'
@@ -3303,7 +3323,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   function timSalesHtml(){
     const kqTime = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.u || 0;
-    const L = kq.filter(timItem).sort((a, b) => kqTime(b) - kqTime(a));
+    const L = kq.filter(timItem).sort((a, b) => timUrut(a) - timUrut(b) || kqTime(b) - kqTime(a));
     const me = timName || 'Pemilik';
     return `<div class="card" style="padding:12px 14px;margin-bottom:14px"><b>🧾 Pesanan bermasalah — perlu dicek / dikirim manual</b>
       <div class="muted" style="font-size:12px;margin-top:2px">Username tidak cocok (3x dicoba) · Cek manual (Robux mungkin sudah keluar — cek riwayat kirim akun) · Sudah diproses di VCGamers tapi Robux belum terkirim · Pesanan besar &gt; 2.000 Robux (robot menyiapkan → cek screenshot lalu klik Lihat &amp; Kirim)</div>
@@ -3311,8 +3331,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       L.map(x => { const t = kqTime(x), left = t ? 10 * 60000 - (Date.now() - t) : 0;
         const st = x.status === 'tim' ? `<span class="pill wait">👥 Diambil ${esc(x.timBy)}</span><div class="muted" style="font-size:11.5px">${fmtWaktu(x.timAt)}</div>`
           : x.timDoneAt ? `<span class="pill ${x.status === 'terkirim' ? 'Selesai' : 'wait'}">${x.status === 'terkirim' ? '✅ Terkirim' : '⏸ Limit'}</span><div class="muted" style="font-size:11.5px">oleh ${esc(x.timBy)} · ${fmtWaktu(x.timDoneAt)}${x.akun ? ' · dari ' + esc(x.akun) : ''}</div>`
-          : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${timKind(x) === 'konf' && x.rbxId ? `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><img src="https://www.roblox.com/headshot-thumbnail/image?userId=${encodeURIComponent(x.rbxId)}&width=60&height=60&format=png" alt="" style="width:42px;height:42px;border-radius:50%;background:#333"><div style="font-size:12.5px;line-height:1.35">Akun Roblox: <b>${esc(x.rbxDisplay || '')}</b> <span class="muted">@${esc(x.rbxName || '')}</span><br><span class="muted">Pesanan: ${esc(x.display || '')} @${esc(x.user || '')}</span> · <a href="https://www.roblox.com/users/${encodeURIComponent(x.rbxId)}/profile" target="_blank" rel="noopener">buka profil ↗</a></div></div>` : ''}${timKind(x) === 'besar' ? '🤖 Robot: <b>' + esc((KQ_ST[x.status] || [x.status])[0]) + '</b> · ' : ''}${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
-        const act = timKind(x) === 'periksa' ? `<button class="btn sm primary" data-tim="cekriwayat" data-id="${esc(x.id)}" title="Robot sudah menekan Kirim — cek riwayat akun robot dulu, JANGAN langsung kirim manual">🔎 Cek riwayat</button>`
+          : `<span class="pill ${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[1]}">${(TIM_KIND[timKind(x)] || TIM_KIND.nk)[0]}</span><div class="muted" style="font-size:11.5px;max-width:320px;white-space:normal">${kompPerlu(x) && timKind(x) !== 'komp' ? '<div style="color:#f87171;font-weight:600;font-size:12.5px">🚨 DIKOMPLAIN — utamakan, kirim manual + SS history</div>' : ''}${timKind(x) === 'konf' && x.rbxId ? `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><img src="https://www.roblox.com/headshot-thumbnail/image?userId=${encodeURIComponent(x.rbxId)}&width=60&height=60&format=png" alt="" style="width:42px;height:42px;border-radius:50%;background:#333"><div style="font-size:12.5px;line-height:1.35">Akun Roblox: <b>${esc(x.rbxDisplay || '')}</b> <span class="muted">@${esc(x.rbxName || '')}</span><br><span class="muted">Pesanan: ${esc(x.display || '')} @${esc(x.user || '')}</span> · <a href="https://www.roblox.com/users/${encodeURIComponent(x.rbxId)}/profile" target="_blank" rel="noopener">buka profil ↗</a></div></div>` : ''}${timKind(x) === 'besar' ? '🤖 Robot: <b>' + esc((KQ_ST[x.status] || [x.status])[0]) + '</b> · ' : ''}${x.akun ? 'Akun ' + esc(x.akun) + ' · ' : ''}${esc((x.msg || '').slice(0, 160))}</div>`;
+        const act = timKind(x) === 'komp' ? `<button class="btn sm primary" data-tim="komphist" data-id="${esc(x.id)}">📸 Upload SS history</button>`
+          : timKind(x) === 'periksa' ? `<button class="btn sm primary" data-tim="cekriwayat" data-id="${esc(x.id)}" title="Robot sudah menekan Kirim — cek riwayat akun robot dulu, JANGAN langsung kirim manual">🔎 Cek riwayat</button>`
           : timKind(x) === 'konf' ? `<button class="btn sm primary" data-tim="konfok" data-id="${esc(x.id)}" title="Akun ini benar milik pembeli → robot kirim otomatis">✓ Sesuai, kirim</button><button class="btn sm" data-tim="konfno" data-id="${esc(x.id)}" title="Bukan akun pembeli → minta username yang benar">✗ Bukan</button>`
           : timKind(x) === 'besar' && x.status === 'siap' && !x.test ? `<button class="btn sm primary" data-tim="lihatkirim" data-id="${esc(x.id)}">Lihat &amp; Kirim</button>`
           : timKind(x) && KQ_RUN.includes(x.status) ? '<span class="muted" style="font-size:12px">Robot sedang bekerja — pantau</span>'
@@ -3631,6 +3652,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     if (k === 'proses' && it.status === 'tim') openTimProses(it);
     if (k === 'lihatkirim' && it.status === 'siap') openKirimView(it);
     if (k === 'cekriwayat' && it.status === 'periksa') openCekRiwayat(it);
+    if (k === 'komphist' && it.status === 'terkirim') openKompHist(it);
     if (k === 'konfok' && it.status === 'konfirmasi'){
       if (!confirm(`Akun @${it.rbxName || it.user} (display "${it.rbxDisplay || ''}") benar milik pembeli?\nRobot akan langsung mengirim ${fmtInt(it.robux)} Robux ke akun ini.`)) return;
       Object.assign(it, { confirmUser: true, konfBy: (timName || (IS_TIM ? "tim" : "Pemilik")), msg: `Dikonfirmasi ${(timName || (IS_TIM ? "tim" : "Pemilik"))}: akun @${it.rbxName || it.user} benar — robot kirim otomatis`, status: 'baru', auto: true, skip: [], failBy: {} });
@@ -3651,6 +3673,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="terkirim" checked> ✅ Terkirim</label>
         <label class="row-gap" style="gap:6px"><input type="radio" name="tpHasil" value="tertahan"> ⏸ Limit (akun pembeli)</label></div></div>
       <div class="field"><label><span id="tpFotoLbl">Foto bukti terkirim</span> <span class="req">*</span></label><input class="f" type="file" accept="image/*" id="tpFoto"></div>
+      ${kompPerlu(it) ? `<div class="field" id="tpKomp"><label>🚨 Pembeli komplain — <b>SS history transaksi</b> <span class="req">*</span> (hanya kalau Terkirim)</label><input class="f" type="file" accept="image/*" id="tpHist">${kompCekHtml()}</div>` : ''}
       <div class="field"><label>Username pembeli yang benar (dari screenshot pembeli) <span class="req">*</span></label><input class="f" id="tpUser" value="" placeholder="@username asli pembeli"></div>
       <div class="field"><label>Catatan (opsional)</label><input class="f" id="tpNote" placeholder="mis. username asli dari ss pembeli"></div>
       <div class="err" id="tpErr"></div>`,
@@ -3663,6 +3686,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!noAt($('#tpUser').value.trim())){ $('#tpErr').textContent = 'Username pembeli yang benar wajib diisi.'; return; }
       if (!f){ $('#tpErr').textContent = 'Foto wajib diunggah.'; return; }
       if (f.size > 8e6){ $('#tpErr').textContent = 'Foto terlalu besar (maks 8 MB).'; return; }
+      const fh = $('#tpHist') && $('#tpHist').files[0];
+      if (kompPerlu(it) && hasil === 'terkirim' && (!fh || !kompCekOk())){ $('#tpErr').textContent = 'Pesanan dikomplain: SS history wajib diunggah & semua centang diisi.'; return; }
       $('#tpGo').disabled = true; $('#tpErr').textContent = 'Mengunggah…';
       try {
         const b64 = await fileB64(f);
@@ -3685,10 +3710,40 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           timSaleAdd({ saleId: sale ? sale.id : it.order, t: Date.now(), tanggal: today(), by: me, akun, robux: +it.robux, order: it.order, to, bukti: `${dir}/${name}`, src: 'proses' });
         }
         it.timFrom = akun; it.timTo = to;
+        if (fh && hasil === 'terkirim' && kompPerlu(it)) await kompSimpan(it, fh);
         kqSave(); save(); closeModal(); renderTim(); renderKirim();
         timLog(hasil === 'terkirim' ? `kirim manual ${fmtInt(it.robux)} Robux dari ${akun} ke @${to} + unggah bukti` : `tandai LIMIT akun pembeli @${to} (dicoba dari ${akun}) + unggah screenshot limit`, it.order);
         toast(hasil === 'terkirim' ? '✅ Tersimpan — foto & chat terima kasih dikirim otomatis ke pembeli' : '⏸ Tersimpan — screenshot & chat limit dikirim otomatis ke pembeli');
       } catch(err){ $('#tpErr').textContent = 'Gagal: ' + err.message; $('#tpGo').disabled = false; }
+    };
+  }
+  const KOMP_CEK = ['Tanggal & jam transaksi kelihatan', 'Foto profil penerima kelihatan', 'Nama/username penerima kelihatan', 'Jumlah Robux kelihatan', 'Akun pengirim (yang login) kelihatan'];
+  const kompCekHtml = () => KOMP_CEK.map((t, i) => `<label style="display:block;font-size:13px;margin:3px 0"><input type="checkbox" class="kompCek" data-i="${i}"> ${t}</label>`).join('');
+  const kompCekOk = () => [...document.querySelectorAll('.kompCek')].every(c => c.checked);
+  async function kompSimpan(it, f){
+    const name = `history_komplain.${fileExt(f)}`, me = timName || 'Pemilik';
+    if (!await ghPutBin(`${it.order}/${name}`, await fileB64(f), 'history komplain ' + it.order)) throw new Error('unggah SS history gagal');
+    it.komplainDone = { by: me, at: Date.now(), file: name };
+    timLog(`komplain: unggah SS history ${fmtInt(it.robux)} Robux ke @${it.user} (pengirim ${it.akun || it.timFrom || '-'})`, it.order);
+  }
+  function openKompHist(it){
+    const pengirim = it.akun || it.timFrom || '-';
+    openModal('SS history komplain · ' + it.order, `
+      <div class="banner" style="display:block;background:#7f1d1d33;color:#fca5a5;margin:0 0 10px">🚨 Pembeli <b>komplain</b>. Robux sudah terkirim — kirim bukti riwayat transaksi.</div>
+      <div style="font-size:13.5px;line-height:1.6;margin-bottom:8px">Penerima: <b>${esc(it.display || '')}</b> (@${esc(it.user || '')}) · <b>${fmtInt(it.robux)} Robux</b><br>
+        Dikirim dari akun: <b>${esc(pengirim)}</b>${it.pad ? ' · HP ' + esc(it.pad) : ''}<br>
+        Buka Roblox akun <b>${esc(pengirim)}</b> → <b>Riwayat Transaksi</b> → screenshot baris <i>"Mengirim Robux kepada ${esc(it.display || it.user)}"</i>.</div>
+      <div class="field"><label>Screenshot history <span class="req">*</span></label><input class="f" type="file" accept="image/*" id="khFoto"></div>
+      <div style="margin:6px 0 2px"><b>Di screenshot wajib kelihatan:</b></div>${kompCekHtml()}
+      <div class="err" id="khErr"></div>`,
+      `<button class="btn" data-close>Batal</button><button class="btn primary" id="khGo">Simpan</button>`);
+    $('#khGo').onclick = async () => {
+      const f = $('#khFoto').files[0];
+      if (!f){ $('#khErr').textContent = 'Screenshot history wajib diunggah.'; return; }
+      if (!kompCekOk()){ $('#khErr').textContent = 'Centang semua — pastikan semua data kelihatan di screenshot.'; return; }
+      $('#khGo').disabled = true; $('#khErr').textContent = 'Mengunggah…';
+      try { await kompSimpan(it, f); kqSave(); closeModal(); renderTim(); renderKirim(); toast('SS history komplain tersimpan'); }
+      catch(e){ $('#khErr').textContent = 'Gagal: ' + e.message; $('#khGo').disabled = false; }
     };
   }
   // ---- Cek manual (robot sudah menekan Kirim, hasil tidak jelas): WAJIB cek riwayat akun robot sebelum apa pun ----

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.1
+// @version      4.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -18,6 +18,50 @@
   'use strict';
   // MODE BELAJAR API CHAT: merekam alamat & STRUKTUR (nama kolom saja, tanpa isi chat) dari permintaan chat halaman VCGamers
   // → vcg-chat-api.json di GitHub, supaya balasan cepat otomatis bisa dibuat. Isi chat pembeli TIDAK disimpan.
+  // ===== KOMPLAIN PEMBELI =====
+  // Belajar alamat API daftar komplain saat halaman Komplain VCGamers dibuka sekali, lalu dicek otomatis tiap 2 menit.
+  // Semua ID TRXOD di daftar komplain → komplain.json (dashboard memasukkannya ke Tim Sales sesuai status kirim).
+  const TRX_RE = /TRXOD-\d{9,11}-[0-9A-F]{8}-[0-9A-F]{8}/gi;
+  function kompSeen(url, json, method) {
+    try {
+      if (String(method || 'GET').toUpperCase() === 'GET' && json) GM_setValue('kompUrl', String(new URL(url, location.href)));
+      const ids = [...new Set((JSON.stringify(json || '').match(TRX_RE) || []).map(x => x.toUpperCase()))];
+      if (ids.length) kompAdd(ids);
+    } catch (e) {}
+  }
+  async function kompAdd(ids) {
+    const m = GM_getValue('kompIds', {}), baru = ids.filter(i => !m[i]);
+    if (!baru.length) return;
+    baru.forEach(i => { m[i] = Date.now(); }); GM_setValue('kompIds', m);
+    try {
+      const tok = GM_getValue('token', ''); if (!tok) return;
+      for (let a = 0; a < 5; a++) {
+        const api = `https://api.github.com/repos/afriyoe/ornakuy-sales-robux/contents/komplain.json`;
+        const cur = await fetch(api + '?ref=robux-status&t=' + Date.now(), { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' });
+        let sha, data = { items: {} };
+        if (cur.ok) { const j = await cur.json(); sha = j.sha; try { data = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))); } catch (e) {} }
+        data.items = data.items || {};
+        let ch = false;
+        for (const i of baru) if (!data.items[i]) { data.items[i] = { at: Date.now() }; ch = true; }
+        for (const k of Object.keys(data.items)) if (Date.now() - (data.items[k].at || 0) > 14 * 864e5) { delete data.items[k]; ch = true; }
+        if (!ch) return;
+        const r = await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'komplain pembeli', branch: 'robux-status', sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))) }) });
+        if (r.ok) return;
+        await new Promise(res => setTimeout(res, 1500));
+      }
+    } catch (e) {}
+  }
+  async function kompTick() {
+    if (Date.now() - (window.__kompAt || 0) < 120000) return;
+    window.__kompAt = Date.now();
+    // halaman komplain sedang terbuka → baca ID langsung dari halaman
+    if (/complain|komplain|dispute/i.test(location.href)) { const ids = (document.body.innerText.match(TRX_RE) || []).map(x => x.toUpperCase()); if (ids.length) kompAdd([...new Set(ids)]); }
+    const url = GM_getValue('kompUrl', '');
+    if (!url) return;
+    try { const r = await fetch(url, { credentials: 'include', cache: 'no-store' }); if (r.ok) kompSeen(url, await r.json().catch(() => null), 'GET'); } catch (e) {}
+  }
+  if (/complain|komplain|dispute/i.test(location.href)) setInterval(() => { window.__kompAt = 0; kompTick().catch(() => {}); }, 30000);
   (function learnChatApi() {
     const W = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window), seenApi = {};
     const shape = (v, d = 0) => Array.isArray(v) ? (v.length ? [shape(v[0], d + 1)] : []) : (v && typeof v === 'object' && d < 4)
@@ -37,13 +81,14 @@
     W.fetch = async function (input, init) {
       const r = await of.apply(this, arguments);
       try { const url = typeof input === 'string' ? input : input.url; const m = (init && init.method) || (input && input.method) || 'GET';
+        if (/complain|komplain|dispute/i.test(url)) r.clone().json().then(j => kompSeen(url, j, m)).catch(() => {});
         if (/chat|room|message|inbox|conversation/i.test(url)) r.clone().json().then(j => rec(m.toUpperCase(), url, init && init.body, r.status, j)).catch(() => rec(m.toUpperCase(), url, init && init.body, r.status, null)); } catch (e) {}
       return r;
     };
     const oo = W.XMLHttpRequest.prototype.open, os = W.XMLHttpRequest.prototype.send;
     W.XMLHttpRequest.prototype.open = function (m, u) { this.__o = [m, u]; return oo.apply(this, arguments); };
     W.XMLHttpRequest.prototype.send = function (body) {
-      this.addEventListener('load', () => { try { let j = null; try { j = JSON.parse(this.responseText); } catch (e) {} rec(String(this.__o[0]).toUpperCase(), String(this.__o[1]), body, this.status, j); } catch (e) {} });
+      this.addEventListener('load', () => { try { let j = null; try { j = JSON.parse(this.responseText); } catch (e) {} if (/complain|komplain|dispute/i.test(String(this.__o[1]))) kompSeen(String(this.__o[1]), j, String(this.__o[0])); rec(String(this.__o[0]).toUpperCase(), String(this.__o[1]), body, this.status, j); } catch (e) {} });
       return os.apply(this, arguments);
     };
     const OWS = W.WebSocket;
@@ -72,6 +117,7 @@
     } catch (e) {}
   }
   // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
+  GM_registerMenuCommand('🚨 Status deteksi komplain', () => alert(GM_getValue('kompUrl', '') ? 'Deteksi komplain AKTIF (dicek tiap 2 menit).\nKomplain tercatat: ' + Object.keys(GM_getValue('kompIds', {})).length : 'Belum aktif — buka sekali halaman KOMPLAIN di seller VCGamers supaya bot belajar alamat datanya.'));
   GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
   const alertDc = (text, key, everyMin = 30, mention = '') => {
     const hook = GM_getValue('hook', ''); if (!hook) return;
@@ -644,7 +690,8 @@
         for (const k of Object.keys(ud)) if (Date.now() - ud[k] > 7 * 864e5) delete ud[k];
         GM_setValue('ulangDone', ud);
       }
-      try { await ssAkunTick(); } catch (e) {}   // SS akun dari chat pembeli (hanya pesanan username bermasalah, tiap 1 menit)
+      try { await ssAkunTick(); } catch (e) {}
+      try { await kompTick(); } catch (e) {}   // SS akun dari chat pembeli (hanya pesanan username bermasalah, tiap 1 menit)
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
