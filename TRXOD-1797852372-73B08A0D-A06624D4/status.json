@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797852372-73B08A0D-A06624D4",
+ "action": "auto",
+ "nonce": "mxx87pyekiutc",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 1000,
+ "user": "KarlTzy0935",
+ "display": "KarlTzy0935",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3600 → 2600",
+ "balance": 2600,
+ "nick": "KarlTzy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KarlTzy0935",
+ "to_nick": "KarlTzy",
+ "shots": [
+  "auto_01_cari_KarlTzy0935.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T12:05:31.847135+00:00"
+}
