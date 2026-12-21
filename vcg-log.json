@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T03:15:36.498Z",
-  "order": "chat-Aoxellealesha Handoyo",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
- },
- {
   "at": "2026-12-21T03:52:49.283Z",
   "order": "TRXOD-1797825136-BB91DE96-3F3CD067",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
+ },
+ {
+  "at": "2026-12-21T08:57:57.786Z",
+  "order": "TRXOD-1797843148-EAE1D273-E429E58B",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: siap kak, bentar ya"
  }
 ]
