@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797842214-1F8C85FE-BD979D65",
+ "action": "auto",
+ "nonce": "mxx0w139ulfi6",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "BobaKu161",
+ "display": "Boba",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 3600 → 3200",
+ "balance": 3200,
+ "nick": "Boba",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "BobaKu161",
+ "to_nick": "Boba",
+ "shots": [
+  "auto_01_cari_BobaKu161.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T08:40:40.712893+00:00"
+}
