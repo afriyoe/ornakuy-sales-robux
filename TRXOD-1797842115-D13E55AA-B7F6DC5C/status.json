@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797842115-D13E55AA-B7F6DC5C",
+ "action": "auto",
+ "nonce": "mxx0t10oieary",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "Dar_090712",
+ "display": "Dar_090712",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4000 → 3600",
+ "balance": 3600,
+ "nick": "Dar_090712",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Dar_090712",
+ "to_nick": "Dar_090712",
+ "shots": [
+  "auto_01_cari_Dar_090712.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T08:38:11.135610+00:00"
+}
