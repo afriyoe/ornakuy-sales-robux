@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797849132-FA6734D7-96E48349",
+ "action": "auto",
+ "nonce": "mxx5a87joeer3",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "manaorang3",
+ "display": "Flanzytzy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1500 → 1100",
+ "balance": 1100,
+ "nick": "Flanzytzy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "manaorang3",
+ "to_nick": "Flanzytzy",
+ "shots": [
+  "auto_01_cari_manaorang3.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T10:43:43.947983+00:00"
+}
