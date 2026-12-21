@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:00:46.890Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_sudah_ss: siap kak, bentar ya lg dicek akunnya"
- },
- {
   "at": "2026-12-20T07:08:39.998Z",
   "order": "TRXOD-1797748356-E36C5650-71C968CF",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T04:41:39.281Z",
+  "order": "TRXOD-1797828028-CAB97466-34177C6E",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
