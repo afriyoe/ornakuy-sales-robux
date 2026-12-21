@@ -1908,5 +1908,41 @@
    }
   },
   "at": "2026-12-21T12:32:44.364Z"
+ },
+ "GET apis.vcgamers.com/api/moderation/:id/messages": {
+  "method": "GET",
+  "path": "apis.vcgamers.com/api/moderation/:id/messages",
+  "query": [
+   "page",
+   "limit"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "code": "number",
+   "status": "string",
+   "data": [
+    {
+     "id": "string",
+     "message": "string",
+     "type": "string",
+     "sent_at": "string",
+     "sender_id": "string",
+     "is_read": "boolean",
+     "is_important": "boolean",
+     "is_admin": "boolean",
+     "attachment": "null",
+     "sender_type": "string",
+     "is_reported": "boolean",
+     "scan_status": "null"
+    }
+   ],
+   "paginate": {
+    "page": "number",
+    "limit": "number",
+    "total": "number"
+   }
+  },
+  "at": "2026-12-21T12:34:50.979Z"
  }
 }
