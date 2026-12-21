@@ -1,21 +1,21 @@
 {
  "order": "TRXOD-1797866345-0EC6DB69-AA601BE5",
  "action": "auto",
- "nonce": "mxxfi0pqnzhha",
+ "nonce": "mxxi4nuew3gim",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw22",
+ "account": "Ldofiw23",
  "robux": 500,
  "user": "roblox_user_1790385986",
  "display": "Ramadan",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (roblox_user_1790385986 / Ramadan)",
- "balance": 1800,
  "retry": false,
  "shots": [
-  "auto_01_cari_roblox_user_17903859.jpg",
-  "auto_02_cari_oblox_user_179038598.jpg",
-  "auto_03_cari_Ramadan.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_roblox_user_17903859.jpg",
+  "auto_03_cari_oblox_user_179038598.jpg",
+  "auto_04_cari_Ramadan.jpg",
+  "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T15:32:54.775414+00:00"
+ "at": "2026-12-21T16:47:30.756764+00:00"
 }
