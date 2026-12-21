@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1797854794-F09E8E2C-0F91FBDA",
  "action": "auto",
- "nonce": "mxxbuw55gsbti",
+ "nonce": "mxxbxoxamkquc",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw23",
+ "account": "Ldofiw21",
  "robux": 800,
  "user": "Rizki_bakso",
  "display": "rizkiaulia548",
- "state": "akun_salah",
- "msg": "Akun Ldofiw23 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 21.46 @, Ldofiw21 ©, @Ldofiw21, Pengalih akun dipindahkan, X, Sekarang kamu bisa beralih akun di, sini., ©))",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (rizkiaulia548 / Rizki_bakso)",
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_rizkiaulia548.jpg",
+  "auto_02_cari_izkiaulia548.jpg",
+  "auto_03_cari_Rizki_bakso.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T13:46:15.385761+00:00"
+ "at": "2026-12-21T13:52:39.164151+00:00"
 }
