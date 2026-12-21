@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797840789-3A111B52-E3517197",
+ "action": "auto",
+ "nonce": "mxx033qj2nj1k",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 500,
+ "user": "akubenci_roblox0",
+ "display": "Wheremy_name",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 899 → 399",
+ "balance": 399,
+ "nick": "Wheremy_name",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "akubenci_roblox0",
+ "to_nick": "Wheremy_name",
+ "shots": [
+  "auto_01_cari_akubenci_roblox0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T08:18:29.322713+00:00"
+}
