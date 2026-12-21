@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.9
+// @version      5.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -361,7 +361,7 @@
         inp.files = dt.files; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
         await sleep(4000);
         // 4) keterangan
-        const ta = modal.querySelector('textarea'), ket = `${x.robux} Robux sudah terkirim ke akun Roblox pembeli ${x.display ? x.display + ' ' : ''}(@${x.timTo || x.user}) dari akun Roblox toko kami ${x.akun || x.timFrom || ''}, sesuai username yang diisi di pesanan. Bukti riwayat transaksi Roblox terlampir.`;
+        const ta = modal.querySelector('textarea'), ket = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user}`;
         const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(ta, ket);
         ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new Event('change', { bubbles: true }));
         // 5) centang pernyataan
