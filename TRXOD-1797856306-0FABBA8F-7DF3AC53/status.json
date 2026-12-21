@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797856306-0FABBA8F-7DF3AC53",
+ "action": "auto",
+ "nonce": "mxxcbgiy63jze",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 400,
+ "user": "JACKS9916",
+ "display": "TacexmL",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4600 → 4200",
+ "balance": 4200,
+ "nick": "TacexmL",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "JACKS9916",
+ "to_nick": "TacexmL",
+ "shots": [
+  "auto_01_cari_JACKS9916.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T14:01:02.496067+00:00"
+}
