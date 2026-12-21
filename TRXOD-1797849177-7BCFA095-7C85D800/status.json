@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797849177-7BCFA095-7C85D800",
+ "action": "auto",
+ "nonce": "mxx5051yxzpho",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "PakHajiNih",
+ "display": "Haji_Racing",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2300 → 1900",
+ "balance": 1900,
+ "nick": "Haji_Racing",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "PakHajiNih",
+ "to_nick": "Haji_Racing",
+ "shots": [
+  "auto_01_cari_PakHajiNih.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T10:35:27.168413+00:00"
+}
