@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T11:20:12.637Z",
-  "order": "chat-Tri stya Bakti",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-21T11:20:12.820Z",
   "order": "chat-Miss Coffe",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T12:22:00.086Z",
+  "order": "TRXOD-1797854800-16050499-70B5DC61",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: ditunggu ya kak, gak lama kok"
  }
 ]
