@@ -1,20 +1,27 @@
 {
  "order": "TRXOD-1797854794-F09E8E2C-0F91FBDA",
  "action": "auto",
- "nonce": "mxxbxoxamkquc",
+ "nonce": "mxxekpd4kuufy",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "account": "Ldofiw22",
  "robux": 800,
- "user": "Rizki_bakso",
+ "user": "rizkiaulia548",
  "display": "rizkiaulia548",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (rizkiaulia548 / Rizki_bakso)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Rizki_bakso",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "rizkiaulia548",
+ "to_nick": "Rizki_bakso",
  "shots": [
-  "auto_01_cari_rizkiaulia548.jpg",
-  "auto_02_cari_izkiaulia548.jpg",
-  "auto_03_cari_Rizki_bakso.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_rizkiaulia548.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-21T13:52:39.164151+00:00"
+ "at": "2026-12-21T15:05:15.448477+00:00"
 }
