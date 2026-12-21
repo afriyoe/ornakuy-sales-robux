@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.3
+// @version      4.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -61,7 +61,6 @@
     if (!url) return;
     try { const r = await fetch(url, { credentials: 'include', cache: 'no-store' }); if (r.ok) kompSeen(url, await r.json().catch(() => null), 'GET'); } catch (e) {}
   }
-  if (/complain|komplain|dispute/i.test(location.href)) setInterval(() => { window.__kompAt = 0; kompTick().catch(() => {}); }, 30000);
   (function learnChatApi() {
     const W = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window), seenApi = {};
     const shape = (v, d = 0) => Array.isArray(v) ? (v.length ? [shape(v[0], d + 1)] : []) : (v && typeof v === 'object' && d < 4)
@@ -162,8 +161,13 @@
       tag.textContent = `🤖 ORNA: tandai dibaca — ${rooms.length} room berangka merah, ${clicked} dibuka (${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`;
     } catch (e) { tag.textContent = '🤖 ORNA: tandai dibaca gagal — ' + e.message; }
   }
-  // halaman login / bukan Daftar Penjualan: beri tahu kalau seller ter-logout, selain itu diam
-  if (!/\/seller\/toko\/daftar-penjualan/.test(location.pathname)) {
+  // ===== 3 TAB, dibedakan dari HALAMAN =====
+  //  Daftar Penjualan → proses pesanan · Obrolan/Percakapan → balas chat + tandai dibaca · Komplain → deteksi komplain
+  const PAGE = /\/seller\/toko\/daftar-penjualan/.test(location.pathname) ? 'order'
+    : /komplain|complain|dispute/i.test(location.pathname) ? 'komplain'
+    : /percakapan|obrolan|chat|inbox|message/i.test(location.pathname) ? 'chat' : 'other';
+  // halaman login / halaman seller lain: beri tahu kalau seller ter-logout, selain itu diam
+  if (PAGE === 'other') {
     if (/login|masuk|signin|auth/i.test(location.href)) {
       const m = 'Seller VCGamers ter-logout — login ulang supaya pesanan tetap diproses';
       logoutAlert(m); setInterval(() => logoutAlert(m), 60000);   // diulang (tiap 5 menit) selama masih di halaman login
@@ -171,8 +175,6 @@
     }
     // TAB KEDUA (Percakapan): klik otomatis room chat yang masih berangka merah TAPI sudah dibalas (pesan terakhir dari toko),
     // supaya tanda "belum dibaca" hilang. Room yang pesan terakhirnya dari pembeli tidak disentuh (biar dibalas bot dulu).
-    // TIDAK di halaman komplain / halaman lain (dulu panel Percakapan terus terbuka sendiri di sana) — hanya halaman chat/inbox
-    if (GM_getValue('autoRead', true) && /chat|percakapan|inbox|message/i.test(location.href) && !/complain|komplain|dispute/i.test(location.href)) setTimeout(readClicker, 8000);
     return;
   }
   const REPO = 'afriyoe/ornakuy-sales-robux', BRANCH = 'robux-status', FILE = 'vcg-orders.json';
@@ -528,8 +530,8 @@
   const LOAD = Date.now(), TAB = sessionStorage.ornaTab || (sessionStorage.ornaTab = Math.random().toString(36).slice(2));
   // peran tab: "proses" (Pesanan Masuk — memproses pesanan, TIDAK pernah membuka chat) atau "chat" (Pesanan Dikirim — buka/tandai chat)
   // peran ikut tab VCGamers yang diklik: "Perlu Diproses" → proses pesanan, "Dikirim" → tab chat
-  let CHAT_TAB = sessionStorage.ornaRole === 'chat';
-  const setRole = r => {
+  let CHAT_TAB = false;   // peran tab sekarang ditentukan HALAMAN (PAGE), bukan klik Perlu Diproses/Dikirim
+  const setRole = r => { return;   // tidak dipakai lagi (3 tab per halaman)
     if ((r === 'chat') === CHAT_TAB && sessionStorage.ornaRole) return;
     sessionStorage.ornaRole = r; CHAT_TAB = r === 'chat';
     if (CHAT_TAB) { const lk = GM_getValue('lock', {}); if (lk.tab === TAB) GM_setValue('lock', {}); }   // lepas kunci proses supaya tab Perlu Diproses yang ambil
@@ -542,8 +544,7 @@
       if (/^Dikirim/i.test(t)) { setRole('chat'); break; }
     }
   }, true);
-  GM_registerMenuCommand(CHAT_TAB ? '🔁 Jadikan tab ini: PROSES PESANAN' : '🔁 Jadikan tab ini: TAB CHAT (tidak proses pesanan)', () => {
-    sessionStorage.ornaRole = CHAT_TAB ? 'proses' : 'chat'; location.reload();
+  if (false) GM_registerMenuCommand('', () => {
   });
   let lastHead = '', lastFull = 0;
   // =====================================================================================================
@@ -648,7 +649,23 @@
         if (GM_getValue('autoRead', true) && Date.now() - (window.__ornaReadAt || 0) > 60000) { window.__ornaReadAt = Date.now(); readOnce().catch(() => {}); }
         setTimeout(tick, 10000);
       };
-      if (CHAT_TAB) { say('💬 TAB CHAT (Dikirim) — hanya tandai chat dibaca, tidak memproses pesanan'); return chatOnly(); }
+      if (PAGE === 'chat') {
+        GM_setValue('chatTabAt', Date.now());
+        if (!(await vcgLeader())) { say('💬 TAB OBROLAN — bot VCGamers di komputer lain yang aktif, di sini diam'); setTimeout(tick, 20000); return; }
+        say('💬 TAB OBROLAN — balas chat otomatis & tandai dibaca (tidak memproses pesanan)');
+        try {
+          const orders = await apiOrders().catch(() => []);
+          const early = Object.fromEntries(Object.entries(GM_getValue('early', {})).filter(([, v]) => Date.now() - v.t < 7 * 864e5));
+          await chatReplyTick(orders, early);
+        } catch (e) { say('balas chat: ' + e.message); }
+        return chatOnly();
+      }
+      if (PAGE === 'komplain') {
+        GM_setValue('kompTabAt', Date.now());
+        say('🚨 TAB KOMPLAIN — cek daftar komplain tiap 30 detik (tidak memproses pesanan)');
+        window.__kompAt = 0; try { await kompTick(); } catch (e) {}
+        setTimeout(tick, 30000); return;
+      }
       // hanya 1 tab VCGamers yang boleh memproses pesanan; tab lain otomatis jadi tab chat
       const lk = GM_getValue('lock', {});
       if (lk.tab && lk.tab !== TAB && Date.now() - lk.at < 60000) { say('tab VCGamers lain sedang memproses pesanan — tab ini diam'); setTimeout(tick, 10000); return; }
@@ -661,7 +678,8 @@
       // sudah hilang dari "Perlu Diproses", tapi tetap dikirim ke antrian dashboard sampai hasilnya keluar → chat menyusul
       let early = GM_getValue('early', {});
       early = Object.fromEntries(Object.entries(early).filter(([, v]) => Date.now() - v.t < 7 * 864e5));
-      try { await chatReplyTick(orders, early); } catch (e) { say('balas chat: ' + e.message); }
+      // balas chat sekarang di TAB OBROLAN — tab ini hanya membalas kalau tab Obrolan tidak terbuka (cadangan)
+      if (Date.now() - GM_getValue('chatTabAt', 0) > 90000) { try { await chatReplyTick(orders, early); } catch (e) { say('balas chat: ' + e.message); } }
       const liveIds = new Set(orders.map(o => o.order));
       const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
       const sig = JSON.stringify(all.map(o => o.order).sort());
@@ -692,7 +710,7 @@
         GM_setValue('ulangDone', ud);
       }
       try { await ssAkunTick(); } catch (e) {}
-      try { await kompTick(); } catch (e) {}   // SS akun dari chat pembeli (hanya pesanan username bermasalah, tiap 1 menit)
+      if (Date.now() - GM_getValue('kompTabAt', 0) > 90000) { try { await kompTick(); } catch (e) {} }   // cadangan kalau tab Komplain tidak dibuka
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
