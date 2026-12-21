@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:20:38.778Z",
-  "order": "TRXOD-1797750931-C1858167-EB0D6344",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-20T07:25:52.352Z",
   "order": "TRXOD-1797748356-E36C5650-71C968CF",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T05:42:40.534Z",
+  "order": "chat-Raniaa Komala",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
  }
 ]
