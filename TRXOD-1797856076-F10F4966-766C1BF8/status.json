@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797856076-F10F4966-766C1BF8",
+ "action": "auto",
+ "nonce": "mxxc5fp3fn6gk",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 400,
+ "user": "Sagi0344",
+ "display": "Archeria",
+ "state": "akun_salah",
+ "msg": "Tombol Beralih Akun tidak ketemu",
+ "retry": false,
+ "shots": [
+  "auto_01_gagal_beralih.jpg"
+ ],
+ "at": "2026-12-21T13:55:10.113149+00:00"
+}
