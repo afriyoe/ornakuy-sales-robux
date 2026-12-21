@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797862021-5A7AEE29-EEC81403",
+ "action": "auto",
+ "nonce": "mxxdfzu95cip5",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 500,
+ "user": "swagsze",
+ "display": "Thasuy",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (swagsze / Thasuy)",
+ "balance": 2300,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_swagsze.jpg",
+  "auto_02_cari_wagsze.jpg",
+  "auto_03_cari_Thasuy.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-21T14:33:46.113550+00:00"
+}
