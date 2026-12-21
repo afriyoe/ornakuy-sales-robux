@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:18:16.673Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_belum_ss: kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏"
- },
- {
   "at": "2026-12-20T07:19:03.080Z",
   "order": "TRXOD-1797750931-C1858167-EB0D6344",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat-nk1",
   "ok": true,
   "msg": "chat: username tidak ketemu, minta screenshot akun"
+ },
+ {
+  "at": "2026-12-21T05:31:22.114Z",
+  "order": "TRXOD-1797830988-31B0635E-704ADD6C",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
