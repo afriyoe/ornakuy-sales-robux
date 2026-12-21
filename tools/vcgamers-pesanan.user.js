@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.5
+// @version      5.6
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -379,6 +379,9 @@
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
     const done = GM_getValue('kompResp3', {});
+    // tab sedang membuka komplain yang sudah selesai/ditutup → kembali ke daftar komplain supaya tidak nyangkut
+    const akt0 = GM_getValue('kompAktif', null), um = GM_getValue('kompUuid', {}), here = location.pathname.match(/\/komplain\/([0-9a-f-]{36})/);
+    if (akt0 && here && !akt0.some(T => um[T] === here[1]) && /Komplain sudah diselesaikan|KOMPLAIN SELESAI/i.test(document.body.innerText || '')) { say('komplain ini sudah selesai — kembali ke daftar komplain'); location.href = '/seller/obrolan/komplain'; return; }
     const list = kqItems.filter(x => x.komplain && x.komplainDone && x.komplainDone.file && x.status === 'terkirim' && !done[String(x.order).toUpperCase()]);
     for (const x of list.slice(0, 1)) {
       const id = String(x.order).toUpperCase();
