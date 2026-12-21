@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T06:56:08.776Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_belum_ss: ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏"
- },
- {
   "at": "2026-12-20T06:57:16.878Z",
   "order": "TRXOD-1797744502-82B937E5-B80EFB87",
   "step": "chat-nk1",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: sebentar ya kak, lg dikirim 🙏"
+ },
+ {
+  "at": "2026-12-21T04:31:50.265Z",
+  "order": "TRXOD-1797827447-98DA39FA-212FD962",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
