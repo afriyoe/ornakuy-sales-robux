@@ -2676,7 +2676,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         window.__kompAt = Date.now();
         const kf = await ghFile('komplain.json').catch(() => null), km = (kf && kf.items) || {};
         let chK = false;
-        for (const x of kq){ const k = km[String(x.order).toUpperCase()]; if (k && !x.komplain){ x.komplain = k.at || Date.now(); chK = true; } }
+        for (const x of kq){ const k = km[String(x.order).toUpperCase()]; if (!k) continue;
+          if (!x.komplain){ x.komplain = k.at || Date.now(); chK = true; }
+          if (k.done && !x.komplainDone){ x.komplainDone = { by: 'VCGamers', at: k.done, vcg: 1 }; chK = true; } }   // sudah dijawab/selesai langsung di VCGamers
         const butuh = kq.filter(x => kompPerlu(x) && !['baru', ...KQ_RUN].includes(x.status) && x.kompHook !== x.status);
         if (butuh.length){
           butuh.forEach(x => { x.kompHook = x.status; }); chK = true;

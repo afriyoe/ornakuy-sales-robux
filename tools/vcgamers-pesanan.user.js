@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.1
+// @version      5.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -29,10 +29,11 @@
       if (ids.length) kompAdd(ids);
     } catch (e) {}
   }
-  async function kompAdd(ids) {
+  async function kompAdd(ids, selesai) {
     const m = GM_getValue('kompIds', {}), baru = ids.filter(i => !m[i]);
-    if (!baru.length) return;
-    baru.forEach(i => { m[i] = Date.now(); }); GM_setValue('kompIds', m);
+    const sel = (selesai || []).filter(i => m[i] && m[i] !== 'done');
+    if (!baru.length && !sel.length) return;
+    baru.forEach(i => { m[i] = Date.now(); }); sel.forEach(i => { m[i] = 'done'; }); GM_setValue('kompIds', m);
     try {
       const tok = GM_getValue('token', ''); if (!tok) return;
       for (let a = 0; a < 5; a++) {
@@ -43,6 +44,7 @@
         data.items = data.items || {};
         let ch = false;
         for (const i of baru) if (!data.items[i]) { data.items[i] = { at: Date.now() }; ch = true; }
+        for (const i of sel) if (data.items[i] && !data.items[i].done) { data.items[i].done = Date.now(); ch = true; }   // sudah dijawab / selesai di VCGamers
         for (const k of Object.keys(data.items)) if (Date.now() - (data.items[k].at || 0) > 14 * 864e5) { delete data.items[k]; ch = true; }
         if (!ch) return;
         const r = await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
@@ -59,12 +61,19 @@
     if (/complain|komplain|dispute/i.test(location.href)) { const ids = (document.body.innerText.match(TRX_RE) || []).map(x => x.toUpperCase()); if (ids.length) kompAdd([...new Set(ids)]); }
     // daftar komplain "Dalam Proses" langsung dari API VCGamers: id komplain ↔ ID transaksi
     try {
-      const r = await fetch('https://apis.vcgamers.com/api/moderation/list?as=seller&status=1&page=1&limit=25', { credentials: 'include', cache: 'no-store' });
-      const j = r.ok ? await r.json() : null, arr = (j && (Array.isArray(j.data) ? j.data : (j.data && (j.data.data || j.data.items)))) || [];
-      const map = GM_getValue('kompUuid', {}), ids = [];
-      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { map[t.toUpperCase()] = o.id; ids.push(t.toUpperCase()); } }
+      const arr = []; let ok = true;
+      for (let pg = 1; pg <= 6; pg++) {
+        const r = await fetch(`https://apis.vcgamers.com/api/moderation/list?as=seller&status=1&page=${pg}&limit=25`, { credentials: 'include', cache: 'no-store' });
+        const j = r.ok ? await r.json() : null, a = j && (Array.isArray(j.data) ? j.data : (j.data && (j.data.data || j.data.items)));
+        if (!Array.isArray(a)) { ok = false; break; }
+        arr.push(...a); if (a.length < 25) break;
+      }
+      const map = GM_getValue('kompUuid', {}), ids = [], aktif = {};
+      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.deadline_state; if (o.deadline_state === 2 || o.deadline_state == null) ids.push(T); } }
       GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api');
-      if (ids.length) kompAdd(ids);
+      // komplain yang sudah dijawab penjual (menunggu admin) atau sudah tidak ada di daftar "Dalam Proses" → tandai selesai di dashboard
+      const sel = ok ? Object.keys(GM_getValue('kompIds', {})).filter(T => !(T in aktif) || (aktif[T] != null && aktif[T] !== 2)) : [];
+      if (ids.length || sel.length) kompAdd(ids, sel);
     } catch (e) {}
   }
   (function learnChatApi() {
