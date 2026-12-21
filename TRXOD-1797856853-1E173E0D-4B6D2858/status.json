@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797856853-1E173E0D-4B6D2858",
  "action": "auto",
- "nonce": "mxxd33xvci5cf",
+ "nonce": "mxxhkvebhw8pb",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "account": "Ldofiw22",
  "robux": 1500,
  "user": "senjamerahdara",
  "display": "Pikliiii",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (senjamerahdara / pikliiii)",
- "balance": 3200,
+ "balance": 1800,
  "retry": false,
  "shots": [
   "auto_01_cari_senjamerahdara.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_pikliiii.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T14:23:38.159514+00:00"
+ "at": "2026-12-21T16:29:27.732509+00:00"
 }
