@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797851172-8202903B-734926A1",
+ "action": "auto",
+ "nonce": "mxx68i9gv46kt",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 1000,
+ "user": "dandysku157",
+ "display": "Kaira_chan",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4600 → 3600",
+ "balance": 3600,
+ "nick": "Kaira_chan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dandysku157",
+ "to_nick": "Kaira_chan",
+ "shots": [
+  "auto_01_cari_dandysku157.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T11:10:30.072822+00:00"
+}
