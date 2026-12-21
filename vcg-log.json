@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:32:41.036Z",
-  "order": "chat-bayuimanalakbar",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "terima_kasih: makasih kak, bantu bintang 5 nya ya 🙏"
- },
- {
   "at": "2026-12-21T01:49:22.806Z",
   "order": "chat-Kizsenimamaghe Kizsen",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T08:52:03.918Z",
+  "order": "TRXOD-1797843015-F15525C6-3700284D",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
