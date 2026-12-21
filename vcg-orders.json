@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T17:16:26.344Z",
+ "at": "2026-12-21T17:16:59.836Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -122,27 +122,11 @@
    "deadline": 0
   },
   {
-   "order": "TRXOD-1797866345-0EC6DB69-AA601BE5",
-   "user": "roblox_user_1790385986",
-   "display": "Ramadan",
-   "robux": 500,
-   "pendapatan": 56448,
-   "deadline": 0
-  },
-  {
    "order": "TRXOD-1797869703-4B45EEC1-56C03358",
    "user": "its_yui08",
    "display": "its_ruby",
    "robux": 500,
    "pendapatan": 59424,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797873122-1736CBA9-490EA367",
-   "user": "maddnayy",
-   "display": "maddnayy",
-   "robux": 400,
-   "pendapatan": 47136,
    "deadline": 0
   }
  ]
