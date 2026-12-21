@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797849294-4C8CD90E-EB08DA20",
+ "action": "auto",
+ "nonce": "mxx5352fsnok4",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 800,
+ "user": "ANU_1234898",
+ "display": "ANU_1234898",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1900 → 1900",
+ "balance": 1900,
+ "nick": "ANU_1234898",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ANU_1234898",
+ "to_nick": "ANU_1234898",
+ "shots": [
+  "auto_01_cari_ANU_1234898.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T10:38:36.308141+00:00"
+}
