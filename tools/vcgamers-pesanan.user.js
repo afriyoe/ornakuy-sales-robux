@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.5
+// @version      4.7
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -57,9 +57,15 @@
     window.__kompAt = Date.now();
     // halaman komplain sedang terbuka → baca ID langsung dari halaman
     if (/complain|komplain|dispute/i.test(location.href)) { const ids = (document.body.innerText.match(TRX_RE) || []).map(x => x.toUpperCase()); if (ids.length) kompAdd([...new Set(ids)]); }
-    const url = GM_getValue('kompUrl', '');
-    if (!url) return;
-    try { const r = await fetch(url, { credentials: 'include', cache: 'no-store' }); if (r.ok) kompSeen(url, await r.json().catch(() => null), 'GET'); } catch (e) {}
+    // daftar komplain "Dalam Proses" langsung dari API VCGamers: id komplain ↔ ID transaksi
+    try {
+      const r = await fetch('https://apis.vcgamers.com/api/moderation/list?as=seller&status=1&page=1&limit=50', { credentials: 'include', cache: 'no-store' });
+      const j = r.ok ? await r.json() : null, arr = (j && (Array.isArray(j.data) ? j.data : (j.data && (j.data.data || j.data.items)))) || [];
+      const map = GM_getValue('kompUuid', {}), ids = [];
+      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { map[t.toUpperCase()] = o.id; ids.push(t.toUpperCase()); } }
+      GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api');
+      if (ids.length) kompAdd(ids);
+    } catch (e) {}
   }
   (function learnChatApi() {
     const W = (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window), seenApi = {};
@@ -336,12 +342,14 @@
       const id = String(x.order).toUpperCase();
       try {
         // 1) buka komplain pesanan ini (klik teks ID transaksi di daftar)
-        let el = [...document.querySelectorAll('body *')].find(e => e.children.length === 0 && (e.textContent || '').trim().toUpperCase() === id && vis(e));
-        if (!el) { say(`komplain ${id.slice(6, 16)}: tidak terlihat di halaman Komplain`); continue; }
-        el.click(); await sleep(3000);
+        const uuid = GM_getValue('kompUuid', {})[id];
+        if (!uuid) { say(`komplain ${id.slice(6, 16)}: id komplain belum diketahui`); continue; }
+        if (!location.pathname.endsWith('/' + uuid)) { say(`membuka komplain ${id.slice(6, 16)}…`); location.href = '/seller/obrolan/komplain/' + uuid; return; }
+        await sleep(3000);
+        if (!(document.body.innerText || '').toUpperCase().includes(id)) throw new Error('halaman komplain tidak cocok');
         // 2) Tolak Komplain
         const tolak = byText(/^Tolak Komplain$/i)[0];
-        if (!tolak) { say(`komplain ${id.slice(6, 16)}: tombol "Tolak Komplain" tidak ada (mungkin sudah dijawab)`); done[id] = { at: Date.now(), skip: 'tidak ada tombol' }; GM_setValue('kompResp', done); continue; }
+        if (!tolak) { say(`komplain ${id.slice(6, 16)}: sudah dijawab / tombol "Tolak Komplain" tidak ada`); done[id] = { at: Date.now(), skip: 'tidak ada tombol' }; GM_setValue('kompResp', done); continue; }
         tolak.click(); await sleep(2500);
         const modal = [...document.querySelectorAll('[role="dialog"], .modal, div')].filter(d => vis(d) && d.querySelector('input[type="file"]') && d.querySelector('textarea')).sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0];
         if (!modal) throw new Error('jendela bukti tidak muncul');
@@ -353,8 +361,8 @@
         inp.files = dt.files; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
         await sleep(4000);
         // 4) keterangan
-        const ta = modal.querySelector('textarea'), note = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user} dari akun ${x.akun || x.timFrom || ''}. Bukti riwayat transaksi terlampir.`;
-        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(ta, note);
+        const ta = modal.querySelector('textarea'), ket = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user} dari akun ${x.akun || x.timFrom || ''}. Bukti riwayat transaksi terlampir.`;
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(ta, ket);
         ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new Event('change', { bubbles: true }));
         // 5) centang pernyataan
         const cb = modal.querySelector('input[type="checkbox"]');
