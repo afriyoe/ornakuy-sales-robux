@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797881510-38B372A0-7AD8A4A2",
+ "action": "auto",
+ "nonce": "mxxoahhsedyil",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "H4NNN176",
+ "display": "hann",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 600 → 200",
+ "balance": 200,
+ "nick": "hann",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "H4NNN176",
+ "to_nick": "hann",
+ "shots": [
+  "auto_01_cari_H4NNN176.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T19:36:11.454848+00:00"
+}
