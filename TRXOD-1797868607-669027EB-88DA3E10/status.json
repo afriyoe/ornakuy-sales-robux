@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797868607-669027EB-88DA3E10",
+ "action": "auto",
+ "nonce": "mxxiv2v5zneqq",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 400,
+ "user": "ravael_lion",
+ "display": "ravael_lion",
+ "state": "konfirmasi",
+ "msg": "Username @ravael_lion ADA di Roblox, tapi display name-nya 'king_ceo' — di pesanan 'ravael_lion'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10170852873,
+ "rbx_name": "ravael_lion",
+ "rbx_display": "king_ceo",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T17:03:22.448750+00:00"
+}
