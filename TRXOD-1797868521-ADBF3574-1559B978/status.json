@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797868521-ADBF3574-1559B978",
+ "action": "auto",
+ "nonce": "mxxir6ky331ne",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 400,
+ "user": "jadilah122",
+ "display": "Gojositorus",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4100 → 4100",
+ "balance": 4100,
+ "nick": "Gojositorus",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "jadilah122",
+ "to_nick": "Gojositorus",
+ "shots": [
+  "auto_01_cari_jadilah122.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:01:24.077036+00:00"
+}
