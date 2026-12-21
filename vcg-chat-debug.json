@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T22:29:24.306Z",
+ "at": "2026-12-21T22:39:40.731Z",
  "ver": "2.8",
  "rooms": [
   {
@@ -73,7 +73,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 462
+    "ageMin": 472
    },
    "fromBuyer": false
   },
@@ -86,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 569
+    "ageMin": 580
    },
    "fromBuyer": false
   },
@@ -99,7 +99,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 215
+    "ageMin": 225
    },
    "fromBuyer": false
   }
