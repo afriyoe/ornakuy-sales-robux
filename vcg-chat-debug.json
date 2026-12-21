@@ -1,11 +1,17 @@
 {
- "at": "2026-12-21T09:25:21.879Z",
+ "at": "2026-12-21T09:35:56.247Z",
  "ver": "2.8",
  "rooms": [
   {
+   "id": "063a1ea4-3467-4d0c-9e0f-583de756bf4c",
+   "unread": 0,
+   "last": "2026-12-21 16:34:57",
+   "type": ""
+  },
+  {
    "id": "73376eb9-ac94-40c1-a330-ca79fdfba6be",
-   "unread": 9,
-   "last": "2026-12-21 16:25:12",
+   "unread": 13,
+   "last": "2026-12-21 16:33:21",
    "type": "TEXT"
   },
   {
@@ -55,27 +61,21 @@
    "unread": 0,
    "last": "2026-12-21 15:18:45",
    "type": "TEXT"
-  },
-  {
-   "id": "c452e249-db0c-4595-a857-965504d30e8a",
-   "unread": 1,
-   "last": "2026-12-21 14:57:35",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
    "room": "73376eb9-ac94-40c1-a330-ca79fdfba6be",
-   "unread": 9,
+   "unread": 13,
    "buyer": "80d9008b-d8f8-4e5a-9f1e-76313c2a0912",
    "seller": null,
    "last": {
-    "sender": "80d9008b-d8f8-4e5a-9f1e-76313c2a0912",
+    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 0
+    "ageMin": 3
    },
-   "fromBuyer": true
+   "fromBuyer": false
   },
   {
    "room": "9778feae-29f4-4ffe-b100-5dd334aa2b1f",
@@ -86,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 19
+    "ageMin": 29
    },
    "fromBuyer": false
   },
@@ -99,7 +99,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "IMAGE",
     "auto": false,
-    "ageMin": 22
+    "ageMin": 32
    },
    "fromBuyer": false
   },
@@ -112,7 +112,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 36
+    "ageMin": 46
    },
    "fromBuyer": false
   },
@@ -125,7 +125,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 43
+    "ageMin": 54
    },
    "fromBuyer": false
   },
@@ -138,7 +138,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 88
+    "ageMin": 98
    },
    "fromBuyer": false
   }
