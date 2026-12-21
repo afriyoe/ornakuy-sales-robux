@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797865913-E4ECEA5B-1B8B4285",
+ "action": "auto",
+ "nonce": "mxxf9zyyr6qrn",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 500,
+ "user": "CellHao",
+ "display": "CellHao",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 2700 → 2200",
+ "balance": 2200,
+ "nick": "CellHao",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CellHao",
+ "to_nick": "CellHao",
+ "shots": [
+  "auto_01_cari_CellHao.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T15:24:02.949604+00:00"
+}
