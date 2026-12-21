@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797845660-30648234-B0CD96A6",
+ "action": "auto",
+ "nonce": "mxx31fap2ojzb",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "VALHEIN2002",
+ "display": "CATTUS",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "CATTUS",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "VALHEIN2002",
+ "to_nick": "CATTUS",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_VALHEIN2002.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-21T09:42:31.830498+00:00"
+}
