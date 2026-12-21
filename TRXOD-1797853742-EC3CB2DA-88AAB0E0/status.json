@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797853742-EC3CB2DA-88AAB0E0",
+ "action": "auto",
+ "nonce": "mxx8u1k5t0qpy",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 800,
+ "user": "XXKILLERBOYNIGHTX",
+ "display": "arda_gullerrrr",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 4000 → 3200",
+ "balance": 3200,
+ "nick": "arda_gullerrrr",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "XXKILLERBOYNIGHTX",
+ "to_nick": "arda_gullerrrr",
+ "shots": [
+  "auto_01_cari_XXKILLERBOYNIGHTX.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T12:23:26.894920+00:00"
+}
