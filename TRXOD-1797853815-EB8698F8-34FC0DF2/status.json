@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797853815-EB8698F8-34FC0DF2",
  "action": "auto",
- "nonce": "mxxeejn3ol2t4",
+ "nonce": "mxxfpgw2cf168",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "account": "Ldofiw22",
  "robux": 500,
  "user": "verse1uft",
  "display": "Butterscotch",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Verse1uft / Butterscotch)",
- "balance": 500,
+ "balance": 1800,
  "retry": false,
  "shots": [
   "auto_01_cari_Verse1uft.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_Butterscotch.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T15:01:18.113909+00:00"
+ "at": "2026-12-21T15:37:55.759035+00:00"
 }
