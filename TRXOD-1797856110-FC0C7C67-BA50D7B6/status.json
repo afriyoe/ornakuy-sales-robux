@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797856110-FC0C7C67-BA50D7B6",
+ "action": "auto",
+ "nonce": "mxxc5f51acab0",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 1000,
+ "user": "ybbb",
+ "display": "@Zahraqoirun_4",
+ "state": "konfirmasi",
+ "msg": "Username @ybbb ADA di Roblox, tapi display name-nya 'ybbb' — di pesanan '@Zahraqoirun_4'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 3722813,
+ "rbx_name": "ybbb",
+ "rbx_display": "ybbb",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-21T13:55:11.928095+00:00"
+}
