@@ -2685,6 +2685,28 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         }
         if (chK) kqSave();
       }
+      // 🛑 PENGAMAN STOK: total Robux pesanan yang menunggu > saldo yang bisa dipakai robot → peringatan pemilik (mention maks 1x/30 mnt)
+      if (Date.now() - (window.__capAt || 0) > 120000){
+        window.__capAt = Date.now();
+        const tunggu = kq.filter(x => !x.test && ['baru', 'menyiapkan', 'mengirim', 'siap', 'saldo_kurang'].includes(x.status));
+        const butuh = tunggu.reduce((t, x) => t + (+x.robux || 0), 0);
+        const pakai = phones().filter(p => robotRow(p) && (!p.st || p.st === 'aktif') && p.account).map(p => {
+          const a = findAcc(p.account); return Math.max(0, Math.min(+p.saldo || 0, a ? calcSisa(a) : 0)); });
+        const ada = pakai.reduce((t, v) => t + v, 0), maks = Math.max(0, ...pakai);
+        const besar = tunggu.filter(x => +x.robux > maks);
+        window.__capInfo = { butuh, ada, maks, besar: besar.length, n: tunggu.length };
+        if (tunggu.length && (butuh > ada || besar.length)){
+          const k = 'ornakuy-cap-alert', last = +localStorage.getItem(k) || 0;
+          if (Date.now() - last > 30 * 60e3){
+            localStorage.setItem(k, String(Date.now()));
+            ownHookSend('masalah', `🛑 **STOK ROBUX TIDAK CUKUP — tutup / nonaktifkan produk VCGamers sekarang**\n` +
+              `Menunggu dikirim: **${tunggu.length} pesanan · ${fmtInt(butuh)} Robux**\nSaldo yang bisa dipakai robot: **${fmtInt(ada)} Robux** (terbesar per akun ${fmtInt(maks)})` +
+              (besar.length ? `\n${besar.length} pesanan lebih besar dari saldo akun mana pun (${besar.map(x => fmtInt(x.robux)).join(', ')}) — tidak bisa dikirim robot` : '') +
+              `\nKurang: **${fmtInt(Math.max(0, butuh - ada))} Robux** → isi saldo ke akun di HP berbeda`, OWNER_DC).catch(() => {});
+          }
+        }
+        renderKirim();
+      }
       // 💸 pengingat tambah saldo tiap hari mulai jam 07.00 WIB (lihat saldoReminderText)
       {
         const hari = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -2959,9 +2981,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const all = kq.slice().sort((a, b) => kqTime(b) - kqTime(a));
     const KQF = kqFilters(), f = KQF.find(x => x.k === kqF) || KQF[0];
     const rows = all.filter(f.fn).slice(0, f.k === 'selesai' ? 150 : 1000);
-    const tokBanner = !kcfg.token ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub belum diisi di perangkat ini — antrian tidak bisa dibaca. Klik ⚙ Pengaturan lalu tempel token.</div>`
+    const ci = window.__capInfo, capBanner = ci && ci.n && (ci.butuh > ci.ada || ci.besar) ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d55;color:#fecaca">🛑 <b>Stok Robux tidak cukup.</b> Menunggu ${ci.n} pesanan · ${fmtInt(ci.butuh)} Robux, saldo robot ${fmtInt(ci.ada)} Robux (terbesar per akun ${fmtInt(ci.maks)}). <b>Tutup produk VCGamers</b> &amp; isi saldo.</div>` : '';
+    const tokBanner = capBanner + (!kcfg.token ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub belum diisi di perangkat ini — antrian tidak bisa dibaca. Klik ⚙ Pengaturan lalu tempel token.</div>`
       : ghRate ? `<div class="banner" style="display:block;margin:0 0 10px;background:#78350f33;color:#fbbf24">⏳ <b>Kuota GitHub per jam habis</b> (token masih benar). Antrian dari perangkat ini berhenti sementara, pulih otomatis sekitar jam <b>${new Date(ghRate).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</b>. Tidak perlu ganti token.</div>`
-      : ghTokErr ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub di perangkat ini <b>ditolak GitHub (${ghTokErr})</b> — sudah kedaluwarsa / diganti. Antrian &amp; robot tidak jalan dari perangkat ini. Klik ⚙ Pengaturan lalu tempel token baru.</div>` : '';
+      : ghTokErr ? `<div class="banner" style="display:block;margin:0 0 10px;background:#7f1d1d33;color:#f87171">⚠ Token GitHub di perangkat ini <b>ditolak GitHub (${ghTokErr})</b> — sudah kedaluwarsa / diganti. Antrian &amp; robot tidak jalan dari perangkat ini. Klik ⚙ Pengaturan lalu tempel token baru.</div>` : '');
     const chips = `<div class="row-gap" style="flex-wrap:wrap;gap:6px;margin:0 0 10px">${KQF.map(x => { const n = all.filter(x.fn).length;
       return `<button class="btn sm ${x.k === f.k ? 'primary' : ''}" data-kqf="${x.k}" style="${x.col && x.k !== f.k && n ? 'color:' + x.col : ''}">${x.l} <b>${n}</b></button>`; }).join('')}
       <button class="btn sm" data-kq="clearall" style="margin-left:auto;color:var(--red,#f87171)" title="Hapus semua pesanan di daftar ini (yang sedang berjalan tidak ikut terhapus)">🗑 Hapus semua</button></div>`;
