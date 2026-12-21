@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.2
+// @version      4.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -171,7 +171,8 @@
     }
     // TAB KEDUA (Percakapan): klik otomatis room chat yang masih berangka merah TAPI sudah dibalas (pesan terakhir dari toko),
     // supaya tanda "belum dibaca" hilang. Room yang pesan terakhirnya dari pembeli tidak disentuh (biar dibalas bot dulu).
-    if (GM_getValue('autoRead', true)) setTimeout(readClicker, 8000);
+    // TIDAK di halaman komplain / halaman lain (dulu panel Percakapan terus terbuka sendiri di sana) — hanya halaman chat/inbox
+    if (GM_getValue('autoRead', true) && /chat|percakapan|inbox|message/i.test(location.href) && !/complain|komplain|dispute/i.test(location.href)) setTimeout(readClicker, 8000);
     return;
   }
   const REPO = 'afriyoe/ornakuy-sales-robux', BRANCH = 'robux-status', FILE = 'vcg-orders.json';
