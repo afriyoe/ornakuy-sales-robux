@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T16:41:42.714Z",
+ "at": "2026-12-21T16:49:28.730Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -149,14 +149,6 @@
    "order": "TRXOD-1797866345-0EC6DB69-AA601BE5",
    "user": "roblox_user_1790385986",
    "display": "Ramadan",
-   "robux": 500,
-   "pendapatan": 56448,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797866703-AC4430C1-12392E1E",
-   "user": "Kaiii",
-   "display": "Anomali_chanz",
    "robux": 500,
    "pendapatan": 56448,
    "deadline": 0
