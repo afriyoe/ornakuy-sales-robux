@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:32:04.679Z",
-  "order": "TRXOD-1797753949-BFA478E4-CFDBB56B",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: ditunggu ya kak, gak lama kok"
- },
- {
   "at": "2026-12-20T11:32:41.036Z",
   "order": "chat-bayuimanalakbar",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
+ },
+ {
+  "at": "2026-12-21T08:51:42.174Z",
+  "order": "TRXOD-1797842752-71CE0838-8A518CBB",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
