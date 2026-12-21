@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1797829030-0793490C-D9F9BBCE",
+ "action": "auto",
+ "nonce": "mxwt02j25dahi",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 500,
+ "user": "Abdillah_555313",
+ "display": "46dILl_4h",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Abdillah_555313 / 46dILl_4h)",
+ "balance": 2999,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Abdillah_555313.jpg",
+  "auto_02_cari_bdillah_555313.jpg",
+  "auto_03_cari_46dILl_4h.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-21T05:00:35.791183+00:00"
+}
