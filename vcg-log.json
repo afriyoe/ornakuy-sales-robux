@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T07:20:08.075Z",
-  "order": "TRXOD-1797837546-77DABE58-0FE2A55A",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-21T07:22:14.178Z",
   "order": "TRXOD-1797837546-77DABE58-0FE2A55A",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T10:33:29.863Z",
+  "order": "chat-Tri stya Bakti",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
  }
 ]
