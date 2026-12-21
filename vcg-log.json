@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T08:43:20.423Z",
-  "order": "chat-bayuimanalakbar",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
- },
- {
   "at": "2026-12-20T09:09:10.594Z",
   "order": "chat-bayuimanalakbar",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T08:36:30.810Z",
+  "order": "TRXOD-1797842115-D13E55AA-B7F6DC5C",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
