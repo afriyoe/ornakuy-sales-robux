@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797839458-4E510652-BB74080F",
+ "action": "auto",
+ "nonce": "mxwz80j6ify3a",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 500,
+ "user": "Ultram4nZer0o",
+ "display": "Ultram4nZer0o",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 5000 → 4500",
+ "balance": 4500,
+ "nick": "Ultram4nZer0o",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Ultram4nZer0o",
+ "to_nick": "Ultram4nZer0o",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Ultram4nZer0o.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-21T07:54:38.182503+00:00"
+}
