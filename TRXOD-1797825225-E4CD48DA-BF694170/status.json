@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1797825225-E4CD48DA-BF694170",
+ "action": "prepare",
+ "nonce": "mxwqs171fjmtq",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 500,
+ "user": "putteriputt",
+ "display": "Mairu",
+ "state": "siap",
+ "msg": "Siap kirim 500 Robux ke Mairu (@putteriputt)",
+ "balance": 5299,
+ "nick": "Mairu",
+ "retry": false,
+ "to_user": "putteriputt",
+ "to_nick": "Mairu",
+ "shots": [
+  "prepare_01_cari_putteriputt.jpg",
+  "prepare_02_hasil_cari.jpg",
+  "prepare_03_konfirmasi.jpg"
+ ],
+ "at": "2026-12-21T03:57:27.188723+00:00"
+}
