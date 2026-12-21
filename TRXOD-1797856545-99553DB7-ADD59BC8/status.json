@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797856545-99553DB7-ADD59BC8",
  "action": "auto",
- "nonce": "mxxch1f7a16gb",
+ "nonce": "mxxha319grooh",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "account": "Ldofiw22",
  "robux": 500,
  "user": "fffgffhvbv",
  "display": "SAUKI_I",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (fffgffhvbv / SAUKI_I)",
- "balance": 4200,
+ "balance": 1800,
  "retry": false,
  "shots": [
   "auto_01_cari_fffgffhvbv.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_SAUKI_I.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T14:06:27.341277+00:00"
+ "at": "2026-12-21T16:21:02.636156+00:00"
 }
