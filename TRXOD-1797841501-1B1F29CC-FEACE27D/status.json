@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797841501-1B1F29CC-FEACE27D",
+ "action": "auto",
+ "nonce": "mxx0fykjqijq8",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 500,
+ "user": "VINZmisteri2",
+ "display": "Ciya",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4500 → 4000",
+ "balance": 4000,
+ "nick": "Ciya",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "VINZmisteri2",
+ "to_nick": "Ciya",
+ "shots": [
+  "auto_01_cari_VINZmisteri2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T08:27:53.342196+00:00"
+}
