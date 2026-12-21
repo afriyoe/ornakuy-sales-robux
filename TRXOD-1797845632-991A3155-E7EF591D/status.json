@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797845632-991A3155-E7EF591D",
+ "action": "auto",
+ "nonce": "mxx2whan8uvun",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 500,
+ "user": "CeceMell_1",
+ "display": "Cece",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux (saldo belum terbaca, dihitung 500 → 0)",
+ "balance": 0,
+ "nick": "Cece",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CeceMell_1",
+ "to_nick": "Cece",
+ "shots": [
+  "auto_01_cari_CeceMell_1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-21T09:38:24.348654+00:00"
+}
