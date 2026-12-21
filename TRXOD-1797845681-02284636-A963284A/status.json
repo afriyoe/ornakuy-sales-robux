@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797845681-02284636-A963284A",
+ "action": "auto",
+ "nonce": "mxx36s3wm0395",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 800,
+ "user": "MaybeItsKaeL",
+ "display": "Kaelus",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 4600 → 3800",
+ "balance": 3800,
+ "nick": "Kaelus",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "MaybeItsKaeL",
+ "to_nick": "Kaelus",
+ "shots": [
+  "auto_01_cari_MaybeItsKaeL.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T09:45:01.915612+00:00"
+}
