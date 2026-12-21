@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T08:38:53.826Z",
-  "order": "TRXOD-1797842214-1F8C85FE-BD979D65",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-21T08:40:12.986Z",
   "order": "TRXOD-1797842214-1F8C85FE-BD979D65",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-21T10:56:54.839Z",
+  "order": "chat-Tri stya Bakti",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: lg diproses ya kak, bentar lg masuk 🙏"
  }
 ]
