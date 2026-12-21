@@ -2390,10 +2390,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     return raw ? r.blob() : r.json();
   }
   const imgCache = {};
+  // screenshot dibaca dari raw.githubusercontent.com (repo publik) — TIDAK memakai kuota API GitHub.
+  // Dulu tiap gambar antrian diambil lewat API ber-token & diulang tiap render saat gagal → ±250 permintaan/menit → kuota habis.
   async function shotUrl(it, name){
-    const k = it.order + '/' + name;
-    if (!imgCache[k]){ const b = await ghFile(`${safeId(it.order)}/${name}`, true); imgCache[k] = b ? URL.createObjectURL(b) : ''; }
-    return imgCache[k];
+    return `https://raw.githubusercontent.com/${GH_REPO}/robux-status/${safeId(it.order)}/${encodeURIComponent(name)}?n=${encodeURIComponent(it.nonce || '')}`;
   }
   async function kqRun(it, action, manual = true){
     it.manual = manual;
@@ -2817,14 +2817,11 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const pageSig = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; };
   async function checkUpdate(){
     try {
-      if (!bootSha){   // versi yang sedang terbuka = salinan halaman ini di cache browser
-        const b = await fetch(location.href.split('#')[0], { cache: 'force-cache' });
-        if (b.ok) bootSha = pageSig(await b.text());
-        return;
-      }
+      // pembanding = versi di server saat pertama dicek (bukan salinan cache browser: itu bisa versi lama → muat ulang terus-terusan)
       const r = await fetch(location.pathname + '?vcek=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
       const sig = pageSig(await r.text());
+      if (!bootSha){ bootSha = sig; return; }
       if (sig !== bootSha && !overlay.classList.contains('open') && !kq.some(x => x.status === 'mengirim')){
         bootSha = sig;
         toast('Ada versi dashboard baru — halaman dimuat ulang otomatis');
