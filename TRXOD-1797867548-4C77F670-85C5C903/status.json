@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797867548-4C77F670-85C5C903",
  "action": "auto",
- "nonce": "mxxikydxhjfem",
- "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw23",
+ "nonce": "mxxipw8nmnbim",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
  "robux": 400,
  "user": "ELzenn357",
  "display": "ELzen357",
- "state": "konfirmasi",
- "msg": "Username @ELzenn357 ADA di Roblox, tapi display name-nya 'ELzenn357' — di pesanan 'ELzen357'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 12183220638,
- "rbx_name": "ELzenn357",
- "rbx_display": "ELzenn357",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2600 → 2200",
+ "balance": 2200,
+ "nick": "ELzenn357",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-21T16:54:42.520898+00:00"
+ "to_user": "ELzenn357",
+ "to_nick": "ELzenn357",
+ "shots": [
+  "auto_01_cari_ELzenn357.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T16:59:59.932573+00:00"
 }
