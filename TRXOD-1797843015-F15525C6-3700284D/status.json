@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797843015-F15525C6-3700284D",
  "action": "auto",
- "nonce": "mxx1je2gftn7f",
+ "nonce": "mxx1vunffuz55",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "dipsos99116",
  "robux": 400,
@@ -9,7 +9,7 @@
  "display": "Kkihaa_loveduit",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Kihaa_luvv / Kkihaa_loveduit)",
- "balance": 1700,
+ "balance": 500,
  "retry": false,
  "shots": [
   "auto_01_cari_Kihaa_luvv.jpg",
@@ -17,5 +17,5 @@
   "auto_03_cari_Kkihaa_loveduit.jpg",
   "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T09:00:51.404910+00:00"
+ "at": "2026-12-21T09:11:04.765097+00:00"
 }
