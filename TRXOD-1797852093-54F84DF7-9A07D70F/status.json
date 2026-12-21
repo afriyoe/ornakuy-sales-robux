@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1797852093-54F84DF7-9A07D70F",
+ "action": "auto",
+ "nonce": "mxx85vtwjkpda",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 1000,
+ "user": "Savier0110",
+ "display": "Savier0110",
+ "state": "konfirmasi",
+ "msg": "Username @Savier0110 ADA di Roblox, tapi display name-nya 'Scorpio' — di pesanan 'Savier0110'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8435419326,
+ "rbx_name": "Savier0110",
+ "rbx_display": "Scorpio",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-21T12:03:16.989313+00:00"
+}
