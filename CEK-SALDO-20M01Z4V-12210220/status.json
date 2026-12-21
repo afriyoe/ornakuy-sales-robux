@@ -1,0 +1,15 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12210220",
+ "action": "saldo_all",
+ "nonce": "cekmxwne5oa",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Error: task: [timeout] task 1667167338 belum selesai",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-21T02:22:06.302222+00:00"
+}
