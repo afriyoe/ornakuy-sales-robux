@@ -2263,10 +2263,37 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // pesanan lain langsung dikerjakan HP berikutnya (paralel).
   // HP yang boleh dipakai robot: bukan HP manual tim, dan HP otomatis tim hanya kalau sudah diaktifkan pemilik
   function robotRow(p){ return !p.manual && (!p.tim || !!db.settings.timRobot); }
-  function pickRow(robux, skip){
+  // Robux yang masih bisa dipakai akun ini = min(saldo, sisa limit hari ini)
+  const rowPakai = p => { const a = findAcc(p.account), sa = p.saldo == null ? 5000 : +p.saldo || 0; return Math.max(0, Math.min(sa, a ? calcSisa(a) : sa)); };
+  const SISA_KECIL = 400;   // sisa di bawah ini susah terpakai (pesanan terkecil ±400)
+  function pickRow(robux, skip, pref){
     const ok = phones().filter(p => robotRow(p) && !padBusy(p.pad) && !(skip || []).includes(rowKey(p)) && p.account && (!p.st || p.st === 'aktif')
       && (p.saldo == null || +p.saldo >= robux) && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= robux));
-    return ok[0] || null;   // urutan daftar HP: yang paling atas dipakai dulu sampai habis, baru berikutnya
+    if (!ok.length) return null;
+    if (pref){ const r = ok.find(p => rowKey(p) === pref); if (r) return r; }
+    // cadangan: pilih akun yang sisanya paling pas (habis 0, atau sisa ≥400 yang masih bisa dipakai), hindari sisa nanggung <400
+    const nilai = p => { const s = rowPakai(p) - robux; return s === 0 ? 0 : s >= SISA_KECIL ? 1 : 2; };
+    return ok.map((p, i) => [p, nilai(p), rowPakai(p), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3])[0][0];
+  }
+  // 🧮 Rencana pembagian: pesanan yang menunggu dibagi ke akun supaya saldo tiap akun terpakai sepas mungkin (sisa sekecil mungkin).
+  // Akun dengan Robux terkecil diisi dulu dengan kombinasi pesanan yang jumlahnya paling mendekati (pesanan lama didahulukan bila sama).
+  let PLAN = {};   // hanya di memori (tidak disimpan ke kq.json → tidak menambah tulis GitHub)
+  function planKirim(list){
+    const plan = {};
+    const run = kq.filter(x => ['menyiapkan', 'mengirim', 'siap'].includes(x.status));
+    const akun = phones().filter(p => robotRow(p) && p.account && (!p.st || p.st === 'aktif')).map(p => ({ key: rowKey(p),
+      pakai: rowPakai(p) - run.filter(x => x.pad === p.pad && ukey(x.akun || '') === ukey(p.account)).reduce((t, x) => t + (+x.robux || 0), 0) }))
+      .filter(a => a.pakai > 0).sort((a, b) => a.pakai - b.pakai);
+    let sisa = list.filter(x => !x.padFixed).slice(0, 30);
+    for (const a of akun){
+      const best = new Map([[0, []]]);   // jumlah → indeks pesanan (yang pertama ketemu = pesanan lebih lama)
+      sisa.forEach((x, i) => { const r = +x.robux || 0; if (!r || r > a.pakai || (x.skip || []).includes(a.key)) return;
+        for (const [t, ids] of [...best]) { const n = t + r; if (n <= a.pakai && !best.has(n)) best.set(n, ids.concat(i)); } });
+      const top = Math.max(...best.keys()); if (!top) continue;
+      const pilih = best.get(top); pilih.forEach(i => { plan[sisa[i].order] = a.key; });
+      sisa = sisa.filter((_, i) => !pilih.includes(i));
+    }
+    return plan;
   }
   // alasan tidak ada HP yang bisa dipakai (ditampilkan saat klik Siapkan / Coba lagi)
   function whyNoPad(robux){
@@ -2400,7 +2427,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     it.manual = manual;
     if (!kcfg.token){ openKirimCfg(); toast('Isi token GitHub dulu'); return; }
     if (action === 'prepare' || action === 'auto'){
-      const row = it.padFixed ? (padBusy(it.padFixed, it) ? null : phoneOf(it.padFixed)) : pickRow(it.robux, it.skip);
+      const row = it.padFixed ? (padBusy(it.padFixed, it) ? null : phoneOf(it.padFixed)) : pickRow(it.robux, it.skip, PLAN[it.order]);
       const pad = row ? row.pad : '';
       if (!pad){ if (it.auto){ it.msg = 'Menunggu HP yang kosong…'; kqSave(); renderKirim(); return; } Object.assign(it, { status: 'gagal', msg: 'Semua HP sedang dipakai atau saldo/limit akunnya kurang' }); kqSave(); renderKirim(); return; }
       it.pad = pad; it.akun = row.account || '';
@@ -2795,13 +2822,14 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const kqT = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.added || +x.u || 0;
     const isNk = x => (x.nkTries || 0) > 0 && Date.now() - kqT(x) < 30 * 60e3;
     const baru = kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test).sort((a, b) => isNk(a) - isNk(b) || kqT(a) - kqT(b));
+    PLAN = planKirim(baru);
     for (const x of baru){
       if (isNk(x) && baru.some(y => !isNk(y) && y.status === 'baru')){
         const w = `Menunggu antrian lain jalan dulu, lalu dicari ulang (percobaan ke-2/2)`;
         if (x.msg !== w){ x.msg = w; kqSave(); }
         continue;
       }
-      let free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip);
+      let free = x.padFixed ? !padBusy(x.padFixed, x) : !!pickRow(x.robux, x.skip, PLAN[x.order]);
       // semua akun yang bisa dipakai sedang "dilewati" (pernah gagal 2x) → setelah 15 menit boleh dicoba lagi, supaya tidak macet selamanya
       if (!free && !x.padFixed && (x.skip || []).length && pickRow(x.robux, []) && Date.now() - (+x.skipAt || 0) > 15 * 60e3){
         x.skip = []; x.failBy = {}; x.skipAt = Date.now(); free = true;
