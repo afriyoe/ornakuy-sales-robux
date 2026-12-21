@@ -1,12 +1,12 @@
 {
- "at": "2026-12-21T19:34:44.391Z",
+ "at": "2026-12-21T19:55:06.957Z",
  "ver": "2.8",
  "rooms": [
   {
    "id": "ce1793b6-9e0f-4a6d-940c-b057335d9153",
    "unread": 0,
-   "last": "2026-12-22 02:33:52",
-   "type": ""
+   "last": "2026-12-22 02:36:28",
+   "type": "TEXT"
   },
   {
    "id": "9aa919c1-d21e-44b1-a8cc-d364cf56ce59",
@@ -73,7 +73,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 395
+    "ageMin": 415
    },
    "fromBuyer": false
   },
@@ -86,7 +86,7 @@
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 40
+    "ageMin": 60
    },
    "fromBuyer": false
   }
