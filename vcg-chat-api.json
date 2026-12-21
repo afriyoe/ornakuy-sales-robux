@@ -1987,5 +1987,39 @@
   "status": 200,
   "resp": null,
   "at": "2026-12-21T13:28:20.536Z"
+ },
+ "GET main.e.fallback.ably-realtime.com/channels/chat%3Aroom%3Ae5b46193-39ad-4445-b503-cae6ad8b3d47/messages": {
+  "method": "GET",
+  "path": "main.e.fallback.ably-realtime.com/channels/chat%3Aroom%3Ae5b46193-39ad-4445-b503-cae6ad8b3d47/messages",
+  "query": [
+   "limit",
+   "from_serial",
+   "envelope",
+   "rnd"
+  ],
+  "body": null,
+  "status": 200,
+  "resp": {
+   "statusCode": "number",
+   "response": [
+    {
+     "id": "string",
+     "timestamp": "number",
+     "encoding": "string",
+     "data": "string",
+     "action": "number",
+     "serial": "string",
+     "name": "string"
+    }
+   ],
+   "headers": {
+    "Link": [
+     "string"
+    ],
+    "Content-Type": "string",
+    "X-Robots-Tag": "string"
+   }
+  },
+  "at": "2026-12-21T16:44:08.357Z"
  }
 }
