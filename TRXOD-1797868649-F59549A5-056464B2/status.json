@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797868649-F59549A5-056464B2",
+ "action": "auto",
+ "nonce": "mxxix77lu8bey",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "XCKK008",
+ "display": "Dyl",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1800 → 1400",
+ "balance": 1400,
+ "nick": "Dyl",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "XCKK008",
+ "to_nick": "Dyl",
+ "shots": [
+  "auto_01_cari_XCKK008.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:06:00.129544+00:00"
+}
