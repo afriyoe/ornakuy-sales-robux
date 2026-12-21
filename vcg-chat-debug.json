@@ -1,11 +1,41 @@
 {
- "at": "2026-12-21T01:48:15.702Z",
+ "at": "2026-12-21T03:13:55.150Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "c452e249-db0c-4595-a857-965504d30e8a",
+   "id": "5abec4a6-df83-4d23-b849-fbd5d61103bb",
    "unread": 1,
-   "last": "2026-12-21 08:47:57",
+   "last": "2026-12-21 10:13:53",
+   "type": "TEXT"
+  },
+  {
+   "id": "982f0a7f-30c7-4a32-bdbd-165d28f46546",
+   "unread": 0,
+   "last": "2026-12-20 13:28:50",
+   "type": "TEXT"
+  },
+  {
+   "id": "663c101a-24d6-497b-bd6c-da98d4743077",
+   "unread": 0,
+   "last": "2026-12-20 11:19:42",
+   "type": "TEXT"
+  },
+  {
+   "id": "32fbbbff-509d-49ab-8893-a222e9e3b119",
+   "unread": 0,
+   "last": "2026-12-20 11:10:41",
+   "type": "TEXT"
+  },
+  {
+   "id": "cae3ceac-1b3c-4b4c-82c5-7b2cc189cde6",
+   "unread": 0,
+   "last": "2026-12-20 09:54:07",
+   "type": "TEXT"
+  },
+  {
+   "id": "c452e249-db0c-4595-a857-965504d30e8a",
+   "unread": 0,
+   "last": "2026-12-21 08:51:16",
    "type": "TEXT"
   },
   {
@@ -31,46 +61,16 @@
    "unread": 0,
    "last": "2026-12-20 17:11:57",
    "type": "TEXT"
-  },
-  {
-   "id": "6237bd04-c21f-4ffc-9a7b-1c97726eb397",
-   "unread": 0,
-   "last": "2026-12-19 14:03:01",
-   "type": "TEXT"
-  },
-  {
-   "id": "824b6608-94a6-41dc-a85f-14043fdd9039",
-   "unread": 0,
-   "last": "2026-12-20 18:32:04",
-   "type": "TEXT"
-  },
-  {
-   "id": "abd5a75e-3d94-4406-9bd4-613b2484f2e2",
-   "unread": 0,
-   "last": "2026-12-20 18:32:40",
-   "type": "TEXT"
-  },
-  {
-   "id": "50c2c32d-7c36-439b-b1b2-ded21123af31",
-   "unread": 0,
-   "last": "2026-12-20 11:17:19",
-   "type": "TEXT"
-  },
-  {
-   "id": "199a0a2f-ee5f-4a5e-a8fa-d7ad21c97ff1",
-   "unread": 0,
-   "last": "2026-12-20 12:18:55",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "c452e249-db0c-4595-a857-965504d30e8a",
+   "room": "5abec4a6-df83-4d23-b849-fbd5d61103bb",
    "unread": 1,
-   "buyer": "73d0ee50-cadc-48a1-9257-1f2b93309dbc",
+   "buyer": "4ad79862-81fa-482c-be9d-3f97dabae17a",
    "seller": null,
    "last": {
-    "sender": "73d0ee50-cadc-48a1-9257-1f2b93309dbc",
+    "sender": "4ad79862-81fa-482c-be9d-3f97dabae17a",
     "type": "TEXT",
     "auto": false,
     "ageMin": 0
