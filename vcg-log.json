@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:08:39.998Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_belum_ss: kak kirim ss halaman profil roblox ya, yg ada @username sama nama tampilannya"
- },
- {
   "at": "2026-12-20T07:09:46.871Z",
   "order": "TRXOD-1797750526-10D2768F-254E22AE",
   "step": "proses",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-21T04:41:39.281Z",
   "order": "TRXOD-1797828028-CAB97466-34177C6E",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-21T04:44:15.178Z",
+  "order": "TRXOD-1797828076-EAD298C4-26FA832C",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
