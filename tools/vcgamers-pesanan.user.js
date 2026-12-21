@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.4
+// @version      4.5
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -116,6 +116,7 @@
     } catch (e) {}
   }
   // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
+  GM_registerMenuCommand('🚨 Jawab komplain otomatis: ' + (GM_getValue('kompAuto', true) ? 'ON' : 'OFF'), () => { GM_setValue('kompAuto', !GM_getValue('kompAuto', true)); location.reload(); });
   GM_registerMenuCommand('🚨 Status deteksi komplain', () => alert(GM_getValue('kompUrl', '') ? 'Deteksi komplain AKTIF (dicek tiap 2 menit).\nKomplain tercatat: ' + Object.keys(GM_getValue('kompIds', {})).length : 'Belum aktif — buka sekali halaman KOMPLAIN di seller VCGamers supaya bot belajar alamat datanya.'));
   GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
   const alertDc = (text, key, everyMin = 30, mention = '') => {
@@ -319,6 +320,60 @@
       kqItems = L;
       return Object.fromEntries(L.map(x => [String(x.order || '').toUpperCase(), x.status]).concat(L.map(x => [x.order, x.status])));
     } catch (e) { return {}; }
+  }
+  // ===== JAWAB KOMPLAIN OTOMATIS (tab Komplain) =====
+  // Setelah tim mengunggah SS history di dashboard: buka komplain → "Tolak Komplain" → unggah SS history,
+  // isi keterangan, centang pernyataan, klik kirim. Hanya pesanan yang SS history-nya sudah diunggah tim.
+  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const byText = (re, root = document) => [...root.querySelectorAll('button, a, div, span, p, label')].filter(e => vis(e) && re.test((e.innerText || '').trim()) && (e.innerText || '').trim().length < 60)
+    .sort((a, b) => (a.innerText || '').length - (b.innerText || '').length);
+  async function kompRespond() {
+    if (!GM_getValue('kompAuto', true)) return;
+    await kqStatus();
+    const done = GM_getValue('kompResp', {});
+    const list = kqItems.filter(x => x.komplain && x.komplainDone && x.komplainDone.file && x.status === 'terkirim' && !done[String(x.order).toUpperCase()]);
+    for (const x of list.slice(0, 1)) {
+      const id = String(x.order).toUpperCase();
+      try {
+        // 1) buka komplain pesanan ini (klik teks ID transaksi di daftar)
+        let el = [...document.querySelectorAll('body *')].find(e => e.children.length === 0 && (e.textContent || '').trim().toUpperCase() === id && vis(e));
+        if (!el) { say(`komplain ${id.slice(6, 16)}: tidak terlihat di halaman Komplain`); continue; }
+        el.click(); await sleep(3000);
+        // 2) Tolak Komplain
+        const tolak = byText(/^Tolak Komplain$/i)[0];
+        if (!tolak) { say(`komplain ${id.slice(6, 16)}: tombol "Tolak Komplain" tidak ada (mungkin sudah dijawab)`); done[id] = { at: Date.now(), skip: 'tidak ada tombol' }; GM_setValue('kompResp', done); continue; }
+        tolak.click(); await sleep(2500);
+        const modal = [...document.querySelectorAll('[role="dialog"], .modal, div')].filter(d => vis(d) && d.querySelector('input[type="file"]') && d.querySelector('textarea')).sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0];
+        if (!modal) throw new Error('jendela bukti tidak muncul');
+        // 3) unggah SS history dari dashboard
+        const f = x.komplainDone.file, r = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${safeId(x.order)}/${f}?t=${Date.now()}`);
+        if (!r.ok) throw new Error('SS history tidak bisa diunduh');
+        const blob = await r.blob(), file = new File([blob], 'history_' + f, { type: blob.type || 'image/jpeg' });
+        const inp = modal.querySelector('input[type="file"]'), dt = new DataTransfer(); dt.items.add(file);
+        inp.files = dt.files; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+        await sleep(4000);
+        // 4) keterangan
+        const ta = modal.querySelector('textarea'), note = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user} dari akun ${x.akun || x.timFrom || ''}. Bukti riwayat transaksi terlampir.`;
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(ta, note);
+        ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new Event('change', { bubbles: true }));
+        // 5) centang pernyataan
+        const cb = modal.querySelector('input[type="checkbox"]');
+        if (cb && !cb.checked) { (cb.closest('label') || cb).click(); await sleep(500); if (!cb.checked) cb.click(); }
+        await sleep(800);
+        // 6) kirim
+        const btn = [...modal.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !/batal|cancel/i.test(b.innerText)).pop();
+        if (!btn) throw new Error('tombol kirim tidak aktif (cek unggahan/centang)');
+        btn.click(); await sleep(4000);
+        done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp', done);
+        note(x.order, 'komplain-jawab', true, 'komplain dijawab otomatis: Tolak Komplain + SS history');
+        say(`✅ komplain ${id.slice(6, 16)} dijawab (Tolak Komplain + SS history)`);
+      } catch (e) {
+        say(`komplain ${id.slice(6, 16)} gagal dijawab: ${e.message}`);
+        note(x.order, 'komplain-jawab', false, e.message);
+        const fl = GM_getValue('kompFail', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail', fl);
+        if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp', done); }   // 3x gagal → berhenti, jawab manual
+      }
+    }
   }
   async function shotBlob(order, name) {
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${safeId(order)}/${name}?ref=${BRANCH}`,
@@ -664,6 +719,7 @@
         GM_setValue('kompTabAt', Date.now());
         say('🚨 TAB KOMPLAIN — cek daftar komplain tiap 30 detik (tidak memproses pesanan)');
         window.__kompAt = 0; try { await kompTick(); } catch (e) {}
+        try { await kompRespond(); } catch (e) { say('jawab komplain: ' + e.message); }
         setTimeout(tick, 30000); return;
       }
       // hanya 1 tab VCGamers yang boleh memproses pesanan; tab lain otomatis jadi tab chat
