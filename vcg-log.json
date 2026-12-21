@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T07:29:12.500Z",
-  "order": "TRXOD-1797748356-E36C5650-71C968CF",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "nk_belum_ss: kak sebelum dikirim ulang, ss akun roblox nya dulu ya, yg ada username sm nickname"
- },
- {
   "at": "2026-12-20T07:33:35.199Z",
   "order": "TRXOD-1797751903-F21027CD-2C21F32E",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
+ },
+ {
+  "at": "2026-12-21T05:50:18.645Z",
+  "order": "TRXOD-1797832137-DA4D4AB5-27E70CD4",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
