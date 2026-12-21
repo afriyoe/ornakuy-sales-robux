@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:17:00.481Z",
-  "order": "chat-bayuimanalakbar",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: iya kak siap, tunggu bentar ya"
- },
- {
   "at": "2026-12-20T11:32:04.679Z",
   "order": "TRXOD-1797753949-BFA478E4-CFDBB56B",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T08:49:33.177Z",
+  "order": "chat-Fahri Maulana",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
  }
 ]
