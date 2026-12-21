@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797829030-0793490C-D9F9BBCE",
- "action": "auto",
- "nonce": "mxwtd3lwk20ch",
+ "action": "prepare",
+ "nonce": "mxwutttgzcapr",
  "pad": "ACP6B19K21MCGKKD",
  "account": "botohi181",
  "robux": 500,
@@ -12,10 +12,10 @@
  "balance": 2999,
  "retry": false,
  "shots": [
-  "auto_01_cari_Abdillah_555313.jpg",
-  "auto_02_cari_bdillah_555313.jpg",
-  "auto_03_cari_46dILl_4h.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "prepare_01_cari_Abdillah_555313.jpg",
+  "prepare_02_cari_bdillah_555313.jpg",
+  "prepare_03_cari_46dILl_4h.jpg",
+  "prepare_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T05:11:11.545874+00:00"
+ "at": "2026-12-21T05:51:53.742288+00:00"
 }
