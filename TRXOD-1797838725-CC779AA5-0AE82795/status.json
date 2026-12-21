@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797838725-CC779AA5-0AE82795",
+ "action": "auto",
+ "nonce": "mxwyt0l1lmio3",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 400,
+ "user": "dpid_kullbett",
+ "display": "BLD_vidparker",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1699 → 1299",
+ "balance": 1299,
+ "nick": "BLD_vidparker",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dpid_kullbett",
+ "to_nick": "BLD_vidparker",
+ "shots": [
+  "auto_01_cari_dpid_kullbett.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T07:42:18.847101+00:00"
+}
