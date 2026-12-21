@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797842691-4FE049C9-8777663E",
+ "action": "auto",
+ "nonce": "mxx158uvoksom",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "DELOTGJS",
+ "display": "Bapakasiaroblox",
+ "state": "konfirmasi",
+ "msg": "Username @delotGJS ADA di Roblox, tapi display name-nya 'BapakRobloxAsia' — di pesanan 'Bapakasiaroblox'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8926471959,
+ "rbx_name": "delotGJS",
+ "rbx_display": "BapakRobloxAsia",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T08:46:01.192679+00:00"
+}
