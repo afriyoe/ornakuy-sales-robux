@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      4.7
+// @version      4.8
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -59,7 +59,7 @@
     if (/complain|komplain|dispute/i.test(location.href)) { const ids = (document.body.innerText.match(TRX_RE) || []).map(x => x.toUpperCase()); if (ids.length) kompAdd([...new Set(ids)]); }
     // daftar komplain "Dalam Proses" langsung dari API VCGamers: id komplain ↔ ID transaksi
     try {
-      const r = await fetch('https://apis.vcgamers.com/api/moderation/list?as=seller&status=1&page=1&limit=50', { credentials: 'include', cache: 'no-store' });
+      const r = await fetch('https://apis.vcgamers.com/api/moderation/list?as=seller&status=1&page=1&limit=25', { credentials: 'include', cache: 'no-store' });
       const j = r.ok ? await r.json() : null, arr = (j && (Array.isArray(j.data) ? j.data : (j.data && (j.data.data || j.data.items)))) || [];
       const map = GM_getValue('kompUuid', {}), ids = [];
       for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { map[t.toUpperCase()] = o.id; ids.push(t.toUpperCase()); } }
