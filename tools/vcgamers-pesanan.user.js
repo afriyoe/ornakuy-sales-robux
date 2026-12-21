@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.4
+// @version      5.5
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -98,7 +98,7 @@
       }
       const map = GM_getValue('kompUuid', {}), ids = [], aktif = {};
       for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.id; } }
-      GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api');
+      GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api'); if (ok) GM_setValue('kompAktif', Object.keys(aktif));
       // sudah dijawab penjual (ada pesan "Respon Penjual" di ruang komplain) atau sudah tidak ada di "Dalam Proses" → selesai
       const kid = GM_getValue('kompIds2', {}), sel = [];
       for (const T of Object.keys(aktif)) {
@@ -378,7 +378,7 @@
   async function kompRespond() {
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
-    const done = GM_getValue('kompResp2', {});
+    const done = GM_getValue('kompResp3', {});
     const list = kqItems.filter(x => x.komplain && x.komplainDone && x.komplainDone.file && x.status === 'terkirim' && !done[String(x.order).toUpperCase()]);
     for (const x of list.slice(0, 1)) {
       const id = String(x.order).toUpperCase();
@@ -386,7 +386,9 @@
         // 1) buka komplain pesanan ini (klik teks ID transaksi di daftar)
         const uuid = GM_getValue('kompUuid', {})[id];
         if (!uuid) { say(`komplain ${id.slice(6, 16)}: id komplain belum diketahui`); continue; }
-        if (await kompDijawab(uuid)) { done[id] = { at: Date.now(), sudah: true }; GM_setValue('kompResp2', done); say(`komplain ${id.slice(6, 16)} sudah dijawab sebelumnya`); continue; }
+        const akt = GM_getValue('kompAktif', null);
+        if (akt && !akt.includes(id)) { done[id] = { at: Date.now(), tutup: true }; GM_setValue('kompResp3', done); say(`komplain ${id.slice(6, 16)} sudah ditutup VCGamers`); continue; }
+        if (await kompDijawab(uuid)) { done[id] = { at: Date.now(), sudah: true }; GM_setValue('kompResp3', done); say(`komplain ${id.slice(6, 16)} sudah dijawab sebelumnya`); continue; }
         if (!location.pathname.endsWith('/' + uuid)) { say(`membuka komplain ${id.slice(6, 16)}…`); location.href = '/seller/obrolan/komplain/' + uuid; return; }
         // tunggu halaman siap (maks 20 dtk)
         let tolak = null;
@@ -394,9 +396,20 @@
         if (!(document.body.innerText || '').toUpperCase().includes(id)) throw new Error('halaman komplain tidak cocok');
         // 2) Tolak Komplain
         if (!tolak) throw new Error('tombol "Tolak Komplain" tidak muncul');
-        tolak.click(); await sleep(2500);
-        const modal = [...document.querySelectorAll('[role="dialog"], .modal, div')].filter(d => vis(d) && d.querySelector('input[type="file"]') && d.querySelector('textarea')).sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0];
-        if (!modal) throw new Error('jendela bukti tidak muncul');
+        tolak.click();
+        // tunggu jendela bukti (maks 15 dtk); kolom catatan bisa textarea atau input teks
+        const isiKet = d => d.querySelector('textarea') || d.querySelector('input[type="text"], input:not([type])');
+        let modal = null;
+        for (let w = 0; w < 15 && !modal; w++) {
+          await sleep(1000);
+          const dl = [...document.querySelectorAll('[role="dialog"], section, .modal, div')].filter(d => vis(d) && d.querySelector('input[type="file"]') && isiKet(d));
+          modal = dl.sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0] || null;
+          if (!modal && w === 6) { const t2 = byText(/^Tolak Komplain$/i).pop(); if (t2) t2.click(); }   // klik sekali lagi kalau belum terbuka
+        }
+        if (!modal) {
+          const dlg = [...document.querySelectorAll('[role="dialog"]')].filter(vis).map(d => (d.innerText || '').replace(/\s+/g, ' ').slice(0, 120)).join(' || ');
+          throw new Error('jendela bukti tidak muncul' + (dlg ? ' — yang terbuka: ' + dlg : ' — tidak ada jendela terbuka'));
+        }
         // 3) unggah SS history dari dashboard
         const f = x.komplainDone.file, r = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${safeId(x.order)}/${f}?t=${Date.now()}`);
         if (!r.ok) throw new Error('SS history tidak bisa diunduh');
@@ -405,8 +418,8 @@
         inp.files = dt.files; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
         await sleep(4000);
         // 4) keterangan
-        const ta = modal.querySelector('textarea'), ket = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user}`;
-        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(ta, ket);
+        const ta = isiKet(modal), ket = `Robux sudah terkirim ${x.robux} ke akun @${x.timTo || x.user}`;
+        const setter = Object.getOwnPropertyDescriptor(ta.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set; setter.call(ta, ket);
         ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new Event('change', { bubbles: true }));
         // 5) centang pernyataan
         const cb = modal.querySelector('input[type="checkbox"]');
@@ -417,14 +430,14 @@
         if (!btn) throw new Error('tombol kirim tidak aktif (cek unggahan/centang)');
         btn.click(); await sleep(5000);
         if (!(await kompDijawab(uuid))) { await sleep(5000); if (!(await kompDijawab(uuid))) throw new Error('sudah klik kirim tapi VCGamers belum mencatat respon'); }
-        done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp2', done);
+        done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp3', done);
         note(x.order, 'komplain-jawab', true, 'komplain dijawab otomatis: Tolak Komplain + SS history');
         say(`✅ komplain ${id.slice(6, 16)} dijawab (Tolak Komplain + SS history)`);
       } catch (e) {
         say(`komplain ${id.slice(6, 16)} gagal dijawab: ${e.message}`);
         note(x.order, 'komplain-jawab', false, e.message);
-        const fl = GM_getValue('kompFail2', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail2', fl);
-        if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp2', done); alertDc(`🚨 Komplain ${x.order} (@${x.timTo || x.user}) GAGAL dijawab otomatis 3x — jawab manual di VCGamers: Tolak Komplain + SS history`, 'kompstop' + id, 60); }   // 3x gagal → berhenti, jawab manual
+        const fl = GM_getValue('kompFail3', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail3', fl);
+        if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp3', done); alertDc(`🚨 Komplain ${x.order} (@${x.timTo || x.user}) GAGAL dijawab otomatis 3x — jawab manual di VCGamers: Tolak Komplain + SS history`, 'kompstop' + id, 60); }   // 3x gagal → berhenti, jawab manual
       }
     }
   }
