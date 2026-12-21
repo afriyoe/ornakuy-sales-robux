@@ -1978,5 +1978,14 @@
    }
   },
   "at": "2026-12-21T12:37:21.612Z"
+ },
+ "GET seller.vcgamers.com/_next/static/chunks/app/%5Blocale%5D/seller/obrolan/komplain/%5B%5B...chatId%5D%5D/page-d4206d3813ab74ba.js": {
+  "method": "GET",
+  "path": "seller.vcgamers.com/_next/static/chunks/app/%5Blocale%5D/seller/obrolan/komplain/%5B%5B...chatId%5D%5D/page-d4206d3813ab74ba.js",
+  "query": [],
+  "body": null,
+  "status": 200,
+  "resp": null,
+  "at": "2026-12-21T13:28:20.536Z"
  }
 }
