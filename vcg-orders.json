@@ -1,14 +1,6 @@
 {
- "at": "2026-12-21T10:51:10.747Z",
+ "at": "2026-12-21T10:53:38.980Z",
  "orders": [
-  {
-   "order": "TRXOD-1797850231-C0B6430A-A0B42EF2",
-   "user": "deaa14564",
-   "display": "dyvaaWAVE",
-   "robux": 1000,
-   "pendapatan": 114240,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
