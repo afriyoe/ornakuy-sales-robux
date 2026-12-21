@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797856076-F10F4966-766C1BF8",
  "action": "auto",
- "nonce": "mxxc5fp3fn6gk",
- "pad": "ACP6B19K21MCGKKD",
- "account": "botohi181",
+ "nonce": "mxxc7rtratvbx",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
  "robux": 400,
  "user": "Sagi0344",
  "display": "Archeria",
- "state": "akun_salah",
- "msg": "Tombol Beralih Akun tidak ketemu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Archeria",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Sagi0344",
+ "to_nick": "Archeria",
  "shots": [
-  "auto_01_gagal_beralih.jpg"
+  "auto_01_cari_Sagi0344.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-21T13:55:10.113149+00:00"
+ "at": "2026-12-21T13:58:02.717635+00:00"
 }
