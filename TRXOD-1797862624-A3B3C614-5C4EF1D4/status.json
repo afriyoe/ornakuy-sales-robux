@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797862624-A3B3C614-5C4EF1D4",
+ "action": "auto",
+ "nonce": "mxxdl68scplv6",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 400,
+ "user": "michal_mX",
+ "display": "michal_mX",
+ "state": "konfirmasi",
+ "msg": "Username @michal_mX ADA di Roblox, tapi display name-nya 'myworld_ex' — di pesanan 'michal_mX'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10038113921,
+ "rbx_name": "michal_mX",
+ "rbx_display": "myworld_ex",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T14:34:44.535464+00:00"
+}
