@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T13:54:58.248Z",
+ "at": "2026-12-21T13:58:47.343Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -151,14 +151,6 @@
    "display": "@Zahraqoirun_4",
    "robux": 1000,
    "pendapatan": 113472,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797856076-F10F4966-766C1BF8",
-   "user": "Sagi0344",
-   "display": "Archeria",
-   "robux": 400,
-   "pendapatan": 47808,
    "deadline": 0
   },
   {
