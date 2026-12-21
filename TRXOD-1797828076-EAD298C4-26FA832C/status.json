@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797828076-EAD298C4-26FA832C",
+ "action": "auto",
+ "nonce": "mxwsi8cvfyfwh",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 800,
+ "user": "always_shopia",
+ "display": "HOLLOW",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3799 → 2999",
+ "balance": 2999,
+ "nick": "Hollow",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "always_shopia",
+ "to_nick": "Hollow",
+ "shots": [
+  "auto_01_cari_always_shopia.jpg",
+  "auto_02_cari_lways_shopia.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-21T04:46:53.067174+00:00"
+}
