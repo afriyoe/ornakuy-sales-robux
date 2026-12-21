@@ -1,26 +1,5 @@
 [
  {
-  "at": "2026-12-21T10:33:29.863Z",
-  "order": "chat-Tri stya Bakti",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
- },
- {
-  "at": "2026-12-21T10:34:02.785Z",
-  "order": "TRXOD-1797849177-7BCFA095-7C85D800",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
-  "at": "2026-12-21T10:35:05.084Z",
-  "order": "TRXOD-1797849177-7BCFA095-7C85D800",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
- },
- {
   "at": "2026-12-21T10:35:41.933Z",
   "order": "TRXOD-1797849177-7BCFA095-7C85D800",
   "step": "chat",
@@ -418,5 +397,26 @@
   "step": "balas-chat",
   "ok": true,
   "msg": "diproses: oke kak lg aku kirim, sabar sebentar ya"
+ },
+ {
+  "at": "2026-12-21T11:53:24.793Z",
+  "order": "TRXOD-1797852372-73B08A0D-A06624D4",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: siap kak, antrian dikit, ditunggu ya"
+ },
+ {
+  "at": "2026-12-21T11:53:25.012Z",
+  "order": "TRXOD-1797851392-B3F8D513-3C302C47",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "diproses: iya kak lg jalan prosesnya, tunggu bentar ya"
+ },
+ {
+  "at": "2026-12-21T11:53:40.733Z",
+  "order": "TRXOD-1797853815-EB8698F8-34FC0DF2",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
