@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797842691-4FE049C9-8777663E",
  "action": "auto",
- "nonce": "mxx158uvoksom",
+ "nonce": "mxx1p6jcb2t9o",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "dipsos99116",
  "robux": 400,
- "user": "DELOTGJS",
+ "user": "delotGJS",
  "display": "Bapakasiaroblox",
- "state": "konfirmasi",
- "msg": "Username @delotGJS ADA di Roblox, tapi display name-nya 'BapakRobloxAsia' — di pesanan 'Bapakasiaroblox'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 8926471959,
- "rbx_name": "delotGJS",
- "rbx_display": "BapakRobloxAsia",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1700 → 1300",
+ "balance": 1300,
+ "nick": "BapakRobloxAsia",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-21T08:46:01.192679+00:00"
+ "to_user": "delotGJS",
+ "to_nick": "BapakRobloxAsia",
+ "shots": [
+  "auto_01_cari_delotGJS.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T09:03:25.155087+00:00"
 }
