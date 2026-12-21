@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-20M01Z4V-12210132",
+ "action": "saldo_all",
+ "nonce": "cekmxwlofd8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "akbafiw13": 500
+ },
+ "msg": "Cek saldo: akbafiw13 500\n\n📊 **Rekap**\n• akbafiw13 · saldo 500 · limit 500",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-21T01:33:43.027113+00:00"
+}
