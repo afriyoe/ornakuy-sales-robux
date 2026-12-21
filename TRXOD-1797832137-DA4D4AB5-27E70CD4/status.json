@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797832137-DA4D4AB5-27E70CD4",
+ "action": "auto",
+ "nonce": "mxwuvjgh244st",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "akbafiw13",
+ "robux": 400,
+ "user": "POKOTA29",
+ "display": "zerozeroone",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan akbafiw13",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-21T05:51:39.162900+00:00"
+}
