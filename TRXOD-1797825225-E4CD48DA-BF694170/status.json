@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1797825225-E4CD48DA-BF694170",
- "action": "prepare",
- "nonce": "mxwqs171fjmtq",
+ "action": "send",
+ "nonce": "mxwqvsgwqpijh",
  "pad": "ACP6B19K21MCGKKD",
  "account": "botohi181",
  "robux": 500,
  "user": "putteriputt",
  "display": "Mairu",
- "state": "siap",
- "msg": "Siap kirim 500 Robux ke Mairu (@putteriputt)",
- "balance": 5299,
- "nick": "Mairu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5299 → 4799",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4799,
  "retry": false,
- "to_user": "putteriputt",
- "to_nick": "Mairu",
  "shots": [
-  "prepare_01_cari_putteriputt.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-21T03:57:27.188723+00:00"
+ "at": "2026-12-21T03:58:43.386734+00:00"
 }
