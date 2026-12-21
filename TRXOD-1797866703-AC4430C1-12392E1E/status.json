@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1797866703-AC4430C1-12392E1E",
- "action": "prepare",
- "nonce": "mxxi9xl249e0x",
+ "action": "send",
+ "nonce": "mxxidnx0fhavz",
  "pad": "ACP6B19K21MCGKKD",
  "account": "Chfch383",
  "robux": 500,
- "user": "Anomali_chanz",
+ "user": "Kaiii",
  "display": "Anomali_chanz",
- "state": "siap",
- "msg": "Siap kirim 500 Robux ke Kaiii (@Anomali_chanz)",
- "balance": 5000,
- "nick": "Kaiii",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5000 → 4500",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4500,
  "retry": false,
- "to_user": "Anomali_chanz",
- "to_nick": "Kaiii",
  "shots": [
-  "prepare_01_cari_Anomali_chanz.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-21T16:47:51.767373+00:00"
+ "at": "2026-12-21T16:48:42.296643+00:00"
 }
