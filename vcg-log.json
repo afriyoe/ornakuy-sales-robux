@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T05:45:17.791Z",
-  "order": "chat-Raniaa Komala",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke siap kak, tunggu sebentar ya 🙏"
- },
- {
   "at": "2026-12-21T05:50:18.645Z",
   "order": "TRXOD-1797832137-DA4D4AB5-27E70CD4",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-21T10:08:16.160Z",
+  "order": "chat-fayyadhkhairan27",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "terima_kasih: makasih jg kak, jgn lupa bintang 5 nya ya hehe"
  }
 ]
