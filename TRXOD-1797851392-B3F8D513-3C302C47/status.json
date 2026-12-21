@@ -1,24 +1,21 @@
 {
  "order": "TRXOD-1797851392-B3F8D513-3C302C47",
- "action": "prepare",
- "nonce": "mxx6bxqifum7q",
+ "action": "send",
+ "nonce": "mxx82ktiaiibm",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "fikeyu155",
  "robux": 5000,
  "user": "Liamzyogi14",
  "display": "yogmwcucu",
- "state": "siap",
- "msg": "Siap kirim 5000 Robux ke yogmwcucu (@Liamzyogi14)",
- "balance": 5000,
- "nick": "yogmwcucu",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 5,000 Robux (saldo belum terbaca, dihitung 5000 → 0)",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 0,
  "retry": false,
- "to_user": "Liamzyogi14",
- "to_nick": "yogmwcucu",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_Liamzyogi14.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg",
+  "send_03_cek_saldo.jpg"
  ],
- "at": "2026-12-21T11:13:47.177644+00:00"
+ "at": "2026-12-21T12:01:41.020133+00:00"
 }
