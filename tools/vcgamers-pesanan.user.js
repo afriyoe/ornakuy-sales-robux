@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.3
+// @version      5.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -63,6 +63,24 @@
       const j = await r.json(), a = Array.isArray(j.data) ? j.data : ((j.data && (j.data.data || j.data.items || j.data.messages)) || []);
       return a.some(m => m.sender_type === 'SELLER' && /Respon Penjual|WAITING_BUYER_CONFIRMATION/i.test(String(m.message || '')));
     } catch (e) { return false; }
+  }
+  // 🔁 Muat ulang penuh tiap 1 jam: semua komplain "Dalam Proses" dicocokkan lagi dengan komplain.json → yang kelewat dimasukkan, yang sudah dijawab ditandai selesai
+  async function kompAudit() {
+    if (Date.now() - GM_getValue('kompAuditAt', 0) < 3600e3) return;
+    GM_setValue('kompAuditAt', Date.now());
+    try {
+      const tok = GM_getValue('token', ''); if (!tok) return;
+      const cur = await fetch(`https://api.github.com/repos/afriyoe/ornakuy-sales-robux/contents/komplain.json?ref=robux-status&t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' });
+      let items = {}; if (cur.ok) { const j = await cur.json(); try { items = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))).items || {}; } catch (e) {} }
+      const kid = GM_getValue('kompIds2', {}), sebelum = Object.keys(items);
+      GM_setValue('kompIds2', Object.fromEntries(Object.entries(kid).filter(([T, v]) => v === 'done' && items[T] && items[T].done)));   // cache lokal dikosongkan → dicek ulang semua
+      window.__kompAt = 0; await kompTick();
+      const map = GM_getValue('kompUuid', {}), now = GM_getValue('kompIds2', {});
+      const kelewat = Object.keys(now).filter(T => now[T] !== 'done' && !sebelum.includes(T));
+      say(`🔁 cek ulang komplain: ${kelewat.length ? kelewat.length + ' kelewat, sudah dimasukkan' : 'tidak ada yang kelewat'}`);
+      if (kelewat.length) alertDc(`🔁 Cek ulang komplain: **${kelewat.length} komplain kelewat** dan sekarang sudah masuk dashboard/Tim Sales:\n` + kelewat.map(T => '• ' + T).join('\n'), 'kompaudit', 1);
+      void map;
+    } catch (e) { say('cek ulang komplain: ' + e.message); }
   }
   async function kompTick() {
     if (Date.now() - (window.__kompAt || 0) < 120000) return;
@@ -755,6 +773,7 @@
         GM_setValue('kompTabAt', Date.now());
         say('🚨 TAB KOMPLAIN — cek daftar komplain tiap 30 detik (tidak memproses pesanan)');
         window.__kompAt = 0; try { await kompTick(); } catch (e) {}
+        try { await kompAudit(); } catch (e) {}
         try { await kompRespond(); } catch (e) { say('jawab komplain: ' + e.message); }
         try { await flushLog(); } catch (e) {}
         setTimeout(tick, 30000); return;
@@ -803,7 +822,7 @@
         GM_setValue('ulangDone', ud);
       }
       try { await ssAkunTick(); } catch (e) {}
-      if (Date.now() - GM_getValue('kompTabAt', 0) > 90000) { try { await kompTick(); } catch (e) {} }   // cadangan kalau tab Komplain tidak dibuka
+      if (Date.now() - GM_getValue('kompTabAt', 0) > 90000) { try { await kompTick(); await kompAudit(); } catch (e) {} }   // cadangan kalau tab Komplain tidak dibuka
       let done = GM_getValue('marked2', {});
       // status robot hanya dicek kalau ada perubahan di GitHub (hemat kuota) atau tiap 30 dtk
       const head = await ghHead().catch(() => '');
