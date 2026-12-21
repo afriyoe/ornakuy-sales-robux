@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797850418-20699867-5F07798D",
+ "action": "auto",
+ "nonce": "mxx5tk6s76i0y",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 400,
+ "user": "et0ph1",
+ "display": "iitzPhi_999",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @et0ph1 (terbaca: KirimRobux, Bergabungpada2025, SSS, (® Kirim Robux, © 5.000, e)",
+ "retry": false,
+ "to_user": "et0ph1",
+ "to_nick": "iitzPhi_999",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_et0ph1.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_cek_username.jpg"
+ ],
+ "at": "2026-12-21T10:59:46.307929+00:00"
+}
