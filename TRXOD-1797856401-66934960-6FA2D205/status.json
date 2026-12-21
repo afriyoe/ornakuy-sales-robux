@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1797856401-66934960-6FA2D205",
  "action": "auto",
- "nonce": "mxxcfcnqur9bv",
+ "nonce": "mxxd89gxfvp65",
  "pad": "ACP6C3A0B8URC0EH",
  "account": "Ldofiw21",
  "robux": 400,
  "user": "lu_yus6",
  "display": "Momonsayang",
- "state": "konfirmasi",
- "msg": "Username @lu_yus6 ADA di Roblox, tapi display name-nya 'lu_yus6' — di pesanan 'Momonsayang'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 12190818097,
- "rbx_name": "lu_yus6",
- "rbx_display": "lu_yus6",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3200 → 2800",
+ "balance": 2800,
+ "nick": "lu_yus6",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-21T14:02:26.372476+00:00"
+ "to_user": "lu_yus6",
+ "to_nick": "lu_yus6",
+ "shots": [
+  "auto_01_cari_lu_yus6.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T14:26:34.776495+00:00"
 }
