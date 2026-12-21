@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T14:24:38.966Z",
-  "order": "TRXOD-1797862877-7F04EEF0-B159E957",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-21T14:26:44.191Z",
   "order": "TRXOD-1797863019-041C9728-FA9FEE79",
   "step": "proses",
@@ -414,6 +407,13 @@
  },
  {
   "at": "2026-12-21T17:19:40.759Z",
+  "order": "TRXOD-1797856110-FC0C7C67-BA50D7B6",
+  "step": "komplain-jawab",
+  "ok": false,
+  "msg": "jendela bukti tidak muncul"
+ },
+ {
+  "at": "2026-12-21T17:20:20.743Z",
   "order": "TRXOD-1797856110-FC0C7C67-BA50D7B6",
   "step": "komplain-jawab",
   "ok": false,
