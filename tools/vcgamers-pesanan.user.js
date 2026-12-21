@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.2
+// @version      5.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -30,10 +30,11 @@
     } catch (e) {}
   }
   async function kompAdd(ids, selesai) {
-    const m = GM_getValue('kompIds', {}), baru = ids.filter(i => !m[i]);
-    const sel = (selesai || []).filter(i => m[i] && m[i] !== 'done');
+    const m = GM_getValue('kompIds2', {}), baru = ids.filter(i => !m[i] || m[i] === 'pending');
+    const sel = (selesai || []).filter(i => m[i] !== 'done');
     if (!baru.length && !sel.length) return;
-    baru.forEach(i => { m[i] = Date.now(); }); sel.forEach(i => { m[i] = 'done'; }); GM_setValue('kompIds', m);
+    const simpan = () => { const n = GM_getValue('kompIds2', {}); baru.forEach(i => { if (n[i] !== 'done') n[i] = Date.now(); }); sel.forEach(i => { n[i] = 'done'; }); GM_setValue('kompIds2', n); };
+    baru.forEach(i => { if (!m[i]) m[i] = 'pending'; }); GM_setValue('kompIds2', m);   // 'pending' = belum tersimpan di GitHub → dicoba lagi
     try {
       const tok = GM_getValue('token', ''); if (!tok) return;
       for (let a = 0; a < 5; a++) {
@@ -46,13 +47,22 @@
         for (const i of baru) if (!data.items[i]) { data.items[i] = { at: Date.now() }; ch = true; }
         for (const i of sel) if (data.items[i] && !data.items[i].done) { data.items[i].done = Date.now(); ch = true; }   // sudah dijawab / selesai di VCGamers
         for (const k of Object.keys(data.items)) if (Date.now() - (data.items[k].at || 0) > 14 * 864e5) { delete data.items[k]; ch = true; }
-        if (!ch) return;
+        if (!ch) { simpan(); return; }
         const r = await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: 'komplain pembeli', branch: 'robux-status', sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))) }) });
-        if (r.ok) return;
+        if (r.ok) { simpan(); return; }
         await new Promise(res => setTimeout(res, 1500));
       }
     } catch (e) {}
+  }
+  // true = penjual sudah merespon komplain ini di VCGamers (dari mana pun: bot, HP, atau manual)
+  async function kompDijawab(uuid) {
+    try {
+      const r = await fetch(`https://apis.vcgamers.com/api/moderation/${uuid}/messages`, { credentials: 'include', cache: 'no-store' });
+      if (!r.ok) return false;
+      const j = await r.json(), a = Array.isArray(j.data) ? j.data : ((j.data && (j.data.data || j.data.items || j.data.messages)) || []);
+      return a.some(m => m.sender_type === 'SELLER' && /Respon Penjual|WAITING_BUYER_CONFIRMATION/i.test(String(m.message || '')));
+    } catch (e) { return false; }
   }
   async function kompTick() {
     if (Date.now() - (window.__kompAt || 0) < 120000) return;
@@ -69,11 +79,16 @@
         arr.push(...a); if (a.length < 25) break;
       }
       const map = GM_getValue('kompUuid', {}), ids = [], aktif = {};
-      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.deadline_state; if (o.deadline_state === 2 || o.deadline_state == null) ids.push(T); } }
+      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.id; } }
       GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api');
-      // komplain yang sudah dijawab penjual (menunggu admin) atau sudah tidak ada di daftar "Dalam Proses" → tandai selesai di dashboard
-      const sel = ok ? Object.keys(GM_getValue('kompIds', {})).filter(T => !(T in aktif) || (aktif[T] != null && aktif[T] !== 2)) : [];
-      if (ids.length || sel.length) kompAdd(ids, sel);
+      // sudah dijawab penjual (ada pesan "Respon Penjual" di ruang komplain) atau sudah tidak ada di "Dalam Proses" → selesai
+      const kid = GM_getValue('kompIds2', {}), sel = [];
+      for (const T of Object.keys(aktif)) {
+        if (kid[T] === 'done') continue;
+        if (await kompDijawab(aktif[T])) sel.push(T); else ids.push(T);
+      }
+      if (ok) for (const T of Object.keys(kid)) if (kid[T] !== 'done' && !(T in aktif)) sel.push(T);
+      if (ids.length || sel.length) await kompAdd(ids, sel);
     } catch (e) {}
   }
   (function learnChatApi() {
@@ -132,7 +147,7 @@
   }
   // Notifikasi Discord (webhook diisi lewat menu Tampermonkey → "Isi webhook Discord")
   GM_registerMenuCommand('🚨 Jawab komplain otomatis: ' + (GM_getValue('kompAuto', true) ? 'ON' : 'OFF'), () => { GM_setValue('kompAuto', !GM_getValue('kompAuto', true)); location.reload(); });
-  GM_registerMenuCommand('🚨 Status deteksi komplain', () => alert(GM_getValue('kompUrl', '') ? 'Deteksi komplain AKTIF (dicek tiap 2 menit).\nKomplain tercatat: ' + Object.keys(GM_getValue('kompIds', {})).length : 'Belum aktif — buka sekali halaman KOMPLAIN di seller VCGamers supaya bot belajar alamat datanya.'));
+  GM_registerMenuCommand('🚨 Status deteksi komplain', () => alert(GM_getValue('kompUrl', '') ? 'Deteksi komplain AKTIF (dicek tiap 2 menit).\nKomplain tercatat: ' + Object.keys(GM_getValue('kompIds2', {})).length : 'Belum aktif — buka sekali halaman KOMPLAIN di seller VCGamers supaya bot belajar alamat datanya.'));
   GM_registerMenuCommand('Isi webhook Discord', () => { const t = prompt('URL webhook Discord untuk notifikasi:', GM_getValue('hook', '')); if (t != null) GM_setValue('hook', t.trim()); });
   const alertDc = (text, key, everyMin = 30, mention = '') => {
     const hook = GM_getValue('hook', ''); if (!hook) return;
@@ -345,7 +360,7 @@
   async function kompRespond() {
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
-    const done = GM_getValue('kompResp', {});
+    const done = GM_getValue('kompResp2', {});
     const list = kqItems.filter(x => x.komplain && x.komplainDone && x.komplainDone.file && x.status === 'terkirim' && !done[String(x.order).toUpperCase()]);
     for (const x of list.slice(0, 1)) {
       const id = String(x.order).toUpperCase();
@@ -353,12 +368,14 @@
         // 1) buka komplain pesanan ini (klik teks ID transaksi di daftar)
         const uuid = GM_getValue('kompUuid', {})[id];
         if (!uuid) { say(`komplain ${id.slice(6, 16)}: id komplain belum diketahui`); continue; }
+        if (await kompDijawab(uuid)) { done[id] = { at: Date.now(), sudah: true }; GM_setValue('kompResp2', done); say(`komplain ${id.slice(6, 16)} sudah dijawab sebelumnya`); continue; }
         if (!location.pathname.endsWith('/' + uuid)) { say(`membuka komplain ${id.slice(6, 16)}…`); location.href = '/seller/obrolan/komplain/' + uuid; return; }
-        await sleep(3000);
+        // tunggu halaman siap (maks 20 dtk)
+        let tolak = null;
+        for (let w = 0; w < 20 && !tolak; w++) { await sleep(1000); if ((document.body.innerText || '').toUpperCase().includes(id)) tolak = byText(/^Tolak Komplain$/i)[0] || null; }
         if (!(document.body.innerText || '').toUpperCase().includes(id)) throw new Error('halaman komplain tidak cocok');
         // 2) Tolak Komplain
-        const tolak = byText(/^Tolak Komplain$/i)[0];
-        if (!tolak) { say(`komplain ${id.slice(6, 16)}: sudah dijawab / tombol "Tolak Komplain" tidak ada`); done[id] = { at: Date.now(), skip: 'tidak ada tombol' }; GM_setValue('kompResp', done); continue; }
+        if (!tolak) throw new Error('tombol "Tolak Komplain" tidak muncul');
         tolak.click(); await sleep(2500);
         const modal = [...document.querySelectorAll('[role="dialog"], .modal, div')].filter(d => vis(d) && d.querySelector('input[type="file"]') && d.querySelector('textarea')).sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0];
         if (!modal) throw new Error('jendela bukti tidak muncul');
@@ -380,15 +397,16 @@
         // 6) kirim
         const btn = [...modal.querySelectorAll('button')].filter(b => vis(b) && !b.disabled && !/batal|cancel/i.test(b.innerText)).pop();
         if (!btn) throw new Error('tombol kirim tidak aktif (cek unggahan/centang)');
-        btn.click(); await sleep(4000);
-        done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp', done);
+        btn.click(); await sleep(5000);
+        if (!(await kompDijawab(uuid))) { await sleep(5000); if (!(await kompDijawab(uuid))) throw new Error('sudah klik kirim tapi VCGamers belum mencatat respon'); }
+        done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp2', done);
         note(x.order, 'komplain-jawab', true, 'komplain dijawab otomatis: Tolak Komplain + SS history');
         say(`✅ komplain ${id.slice(6, 16)} dijawab (Tolak Komplain + SS history)`);
       } catch (e) {
         say(`komplain ${id.slice(6, 16)} gagal dijawab: ${e.message}`);
         note(x.order, 'komplain-jawab', false, e.message);
-        const fl = GM_getValue('kompFail', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail', fl);
-        if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp', done); }   // 3x gagal → berhenti, jawab manual
+        const fl = GM_getValue('kompFail2', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail2', fl);
+        if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp2', done); alertDc(`🚨 Komplain ${x.order} (@${x.timTo || x.user}) GAGAL dijawab otomatis 3x — jawab manual di VCGamers: Tolak Komplain + SS history`, 'kompstop' + id, 60); }   // 3x gagal → berhenti, jawab manual
       }
     }
   }
@@ -738,6 +756,7 @@
         say('🚨 TAB KOMPLAIN — cek daftar komplain tiap 30 detik (tidak memproses pesanan)');
         window.__kompAt = 0; try { await kompTick(); } catch (e) {}
         try { await kompRespond(); } catch (e) { say('jawab komplain: ' + e.message); }
+        try { await flushLog(); } catch (e) {}
         setTimeout(tick, 30000); return;
       }
       // hanya 1 tab VCGamers yang boleh memproses pesanan; tab lain otomatis jadi tab chat
