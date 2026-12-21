@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797868600-68F7B541-170F1241",
+ "action": "auto",
+ "nonce": "mxxitbhr1ioso",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "Ramscuyyy",
+ "display": "Kiyyyyyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2200 → 1800",
+ "balance": 1800,
+ "nick": "Kiyyyyyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ramscuyyy",
+ "to_nick": "Kiyyyyyy",
+ "shots": [
+  "auto_01_cari_Ramscuyyy.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:03:02.234815+00:00"
+}
