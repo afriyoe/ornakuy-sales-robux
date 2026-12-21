@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797867548-4C77F670-85C5C903",
+ "action": "auto",
+ "nonce": "mxxikydxhjfem",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 400,
+ "user": "ELzenn357",
+ "display": "ELzen357",
+ "state": "konfirmasi",
+ "msg": "Username @ELzenn357 ADA di Roblox, tapi display name-nya 'ELzenn357' — di pesanan 'ELzen357'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 12183220638,
+ "rbx_name": "ELzenn357",
+ "rbx_display": "ELzenn357",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-21T16:54:42.520898+00:00"
+}
