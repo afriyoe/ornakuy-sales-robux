@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797839313-6AFFC7B8-D566C5E5",
+ "action": "auto",
+ "nonce": "mxwz50eutpny9",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "botohi181",
+ "robux": 400,
+ "user": "MaybeItsKaeL",
+ "display": "Kaelus",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1299 → 899",
+ "balance": 899,
+ "nick": "Kaelus",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "MaybeItsKaeL",
+ "to_nick": "Kaelus",
+ "shots": [
+  "auto_01_cari_MaybeItsKaeL.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T07:51:42.479143+00:00"
+}
