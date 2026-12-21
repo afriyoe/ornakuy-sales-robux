@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797842787-BA0833B5-41390457",
+ "action": "auto",
+ "nonce": "mxx16t7f4t5wr",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 1000,
+ "user": "raja2aja",
+ "display": "ganii",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3200 → 2200",
+ "balance": 2200,
+ "nick": "ganii",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raja2aja",
+ "to_nick": "ganii",
+ "shots": [
+  "auto_01_cari_raja2aja.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T08:48:50.368719+00:00"
+}
