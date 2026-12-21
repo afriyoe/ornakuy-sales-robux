@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797869445-3DA1E1FC-FC1AD103",
+ "action": "auto",
+ "nonce": "mxxj12g2jkazz",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 800,
+ "user": "Unanomali03",
+ "display": "Unanomali03",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1400 → 600",
+ "balance": 600,
+ "nick": "Unanomali03",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Unanomali03",
+ "to_nick": "Unanomali03",
+ "shots": [
+  "auto_01_cari_Unanomali03.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T17:08:33.735110+00:00"
+}
