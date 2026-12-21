@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797829030-0793490C-D9F9BBCE",
- "action": "prepare",
- "nonce": "mxwutttgzcapr",
+ "action": "auto",
+ "nonce": "mxwv1yxnq0swi",
  "pad": "ACP6B19K21MCGKKD",
  "account": "botohi181",
  "robux": 500,
@@ -9,13 +9,13 @@
  "display": "46dILl_4h",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Abdillah_555313 / 46dILl_4h)",
- "balance": 2999,
+ "balance": 2599,
  "retry": false,
  "shots": [
-  "prepare_01_cari_Abdillah_555313.jpg",
-  "prepare_02_cari_bdillah_555313.jpg",
-  "prepare_03_cari_46dILl_4h.jpg",
-  "prepare_04_tidak_ketemu.jpg"
+  "auto_01_cari_Abdillah_555313.jpg",
+  "auto_02_cari_bdillah_555313.jpg",
+  "auto_03_cari_46dILl_4h.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T05:51:53.742288+00:00"
+ "at": "2026-12-21T05:58:24.802826+00:00"
 }
