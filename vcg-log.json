@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T08:41:41.213Z",
-  "order": "chat-bayuimanalakbar",
-  "step": "balas-chat",
-  "ok": true,
-  "msg": "lainnya: oke kak, bentar aku cek dulu ya"
- },
- {
   "at": "2026-12-20T08:43:20.423Z",
   "order": "chat-bayuimanalakbar",
   "step": "balas-chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-21T08:29:03.996Z",
+  "order": "TRXOD-1797841501-1B1F29CC-FEACE27D",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
