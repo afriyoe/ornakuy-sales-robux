@@ -1,22 +1,21 @@
 {
  "order": "TRXOD-1797853815-EB8698F8-34FC0DF2",
  "action": "auto",
- "nonce": "mxx8jrgwld6hn",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "feioanxmk02",
+ "nonce": "mxxeejn3ol2t4",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
  "robux": 500,
  "user": "verse1uft",
  "display": "Butterscotch",
  "state": "tidak_ketemu",
- "msg": "Layar konfirmasi tidak menunjukkan @Verse1uft (terbaca: KirimRobux, Bergabungpada2025, SSS, (® Kirim Robux, © 1.200, Butterscotch)",
- "balance": 1200,
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Verse1uft / Butterscotch)",
+ "balance": 500,
  "retry": false,
- "to_user": "Verse1uft",
- "to_nick": "Butterscotch",
  "shots": [
   "auto_01_cari_Verse1uft.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_cek_username.jpg"
+  "auto_02_cari_erse1uft.jpg",
+  "auto_03_cari_Butterscotch.jpg",
+  "auto_04_tidak_ketemu.jpg"
  ],
- "at": "2026-12-21T12:14:39.495651+00:00"
+ "at": "2026-12-21T15:01:18.113909+00:00"
 }
