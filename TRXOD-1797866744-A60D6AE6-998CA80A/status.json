@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797866744-A60D6AE6-998CA80A",
+ "action": "auto",
+ "nonce": "mxxida4u0kep2",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 800,
+ "user": "snaxhshjhs",
+ "display": "Tr1v0n",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Tr1v0n",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "snaxhshjhs",
+ "to_nick": "Tr1v0n",
+ "shots": [
+  "auto_01_cari_snaxhshjhs.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-21T16:50:36.296402+00:00"
+}
