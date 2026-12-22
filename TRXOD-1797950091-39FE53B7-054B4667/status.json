@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1797950091-39FE53B7-054B4667",
- "action": "auto",
- "nonce": "mxytfazxwhsgt",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "feioanxmk02",
- "robux": 400,
- "user": "cchibievin",
- "display": "chee",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/asyncCmd: [-1] Expecting value: line 1 column 1 (char 0)",
- "retry": true,
- "shots": [
-  "auto_01_daftar_akun.jpg"
- ],
- "at": "2026-12-22T14:48:19.100487+00:00"
-}
+{"order":"TRXOD-1797950091-39FE53B7-054B4667","state":"terkirim","bukti":"bukti_tim.jpg","account":"Haffiw13","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-22T15:02:35.113Z","to_user":"cchibievin","user":"cchibievin","display":"chee","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @cchibievin"}
