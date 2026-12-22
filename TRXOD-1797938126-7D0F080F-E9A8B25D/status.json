@@ -1,18 +1,29 @@
 {
  "order": "TRXOD-1797938126-7D0F080F-E9A8B25D",
  "action": "auto",
- "nonce": "mxym011zes2v0",
+ "nonce": "mxymfntrbwrik",
  "pad": "ACP6C3A0B8URC0EH",
  "account": "Ldofiw22",
  "robux": 400,
  "user": "ichsanboys",
  "display": "ichsanboys",
- "state": "konfirmasi",
- "msg": "Username @ichsanboys ADA di Roblox, tapi display name-nya 'V4MP' — di pesanan 'ichsanboys'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11790271023,
- "rbx_name": "ichsanboys",
- "rbx_display": "V4MP",
+ "state": "akun_limit",
+ "msg": "Akun Ldofiw22 melampaui batas harian kirim Robux (popup Roblox) · saldo 499 → 499",
+ "balance": 499,
+ "nick": "V4MP",
  "retry": false,
- "shots": [],
- "at": "2026-12-22T11:17:50.005110+00:00"
+ "to_user": "ichsanboys",
+ "to_nick": "V4MP",
+ "shots": [
+  "auto_01_cari_ichsanboys.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg",
+  "auto_07_cek_saldo.jpg",
+  "auto_08_cek_saldo.jpg",
+  "auto_09_cek_saldo.jpg"
+ ],
+ "at": "2026-12-22T11:35:55.589046+00:00"
 }
