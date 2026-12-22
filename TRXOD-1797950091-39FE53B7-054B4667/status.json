@@ -1,22 +1,17 @@
 {
  "order": "TRXOD-1797950091-39FE53B7-054B4667",
  "action": "auto",
- "nonce": "mxyt8hhk2gsvq",
+ "nonce": "mxytfazxwhsgt",
  "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu156",
+ "account": "feioanxmk02",
  "robux": 400,
  "user": "cchibievin",
  "display": "chee",
  "state": "gagal",
- "msg": "Jumlah 400 tidak terlihat di layar",
- "balance": 1599,
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [-1] Expecting value: line 1 column 1 (char 0)",
  "retry": true,
- "to_user": "cchibievin",
- "to_nick": "chee",
  "shots": [
-  "auto_01_cari_cchibievin.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-22T14:44:44.819708+00:00"
+ "at": "2026-12-22T14:48:19.100487+00:00"
 }
