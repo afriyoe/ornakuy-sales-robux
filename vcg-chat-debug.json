@@ -1,12 +1,12 @@
 {
- "at": "2026-12-22T14:13:34.954Z",
+ "at": "2026-12-22T14:23:51.945Z",
  "ver": "2.8",
  "rooms": [
   {
    "id": "35e26615-f740-4d7b-8476-52baa00b6491",
    "unread": 1,
-   "last": "2026-12-22 21:13:32",
-   "type": "TEXT"
+   "last": "2026-12-22 21:23:27",
+   "type": "VIOLATION"
   },
   {
    "id": "b3bece96-cb8f-476b-b14e-bfe1f9c1a325",
@@ -71,7 +71,7 @@
    "seller": null,
    "last": {
     "sender": "3cd31037-c592-4e11-8d9e-c69fffc0a707",
-    "type": "TEXT",
+    "type": "VIOLATION",
     "auto": false,
     "ageMin": 0
    },
