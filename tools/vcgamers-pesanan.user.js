@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.3
+// @version      6.4
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -392,6 +392,16 @@
       W.cancelAnimationFrame = id => { if (map.has(id)) { W.clearTimeout(map.get(id)); map.delete(id); } else batal(id); };
     } catch (e) {}
   })();
+  // tutup jendela yang masih terbuka lalu kembali ke daftar komplain (supaya tab tidak nyangkut di satu komplain)
+  async function kompKembali() {
+    try {
+      for (const d of [...document.querySelectorAll('[role="dialog"]')].filter(vis)) {
+        const b = [...d.querySelectorAll('button')].find(x => /^batal$/i.test((x.innerText || '').trim())) || d.querySelector('button.mantine-Modal-close, button[class*="close"]');
+        if (b) { b.click(); await sleep(800); }
+      }
+    } catch (e) {}
+    if (/\/komplain\/[0-9a-f-]{36}/.test(location.pathname)) location.href = '/seller/obrolan/komplain';
+  }
   async function kompRespond() {
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
@@ -462,13 +472,18 @@
         done[id] = { at: Date.now(), ok: true }; GM_setValue('kompResp5', done);
         note(x.order, 'komplain-jawab', true, 'komplain dijawab otomatis: Tolak Komplain + SS history');
         say(`✅ komplain ${id.slice(6, 16)} dijawab (Tolak Komplain + SS history)`);
+        try { await flushLog(); } catch (e2) {}
+        await kompKembali(); return;
       } catch (e) {
         say(`komplain ${id.slice(6, 16)} gagal dijawab: ${e.message}`);
         note(x.order, 'komplain-jawab', false, e.message);
         const FK = 'kompFail-' + ((typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || ''), fl = GM_getValue(FK, {}); fl[id] = (fl[id] || 0) + 1; GM_setValue(FK, fl);
+        try { await flushLog(); } catch (e2) {}
         if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true, v: (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '' }; GM_setValue('kompResp5', done); alertDc(`🚨 Komplain ${x.order} (@${x.timTo || x.user}) GAGAL dijawab otomatis 3x — jawab manual di VCGamers: Tolak Komplain + SS history`, 'kompstop' + id, 60); }   // 3x gagal → berhenti, jawab manual
+        await kompKembali(); return;   // gagal → tutup jendela & kembali ke daftar; dicoba lagi di putaran berikutnya
       }
     }
+    if (!kerja) await kompKembali();   // tidak ada yang perlu dijawab → jangan diam di halaman satu komplain
   }
   async function shotBlob(order, name) {
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${safeId(order)}/${name}?ref=${BRANCH}`,
