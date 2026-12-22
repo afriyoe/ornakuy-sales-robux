@@ -1,18 +1,17 @@
 {
  "order": "TRXOD-1797950093-9B5AE4E2-517EC77E",
  "action": "auto",
- "nonce": "mxytjsi13dx1r",
+ "nonce": "mxytoaigmbjne",
  "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu156",
+ "account": "feioanxmk02",
  "robux": 1000,
  "user": "riadbestest",
  "display": "beeyuh",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan fikeyu156",
- "retry": false,
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [-1] Expecting value: line 1 column 1 (char 0)",
+ "retry": true,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-22T14:51:52.408901+00:00"
+ "at": "2026-12-22T14:56:30.396535+00:00"
 }
