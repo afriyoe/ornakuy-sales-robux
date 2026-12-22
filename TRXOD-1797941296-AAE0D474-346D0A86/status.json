@@ -1,18 +1,24 @@
 {
  "order": "TRXOD-1797941296-AAE0D474-346D0A86",
  "action": "auto",
- "nonce": "mxynu91ecwydk",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "Fcyb432",
+ "nonce": "mxyoa4h6olxkg",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
  "robux": 400,
  "user": "Stevahjjsj",
  "display": "Stevahjjsj_SMPE",
- "state": "konfirmasi",
- "msg": "Username @stevahjjsj ADA di Roblox, tapi display name-nya 'ES_TEPAN' — di pesanan 'Stevahjjsj_SMPE'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 3827302075,
- "rbx_name": "stevahjjsj",
- "rbx_display": "ES_TEPAN",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @stevahjjsj (terbaca: KirimRobux, stevahijsj, Bergabungpada2022, Ss, (® Kirim Robux, © 3.300, ta)",
+ "balance": 3300,
  "retry": false,
- "shots": [],
- "at": "2026-12-22T12:09:04.347966+00:00"
+ "to_user": "stevahjjsj",
+ "to_nick": "ES_TEPAN",
+ "shots": [
+  "auto_01_cari_stevahjjsj.jpg",
+  "auto_02_cari_stevahjjs.jpg",
+  "auto_03_cari_tevahjjsj.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_cek_username.jpg"
+ ],
+ "at": "2026-12-22T12:23:40.991525+00:00"
 }
