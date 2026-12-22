@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797956699-1BAAD0DA-31008A4C",
+ "action": "auto",
+ "nonce": "mxyx0yzl8000q",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 400,
+ "user": "Dynoza104",
+ "display": "Dynoza104",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1300 → 900",
+ "balance": 900,
+ "nick": "Daffya",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Dynoza104",
+ "to_nick": "Daffya",
+ "shots": [
+  "auto_01_cari_Dynoza104.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T16:27:53.608077+00:00"
+}
