@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797926365-5D206287-98022A13",
+ "action": "auto",
+ "nonce": "mxyezxssjkjjz",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "cindyvaleriaa",
+ "display": "cin",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "Cin",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "cindyvaleriaa",
+ "to_nick": "Cin",
+ "shots": [
+  "auto_01_cari_cindyvaleriaa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T08:03:22.100749+00:00"
+}
