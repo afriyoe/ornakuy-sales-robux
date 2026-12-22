@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797931572-56D73BEE-12A5F8EC",
+ "action": "auto",
+ "nonce": "mxyi2jf1rx6pg",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
+ "robux": 400,
+ "user": "jdn7eirn",
+ "display": "jdn7eirn",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1199 → 799",
+ "balance": 799,
+ "nick": "nimotampan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "jdn7eirn",
+ "to_nick": "nimotampan",
+ "shots": [
+  "auto_01_cari_jdn7eirn.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T09:28:57.275071+00:00"
+}
