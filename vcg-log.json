@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T17:22:18.781Z",
-  "order": "TRXOD-1797856076-F10F4966-766C1BF8",
-  "step": "komplain-jawab",
-  "ok": false,
-  "msg": "tombol \"Tolak Komplain\" tidak muncul"
- },
- {
   "at": "2026-12-21T17:26:14.137Z",
   "order": "TRXOD-1797856076-F10F4966-766C1BF8",
   "step": "komplain-jawab",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-22T07:05:15.791Z",
+  "order": "TRXOD-1797842752-71CE0838-8A518CBB",
+  "step": "komplain-jawab",
+  "ok": true,
+  "msg": "komplain dijawab otomatis: Tolak Komplain + SS history"
  }
 ]
