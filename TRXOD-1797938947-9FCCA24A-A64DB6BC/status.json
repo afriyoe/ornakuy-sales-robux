@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797938947-9FCCA24A-A64DB6BC",
+ "action": "auto",
+ "nonce": "mxymhl19oqgx4",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "LiuTan4296",
+ "display": "XENO",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1900 → 1500",
+ "balance": 1500,
+ "nick": "XENO",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LiuTan4296",
+ "to_nick": "XENO",
+ "shots": [
+  "auto_01_cari_LiuTan4296.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:32:34.150249+00:00"
+}
