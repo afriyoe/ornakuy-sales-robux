@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797904678-089CD10F-212A92CB",
  "action": "auto",
- "nonce": "mxy21u00mx7ol",
- "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw21",
+ "nonce": "mxy289fqzt1o9",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
  "robux": 500,
  "user": "thjw061",
  "display": "仁了仁了仁了仁了・一一仁了・一一仁了・・",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (thjw061 / 仁了仁了仁了仁了・一一仁了・一一仁了・・)",
- "balance": 1800,
+ "balance": 4999,
  "retry": false,
  "shots": [
   "auto_01_cari_thjw061.jpg",
@@ -18,5 +18,5 @@
   "auto_04_cari_仁了仁了仁了仁了一一仁了一一仁了.jpg",
   "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-22T02:03:30.693821+00:00"
+ "at": "2026-12-22T02:07:51.354977+00:00"
 }
