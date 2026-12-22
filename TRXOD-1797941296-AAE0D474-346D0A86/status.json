@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797941296-AAE0D474-346D0A86",
+ "action": "auto",
+ "nonce": "mxynu91ecwydk",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "Stevahjjsj",
+ "display": "Stevahjjsj_SMPE",
+ "state": "konfirmasi",
+ "msg": "Username @stevahjjsj ADA di Roblox, tapi display name-nya 'ES_TEPAN' — di pesanan 'Stevahjjsj_SMPE'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 3827302075,
+ "rbx_name": "stevahjjsj",
+ "rbx_display": "ES_TEPAN",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-22T12:09:04.347966+00:00"
+}
