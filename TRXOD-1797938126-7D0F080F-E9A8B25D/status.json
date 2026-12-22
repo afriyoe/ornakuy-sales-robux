@@ -1,29 +1,27 @@
 {
  "order": "TRXOD-1797938126-7D0F080F-E9A8B25D",
  "action": "auto",
- "nonce": "mxymfntrbwrik",
+ "nonce": "mxymoccgo3i9d",
  "pad": "ACP6C3A0B8URC0EH",
- "account": "Ldofiw22",
+ "account": "Ldofiw23",
  "robux": 400,
  "user": "ichsanboys",
  "display": "ichsanboys",
- "state": "akun_limit",
- "msg": "Akun Ldofiw22 melampaui batas harian kirim Robux (popup Roblox) · saldo 499 → 499",
- "balance": 499,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5400 → 5000",
+ "balance": 5000,
  "nick": "V4MP",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "ichsanboys",
  "to_nick": "V4MP",
  "shots": [
-  "auto_01_cari_ichsanboys.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg",
-  "auto_07_cek_saldo.jpg",
-  "auto_08_cek_saldo.jpg",
-  "auto_09_cek_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_ichsanboys.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-22T11:35:55.589046+00:00"
+ "at": "2026-12-22T11:39:15.013908+00:00"
 }
