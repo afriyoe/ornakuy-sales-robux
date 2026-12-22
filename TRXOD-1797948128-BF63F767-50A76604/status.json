@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797948128-BF63F767-50A76604",
+ "action": "auto",
+ "nonce": "mxyrz7qyyldtx",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 400,
+ "user": "1082fad",
+ "display": "1082fad",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2799 → 2399",
+ "balance": 2399,
+ "nick": "1082fad",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "1082fad",
+ "to_nick": "1082fad",
+ "shots": [
+  "auto_01_cari_1082fad.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T14:06:26.805311+00:00"
+}
