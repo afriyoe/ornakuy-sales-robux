@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1797942455-1D2E9909-B9DB5A27",
+ "action": "auto",
+ "nonce": "mxyojry5lyw97",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
+ "robux": 400,
+ "user": "Yonzkalahsegalanya",
+ "display": "arya",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · dicek ulang: saldo 409 → 9",
+ "balance": 9,
+ "nick": "arya",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Yonzkalahsegalanya",
+ "to_nick": "arya",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Yonzkalahsegalanya.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-22T12:31:36.790634+00:00"
+}
