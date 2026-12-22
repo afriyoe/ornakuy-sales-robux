@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797938126-7D0F080F-E9A8B25D",
+ "action": "auto",
+ "nonce": "mxym011zes2v0",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 400,
+ "user": "ichsanboys",
+ "display": "ichsanboys",
+ "state": "konfirmasi",
+ "msg": "Username @ichsanboys ADA di Roblox, tapi display name-nya 'V4MP' — di pesanan 'ichsanboys'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11790271023,
+ "rbx_name": "ichsanboys",
+ "rbx_display": "V4MP",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-22T11:17:50.005110+00:00"
+}
