@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797939428-95B23F3C-3408E864",
+ "action": "auto",
+ "nonce": "mxyn43fonftok",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "rexxy_0010",
+ "display": "Rexxy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5099 → 4699",
+ "balance": 4699,
+ "nick": "Rexxy",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "rexxy_0010",
+ "to_nick": "Rexxy",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_rexxy_0010.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:50:41.405964+00:00"
+}
