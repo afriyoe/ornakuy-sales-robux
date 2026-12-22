@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797937951-BCAD1E6A-B170E7E5",
+ "action": "auto",
+ "nonce": "mxylvj17iczl8",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "zalfa32023",
+ "display": "Zalfa_haterakudav",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2700 → 2300",
+ "balance": 2300,
+ "nick": "Zalfa_haterakudav",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zalfa32023",
+ "to_nick": "Zalfa_haterakudav",
+ "shots": [
+  "auto_01_cari_zalfa32023.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:15:32.215166+00:00"
+}
