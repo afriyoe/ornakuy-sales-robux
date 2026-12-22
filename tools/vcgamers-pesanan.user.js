@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.1
+// @version      6.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -29,11 +29,12 @@
       if (ids.length) kompAdd(ids);
     } catch (e) {}
   }
-  async function kompAdd(ids, selesai) {
+  async function kompAdd(ids, selesai, batas) {
     const m = GM_getValue('kompIds2', {}), baru = ids.filter(i => !m[i] || m[i] === 'pending');
     const sel = (selesai || []).filter(i => m[i] !== 'done');
-    if (!baru.length && !sel.length) return;
-    const simpan = () => { const n = GM_getValue('kompIds2', {}); baru.forEach(i => { if (n[i] !== 'done') n[i] = Date.now(); }); sel.forEach(i => { n[i] = 'done'; }); GM_setValue('kompIds2', n); };
+    const dlLama = GM_getValue('kompDl', {}), dl = Object.fromEntries(Object.entries(batas || {}).filter(([k, v]) => v && dlLama[k] !== v));
+    if (!baru.length && !sel.length && !Object.keys(dl).length) return;
+    const simpan = () => { GM_setValue('kompDl', Object.assign(GM_getValue('kompDl', {}), dl)); const n = GM_getValue('kompIds2', {}); baru.forEach(i => { if (n[i] !== 'done') n[i] = Date.now(); }); sel.forEach(i => { n[i] = 'done'; }); GM_setValue('kompIds2', n); };
     baru.forEach(i => { if (!m[i]) m[i] = 'pending'; }); GM_setValue('kompIds2', m);   // 'pending' = belum tersimpan di GitHub → dicoba lagi
     try {
       const tok = GM_getValue('token', ''); if (!tok) return;
@@ -45,7 +46,8 @@
         data.items = data.items || {};
         let ch = false;
         for (const i of baru) if (!data.items[i]) { data.items[i] = { at: Date.now() }; ch = true; }
-        for (const i of sel) if (data.items[i] && !data.items[i].done) { data.items[i].done = Date.now(); ch = true; }   // sudah dijawab / selesai di VCGamers
+        for (const i of sel) if (data.items[i] && !data.items[i].done) { data.items[i].done = Date.now(); ch = true; }
+        for (const [i, v] of Object.entries(dl)) if (data.items[i] && data.items[i].deadline !== v) { data.items[i].deadline = v; ch = true; }   // batas waktu respon VCGamers (WIB)   // sudah dijawab / selesai di VCGamers
         for (const k of Object.keys(data.items)) if (Date.now() - (data.items[k].at || 0) > 14 * 864e5) { delete data.items[k]; ch = true; }
         if (!ch) { simpan(); return; }
         const r = await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
@@ -96,8 +98,8 @@
         if (!Array.isArray(a)) { ok = false; break; }
         arr.push(...a); if (a.length < 25) break;
       }
-      const map = GM_getValue('kompUuid', {}), ids = [], aktif = {};
-      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.id; } }
+      const map = GM_getValue('kompUuid', {}), ids = [], aktif = {}, batas = {};
+      for (const o of arr) { const t = (JSON.stringify(o).match(TRX_RE) || [])[0]; if (t && o.id) { const T = t.toUpperCase(); map[T] = o.id; aktif[T] = o.id; if (o.deadline_datetime) batas[T] = String(o.deadline_datetime); } }
       GM_setValue('kompUuid', map); GM_setValue('kompUrl', 'api'); if (ok) GM_setValue('kompAktif', Object.keys(aktif));
       // sudah dijawab penjual (ada pesan "Respon Penjual" di ruang komplain) atau sudah tidak ada di "Dalam Proses" → selesai
       const kid = GM_getValue('kompIds2', {}), sel = [];
@@ -106,7 +108,7 @@
         if (await kompDijawab(aktif[T])) sel.push(T); else ids.push(T);
       }
       if (ok) for (const T of Object.keys(kid)) if (kid[T] !== 'done' && !(T in aktif)) sel.push(T);
-      if (ids.length || sel.length) await kompAdd(ids, sel);
+      if (ids.length || sel.length || Object.keys(batas).length) await kompAdd(ids, sel, batas);
     } catch (e) {}
   }
   (function learnChatApi() {
