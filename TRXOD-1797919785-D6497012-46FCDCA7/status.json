@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797919785-D6497012-46FCDCA7",
+ "action": "auto",
+ "nonce": "mxyb5i7gvasn2",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
+ "robux": 500,
+ "user": "Yaliban57",
+ "display": "MACQUEEN",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Yaliban57 / MACQUEEN)",
+ "balance": 4199,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Yaliban57.jpg",
+  "auto_02_cari_Yaliban5.jpg",
+  "auto_03_cari_aliban57.jpg",
+  "auto_04_cari_MACQUEEN.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-22T06:18:45.235365+00:00"
+}
