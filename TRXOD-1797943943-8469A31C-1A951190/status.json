@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797943943-8469A31C-1A951190",
+ "action": "auto",
+ "nonce": "mxypgyxg43gv0",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "bblo_50",
+ "display": "IMBEA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1499 → 1099",
+ "balance": 1099,
+ "nick": "IMBEA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bblo_50",
+ "to_nick": "IMBEA",
+ "shots": [
+  "auto_01_cari_bblo_50.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T12:56:05.562378+00:00"
+}
