@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797901331-280B19BA-BF4548F7",
+ "action": "auto",
+ "nonce": "mxy04dplymvom",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 400,
+ "user": "Jualikan25",
+ "display": "BOTUNA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "BOTUNA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Jualikan25",
+ "to_nick": "BOTUNA",
+ "shots": [
+  "auto_01_cari_Jualikan25.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T01:06:44.214666+00:00"
+}
