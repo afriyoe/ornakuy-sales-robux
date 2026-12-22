@@ -1,20 +1,28 @@
 {
  "order": "TRXOD-1797899843-93014474-132C0A8A",
- "action": "prepare",
- "nonce": "mxxzoipucmj7m",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu155",
+ "action": "auto",
+ "nonce": "mxxzssy7c9q0c",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
  "robux": 1500,
  "user": "KokoAldrichNih",
  "display": "KokoAldrichNih",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (KokoAldrichNih / KokoAldrichNih)",
- "balance": 4999,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.500 Robux · saldo 5000 → 3500",
+ "balance": 3500,
+ "nick": "KokoAldrichNih",
+ "bukti": "auto_07_bukti.jpg",
  "retry": false,
+ "to_user": "KokoAldrichNih",
+ "to_nick": "KokoAldrichNih",
  "shots": [
-  "prepare_01_cari_KokoAldrichNih.jpg",
-  "prepare_02_cari_okoAldrichNih.jpg",
-  "prepare_03_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_KokoAldrichNih.jpg",
+  "auto_03_cari_KokoAldrichNi.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
  ],
- "at": "2026-12-22T00:55:37.380969+00:00"
+ "at": "2026-12-22T01:00:28.113405+00:00"
 }
