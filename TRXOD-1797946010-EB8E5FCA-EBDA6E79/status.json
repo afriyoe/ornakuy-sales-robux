@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797946010-EB8E5FCA-EBDA6E79",
+ "action": "auto",
+ "nonce": "mxyqnupw9mghq",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 400,
+ "user": "ankr93",
+ "display": "idk",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1900 → 1500",
+ "balance": 1500,
+ "nick": "idk",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ankr93",
+ "to_nick": "idk",
+ "shots": [
+  "auto_01_cari_ankr93.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T13:29:25.824115+00:00"
+}
