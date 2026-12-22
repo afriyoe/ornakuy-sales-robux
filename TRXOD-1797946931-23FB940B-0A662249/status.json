@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1797946931-23FB940B-0A662249",
+ "action": "auto",
+ "nonce": "mxyr8wi99i1cj",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 1000,
+ "user": "Bhodet29",
+ "display": "AsepFiree",
+ "state": "akun_limit",
+ "msg": "Akun Ldofiw23 melampaui batas harian kirim Robux (popup Roblox) · saldo 1500 → 1500",
+ "balance": 1500,
+ "nick": "AsepFiree",
+ "retry": false,
+ "to_user": "Bhodet29",
+ "to_nick": "AsepFiree",
+ "shots": [
+  "auto_01_cari_Bhodet29.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg",
+  "auto_07_cek_saldo.jpg",
+  "auto_08_cek_saldo.jpg",
+  "auto_09_cek_saldo.jpg"
+ ],
+ "at": "2026-12-22T13:50:37.610503+00:00"
+}
