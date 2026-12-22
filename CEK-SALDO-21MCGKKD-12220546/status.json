@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-21MCGKKD-12220546",
+ "action": "saldo_all",
+ "nonce": "cekmxya6h35",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Chfch383": 5200
+ },
+ "msg": "Cek saldo: Chfch383 5200\n\n📊 **Rekap**\n• Chfch383 · saldo 5.200 · limit 5.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-22T05:47:56.588974+00:00"
+}
