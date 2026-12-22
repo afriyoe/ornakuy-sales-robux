@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1797949752-F48FD045-4F5BEDF6",
+ "action": "auto",
+ "nonce": "mxysw8k1sydj6",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 800,
+ "user": "x240499",
+ "display": "SAL",
+ "state": "gagal",
+ "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_paket_robux.jpg"
+ ],
+ "at": "2026-12-22T14:33:20.046915+00:00"
+}
