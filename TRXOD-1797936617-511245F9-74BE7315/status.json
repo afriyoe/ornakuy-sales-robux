@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797936617-511245F9-74BE7315",
+ "action": "auto",
+ "nonce": "mxyl3f9om4d9q",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 500,
+ "user": "matcha_lopers4",
+ "display": "UwU",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4399 → 3899",
+ "balance": 3899,
+ "nick": "UwU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "matcha_lopers4",
+ "to_nick": "UwU",
+ "shots": [
+  "auto_01_cari_matcha_lopers4.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T10:54:16.822736+00:00"
+}
