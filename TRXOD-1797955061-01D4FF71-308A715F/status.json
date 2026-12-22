@@ -1,29 +1,27 @@
 {
  "order": "TRXOD-1797955061-01D4FF71-308A715F",
  "action": "auto",
- "nonce": "mxyw24i5m2nuj",
+ "nonce": "mxywbypsg9ni3",
  "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu156",
+ "account": "feioanxmk02",
  "robux": 500,
  "user": "Tiramissyu_00",
  "display": "Ppnaraphu",
- "state": "akun_limit",
- "msg": "Akun fikeyu156 melampaui batas harian kirim Robux (popup Roblox) · saldo 599 → 599",
- "balance": 599,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2800 → 2300",
+ "balance": 2300,
  "nick": "Ppnaraphu",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "Tiramissyu_00",
  "to_nick": "Ppnaraphu",
  "shots": [
-  "auto_01_cari_Tiramissyu_00.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg",
-  "auto_07_cek_saldo.jpg",
-  "auto_08_cek_saldo.jpg",
-  "auto_09_cek_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Tiramissyu_00.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-22T16:06:17.973582+00:00"
+ "at": "2026-12-22T16:09:43.030937+00:00"
 }
