@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797933031-F7F73C6B-535D3976",
+ "action": "auto",
+ "nonce": "mxyixn0un592q",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "sodeddss",
+ "display": "giyu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3100 → 2700",
+ "balance": 2700,
+ "nick": "giyu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sodeddss",
+ "to_nick": "giyu",
+ "shots": [
+  "auto_01_cari_sodeddss.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T09:53:28.441945+00:00"
+}
