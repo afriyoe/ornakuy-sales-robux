@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797925821-6657D1FC-F800DDB3",
+ "action": "auto",
+ "nonce": "mxyem8e4qxbjn",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 1700,
+ "user": "idont_gg",
+ "display": "REALNOOB_7",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 5299 → 5299",
+ "balance": 5299,
+ "nick": "REALNOOB_7",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "idont_gg",
+ "to_nick": "REALNOOB_7",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_idont_gg.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-22T07:54:19.458418+00:00"
+}
