@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1797948039-9C1ECC3F-B53AB869",
+ "action": "auto",
+ "nonce": "mxyrwf2ninlyj",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 400,
+ "user": "RipIndra1234079",
+ "display": "Blue14XFanz",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @RipIndra1234079 (terbaca: SendRobux, Joinedin2024, ess, (@) Send Robux, © 2,799, ww)",
+ "balance": 2799,
+ "retry": false,
+ "to_user": "RipIndra1234079",
+ "to_nick": "Blue14XFanz",
+ "shots": [
+  "auto_01_cari_RipIndra1234079.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_cek_username.jpg"
+ ],
+ "at": "2026-12-22T14:04:13.483798+00:00"
+}
