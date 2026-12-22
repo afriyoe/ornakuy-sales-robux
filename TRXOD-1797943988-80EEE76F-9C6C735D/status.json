@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1797943988-80EEE76F-9C6C735D",
+ "action": "auto",
+ "nonce": "mxypfwds4txar",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 500,
+ "user": "alvln1295",
+ "display": "alvln1295",
+ "state": "konfirmasi",
+ "msg": "Username @alvln1295 ADA di Roblox, tapi display name-nya 'Alvin1121212' — di pesanan 'alvln1295'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11783583354,
+ "rbx_name": "alvln1295",
+ "rbx_display": "Alvin1121212",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-22T12:53:49.978899+00:00"
+}
