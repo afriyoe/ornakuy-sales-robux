@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1797951233-9A59B937-D2522569",
- "action": "auto",
- "nonce": "mxyuyn01h3bbx",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu156",
- "robux": 500,
- "user": "trsiaax",
- "display": "lovely_ona",
- "state": "gagal",
- "msg": "Error: /vsphone/api/padApi/padTaskDetail: [-1] Expecting value: line 1 column 1 (char 0)",
- "retry": true,
- "shots": [],
- "at": "2026-12-22T15:32:04.886503+00:00"
-}
+{"order":"TRXOD-1797951233-9A59B937-D2522569","state":"terkirim","bukti":"bukti_tim.jpg","account":"feioanxmk02","pad":"ACP6C3A0F0NYPGYG","manual":true,"by":"yori","at":"2026-12-22T15:37:30.694Z","to_user":"trsiaax","user":"trsiaax","display":"lovely_ona","amount":500,"msg":"Dikirim manual oleh tim (yori) ke @trsiaax"}
