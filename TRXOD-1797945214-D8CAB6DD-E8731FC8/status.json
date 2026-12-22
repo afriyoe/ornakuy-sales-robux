@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797945214-D8CAB6DD-E8731FC8",
+ "action": "auto",
+ "nonce": "mxyq74t5axutc",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 500,
+ "user": "fushiguro_renb",
+ "display": "Kazuha",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 599 → 99",
+ "balance": 99,
+ "nick": "Kazuha",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fushiguro_renb",
+ "to_nick": "Kazuha",
+ "shots": [
+  "auto_01_cari_fushiguro_renb.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T13:16:26.891184+00:00"
+}
