@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797907729-1B332434-30BFF71E",
+ "action": "auto",
+ "nonce": "mxy3us88kgsp0",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 400,
+ "user": "Dapa55512",
+ "display": "Dapa55512",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1800 → 1400",
+ "balance": 1400,
+ "nick": "DORDOR",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Dapa55512",
+ "to_nick": "DORDOR",
+ "shots": [
+  "auto_01_cari_Dapa55512.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T02:51:48.804084+00:00"
+}
