@@ -1,0 +1,27 @@
+{
+ "order": "CEK-SALDO-B8URC0EH-12220546",
+ "action": "saldo_all",
+ "nonce": "cekmxya6ffv",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Ldofiw22": 5299,
+  "Ldofiw23": 5400,
+  "Ldofiw21": 200
+ },
+ "msg": "Cek saldo: Ldofiw22 5299, Ldofiw23 5400, Ldofiw21 200\n\n📊 **Rekap**\n• Ldofiw22 · saldo 5.299 · limit 5.300\n• Ldofiw23 · saldo 5.400 · limit 5.400\n• Ldofiw21 · saldo 200 · limit 200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Ldofiw22.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Ldofiw23.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_Ldofiw21.jpg"
+ ],
+ "at": "2026-12-22T05:50:19.762577+00:00"
+}
