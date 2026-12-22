@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797938727-45413AA2-0CCDF21F",
+ "action": "auto",
+ "nonce": "mxymc8ieg6ir5",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 1000,
+ "user": "deaycantik4",
+ "display": "CoownAKPxdeayy",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 1499 → 499",
+ "balance": 499,
+ "nick": "CoownAKPxdeayy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "deaycantik4",
+ "to_nick": "CoownAKPxdeayy",
+ "shots": [
+  "auto_01_cari_deaycantik4.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:28:20.843626+00:00"
+}
