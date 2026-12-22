@@ -1,18 +1,1 @@
-{
- "order": "TRXOD-1797924978-CF7DC9C8-E0EF12CB",
- "action": "auto",
- "nonce": "mxye65jgem0z9",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "fikeyu155",
- "robux": 400,
- "user": "Jemo",
- "display": "@Jemoo87",
- "state": "konfirmasi",
- "msg": "Username @Jemo ADA di Roblox, tapi display name-nya 'Jemo' — di pesanan '@Jemoo87'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 551660,
- "rbx_name": "Jemo",
- "rbx_display": "Jemo",
- "retry": false,
- "shots": [],
- "at": "2026-12-22T07:38:35.312116+00:00"
-}
+{"order":"TRXOD-1797924978-CF7DC9C8-E0EF12CB","state":"terkirim","bukti":"bukti_tim.jpg","account":"Haffiw13","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-22T08:34:25.525Z","to_user":"Jemoo87","user":"Jemo","display":"@Jemoo87","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @Jemoo87"}
