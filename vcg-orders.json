@@ -1,18 +1,10 @@
 {
- "at": "2026-12-22T11:16:07.728Z",
+ "at": "2026-12-22T11:17:28.551Z",
  "orders": [
   {
    "order": "TRXOD-1797938126-7D0F080F-E9A8B25D",
    "user": "ichsanboys",
    "display": "ichsanboys",
-   "robux": 400,
-   "pendapatan": 46560,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797938066-610A7AEF-DA9E809C",
-   "user": "zalfa32023",
-   "display": "Zalfa_haterakudav",
    "robux": 400,
    "pendapatan": 46560,
    "deadline": 0
@@ -146,11 +138,11 @@
    "deadline": 0
   },
   {
-   "order": "TRXOD-1797938057-7B72EED4-0570F618",
-   "user": "fatih_28382",
-   "display": "Penjagasurgafatih",
-   "robux": 2000,
-   "pendapatan": 237984,
+   "order": "TRXOD-1797938066-610A7AEF-DA9E809C",
+   "user": "zalfa32023",
+   "display": "Zalfa_haterakudav",
+   "robux": 400,
+   "pendapatan": 46560,
    "deadline": 0
   }
  ]
