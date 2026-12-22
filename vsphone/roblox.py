@@ -789,6 +789,14 @@ class Robux:
         hit = next((r for r in exact if not d or norm(r["nick"]) == norm(d)), None)
         if hit:
             return hit
+        # Username Roblox itu unik. Server Roblox sudah memastikan @username ini ADA dan display name-nya = pesanan,
+        # jadi baris dengan @username persis = akun yang benar walau display name di layar tidak terbaca
+        # (huruf Jepang/Korea/emoji tidak bisa dibaca OCR, mis. "ノバン")
+        if isinstance(api, dict) and api.get("name"):
+            ok = [r for r in exact if raw(r["user"]) == raw(api["name"])]
+            if len(ok) == 1:
+                self.log(f"@{api['name']} persis sama & sudah dicek ke server Roblox (display '{api.get('displayName')}') → akun yang benar (display di layar terbaca '{ok[0]['nick']}')")
+                return dict(ok[0], user=api["name"], nick=api.get("displayName") or ok[0]["nick"])
         if not d and len(exact) == 1:
             return exact[0]
         # ATURAN KETAT: username DAN display name harus sama. Display name beda → bukan akun pembeli (contoh: @hawky ≠ @YeonjunRenjun23 "Hawky")
