@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797923754-15797980-FA544BAE",
+ "action": "auto",
+ "nonce": "mxydepk6fyy4a",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
+ "robux": 500,
+ "user": "grivy94",
+ "display": "Gyv",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 3399 → 2899",
+ "balance": 2899,
+ "nick": "Gyv",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "grivy94",
+ "to_nick": "Gyv",
+ "shots": [
+  "auto_01_cari_grivy94.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T07:18:31.217878+00:00"
+}
