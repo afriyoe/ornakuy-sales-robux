@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1797949752-F48FD045-4F5BEDF6",
  "action": "auto",
- "nonce": "mxysw8k1sydj6",
+ "nonce": "mxyt0is60exzp",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "fikeyu156",
  "robux": 800,
  "user": "x240499",
  "display": "SAL",
- "state": "gagal",
- "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 2399 → 1599",
+ "balance": 1599,
+ "nick": "SAL",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "x240499",
+ "to_nick": "SAL",
  "shots": [
-  "auto_01_gagal_paket_robux.jpg"
+  "auto_01_cari_x240499.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-22T14:33:20.046915+00:00"
+ "at": "2026-12-22T14:39:16.342549+00:00"
 }
