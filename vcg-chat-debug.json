@@ -1,146 +1,81 @@
 {
- "at": "2026-12-22T00:31:08.957Z",
+ "at": "2026-12-22T00:43:04.028Z",
  "ver": "2.8",
  "rooms": [
   {
+   "id": "36845dd8-cec6-4795-93b9-b68063e0e2b8",
+   "unread": 2,
+   "last": "2026-12-22 07:42:47",
+   "type": "TEXT"
+  },
+  {
    "id": "9534b433-873d-4c51-973e-4a94a5404151",
    "unread": 0,
-   "last": "2026-12-22 07:30:00",
-   "type": ""
-  },
-  {
-   "id": "36845dd8-cec6-4795-93b9-b68063e0e2b8",
-   "unread": 93,
-   "last": "2026-12-22 07:29:14",
+   "last": "2026-12-22 07:39:19",
    "type": "TEXT"
   },
   {
-   "id": "4ee649d2-0097-41e3-9ea7-af72e3acfa39",
-   "unread": 3,
-   "last": "2026-12-22 07:12:01",
-   "type": "TEXT"
-  },
-  {
-   "id": "c452e249-db0c-4595-a857-965504d30e8a",
-   "unread": 6,
-   "last": "2026-12-22 07:21:24",
-   "type": "TEXT"
-  },
-  {
-   "id": "ce1793b6-9e0f-4a6d-940c-b057335d9153",
+   "id": "d33f5967-9be0-43c6-a0e9-2f108be606ff",
    "unread": 0,
-   "last": "2026-12-22 02:36:28",
+   "last": "2026-12-21 19:17:35",
    "type": "TEXT"
   },
   {
-   "id": "63ef74ad-6dbf-44ca-9212-a4712971264c",
+   "id": "ee6756ae-7ebd-4cd7-88cb-ed8237367e55",
    "unread": 0,
-   "last": "2026-12-10 08:03:57",
+   "last": "2026-12-21 19:55:34",
    "type": "TEXT"
   },
   {
-   "id": "9aa919c1-d21e-44b1-a8cc-d364cf56ce59",
-   "unread": 31,
-   "last": "2026-12-21 19:59:56",
-   "type": "TEXT"
-  },
-  {
-   "id": "9e4c2545-7d37-4448-a33e-59bb291a20b3",
-   "unread": 2,
-   "last": "2026-12-21 21:47:11",
-   "type": "TEXT"
-  },
-  {
-   "id": "161cbe07-0316-4139-9026-f042ca5c44fb",
+   "id": "5abec4a6-df83-4d23-b849-fbd5d61103bb",
    "unread": 0,
-   "last": "2026-12-21 17:53:28",
+   "last": "2026-12-21 20:09:03",
    "type": "TEXT"
   },
   {
-   "id": "19157e04-cc7e-4741-af35-a7bd5ee735cf",
-   "unread": 1,
-   "last": "2026-12-22 01:54:50",
+   "id": "24c07d66-19e6-478d-b79d-2b807a6bd4a1",
+   "unread": 0,
+   "last": "2026-12-21 20:15:34",
+   "type": "TEXT"
+  },
+  {
+   "id": "1ea907dd-7b82-4e65-bcb6-ee6f8866796b",
+   "unread": 0,
+   "last": "2026-12-21 20:58:39",
+   "type": "TEXT"
+  },
+  {
+   "id": "4021b2ac-45a9-46fc-83ca-77c97cef9b80",
+   "unread": 0,
+   "last": "2026-12-21 21:01:18",
+   "type": "TEXT"
+  },
+  {
+   "id": "d77507b0-eacf-4a48-ac2a-9885813bdc1e",
+   "unread": 0,
+   "last": "2026-12-21 21:43:03",
+   "type": "TEXT"
+  },
+  {
+   "id": "b57b4ae0-6567-41b3-a003-19e548896e51",
+   "unread": 0,
+   "last": "2026-12-21 21:44:17",
    "type": "TEXT"
   }
  ],
  "diag": [
   {
    "room": "36845dd8-cec6-4795-93b9-b68063e0e2b8",
-   "unread": 93,
+   "unread": 2,
    "buyer": "f5852596-e61d-4c40-9ab9-9a6d66555066",
    "seller": null,
    "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
+    "sender": "f5852596-e61d-4c40-9ab9-9a6d66555066",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 2
+    "ageMin": 0
    },
-   "fromBuyer": false
-  },
-  {
-   "room": "4ee649d2-0097-41e3-9ea7-af72e3acfa39",
-   "unread": 3,
-   "buyer": "1c7ebc53-b63b-49f2-a732-cb9dc947eb52",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 19
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "c452e249-db0c-4595-a857-965504d30e8a",
-   "unread": 6,
-   "buyer": "73d0ee50-cadc-48a1-9257-1f2b93309dbc",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 10
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "9aa919c1-d21e-44b1-a8cc-d364cf56ce59",
-   "unread": 31,
-   "buyer": "e962acfd-f1dd-49a4-896a-e3e8ac95f273",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 691
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "9e4c2545-7d37-4448-a33e-59bb291a20b3",
-   "unread": 2,
-   "buyer": "c7f06888-5b90-4383-882e-0f748708452c",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 584
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "19157e04-cc7e-4741-af35-a7bd5ee735cf",
-   "unread": 1,
-   "buyer": "eb44391a-f68e-42fe-88d8-3a7b28a816cf",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 336
-   },
-   "fromBuyer": false
+   "fromBuyer": true
   }
  ]
 }
