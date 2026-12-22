@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-22T00:41:43.767Z",
-  "order": "TRXOD-1797867254-9455A538-09751B3D",
-  "step": "komplain-jawab",
-  "ok": false,
-  "msg": "Failed to construct 'PointerEvent': Failed to read the 'view' property from 'UIEventInit': Failed to convert value to 'Window'."
- },
- {
   "at": "2026-12-22T00:44:07.545Z",
   "order": "TRXOD-1797900127-5212FF4F-90E0CF73",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat-nk1",
   "ok": true,
   "msg": "chat: username tidak ketemu, minta screenshot akun"
+ },
+ {
+  "at": "2026-12-22T08:35:04.281Z",
+  "order": "TRXOD-1797924978-CF7DC9C8-E0EF12CB",
+  "step": "chat",
+  "ok": true,
+  "msg": "bukti + pesan terkirim"
  }
 ]
