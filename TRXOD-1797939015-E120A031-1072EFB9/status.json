@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797939015-E120A031-1072EFB9",
+ "action": "auto",
+ "nonce": "mxymn18w3eymx",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 400,
+ "user": "CiloCat",
+ "display": "CVA_NATURE",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1000 → 600",
+ "balance": 600,
+ "nick": "CVA_NATURE",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CiloCat",
+ "to_nick": "CVA_NATURE",
+ "shots": [
+  "auto_01_cari_CiloCat.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:36:50.434589+00:00"
+}
