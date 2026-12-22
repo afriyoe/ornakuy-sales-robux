@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797941766-5A4F7400-091AA6A6",
+ "action": "auto",
+ "nonce": "mxyo6oh6sx2y3",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 500,
+ "user": "zahraajah890",
+ "display": "AMCxraaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2799 → 2299",
+ "balance": 2299,
+ "nick": "AMCxraaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zahraajah890",
+ "to_nick": "AMCxraaa",
+ "shots": [
+  "auto_01_cari_zahraajah890.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T12:20:03.191084+00:00"
+}
