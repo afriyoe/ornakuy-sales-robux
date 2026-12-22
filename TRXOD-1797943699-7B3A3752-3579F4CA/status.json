@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797943699-7B3A3752-3579F4CA",
+ "action": "auto",
+ "nonce": "mxypbex0r8olq",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "Zero_DPO",
+ "display": "Zero_DPO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1899 → 1499",
+ "balance": 1499,
+ "nick": "JESTER",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Zero_DPO",
+ "to_nick": "JESTER",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Zero_DPO.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-22T12:52:38.651497+00:00"
+}
