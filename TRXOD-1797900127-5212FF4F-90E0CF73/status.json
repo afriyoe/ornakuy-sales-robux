@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1797900127-5212FF4F-90E0CF73",
  "action": "auto",
- "nonce": "mxxzddpgmvi64",
+ "nonce": "mxxzjt0t4e8ik",
  "pad": "ACP6C3A0B8URC0EH",
  "account": "Ldofiw23",
  "robux": 400,
  "user": "Tabrakanseped",
  "display": "KeenTWnyawitt",
- "state": "konfirmasi",
- "msg": "Username @Tabrakanseped ADA di Roblox, tapi display name-nya 'KeennTWnyawitt' — di pesanan 'KeenTWnyawitt'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 7917178907,
- "rbx_name": "Tabrakanseped",
- "rbx_display": "KeennTWnyawitt",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · dicek ulang: saldo 2800 → 5400",
+ "balance": 5400,
+ "nick": "KeennTWnyawitt",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-22T00:45:17.695797+00:00"
+ "to_user": "Tabrakanseped",
+ "to_nick": "KeennTWnyawitt",
+ "shots": [
+  "auto_01_cari_Tabrakanseped.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-22T00:51:36.761760+00:00"
 }
