@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1797948671-27305698-EC4E404A",
+ "action": "auto",
+ "nonce": "mxys8n8gfbze7",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 1000,
+ "user": "putteriputt",
+ "display": "Mairu",
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/padTaskDetail: [-1] Expecting value: line 1 column 1 (char 0)",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-22T14:12:44.696756+00:00"
+}
