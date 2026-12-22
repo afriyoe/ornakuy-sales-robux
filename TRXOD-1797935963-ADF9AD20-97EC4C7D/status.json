@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1797935963-ADF9AD20-97EC4C7D",
  "action": "auto",
- "nonce": "mxykpxpm2zicz",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "dipsos99116",
+ "nonce": "mxykw59mpvvsm",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
  "robux": 400,
  "user": "fyking00",
  "display": "Chocolate",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (fyking00 / Chocolate)",
- "balance": 4100,
+ "balance": 4399,
  "retry": false,
  "shots": [
   "auto_01_cari_fyking00.jpg",
@@ -18,5 +18,5 @@
   "auto_04_cari_Chocolate.jpg",
   "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-22T10:46:00.359933+00:00"
+ "at": "2026-12-22T10:51:30.997081+00:00"
 }
