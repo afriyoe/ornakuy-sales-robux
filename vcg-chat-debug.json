@@ -1,17 +1,35 @@
 {
- "at": "2026-12-22T11:00:11.766Z",
+ "at": "2026-12-22T11:10:25.401Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "92f8fddb-d677-42da-9876-0fc770f7d7de",
+   "id": "99a0bf14-a3f6-4d87-ba0d-b349932384d1",
    "unread": 1,
-   "last": "2026-12-22 18:00:01",
+   "last": "2026-12-22 18:09:36",
+   "type": "TEXT"
+  },
+  {
+   "id": "66571196-7cad-47a9-87a4-0d89bd5cdf2e",
+   "unread": 0,
+   "last": "2026-12-22 18:02:44",
    "type": "TEXT"
   },
   {
    "id": "b3bece96-cb8f-476b-b14e-bfe1f9c1a325",
-   "unread": 1,
-   "last": "2026-12-22 17:59:32",
+   "unread": 0,
+   "last": "2026-12-22 18:00:33",
+   "type": "TEXT"
+  },
+  {
+   "id": "92f8fddb-d677-42da-9876-0fc770f7d7de",
+   "unread": 0,
+   "last": "2026-12-22 18:01:17",
+   "type": "TEXT"
+  },
+  {
+   "id": "82380792-bfc5-4004-96ff-4620ce4c0c3c",
+   "unread": 0,
+   "last": "2026-12-19 17:36:30",
    "type": "TEXT"
   },
   {
@@ -43,47 +61,16 @@
    "unread": 0,
    "last": "2026-12-22 17:52:00",
    "type": "TEXT"
-  },
-  {
-   "id": "6d690934-70af-4830-8b47-07bd8cd2f34d",
-   "unread": 0,
-   "last": "2026-12-22 17:51:23",
-   "type": "TEXT"
-  },
-  {
-   "id": "99a0bf14-a3f6-4d87-ba0d-b349932384d1",
-   "unread": 0,
-   "last": "2026-12-22 17:45:29",
-   "type": "TEXT"
-  },
-  {
-   "id": "d72c70df-6252-493a-b96b-afbb28f8de1e",
-   "unread": 0,
-   "last": "2026-12-22 17:47:56",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "92f8fddb-d677-42da-9876-0fc770f7d7de",
+   "room": "99a0bf14-a3f6-4d87-ba0d-b349932384d1",
    "unread": 1,
-   "buyer": "93ba41c9-b5df-469d-9587-55b2f254662b",
+   "buyer": "c006de4d-c3c8-42fb-9170-aa35e6c386d9",
    "seller": null,
    "last": {
-    "sender": "93ba41c9-b5df-469d-9587-55b2f254662b",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 0
-   },
-   "fromBuyer": true
-  },
-  {
-   "room": "b3bece96-cb8f-476b-b14e-bfe1f9c1a325",
-   "unread": 1,
-   "buyer": "69286511-ebd2-482a-9f70-2002acf79c5b",
-   "seller": null,
-   "last": {
-    "sender": "69286511-ebd2-482a-9f70-2002acf79c5b",
+    "sender": "c006de4d-c3c8-42fb-9170-aa35e6c386d9",
     "type": "TEXT",
     "auto": false,
     "ageMin": 1
