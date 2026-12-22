@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797916361-786D2FAC-D43CBBF9",
+ "action": "auto",
+ "nonce": "mxy8zyzpvraxa",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu155",
+ "robux": 400,
+ "user": "sorryboy068",
+ "display": "AW_bandwarning",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4999 → 4599",
+ "balance": 4599,
+ "nick": "AW_BANDwarning",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sorryboy068",
+ "to_nick": "AW_BANDwarning",
+ "shots": [
+  "auto_01_cari_sorryboy068.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T05:15:08.939982+00:00"
+}
