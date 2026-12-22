@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797941958-C52467AC-BA7ED3C6",
+ "action": "auto",
+ "nonce": "mxyo9gudlliof",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "Fcyb432",
+ "robux": 400,
+ "user": "HYZHO_9",
+ "display": "HYZHO_9",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "HYZHO_9",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HYZHO_9",
+ "to_nick": "HYZHO_9",
+ "shots": [
+  "auto_01_cari_HYZHO_9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T12:22:16.247719+00:00"
+}
