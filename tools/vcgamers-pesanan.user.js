@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.2
+// @version      6.3
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -380,6 +380,18 @@
   // klik tombol seperti jari sungguhan: tombol induknya, digeser ke tengah layar, rangkaian event lengkap
   const klik = e => { const b = (e && e.closest('button')) || e; if (!b) return; b.scrollIntoView({ block: 'center' });
     for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) b.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true })); };
+  // Tab di belakang (tidak dilihat): Chrome menghentikan requestAnimationFrame → animasi jendela VCGamers (Mantine) tidak pernah selesai,
+  // jendela "Lampirkan Bukti" tidak muncul. Di tab Komplain, rAF diganti timer biasa saat tab tidak terlihat.
+  (function rafHidup() {
+    try {
+      if (!/komplain/i.test(location.pathname)) return;
+      const W = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+      if (W.__ornaRaf) return; W.__ornaRaf = 1;
+      const asli = W.requestAnimationFrame.bind(W), batal = W.cancelAnimationFrame.bind(W), map = new Map(); let n = 1e9;
+      W.requestAnimationFrame = cb => { if (!document.hidden) return asli(cb); const id = ++n; map.set(id, W.setTimeout(() => { map.delete(id); cb(W.performance.now()); }, 16)); return id; };
+      W.cancelAnimationFrame = id => { if (map.has(id)) { W.clearTimeout(map.get(id)); map.delete(id); } else batal(id); };
+    } catch (e) {}
+  })();
   async function kompRespond() {
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
