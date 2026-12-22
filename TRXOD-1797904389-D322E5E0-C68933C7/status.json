@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797904389-D322E5E0-C68933C7",
+ "action": "auto",
+ "nonce": "mxy1w1nd1pkwo",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw21",
+ "robux": 400,
+ "user": "Ipannn9990",
+ "display": "Kecap",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2200 → 1800",
+ "balance": 1800,
+ "nick": "kecap",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ipannn9990",
+ "to_nick": "kecap",
+ "shots": [
+  "auto_01_cari_Ipannn9990.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T01:56:17.924542+00:00"
+}
