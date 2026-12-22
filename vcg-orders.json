@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T00:52:08.856Z",
+ "at": "2026-12-22T01:01:02.396Z",
  "orders": [
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
@@ -119,14 +119,6 @@
    "display": "46dILl_4h",
    "robux": 500,
    "pendapatan": 63552,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1797899843-93014474-132C0A8A",
-   "user": "KokoAldrichNih",
-   "display": "KokoAldrichNih",
-   "robux": 1500,
-   "pendapatan": 178464,
    "deadline": 0
   }
  ]
