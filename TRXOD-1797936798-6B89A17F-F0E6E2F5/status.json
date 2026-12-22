@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797936798-6B89A17F-F0E6E2F5",
+ "action": "auto",
+ "nonce": "mxyl67llv1imn",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "dipsos99116",
+ "robux": 1000,
+ "user": "isurmsuriansah717p",
+ "display": "Denxzyy",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3700 → 2700",
+ "balance": 2700,
+ "nick": "Denxzyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "isurmsuriansah717p",
+ "to_nick": "Denxzyy",
+ "shots": [
+  "auto_01_cari_isurmsuriansah717p.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T10:56:11.102993+00:00"
+}
