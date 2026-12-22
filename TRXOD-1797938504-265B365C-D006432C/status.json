@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797938504-265B365C-D006432C",
+ "action": "auto",
+ "nonce": "mxym7q2uf19lp",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 400,
+ "user": "lingkarint",
+ "display": "Ceo_sawit",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1899 → 1499",
+ "balance": 1499,
+ "nick": "ceo_sawit",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "lingkarint",
+ "to_nick": "ceo_sawit",
+ "shots": [
+  "auto_01_cari_lingkarint.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T11:24:55.261457+00:00"
+}
