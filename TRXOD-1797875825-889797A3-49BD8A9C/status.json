@@ -1,20 +1,22 @@
 {
  "order": "TRXOD-1797875825-889797A3-49BD8A9C",
  "action": "auto",
- "nonce": "mxxyqvzbwdb2x",
+ "nonce": "mxxyy755ecmu8",
  "pad": "ACP6C3A0F0NYPGYG",
- "account": "dipsos99116",
+ "account": "fikeyu155",
  "robux": 1000,
  "user": "nov4nmwk",
  "display": "ノバン",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (nov4nmwk / ノバン)",
+ "balance": 4999,
  "retry": false,
  "shots": [
-  "auto_01_cari_nov4nmwk.jpg",
-  "auto_02_cari_ov4nmwk.jpg",
-  "auto_03_cari_ノバン.jpg",
-  "auto_04_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_nov4nmwk.jpg",
+  "auto_03_cari_ov4nmwk.jpg",
+  "auto_04_cari_ノバン.jpg",
+  "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-22T00:29:32.860314+00:00"
+ "at": "2026-12-22T00:36:11.072091+00:00"
 }
