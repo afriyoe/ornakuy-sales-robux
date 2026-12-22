@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797935101-2C6D7C16-F3A6E2DF",
+ "action": "auto",
+ "nonce": "mxyk6flkhlas7",
+ "pad": "ACP6B19K21MCGKKD",
+ "account": "Chfch383",
+ "robux": 400,
+ "user": "opasroki",
+ "display": "Zuki",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1100 → 700",
+ "balance": 700,
+ "nick": "zuki",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "opasroki",
+ "to_nick": "zuki",
+ "shots": [
+  "auto_01_cari_opasroki.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T10:28:11.580840+00:00"
+}
