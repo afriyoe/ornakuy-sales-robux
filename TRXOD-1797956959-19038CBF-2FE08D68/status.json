@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797956959-19038CBF-2FE08D68",
+ "action": "auto",
+ "nonce": "mxyx5xa3mt2x8",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 400,
+ "user": "alishalatte24",
+ "display": "ales",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 900 → 500",
+ "balance": 500,
+ "nick": "ales",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "alishalatte24",
+ "to_nick": "ales",
+ "shots": [
+  "auto_01_cari_alishalatte24.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T16:31:39.170169+00:00"
+}
