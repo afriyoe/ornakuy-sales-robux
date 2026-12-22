@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797955183-C9C36BD6-F9966D59",
+ "action": "auto",
+ "nonce": "mxywglsr3htcs",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "feioanxmk02",
+ "robux": 1000,
+ "user": "Matheusyrjdfeveh",
+ "display": "Dipxstroysz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2300 → 1300",
+ "balance": 1300,
+ "nick": "Dipxstroysz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Matheusyrjdfeveh",
+ "to_nick": "Dipxstroysz",
+ "shots": [
+  "auto_01_cari_Matheusyrjdfeveh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T16:12:13.710006+00:00"
+}
