@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1797930911-1C8C80E9-BA271BD9",
  "action": "auto",
- "nonce": "mxyhnz57hg76o",
+ "nonce": "mxyi67frdk075",
  "pad": "ACP6C3A0F0NYPGYG",
  "account": "fikeyu155",
  "robux": 500,
@@ -9,7 +9,7 @@
  "display": "fletcher",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (XxMini_HelpyxX / fletcher)",
- "balance": 1199,
+ "balance": 799,
  "retry": false,
  "shots": [
   "auto_01_cari_XxMini_HelpyxX.jpg",
@@ -18,5 +18,5 @@
   "auto_04_cari_fletcher.jpg",
   "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-22T09:20:37.554993+00:00"
+ "at": "2026-12-22T09:34:47.597819+00:00"
 }
