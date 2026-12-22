@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      5.9
+// @version      6.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -377,7 +377,7 @@
     .sort((a, b) => (a.innerText || '').length - (b.innerText || '').length);
   // klik tombol seperti jari sungguhan: tombol induknya, digeser ke tengah layar, rangkaian event lengkap
   const klik = e => { const b = (e && e.closest('button')) || e; if (!b) return; b.scrollIntoView({ block: 'center' });
-    for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) b.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true, view: window })); };
+    for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) b.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true })); };
   async function kompRespond() {
     if (!GM_getValue('kompAuto', true)) return;
     await kqStatus();
@@ -449,7 +449,7 @@
       } catch (e) {
         say(`komplain ${id.slice(6, 16)} gagal dijawab: ${e.message}`);
         note(x.order, 'komplain-jawab', false, e.message);
-        const fl = GM_getValue('kompFail4', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail4', fl);
+        const fl = GM_getValue('kompFail5', {}); fl[id] = (fl[id] || 0) + 1; GM_setValue('kompFail5', fl);
         if (fl[id] >= 3) { done[id] = { at: Date.now(), stop: true }; GM_setValue('kompResp4', done); alertDc(`🚨 Komplain ${x.order} (@${x.timTo || x.user}) GAGAL dijawab otomatis 3x — jawab manual di VCGamers: Tolak Komplain + SS history`, 'kompstop' + id, 60); }   // 3x gagal → berhenti, jawab manual
       }
     }
