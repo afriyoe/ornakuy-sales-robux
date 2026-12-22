@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1797946021-529C840C-1A92FC1B",
+ "action": "auto",
+ "nonce": "mxyqnuulc8xox",
+ "pad": "ACP6C3A0F0NYPGYG",
+ "account": "fikeyu156",
+ "robux": 1000,
+ "user": "Kraazy60",
+ "display": "Tamon",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 5199 → 4199",
+ "balance": 4199,
+ "nick": "Tamon",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Kraazy60",
+ "to_nick": "Tamon",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Kraazy60.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-22T13:30:24.290656+00:00"
+}
