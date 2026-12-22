@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1797934513-A94F4862-F97458D8",
+ "action": "auto",
+ "nonce": "mxyju77o88zfg",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 400,
+ "user": "la_aci1",
+ "display": "zyxxxion",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 5299 → 4899",
+ "balance": 4899,
+ "nick": "zyxxxion",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "la_aci1",
+ "to_nick": "zyxxxion",
+ "shots": [
+  "auto_01_cari_la_aci1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-22T10:19:09.586133+00:00"
+}
