@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1797950093-9B5AE4E2-517EC77E",
- "action": "auto",
- "nonce": "mxytuaruaa1nf",
- "pad": "ACP6C3A0F0NYPGYG",
- "account": "feioanxmk02",
- "robux": 1000,
- "user": "riadbestest",
- "display": "beeyuh",
- "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
- "retry": true,
- "shots": [
-  "auto_01_gagal_panel_kirim.jpg"
- ],
- "at": "2026-12-22T15:00:20.360126+00:00"
-}
+{"order":"TRXOD-1797950093-9B5AE4E2-517EC77E","state":"terkirim","bukti":"bukti_tim.jpg","account":"feioanxmk02","pad":"ACP6C3A0F0NYPGYG","manual":true,"by":"yori","at":"2026-12-22T15:14:05.553Z","to_user":"riadbestest","user":"riadbestest","display":"beeyuh","amount":1000,"msg":"Dikirim manual oleh tim (yori) ke @riadbestest"}
