@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798028571-A8632873-E8E558C8",
+ "action": "auto",
+ "nonce": "my04944jio9lu",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 500,
+ "user": "O_Opiwghiwu",
+ "display": "@O_Opiwghiwu",
+ "state": "konfirmasi",
+ "msg": "Username @O_Opiwghiwu ADA di Roblox, tapi display name-nya 'Domersastro' — di pesanan '@O_Opiwghiwu'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 7575726361,
+ "rbx_name": "O_Opiwghiwu",
+ "rbx_display": "Domersastro",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-23T12:36:45.385255+00:00"
+}
