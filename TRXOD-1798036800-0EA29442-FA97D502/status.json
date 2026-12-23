@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798036800-0EA29442-FA97D502",
+ "action": "auto",
+ "nonce": "my09qanoe0tso",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "fahris755",
+ "display": "Dinz_Riss13",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3100 → 2700",
+ "balance": 2700,
+ "nick": "Dinz_Riss13",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fahris755",
+ "to_nick": "Dinz_Riss13",
+ "shots": [
+  "auto_01_cari_fahris755.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:11:29.268512+00:00"
+}
