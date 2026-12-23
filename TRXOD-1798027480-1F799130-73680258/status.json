@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798027480-1F799130-73680258",
+ "action": "auto",
+ "nonce": "my0364iqafexi",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 400,
+ "user": "UDINNNMLA",
+ "display": "UDINNNMLA",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4100 → 3700",
+ "balance": 3700,
+ "nick": "UDINNNMLA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "UDINNNMLA",
+ "to_nick": "UDINNNMLA",
+ "shots": [
+  "auto_01_cari_UDINNNMLA.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T12:07:36.042827+00:00"
+}
