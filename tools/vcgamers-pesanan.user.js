@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.4
+// @version      6.5
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -84,6 +84,25 @@
       void map;
     } catch (e) { say('cek ulang komplain: ' + e.message); }
   }
+  // komplain masuk SETELAH bukti terkirim → chat pembeli: robux sudah dikirim, mohon batalkan komplain (sekali per pesanan)
+  async function kompMintaBatal(ids) {
+    try {
+      const mb = GM_getValue('kompMinta', {}), members = GM_getValue('members', {}), chatted = GM_getValue('chatted', []);
+      if (!kqItems || !kqItems.length) await kqStatus();
+      for (const T of ids) {
+        if (mb[T]) continue;
+        const x = (kqItems || []).find(o => String(o.order).toUpperCase() === T);
+        if (!x || x.status !== 'terkirim') continue;                                         // belum terkirim → ikut pesan bukti nanti
+        const m = (members[x.order] || members[T] || {}).m;
+        if (!m || !chatted.some(k => String(k).toUpperCase().startsWith(T))) continue;     // bukti belum dikirim → digabung nanti
+        const tp = await replyTemplates();
+        const text = tutorSekali(tp, 'o' + x.order, pickReply(tp, 'minta_batal_komplain', 'k' + T, { user: x.timTo || x.user }));
+        await apiChat(m, null, text);
+        mb[T] = Date.now(); GM_setValue('kompMinta', mb);
+        note(x.order, 'komplain-minta-batal', true, 'chat: ' + text.slice(0, 150));
+      }
+    } catch (e) { say('minta batal komplain: ' + e.message); }
+  }
   async function kompTick() {
     if (Date.now() - (window.__kompAt || 0) < 120000) return;
     window.__kompAt = Date.now();
@@ -109,6 +128,7 @@
       }
       if (ok) for (const T of Object.keys(kid)) if (kid[T] !== 'done' && !(T in aktif)) sel.push(T);
       if (ids.length || sel.length || Object.keys(batas).length) await kompAdd(ids, sel, batas);
+      if (ids.length) await kompMintaBatal(ids);
     } catch (e) {}
   }
   (function learnChatApi() {
@@ -748,12 +768,23 @@
     GM_setValue('replyUsed', used);
     return t.replace(/\{user\}/g, vars.user || 'username kakak');
   }
+  // tutorial cek riwayat transaksi Roblox — ditempel sekali per room supaya tidak berulang
+  function tutorSekali(tpl, key, text) {
+    const tu = GM_getValue('tutorDone', {});
+    if (tu[key]) return text;
+    const list = (tpl && tpl.tutor_cek_riwayat) || [];
+    if (!list.length) return text;
+    tu[key] = Date.now();
+    for (const k of Object.keys(tu)) if (Date.now() - tu[k] > 7 * 864e5) delete tu[k];
+    GM_setValue('tutorDone', tu);
+    return text + '\n\n' + list[Math.floor(Math.random() * list.length)];
+  }
   function classify(text, hasImage, ctx) {
     const s = String(text || '').toLowerCase();
     if (/(makasih|terima ?kasih|trims|thanks|thx|\btq\b|mksh|maaci|makasi)/.test(s) && !/(belum|blm|gak|ga |tidak|nggak|kok)/.test(s)) return 'terima_kasih';
     if (ctx && ['tidak_ketemu', 'tim'].includes(ctx.status)) return hasImage ? 'nk_sudah_ss' : 'nk_belum_ss';
     if (ctx && ctx.status === 'tertahan') return 'limit_pembeli';
-    if (ctx && ctx.status === 'terkirim' && /(belum|blm|gak|ga|tidak|nggak|ngga|kok|mana|masuk|pending|kapan|lama)/.test(s)) return 'terkirim_belum_masuk';
+    if (ctx && ctx.status === 'terkirim') return ctx.komplain ? 'minta_batal_komplain' : 'terkirim_belum_masuk';
     if (ctx && ['baru', 'menyiapkan', 'mengirim', 'siap', 'gagal', 'akun_limit', 'saldo_kurang', 'periksa'].includes(ctx.status)) return 'diproses';
     if (!ctx && /(kapan|lama|belum|blm|proses|masuk|udah|sudah|cepet|cepat)/.test(s)) return 'diproses';
     return 'lainnya';
@@ -788,10 +819,11 @@
       kqm = kqm || await kqStatus();
       const mine = [...orders, ...Object.values(early || {}).map(v => v.o)].filter(o => o && o.member && String(o.member) === String(buyer));
       const ord = mine.sort((a, b) => (b.order > a.order ? 1 : -1))[0];
-      const ctx = ord ? { status: kqm[ord.order] || 'baru', order: ord.order, user: ord.user } : null;
+      const ctx = ord ? { status: kqm[ord.order] || 'baru', order: ord.order, user: ord.user, komplain: !!GM_getValue('kompIds2', {})[String(ord.order).toUpperCase()] } : null;
       const cat = classify(text, hasImage, ctx);
       tpl = tpl || await replyTemplates();
-      const reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
+      let reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
+      if (['limit_pembeli', 'terkirim_belum_masuk', 'minta_batal_komplain'].includes(cat)) reply = tutorSekali(tpl, r.id, reply);
       await vreqSend('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer || last.sender_id }) });
       state[r.id] = { date: r.last_message_date, done: last.id, at: Date.now() };
@@ -966,7 +998,18 @@
           if (q.next && Date.now() < q.next) continue;
           try {
             const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
-            const text = q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF);
+            let text = q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF);
+            if (q.state !== 'terkirim') {   // akun pembeli limit → jelaskan lengkap (variasi) + tutorial cek riwayat
+              const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
+              const tp = await replyTemplates();
+              text = tutorSekali(tp, 'o' + order, pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user }));
+            }
+            if (q.state === 'terkirim' && GM_getValue('kompIds2', {})[String(order).toUpperCase()]) {   // pesanan ini dikomplain → minta batalkan komplain
+              const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
+              const tp = await replyTemplates();
+              text = tutorSekali(tp, 'o' + order, pickReply(tp, 'minta_batal_komplain', 'k' + order, { user: ku.timTo || ku.user }));
+              const mb = GM_getValue('kompMinta', {}); mb[String(order).toUpperCase()] = Date.now(); GM_setValue('kompMinta', mb);
+            }
             if (q.member) await apiChat(q.member, blob, text);
             else await chatSend(order, blob, text);
             const c = GM_getValue('chatted', []); c.push(key); GM_setValue('chatted', c.slice(-300));

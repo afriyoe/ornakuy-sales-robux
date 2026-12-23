@@ -1,60 +1,100 @@
 {
-  "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x. Pesan yang tidak dikenali dibalas 'lainnya' + notif Discord supaya dicek pemilik.",
-  "nk_belum_ss": [
-    "kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏",
-    "boleh minta ss profil roblox nya kak? yg ada username & nickname nya",
-    "kak ss akunnya dulu ya biar bisa kita cek, yg keliatan username + nickname",
-    "ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏",
-    "kak kirim ss halaman profil roblox ya, yg ada @username sama nama tampilannya",
-    "kak sebelum dikirim ulang, ss akun roblox nya dulu ya, yg ada username sm nickname"
-  ],
-  "nk_sudah_ss": [
-    "oke kak ss nya udh masuk, lg kita cek ya 🙏",
-    "siap kak, bentar ya lg dicek akunnya",
-    "makasih kak, lg dicocokin dulu usernamenya ya",
-    "udh diterima kak, ditunggu sebentar ya",
-    "oke kak udh liat ss nya, lg dicoba kirim ulang ya",
-    "noted kak, bentar ya lg diproses ulang"
-  ],
-  "limit_pembeli": [
-    "kak akunnya kena limit dr roblox, bisa komplain cancel ya biar saldo balik",
-    "itu limit dr roblox kak, bantu ajukan komplain aja ya biar dananya balik",
-    "udh kita coba kak tp akunnya limit, silakan komplain cancel ya kak 🙏",
-    "kak dr roblox akunnya lg limit nerima robux, komplain cancel aja ya biar refund 🙏",
-    "maaf kak akunnya ga bisa nerima krn limit roblox, bantu komplain ya biar saldonya balik",
-    "buktinya udh aku kirim di atas ya kak, akunnya limit. ajukan komplain aja biar dana balik"
-  ],
-  "terkirim_belum_masuk": [
-    "udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux",
-    "sudah masuk kak ke @{user}, cek di Robux > riwayat ya",
-    "udh terkirim kak, kadang perlu refresh/relog dulu baru keliatan 🙏",
-    "aman kak udh dikirim, buktinya udh aku kirim di atas ya",
-    "udh dikirim kak sesuai username, kalo akunnya di bawah 18 thn biasanya masuk pending dulu ya 🙏",
-    "sudah terkirim kak, mungkin akun kakak usia 18 thn kebawah jd robuxnya pending dulu, ditunggu ya",
-    "aman kak udh masuk ke @{user}, kalo blm keliatan bisa jd pending krn akun dibawah 18 thn, nanti masuk sendiri kok"
-  ],
-  "diproses": [
-    "lg diproses ya kak, bentar lg masuk 🙏",
-    "siap kak, antrian dikit, ditunggu ya",
-    "sebentar ya kak, lg dikirim 🙏",
-    "iya kak lg jalan prosesnya, tunggu bentar ya",
-    "ditunggu ya kak, gak lama kok",
-    "oke kak lg aku kirim, sabar sebentar ya"
-  ],
-  "terima_kasih": [
-    "sama2 kak, ditunggu order berikutnya 🙏",
-    "makasih jg kak, jgn lupa bintang 5 nya ya hehe",
-    "sama2 kak 🙏",
-    "makasih udh order kak, sukses terus ya",
-    "siap kak sama2, kalo butuh robux lg langsung chat aja",
-    "makasih kak, bantu bintang 5 nya ya 🙏"
-  ],
-  "lainnya": [
-    "oke siap kak, tunggu sebentar ya 🙏",
-    "siap kak, bentar ya",
-    "oke kak, ditunggu sebentar ya",
-    "iya kak siap, tunggu bentar ya",
-    "noted kak, sebentar ya 🙏",
-    "oke kak, bentar aku cek dulu ya"
-  ]
+ "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x (dipilih acak). {user} = username Roblox pembeli. tutor_cek_riwayat ditambahkan sekali per room di bawah balasan limit / sudah terkirim / minta batal komplain. Pesan yang tidak dikenali dibalas 'lainnya' + notif Discord.",
+ "nk_belum_ss": [
+  "kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏",
+  "boleh minta ss profil roblox nya kak? yg ada username & nickname nya",
+  "kak ss akunnya dulu ya biar bisa kita cek, yg keliatan username + nickname",
+  "ditunggu ss akun robloxnya ya kak, biar cepet dikirim 🙏",
+  "kak kirim ss halaman profil roblox ya, yg ada @username sama nama tampilannya",
+  "kak sebelum dikirim ulang, ss akun roblox nya dulu ya, yg ada username sm nickname"
+ ],
+ "nk_sudah_ss": [
+  "oke kak ss nya udh masuk, lg kita cek ya 🙏",
+  "siap kak, bentar ya lg dicek akunnya",
+  "makasih kak, lg dicocokin dulu usernamenya ya",
+  "udh diterima kak, ditunggu sebentar ya",
+  "oke kak udh liat ss nya, lg dicoba kirim ulang ya",
+  "noted kak, bentar ya lg diproses ulang"
+ ],
+ "limit_pembeli": [
+  "kak mohon maaf, akun roblox @{user} lagi kena limit dari pihak Roblox jadi belum bisa nerima kiriman robux. ini bukan dari toko ya kak, sistem Roblox yg nahan. bisa ajukan komplain/cancel aja biar saldonya balik utuh 🙏",
+  "halo kak, robuxnya udh kita coba kirim tp ditolak sistem Roblox krn akun @{user} masih limit (belum bisa nerima robux). solusinya kakak ajukan komplain cancel ya, dana dikembalikan full 🙏",
+  "maaf ya kak, akun @{user} belum memenuhi syarat Roblox buat nerima robux (limit). kita gak bisa paksa kirim, jadi mohon ajukan komplain biar refund ya kak",
+  "kak dari Roblox muncul keterangan akun @{user} gak bisa nerima robux sekarang (limit). jadi pesanan ini gak bisa diproses dulu ya, silakan komplain/cancel supaya saldo kakak balik 🙏",
+  "info ya kak, akun roblox kakak (@{user}) lagi dibatasi Roblox buat nerima robux. kalo dipaksa juga gak akan masuk. mohon ajukan komplain di pesanan ini ya, nanti dana balik ke saldo kakak",
+  "kak mohon maaf banget, pengiriman ke @{user} ditolak Roblox krn akunnya lagi limit nerima robux. buktinya udh aku kirim di atas ya. kakak bisa ajukan komplain cancel biar uangnya balik 🙏",
+  "halo kak, akun @{user} belum bisa nerima robux dari Roblox (kena limit). ini aturan Roblox ya kak, bukan dari kita. bantu ajukan komplain aja ya, refund full kok",
+  "kak akunnya kena pembatasan Roblox, jadi robuxnya gak bisa masuk ke @{user} untuk sekarang. biar gak nunggu lama, ajukan komplain/cancel ya kak, saldo balik utuh 🙏",
+  "maaf kak, robux gak bisa dikirim ke @{user} karena akunnya lagi limit dari Roblox. kalau nanti limitnya udah kebuka boleh order lagi ya kak, untuk pesanan ini mohon ajukan komplain biar dana kembali",
+  "kak sistem Roblox ngasih tau akun @{user} belum bisa nerima kiriman robux (limit). mohon ajukan komplain di pesanan ini ya kak supaya saldonya dibalikin, makasih pengertiannya 🙏"
+ ],
+ "terkirim_belum_masuk": [
+  "udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux",
+  "sudah masuk kak ke @{user}, cek di Robux > riwayat ya",
+  "udh terkirim kak, kadang perlu refresh/relog dulu baru keliatan 🙏",
+  "aman kak udh dikirim, buktinya udh aku kirim di atas ya",
+  "udh dikirim kak sesuai username, kalo akunnya di bawah 18 thn biasanya masuk pending dulu ya 🙏",
+  "sudah terkirim kak, mungkin akun kakak usia 18 thn kebawah jd robuxnya pending dulu, ditunggu ya",
+  "aman kak udh masuk ke @{user}, kalo blm keliatan bisa jd pending krn akun dibawah 18 thn, nanti masuk sendiri kok",
+  "robuxnya udh terkirim ya kak ke @{user}, buktinya udh aku kirim di atas 🙏",
+  "udh dikirim kak, statusnya sukses ke akun @{user}. kalo belum keliatan coba logout login lagi ya",
+  "pesanan kakak udh beres ya, robux udh masuk ke @{user}. makasih udh order di ROBLOXKU 🙏",
+  "aman kak, udh terkirim. kalau di saldo belum nambah, biasanya masuk Pending dulu, nanti masuk otomatis",
+  "sudah ya kak, robux udh dikirim ke @{user} sesuai pesanan. buktinya ada di chat atas 🙏",
+  "kak robuxnya udh sukses dikirim, coba refresh aplikasi Roblox nya ya. kalo masih bingung kirim ss aja nanti aku bantu cek"
+ ],
+ "diproses": [
+  "lg diproses ya kak, bentar lg masuk 🙏",
+  "siap kak, antrian dikit, ditunggu ya",
+  "sebentar ya kak, lg dikirim 🙏",
+  "iya kak lg jalan prosesnya, tunggu bentar ya",
+  "ditunggu ya kak, gak lama kok",
+  "oke kak lg aku kirim, sabar sebentar ya",
+  "pesanannya udh masuk antrian kirim kak, beberapa menit lg sampe ya 🙏",
+  "siap kak, robuxnya lagi disiapin ke @{user}, ditunggu ya",
+  "bentar ya kak, lagi rame orderan, pesanan kakak tetep diproses kok 🙏",
+  "aman kak, pesanan kakak udh kita proses, tinggal tunggu dikit lagi ya",
+  "sabar sebentar ya kak, lagi dikirim ke akun @{user} 🙏",
+  "on process kak, nanti kalo udh masuk aku kabarin + kirim buktinya ya",
+  "iya kak sebentar, robuxnya lagi jalan dikirim. buktinya nyusul ya 🙏",
+  "ditunggu ya kak, antriannya lagi jalan, pesanan kakak gak kelewat kok",
+  "siap kak, lagi aku kirimin, makasih udh sabar ya 🙏"
+ ],
+ "terima_kasih": [
+  "sama2 kak, ditunggu order berikutnya 🙏",
+  "makasih jg kak, jgn lupa bintang 5 nya ya hehe",
+  "sama2 kak 🙏",
+  "makasih udh order kak, sukses terus ya",
+  "siap kak sama2, kalo butuh robux lg langsung chat aja",
+  "makasih kak, bantu bintang 5 nya ya 🙏"
+ ],
+ "lainnya": [
+  "oke siap kak, tunggu sebentar ya 🙏",
+  "siap kak, bentar ya",
+  "oke kak, ditunggu sebentar ya",
+  "iya kak siap, tunggu bentar ya",
+  "noted kak, sebentar ya 🙏",
+  "oke kak, bentar aku cek dulu ya",
+  "baik kak, aku bantu cek dulu ya 🙏",
+  "siap kak, sebentar aku lihat dulu ya",
+  "oke kak noted, mohon ditunggu sebentar",
+  "iya kak, aku cekin dulu ya bentar 🙏",
+  "halo kak, pesannya udh aku terima, sebentar ya aku cek",
+  "siap kak, mohon tunggu sebentar ya, langsung aku bantu"
+ ],
+ "minta_batal_komplain": [
+  "kak robuxnya udh terkirim ya ke @{user}, buktinya ada di atas 🙏 mohon bantu batalkan komplainnya ya kak, makasih banyak",
+  "halo kak, pesanan kakak udh masuk ke @{user} ya. boleh dibantu batalkan komplainnya kak? terima kasih 🙏",
+  "kak udh sukses dikirim ya, robuxnya udh di akun @{user}. kalau udh dicek, tolong batalkan komplainnya ya kak 🙏",
+  "update kak: robux udh terkirim ke @{user}, bukti udh aku kirim. mohon komplainnya dibatalkan ya kak biar pesanan selesai, makasih 🙏",
+  "kak robuxnya udh masuk ya, mungkin tadi telat dikit krn antrian. minta tolong batalkan komplainnya ya kak 🙏",
+  "aman kak, udh dikirim ke @{user}. kalau robuxnya udh keliatan, bantu batalkan komplain + bintang 5 nya ya kak hehe 🙏",
+  "kak pesanan udh kita kirim ya, statusnya sukses ke @{user}. tolong dibantu batalin komplainnya ya kak, makasih udh sabar",
+  "halo kak, robux udh terkirim. kalau masih pending itu dari Roblox ya (akun di bawah 18 thn biasanya pending dulu). mohon batalkan komplainnya kak 🙏"
+ ],
+ "tutor_cek_riwayat": [
+  "📌 cara cek di Roblox: buka app Roblox → tap ikon Robux (segi enam) di atas → pilih *Riwayat Transaksi / My Transactions* → lihat bagian *Robux masuk* & *Pending Robux*. kalo ada kiriman dari kita berarti udh masuk, kalo gak ada sama sekali berarti ditolak Roblox (akun limit) 🙏",
+  "📌 cek sendiri bisa kak: Roblox → ikon Robux di pojok atas → *My Transactions* (Riwayat Transaksi) → cek *Pending Robux* / *Incoming*. robux yg pending masuk otomatis nanti, kalo kosong berarti akun lagi limit dari Roblox",
+  "📌 tutor cek kak: di web/app Roblox buka ikon Robux → *Riwayat Transaksi* → lihat saldo *Pending* dan daftar robux masuk. dari situ keliatan robuxnya udh masuk, masih pending, atau gak bisa diterima (limit)"
+ ]
 }
