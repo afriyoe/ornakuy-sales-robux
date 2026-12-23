@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798016036-B1D2B03D-CC082715",
  "action": "auto",
- "nonce": "mxzwjtsjp3rlq",
+ "nonce": "mxzwr19uzwzor",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Ldofiw25",
  "robux": 2000,
  "user": "kfkEVLuu04103",
  "display": "King_Von",
- "state": "konfirmasi",
- "msg": "Username @kfkEVLuu04103 ADA di Roblox, tapi display name-nya 'Mmcochi' — di pesanan 'King_Von'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10801301935,
- "rbx_name": "kfkEVLuu04103",
- "rbx_display": "Mmcochi",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · dicek ulang: saldo 2000 → 0",
+ "balance": 0,
+ "nick": "Mmcochi",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-23T09:00:43.271270+00:00"
+ "to_user": "kfkEVLuu04103",
+ "to_nick": "Mmcochi",
+ "shots": [
+  "auto_01_cari_kfkEVLuu04103.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-23T09:08:29.904819+00:00"
 }
