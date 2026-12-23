@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798006899-6D9DB0FD-44F44EC1",
+ "action": "auto",
+ "nonce": "mxzr06prfvwf6",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 500,
+ "user": "Jamparing19",
+ "display": "knkg_aNks",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1500 → 1000",
+ "balance": 1000,
+ "nick": "knkg_aNks",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Jamparing19",
+ "to_nick": "knkg_aNks",
+ "shots": [
+  "auto_01_cari_Jamparing19.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T06:27:33.477539+00:00"
+}
