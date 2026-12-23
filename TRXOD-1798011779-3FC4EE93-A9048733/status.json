@@ -1,18 +1,21 @@
 {
  "order": "TRXOD-1798011779-3FC4EE93-A9048733",
  "action": "auto",
- "nonce": "mxzttd26o882e",
+ "nonce": "mxzvkszih9mef",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Ldofiw25",
  "robux": 500,
  "user": "zeroxyamadaanna",
  "display": "zeroxyamadaanna",
- "state": "konfirmasi",
- "msg": "Username @zeroxyamadaanna ADA di Roblox, tapi display name-nya 'Van' — di pesanan 'zeroxyamadaanna'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10087055243,
- "rbx_name": "zeroxyamadaanna",
- "rbx_display": "Van",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zeroxyamadaanna / Van)",
  "retry": false,
- "shots": [],
- "at": "2026-12-23T07:44:03.853997+00:00"
+ "shots": [
+  "auto_01_cari_zeroxyamadaanna.jpg",
+  "auto_02_cari_zeroxyamadaann.jpg",
+  "auto_03_cari_eroxyamadaanna.jpg",
+  "auto_04_cari_Van.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-23T08:37:15.204872+00:00"
 }
