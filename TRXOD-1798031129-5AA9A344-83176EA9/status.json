@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798031129-5AA9A344-83176EA9",
+ "action": "auto",
+ "nonce": "my07fzltzxzq8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 1000,
+ "user": "mfth_azhra",
+ "display": "zyrea",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "zyrea",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "mfth_azhra",
+ "to_nick": "zyrea",
+ "shots": [
+  "auto_01_cari_mfth_azhra.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T14:07:35.728263+00:00"
+}
