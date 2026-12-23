@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798014871-A26BF17E-EE6BC058",
+ "action": "auto",
+ "nonce": "mxzvpbar9oux2",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
+ "robux": 800,
+ "user": "xi_keca",
+ "display": "Rachl",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan navyha98",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-23T08:38:29.562736+00:00"
+}
