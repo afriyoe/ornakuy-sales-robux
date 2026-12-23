@@ -1,0 +1,27 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12232031",
+ "action": "saldo_all",
+ "nonce": "cekmy0l8jix",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "navyha100": 500,
+  "Tavuluni7": 100,
+  "Tavuluni9": 100
+ },
+ "msg": "Cek saldo: navyha100 500, Tavuluni7 100, Tavuluni9 100\n\n📊 **Rekap**\n• navyha100 · saldo 500 · limit 5.000\n• Tavuluni7 · saldo 100 · limit 5.100\n• Tavuluni9 · saldo 100 · limit 5.100",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_navyha100.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Tavuluni7.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_Tavuluni9.jpg"
+ ],
+ "at": "2026-12-23T20:35:08.112596+00:00"
+}
