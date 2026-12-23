@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798036186-81A98B6C-5F96662D",
+ "action": "auto",
+ "nonce": "my09efha9u7eq",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "kipliyoi1",
+ "display": "Kipli_conk",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2600 → 2200",
+ "balance": 2200,
+ "nick": "kipli_conk",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kipliyoi1",
+ "to_nick": "kipli_conk",
+ "shots": [
+  "auto_01_cari_kipliyoi1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:02:49.314211+00:00"
+}
