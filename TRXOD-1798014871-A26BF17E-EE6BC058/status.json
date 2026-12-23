@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798014871-A26BF17E-EE6BC058",
  "action": "auto",
- "nonce": "mxzvpbar9oux2",
+ "nonce": "mxzvs0lx7prgk",
  "pad": "ACP67P8509ZGNTDE",
- "account": "navyha98",
+ "account": "navyha100",
  "robux": 800,
  "user": "xi_keca",
  "display": "Rachl",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan navyha98",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5500 → 4700",
+ "balance": 4700,
+ "nick": "Rachl",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "xi_keca",
+ "to_nick": "Rachl",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_02_cari_xi_keca.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-23T08:38:29.562736+00:00"
+ "at": "2026-12-23T08:41:33.673445+00:00"
 }
