@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798014501-CFECC8FA-52DFC6EB",
+ "action": "auto",
+ "nonce": "mxzvfoxso9597",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 1000,
+ "user": "vibesforty",
+ "display": "TTRxVibes",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2000 → 2000",
+ "balance": 2000,
+ "nick": "TTRxVibes",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "vibesforty",
+ "to_nick": "TTRxVibes",
+ "shots": [
+  "auto_01_cari_vibesforty.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T08:31:01.814026+00:00"
+}
