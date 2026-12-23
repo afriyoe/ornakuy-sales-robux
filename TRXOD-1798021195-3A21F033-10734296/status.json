@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798021195-3A21F033-10734296",
+ "action": "auto",
+ "nonce": "mxzzf9ld9rk2j",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 1000,
+ "user": "pickypeachess",
+ "display": "Piichy_J",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3300 → 2300",
+ "balance": 2300,
+ "nick": "Piichy_J",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pickypeachess",
+ "to_nick": "Piichy_J",
+ "shots": [
+  "auto_01_cari_pickypeachess.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T10:22:32.031276+00:00"
+}
