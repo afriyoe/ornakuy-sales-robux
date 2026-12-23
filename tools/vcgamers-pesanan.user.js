@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.5
+// @version      6.6
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -29,12 +29,13 @@
       if (ids.length) kompAdd(ids);
     } catch (e) {}
   }
-  async function kompAdd(ids, selesai, batas) {
+  async function kompAdd(ids, selesai, batas, uid) {
     const m = GM_getValue('kompIds2', {}), baru = ids.filter(i => !m[i] || m[i] === 'pending');
     const sel = (selesai || []).filter(i => m[i] !== 'done');
     const dlLama = GM_getValue('kompDl', {}), dl = Object.fromEntries(Object.entries(batas || {}).filter(([k, v]) => v && dlLama[k] !== v));
-    if (!baru.length && !sel.length && !Object.keys(dl).length) return;
-    const simpan = () => { GM_setValue('kompDl', Object.assign(GM_getValue('kompDl', {}), dl)); const n = GM_getValue('kompIds2', {}); baru.forEach(i => { if (n[i] !== 'done') n[i] = Date.now(); }); sel.forEach(i => { n[i] = 'done'; }); GM_setValue('kompIds2', n); };
+    const uLama = GM_getValue('kompUid', {}), ud = Object.fromEntries(Object.entries(uid || {}).filter(([k, v]) => v && uLama[k] !== v));
+    if (!baru.length && !sel.length && !Object.keys(dl).length && !Object.keys(ud).length) return;
+    const simpan = () => { GM_setValue('kompDl', Object.assign(GM_getValue('kompDl', {}), dl)); GM_setValue('kompUid', Object.assign(GM_getValue('kompUid', {}), ud)); const n = GM_getValue('kompIds2', {}); baru.forEach(i => { if (n[i] !== 'done') n[i] = Date.now(); }); sel.forEach(i => { n[i] = 'done'; }); GM_setValue('kompIds2', n); };
     baru.forEach(i => { if (!m[i]) m[i] = 'pending'; }); GM_setValue('kompIds2', m);   // 'pending' = belum tersimpan di GitHub → dicoba lagi
     try {
       const tok = GM_getValue('token', ''); if (!tok) return;
@@ -47,7 +48,8 @@
         let ch = false;
         for (const i of baru) if (!data.items[i]) { data.items[i] = { at: Date.now() }; ch = true; }
         for (const i of sel) if (data.items[i] && !data.items[i].done) { data.items[i].done = Date.now(); ch = true; }
-        for (const [i, v] of Object.entries(dl)) if (data.items[i] && data.items[i].deadline !== v) { data.items[i].deadline = v; ch = true; }   // batas waktu respon VCGamers (WIB)   // sudah dijawab / selesai di VCGamers
+        for (const [i, v] of Object.entries(dl)) if (data.items[i] && data.items[i].deadline !== v) { data.items[i].deadline = v; ch = true; }
+        for (const [i, v] of Object.entries(ud)) if (data.items[i] && data.items[i].uuid !== v) { data.items[i].uuid = v; ch = true; }   // id ruang komplain (untuk link langsung)   // batas waktu respon VCGamers (WIB)   // sudah dijawab / selesai di VCGamers
         for (const k of Object.keys(data.items)) if (Date.now() - (data.items[k].at || 0) > 14 * 864e5) { delete data.items[k]; ch = true; }
         if (!ch) { simpan(); return; }
         const r = await fetch(api, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
@@ -127,7 +129,7 @@
         if (await kompDijawab(aktif[T])) sel.push(T); else ids.push(T);
       }
       if (ok) for (const T of Object.keys(kid)) if (kid[T] !== 'done' && !(T in aktif)) sel.push(T);
-      if (ids.length || sel.length || Object.keys(batas).length) await kompAdd(ids, sel, batas);
+      if (ids.length || sel.length || Object.keys(batas).length || Object.keys(aktif).length) await kompAdd(ids, sel, batas, aktif);
       if (ids.length) await kompMintaBatal(ids);
     } catch (e) {}
   }
