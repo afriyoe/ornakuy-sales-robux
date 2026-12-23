@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798011002-73273064-418AF76D",
+ "action": "auto",
+ "nonce": "mxztcmwgxrn8v",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw22",
+ "robux": 400,
+ "user": "moarynee",
+ "display": "moarynee",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 499 → 499",
+ "balance": 499,
+ "nick": "moarynee",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "moarynee",
+ "to_nick": "moarynee",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_moarynee.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-23T07:33:15.301923+00:00"
+}
