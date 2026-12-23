@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798030581-B2EC2282-C6E8C19C",
+ "action": "auto",
+ "nonce": "my051m5zg8t8m",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 800,
+ "user": "SynDii918",
+ "display": "Dii",
+ "state": "akun_limit",
+ "msg": "Akun navyha100 melampaui batas harian kirim Robux (popup Roblox) · saldo 900 → 900",
+ "balance": 900,
+ "nick": "Dii",
+ "retry": false,
+ "to_user": "SynDii918",
+ "to_nick": "Dii",
+ "shots": [
+  "auto_01_cari_SynDii918.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-23T13:00:26.519827+00:00"
+}
