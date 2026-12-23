@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798007818-1A7DFDA1-E4F2B50F",
+ "action": "auto",
+ "nonce": "mxzrh4q5t5ou5",
+ "pad": "ACP6C3A0B8URC0EH",
+ "account": "Ldofiw23",
+ "robux": 800,
+ "user": "kevlinfedora",
+ "display": "chilllbrowww",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1000 → 200",
+ "balance": 200,
+ "nick": "chilllbrowww",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kevlinfedora",
+ "to_nick": "chilllbrowww",
+ "shots": [
+  "auto_01_cari_kevlinfedora.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T06:40:03.175471+00:00"
+}
