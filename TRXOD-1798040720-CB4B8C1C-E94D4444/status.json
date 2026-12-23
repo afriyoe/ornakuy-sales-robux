@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1798040720-CB4B8C1C-E94D4444",
  "action": "auto",
- "nonce": "my0bo8a1pd0i4",
+ "nonce": "my0bpvvmq2wvt",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Tavuluni9",
  "robux": 1000,
  "user": "Renggo2503",
  "display": "Renggo2503",
- "state": "gagal",
- "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2600 → 1600",
+ "balance": 1600,
+ "nick": "GufronBrndl",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Renggo2503",
+ "to_nick": "GufronBrndl",
  "shots": [
-  "auto_01_gagal_panel_kirim.jpg"
+  "auto_01_cari_Renggo2503.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-23T16:04:43.979494+00:00"
+ "at": "2026-12-23T16:06:58.811226+00:00"
 }
