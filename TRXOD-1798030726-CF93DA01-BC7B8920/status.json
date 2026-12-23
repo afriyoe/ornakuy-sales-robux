@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798030726-CF93DA01-BC7B8920",
+ "action": "auto",
+ "nonce": "my05652kzbi4u",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 1000,
+ "user": "pisces_050303",
+ "display": "Pisces_050303",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 1900 → 1900",
+ "balance": 1900,
+ "nick": "Mittaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "pisces_050303",
+ "to_nick": "Mittaa",
+ "shots": [
+  "auto_01_cari_pisces_050303.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T13:03:50.131379+00:00"
+}
