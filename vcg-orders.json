@@ -1,14 +1,6 @@
 {
- "at": "2026-12-23T15:51:11.683Z",
+ "at": "2026-12-23T15:54:02.854Z",
  "orders": [
-  {
-   "order": "TRXOD-1798041024-6B740524-9C397CF8",
-   "user": "HikariKakap",
-   "display": "Rei",
-   "robux": 500,
-   "pendapatan": 59424,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
