@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798025973-11279365-8214C3AF",
+ "action": "auto",
+ "nonce": "my029idqkymah",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 800,
+ "user": "Sadoxla0",
+ "display": "Bocil_Ingusan",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 4600 → 4600",
+ "balance": 4600,
+ "nick": "Bocil_Ingusan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Sadoxla0",
+ "to_nick": "Bocil_Ingusan",
+ "shots": [
+  "auto_01_cari_Sadoxla0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T11:42:05.800575+00:00"
+}
