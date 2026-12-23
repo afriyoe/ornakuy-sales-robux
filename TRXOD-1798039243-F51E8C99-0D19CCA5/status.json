@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798039243-F51E8C99-0D19CCA5",
+ "action": "auto",
+ "nonce": "my0ad16mj4xp6",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "Si_PanjuL99",
+ "display": "Panpan",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 900 → 500",
+ "balance": 500,
+ "nick": "Panpan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Si_PanjuL99",
+ "to_nick": "Panpan",
+ "shots": [
+  "auto_01_cari_Si_PanjuL99.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:28:45.795447+00:00"
+}
