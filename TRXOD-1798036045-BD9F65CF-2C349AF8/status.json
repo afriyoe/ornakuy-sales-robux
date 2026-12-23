@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798036045-BD9F65CF-2C349AF8",
+ "action": "auto",
+ "nonce": "my089v78geqzv",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "Kafkalilgurl",
+ "display": "Arwen",
+ "state": "akun_limit",
+ "msg": "Akun navyha100 melampaui batas harian kirim Robux (popup Roblox) · saldo 500 → 500",
+ "balance": 500,
+ "nick": "Arwen",
+ "retry": false,
+ "to_user": "Kafkalilgurl",
+ "to_nick": "Arwen",
+ "shots": [
+  "auto_01_cari_Kafkalilgurl.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-23T14:30:51.549791+00:00"
+}
