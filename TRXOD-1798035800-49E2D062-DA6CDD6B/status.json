@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798035800-49E2D062-DA6CDD6B",
+ "action": "auto",
+ "nonce": "my083zqup2djw",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "RollsRoyceXD73684",
+ "display": "dioo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 900 → 500",
+ "balance": 500,
+ "nick": "dioo",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "RollsRoyceXD73684",
+ "to_nick": "dioo",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_RollsRoyceXD73684.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-23T14:27:02.794842+00:00"
+}
