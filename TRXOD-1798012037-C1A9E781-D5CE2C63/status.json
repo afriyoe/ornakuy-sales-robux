@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798012037-C1A9E781-D5CE2C63",
+ "action": "auto",
+ "nonce": "mxztyxexssusc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 500,
+ "user": "tzntny",
+ "display": "BOBBYFISCHER",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3500 → 3000",
+ "balance": 3000,
+ "nick": "BOBBYFISCHER",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "tzntny",
+ "to_nick": "BOBBYFISCHER",
+ "shots": [
+  "auto_01_cari_tzntny.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T07:49:56.492631+00:00"
+}
