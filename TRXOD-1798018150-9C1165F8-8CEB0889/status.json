@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798018150-9C1165F8-8CEB0889",
+ "action": "auto",
+ "nonce": "mxzxmdytbwesv",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw26",
+ "robux": 1000,
+ "user": "arariettyy",
+ "display": "rain",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3600 → 2600",
+ "balance": 2600,
+ "nick": "rain",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "arariettyy",
+ "to_nick": "rain",
+ "shots": [
+  "auto_01_cari_arariettyy.jpg",
+  "auto_02_cari_ararietty.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-23T09:32:53.545791+00:00"
+}
