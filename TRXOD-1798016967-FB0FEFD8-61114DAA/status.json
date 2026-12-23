@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798016967-FB0FEFD8-61114DAA",
+ "action": "auto",
+ "nonce": "mxzwx1bub8qcp",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 800,
+ "user": "naellyaw",
+ "display": "Nnaelhotwilq",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4700 → 4700",
+ "balance": 4700,
+ "nick": "Nnaelhotwilq",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "naellyaw",
+ "to_nick": "Nnaelhotwilq",
+ "shots": [
+  "auto_01_cari_naellyaw.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T09:12:23.994728+00:00"
+}
