@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798037317-A5E89D00-6A07122B",
+ "action": "auto",
+ "nonce": "my09tielu6dyv",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "valeriefrchz",
+ "display": "valieee",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2700 → 2300",
+ "balance": 2300,
+ "nick": "valieee",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "valeriefrchz",
+ "to_nick": "valieee",
+ "shots": [
+  "auto_01_cari_valeriefrchz.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:13:53.193323+00:00"
+}
