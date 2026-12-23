@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798019838-BFBC2544-BCC56F8D",
+ "action": "auto",
+ "nonce": "mxzyn6soxw8z8",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 1000,
+ "user": "XYREN53863",
+ "display": "Hlhdit",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4300 → 3300",
+ "balance": 3300,
+ "nick": "Hlhdit",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "XYREN53863",
+ "to_nick": "Hlhdit",
+ "shots": [
+  "auto_01_cari_XYREN53863.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T10:00:41.278652+00:00"
+}
