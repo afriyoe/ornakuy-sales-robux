@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798035424-64540DAF-97B0E4A6",
+ "action": "auto",
+ "nonce": "my07w2bucr2ie",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 1000,
+ "user": "HARUTYAxZat",
+ "display": "Aruuu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4000 → 3000",
+ "balance": 3000,
+ "nick": "Aruuu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HARUTYAxZat",
+ "to_nick": "Aruuu",
+ "shots": [
+  "auto_01_cari_HARUTYAxZat.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T14:20:00.925071+00:00"
+}
