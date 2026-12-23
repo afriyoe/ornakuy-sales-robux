@@ -1,22 +1,18 @@
 {
  "order": "TRXOD-1798024137-9AD816BE-A4E5E19F",
  "action": "auto",
- "nonce": "my01f28l8zuik",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw27",
+ "nonce": "my01kuv209wzu",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
  "robux": 1000,
  "user": "UHgDUWlqXfw",
  "display": "Mizu",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (UHgDUWlqXfw / Mizu)",
- "balance": 4600,
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan navyha98",
  "retry": false,
  "shots": [
-  "auto_01_cari_UHgDUWlqXfw.jpg",
-  "auto_02_cari_UHgDUWlqXf.jpg",
-  "auto_03_cari_HgDUWlqXfw.jpg",
-  "auto_04_cari_Mizu.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
  ],
- "at": "2026-12-23T11:20:48.791026+00:00"
+ "at": "2026-12-23T11:22:07.595428+00:00"
 }
