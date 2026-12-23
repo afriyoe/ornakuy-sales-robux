@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798030581-B2EC2282-C6E8C19C",
  "action": "auto",
- "nonce": "my054t59k1663",
- "pad": "ACP67P8509ZGNTDE",
- "account": "navyha98",
+ "nonce": "my059bqn3nr5r",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
  "robux": 800,
  "user": "SynDii918",
  "display": "Dii",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan navyha98",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 1900 → 1100",
+ "balance": 1100,
+ "nick": "Dii",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "SynDii918",
+ "to_nick": "Dii",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_01_cari_SynDii918.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-23T13:02:19.050638+00:00"
+ "at": "2026-12-23T13:06:32.104493+00:00"
 }
