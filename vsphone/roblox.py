@@ -498,8 +498,24 @@ class Robux:
         """Menu ☰ tidak tertutup dengan tombol kembali → ketuk area gelap di kanan menu."""
         self.tap(self.w * 0.93, self.h * 0.55, 0.8)
 
-    def ensure_account(self, account):
+    def menu_info_sure(self, tries=3):
+        """Baca nama akun di menu; kalau kosong (menu/profil belum selesai dimuat setelah beralih) tunggu & baca ulang."""
         uname, bal, img, ls = self.menu_info()
+        for i in range(tries):
+            if uname:
+                break
+            self.log(f"nama akun belum terbaca di menu — tunggu & baca ulang ({i + 1}/{tries})")
+            self.close_menu()
+            time.sleep(3 + 2 * i)
+            try:
+                self.ensure_home()
+            except Exception:
+                pass
+            uname, bal, img, ls = self.menu_info()
+        return uname, bal, img, ls
+
+    def ensure_account(self, account):
+        uname, bal, img, ls = self.menu_info_sure()
         if account and not self.same_account(uname, account):
             # nama lain yang terbaca persis = akun lain → beralih; kalau samar (beda 1 huruf) baca sekali lagi
             if similar(account, uname) and not any(self.same_account(uname, k) for k in self.known):
@@ -509,7 +525,7 @@ class Robux:
                 self.log(f"nama akun terbaca '{uname}' — dianggap {account} (salah baca OCR)")
             elif not self.same_account(uname, account):
                 self.switch_account(account)
-                uname, bal, img, ls = self.menu_info()
+                uname, bal, img, ls = self.menu_info_sure()
                 if not self.same_account(uname, account) and not self.ocr_match(uname, account):
                     self.screen("akun_salah")
                     raise Fail("akun_salah", f"HP ini login sebagai @{uname}, bukan {account}")
@@ -1097,7 +1113,7 @@ def run_job(job, vs=None, allow_send=None):
                             continue
                         rb.switch_account(acc)
                         rb.ensure_home()
-                        uname, bal, img, ls = rb.menu_info()
+                        uname, bal, img, ls = rb.menu_info_sure()
                     if not rb.same_account(uname, acc) and not rb.ocr_match(uname, acc):
                         raise Fail("akun_salah", f"setelah beralih, HP login sebagai @{uname}" if uname else "beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)")
                     rb.screen(f"saldo_{acc}")
