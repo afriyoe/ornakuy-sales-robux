@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798028571-A8632873-E8E558C8",
  "action": "auto",
- "nonce": "my04944jio9lu",
+ "nonce": "my04wweczyodw",
  "pad": "ACP67P8509ZGNTDE",
  "account": "navyha100",
  "robux": 500,
  "user": "O_Opiwghiwu",
  "display": "@O_Opiwghiwu",
- "state": "konfirmasi",
- "msg": "Username @O_Opiwghiwu ADA di Roblox, tapi display name-nya 'Domersastro' — di pesanan '@O_Opiwghiwu'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 7575726361,
- "rbx_name": "O_Opiwghiwu",
- "rbx_display": "Domersastro",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1400 → 900",
+ "balance": 900,
+ "nick": "Domersastro",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-23T12:36:45.385255+00:00"
+ "to_user": "O_Opiwghiwu",
+ "to_nick": "Domersastro",
+ "shots": [
+  "auto_01_cari_O_Opiwghiwu.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T12:56:21.753370+00:00"
 }
