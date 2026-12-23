@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798028901-D7943ADE-07B96345",
+ "action": "auto",
+ "nonce": "my040bu0kh8sl",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 1000,
+ "user": "ZENVYY_8",
+ "display": "Ciko_7",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3300 → 2300",
+ "balance": 2300,
+ "nick": "Ciko_7",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ZENVYY_8",
+ "to_nick": "Ciko_7",
+ "shots": [
+  "auto_01_cari_ZENVYY_8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T12:30:56.787316+00:00"
+}
