@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798043948-84991794-73DCE754",
+ "action": "auto",
+ "nonce": "my0czf54i938p",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
+ "robux": 1000,
+ "user": "Rukaezy22",
+ "display": "YT_Rukaa",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan navyha98",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-23T16:41:21.259368+00:00"
+}
