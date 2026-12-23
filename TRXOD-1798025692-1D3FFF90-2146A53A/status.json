@@ -1,18 +1,1 @@
-{
- "order": "TRXOD-1798025692-1D3FFF90-2146A53A",
- "action": "auto",
- "nonce": "my02639upvh9v",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw27",
- "robux": 500,
- "user": "BUDE2002",
- "display": "Munhte032",
- "state": "konfirmasi",
- "msg": "Username @bude2002 ADA di Roblox, tapi display name-nya 'bude2002' — di pesanan 'Munhte032'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 3939492653,
- "rbx_name": "bude2002",
- "rbx_display": "bude2002",
- "retry": false,
- "shots": [],
- "at": "2026-12-23T11:38:09.403586+00:00"
-}
+{"order":"TRXOD-1798025692-1D3FFF90-2146A53A","state":"terkirim","bukti":"bukti_tim.jpg","account":"Nsnxh_4","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-23T11:48:38.896Z","to_user":"Munthe032","user":"BUDE2002","display":"Munhte032","amount":500,"msg":"Dikirim manual oleh tim (yori) ke @Munthe032"}
