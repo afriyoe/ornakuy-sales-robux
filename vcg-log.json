@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-23T12:59:51.569Z",
-  "order": "TRXOD-1798030726-8139CD3B-725AE14F",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-23T13:01:41.814Z",
   "order": "TRXOD-1798030726-8139CD3B-725AE14F",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-23T16:23:08.631Z",
+  "order": "chat-ikyy8552",
+  "step": "balas-chat",
+  "ok": true,
+  "msg": "lainnya: iya kak, aku cekin dulu ya bentar 🙏"
  }
 ]
