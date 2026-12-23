@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798039225-937B9233-CAD8B5CC",
+ "action": "auto",
+ "nonce": "my0aan9xr2nww",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 800,
+ "user": "tukangmwbel",
+ "display": "drexys",
+ "state": "konfirmasi",
+ "msg": "Username @Tukangmwbel ADA di Roblox, tapi display name-nya 'Dreyxs' — di pesanan 'drexys'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9436967956,
+ "rbx_name": "Tukangmwbel",
+ "rbx_display": "Dreyxs",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-23T15:26:35.198424+00:00"
+}
