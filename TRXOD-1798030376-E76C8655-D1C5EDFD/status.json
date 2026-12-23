@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798030376-E76C8655-D1C5EDFD",
+ "action": "auto",
+ "nonce": "my04vxjyl78eg",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "abuyy12363",
+ "display": "abuyy12363",
+ "state": "konfirmasi",
+ "msg": "Username @abuyy12363 ADA di Roblox, tapi display name-nya 'OWEN' — di pesanan 'abuyy12363'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10618512690,
+ "rbx_name": "abuyy12363",
+ "rbx_display": "OWEN",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-23T12:54:02.125856+00:00"
+}
