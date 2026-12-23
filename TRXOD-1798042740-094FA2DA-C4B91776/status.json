@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798042740-094FA2DA-C4B91776",
+ "action": "auto",
+ "nonce": "my0caq0lfghpz",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "only_liaa819",
+ "display": "only_liaa819",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "only_liaa819",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "only_liaa819",
+ "to_nick": "only_liaa819",
+ "shots": [
+  "auto_01_cari_only_liaa819.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T16:23:18.240751+00:00"
+}
