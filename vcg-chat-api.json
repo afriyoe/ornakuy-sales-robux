@@ -1943,7 +1943,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-23T16:13:54.942Z"
+  "at": "2026-12-23T16:15:06.191Z"
  },
  "GET main.a.fallback.ably-realtime.com/channels/chat%3Aroom%3A1ea907dd-7b82-4e65-bcb6-ee6f8866796b/messages": {
   "method": "GET",
@@ -2105,6 +2105,6 @@
    },
    "visitor_can_end": "boolean"
   },
-  "at": "2026-12-23T16:14:20.991Z"
+  "at": "2026-12-23T16:15:07.404Z"
  }
 }
