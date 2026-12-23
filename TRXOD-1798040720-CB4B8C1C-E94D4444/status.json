@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798040720-CB4B8C1C-E94D4444",
+ "action": "auto",
+ "nonce": "my0b1gkba9yn3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 1000,
+ "user": "Renggo2503",
+ "display": "Renggo2503",
+ "state": "konfirmasi",
+ "msg": "Username @Renggo2503 ADA di Roblox, tapi display name-nya 'GufronBrndl' — di pesanan 'Renggo2503'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9601123673,
+ "rbx_name": "Renggo2503",
+ "rbx_display": "GufronBrndl",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-23T15:46:35.902346+00:00"
+}
