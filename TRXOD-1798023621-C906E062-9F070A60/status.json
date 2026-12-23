@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798023621-C906E062-9F070A60",
+ "action": "auto",
+ "nonce": "my00w080lp238",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 800,
+ "user": "a460040",
+ "display": "a460040",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1400 → 1400",
+ "balance": 1400,
+ "nick": "a460040",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "a460040",
+ "to_nick": "a460040",
+ "shots": [
+  "auto_01_cari_a460040.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T11:03:31.579462+00:00"
+}
