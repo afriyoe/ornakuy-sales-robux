@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798039128-FBE35DD4-DF040A22",
+ "action": "auto",
+ "nonce": "my0a70nl6h4jz",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 1000,
+ "user": "Bladecans2",
+ "display": "2Blade",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4000 → 3000",
+ "balance": 3000,
+ "nick": "2Blade",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Bladecans2",
+ "to_nick": "2Blade",
+ "shots": [
+  "auto_01_cari_Bladecans2.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:24:39.754233+00:00"
+}
