@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798038900-FB55558A-A1F987DC",
+ "action": "auto",
+ "nonce": "my0a2z9v501u6",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 1000,
+ "user": "afzz_naumy",
+ "display": "unknown",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "unknown",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "afzz_naumy",
+ "to_nick": "unknown",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_afzz_naumy.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:21:58.072385+00:00"
+}
