@@ -34,6 +34,8 @@ REL = {
 # dialog hasil (contoh asli: "You sent 1,000 Robux" / "Pengguna ini tidak dapat menerima jumlah ini saat ini…")
 SUCCESS_WORDS = ["you sent", "kamu mengirim", "anda mengirim", "kamu telah mengirim", "berhasil dikirim", "telah dikirim", "berhasil mengirim"]
 # popup Roblox "Kamu telah melampaui batas harian untuk mengirim Robux" = akun kena limit harian → pindah akun/HP lain
+# Roblox sendiri menyatakan Robux TIDAK terkirim (error koneksi/server) → aman dikirim ulang
+NOTSENT_WORDS = ["were not sent", "was not sent", "robux not sent", "tidak terkirim", "tidak dikirim", "gagal dikirim", "gagal mengirim"]
 LIMIT_WORDS = ["batas harian", "melampaui batas", "daily limit", "exceeded the daily", "exceeded your daily", "limit for sending"]
 HOLD_WORDS = ["can't receive", "cant receive", "cannot receive", "try sending less", "try again later", "tidak dapat menerima",
               "tidak bisa menerima", "coba kirim lebih sedikit", "coba lagi nanti", "tertunda", "ditahan"]
@@ -915,7 +917,7 @@ class Robux:
         while time.time() < end:
             img, _ = self.screen()
             ls = self.lines(img)
-            for kind, words in (("batas", LIMIT_WORDS), ("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
+            for kind, words in (("batas", LIMIT_WORDS), ("tidak_terkirim", NOTSENT_WORDS), ("tertahan", HOLD_WORDS), ("sukses", SUCCESS_WORDS)):
                 hit = next((l for l in ls for w in words if norm(w) in norm(l[0]) and (kind != "sukses" or re.search(r"\d", l[0]))), None)
                 if hit:
                     return kind, img, ls, hit
@@ -978,6 +980,11 @@ class Robux:
                 self.sh("input keyevent KEYCODE_BACK")
             self.daily_limit = True
             raise Fail("akun_limit", f"Akun {self.account or ''} melampaui batas harian kirim Robux (popup Roblox){bal_txt0(before, after)}")
+        if kind == "tidak_terkirim" and (after is None or before is None or after == before):
+            # popup Roblox: "Something went wrong and the Robux were not sent" → Robux TIDAK keluar, aman diulang
+            self.screen("roblox_tidak_terkirim")
+            self.sh("input keyevent KEYCODE_BACK")
+            raise Fail("gagal", f"Roblox: Robux TIDAK terkirim (\"{key[0][:60]}\") — aman dikirim ulang{bal_txt0(before, after)}", {"retry": True})
         if key:
             name, ok = self.bukti(img, ls, key)
             if ok:
