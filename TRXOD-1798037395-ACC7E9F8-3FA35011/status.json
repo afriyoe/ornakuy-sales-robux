@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1798037395-ACC7E9F8-3FA35011",
- "action": "prepare",
- "nonce": "my09vnieemt2w",
+ "action": "send",
+ "nonce": "my0aq6sjy1g5i",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Tavuluni66",
  "robux": 5000,
  "user": "AZZAMSKL",
  "display": "Zen",
- "state": "siap",
- "msg": "Siap kirim 5000 Robux ke Zen (@AZZAMSKL)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "bukti": "send_02_bukti.jpg",
  "balance": 5000,
- "nick": "Zen",
  "retry": false,
- "to_user": "AZZAMSKL",
- "to_nick": "Zen",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_AZZAMSKL.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-23T15:16:30.092438+00:00"
+ "at": "2026-12-23T15:37:38.287938+00:00"
 }
