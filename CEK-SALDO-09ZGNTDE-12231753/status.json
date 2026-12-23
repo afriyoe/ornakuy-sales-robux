@@ -1,0 +1,29 @@
+{
+ "order": "CEK-SALDO-09ZGNTDE-12231753",
+ "action": "saldo_all",
+ "nonce": "cekmy0flcnr",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "navyha100": 500,
+  "Tavuluni7": 100,
+  "Tavuluni9": 100,
+  "navyha98": "gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)"
+ },
+ "msg": "Cek saldo: navyha100 500, Tavuluni7 100, Tavuluni9 100, navyha98 gagal: beralih ke akun ini gagal (mungkin 'Signed out' / perlu login ulang di HP)\n\n📊 **Rekap**\n• navyha100 · saldo 500 · limit 5.000\n• Tavuluni7 · saldo 100 · limit 5.100\n• Tavuluni9 · saldo 100 · limit 5.100\n• navyha98 · saldo gagal dibaca · limit 6.300",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_navyha100.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Tavuluni7.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_Tavuluni9.jpg",
+  "saldo_all_07_daftar_akun.jpg"
+ ],
+ "at": "2026-12-23T17:58:09.256133+00:00"
+}
