@@ -1,29 +1,41 @@
 {
- "at": "2026-12-23T16:53:58.575Z",
+ "at": "2026-12-23T17:04:06.567Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "414a4e82-1fd1-4ef6-9517-affe111bee6a",
-   "unread": 0,
-   "last": "2026-12-23 23:53:37",
+   "id": "3484745b-d473-4fd6-b378-6b3b57b3c606",
+   "unread": 1,
+   "last": "2026-12-24 00:03:51",
    "type": "TEXT"
   },
   {
-   "id": "3484745b-d473-4fd6-b378-6b3b57b3c606",
+   "id": "43544de1-d406-4121-82f6-d0f5dd6a639a",
    "unread": 0,
-   "last": "2026-12-23 23:49:53",
+   "last": "2026-12-23 23:56:33",
+   "type": "TEXT"
+  },
+  {
+   "id": "bea97d13-70dd-48c7-9a13-c33b0e20446c",
+   "unread": 0,
+   "last": "2026-12-24 00:01:56",
+   "type": "TEXT"
+  },
+  {
+   "id": "df4ea14c-ce21-43c3-a90c-07fed6b719db",
+   "unread": 0,
+   "last": "2026-12-24 00:00:26",
+   "type": "TEXT"
+  },
+  {
+   "id": "414a4e82-1fd1-4ef6-9517-affe111bee6a",
+   "unread": 0,
+   "last": "2026-12-23 23:56:43",
    "type": "TEXT"
   },
   {
    "id": "f8b6223c-2c3b-4977-8c7f-598cee4f54b5",
    "unread": 0,
    "last": "2026-12-23 22:13:15",
-   "type": "TEXT"
-  },
-  {
-   "id": "bea97d13-70dd-48c7-9a13-c33b0e20446c",
-   "unread": 0,
-   "last": "2026-12-23 23:44:37",
    "type": "TEXT"
   },
   {
@@ -49,33 +61,21 @@
    "unread": 0,
    "last": "2026-12-23 23:25:27",
    "type": "TEXT"
-  },
-  {
-   "id": "8b847ce7-0eb3-4c53-a8d1-3a31c4f924cf",
-   "unread": 0,
-   "last": "2026-12-23 23:23:52",
-   "type": "TEXT"
-  },
-  {
-   "id": "91abe14a-475c-481f-b45d-3c7b09d74e8b",
-   "unread": 0,
-   "last": "2026-12-23 23:17:53",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "414a4e82-1fd1-4ef6-9517-affe111bee6a",
-   "unread": 0,
-   "buyer": "b0ef1976-7276-4029-a5fb-26915c901619",
+   "room": "3484745b-d473-4fd6-b378-6b3b57b3c606",
+   "unread": 1,
+   "buyer": "458d88f4-6fef-4fb3-890e-c61d8566bf44",
    "seller": null,
    "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
+    "sender": "458d88f4-6fef-4fb3-890e-c61d8566bf44",
     "type": "TEXT",
     "auto": false,
     "ageMin": 0
    },
-   "fromBuyer": false
+   "fromBuyer": true
   }
  ]
 }
