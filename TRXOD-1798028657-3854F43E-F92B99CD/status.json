@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798028657-3854F43E-F92B99CD",
+ "action": "auto",
+ "nonce": "my03ur6333put",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 400,
+ "user": "TOMASvc777",
+ "display": "TOMASvc777",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 3700 → 3300",
+ "balance": 3300,
+ "nick": "TOMASvc777",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "TOMASvc777",
+ "to_nick": "TOMASvc777",
+ "shots": [
+  "auto_01_cari_TOMASvc777.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T12:27:09.464253+00:00"
+}
