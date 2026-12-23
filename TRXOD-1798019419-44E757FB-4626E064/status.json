@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798019419-44E757FB-4626E064",
+ "action": "auto",
+ "nonce": "mxzyp0hh66his",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw26",
+ "robux": 400,
+ "user": "ZioValendra21",
+ "display": "ZioValendra21",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2200 → 1800",
+ "balance": 1800,
+ "nick": "ZioValendra21",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ZioValendra21",
+ "to_nick": "ZioValendra21",
+ "shots": [
+  "auto_01_cari_ZioValendra21.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-23T10:02:18.443809+00:00"
+}
