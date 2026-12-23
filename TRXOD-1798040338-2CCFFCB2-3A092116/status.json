@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798040338-2CCFFCB2-3A092116",
+ "action": "auto",
+ "nonce": "my0atys7b46ko",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 400,
+ "user": "Spyloftv",
+ "display": "Paay",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3000 → 2600",
+ "balance": 2600,
+ "nick": "Paay",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Spyloftv",
+ "to_nick": "Paay",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Spyloftv.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-23T15:42:40.805148+00:00"
+}
