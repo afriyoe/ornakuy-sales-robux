@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1798024137-9AD816BE-A4E5E19F",
+ "action": "auto",
+ "nonce": "my01636e3u0gy",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 1000,
+ "user": "UHgDUWlqXfw",
+ "display": "Mizu",
+ "state": "akun_limit",
+ "msg": "Akun navyha100 melampaui batas harian kirim Robux (popup Roblox) · saldo 1400 → 1400",
+ "balance": 1400,
+ "nick": "Mizu",
+ "retry": false,
+ "to_user": "UHgDUWlqXfw",
+ "to_nick": "Mizu",
+ "shots": [
+  "auto_01_cari_UHgDUWlqXfw.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg",
+  "auto_07_cek_saldo.jpg",
+  "auto_08_cek_saldo.jpg",
+  "auto_09_cek_saldo.jpg"
+ ],
+ "at": "2026-12-23T11:16:23.712837+00:00"
+}
