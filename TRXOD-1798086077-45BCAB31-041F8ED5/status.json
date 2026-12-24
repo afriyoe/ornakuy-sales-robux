@@ -1,20 +1,26 @@
 {
  "order": "TRXOD-1798086077-45BCAB31-041F8ED5",
  "action": "auto",
- "nonce": "my121m4jr0m5q",
+ "nonce": "my12auhcnqhx8",
  "pad": "ACP67P8509ZGNTDE",
  "account": "Tavuluni9",
  "robux": 500,
  "user": "FITT_5413",
  "display": "XD_BTDL3",
- "state": "konfirmasi",
- "msg": "Username @FITT_5413 ADA di Roblox, tapi display name-nya 'XD_BTDL2' — di pesanan 'XD_BTDL3'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11244584320,
- "rbx_name": "FITT_5413",
- "rbx_display": "XD_BTDL2",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4699 → 4699",
+ "balance": 4699,
+ "nick": "XD_BTDL2",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "FITT_5413",
+ "to_nick": "XD_BTDL2",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_FITT_5413.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-24T04:23:28.126917+00:00"
+ "at": "2026-12-24T04:31:00.753670+00:00"
 }
