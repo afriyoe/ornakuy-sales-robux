@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-24T09:05:42.153Z",
-  "order": "TRXOD-1798099280-324B1E3F-E03A83B3",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-24T09:08:18.341Z",
   "order": "TRXOD-1798099858-1CD1AAD1-B71E7168",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "komplain-minta-batal",
   "ok": true,
   "msg": "chat: kak pesanan udh kita kirim ya, statusnya sukses ke @bian_makan677. tolong dibantu batalin komplainnya ya kak, makasih udh sabar\n\n📌 tutor cek kak: di "
+ },
+ {
+  "at": "2026-12-24T11:43:19.077Z",
+  "order": "TRXOD-1798112409-606AFD29-723DC225",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
  }
 ]
