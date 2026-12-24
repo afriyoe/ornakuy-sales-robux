@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798075987-80293382-7DCF6735",
+ "action": "auto",
+ "nonce": "my0w4zp39judu",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 1000,
+ "user": "skibdi6208",
+ "display": "skibdi6208",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "abaarr",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "skibdi6208",
+ "to_nick": "abaarr",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_skibdi6208.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:39:41.961279+00:00"
+}
