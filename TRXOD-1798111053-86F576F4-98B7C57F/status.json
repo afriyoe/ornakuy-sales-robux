@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798111053-86F576F4-98B7C57F",
  "action": "auto",
- "nonce": "my1gxa7baxlhj",
+ "nonce": "my1h7jp2e8ckk",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw17",
+ "account": "Tavuluni10",
  "robux": 500,
  "user": "gamon9821",
  "display": "gamon9821",
- "state": "konfirmasi",
- "msg": "Username @gamon9821 ADA di Roblox, tapi display name-nya 'Kaizen' — di pesanan 'gamon9821'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11591596253,
- "rbx_name": "gamon9821",
- "rbx_display": "Kaizen",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Kaizen",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T11:18:47.420744+00:00"
+ "to_user": "gamon9821",
+ "to_nick": "Kaizen",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_gamon9821.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:29:37.751344+00:00"
 }
