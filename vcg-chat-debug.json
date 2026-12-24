@@ -1,17 +1,41 @@
 {
- "at": "2026-12-24T13:10:45.472Z",
+ "at": "2026-12-24T13:20:51.408Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "aeddb7cc-91f8-45c1-8fc3-f42a78d13f44",
+   "id": "93aacf68-b1dc-4964-bb6a-04d69a817348",
    "unread": 1,
-   "last": "2026-12-24 20:10:31",
+   "last": "2026-12-24 20:20:18",
    "type": "TEXT"
   },
   {
    "id": "9d54843b-d6c7-41ee-a3c9-699565e605a1",
    "unread": 0,
-   "last": "2026-12-24 20:09:16",
+   "last": "2026-12-24 20:14:32",
+   "type": "TEXT"
+  },
+  {
+   "id": "aeddb7cc-91f8-45c1-8fc3-f42a78d13f44",
+   "unread": 0,
+   "last": "2026-12-24 20:13:45",
+   "type": "TEXT"
+  },
+  {
+   "id": "5b6ea01f-4df3-460a-b2cb-23461886a506",
+   "unread": 0,
+   "last": "2026-12-24 20:14:08",
+   "type": "TEXT"
+  },
+  {
+   "id": "941506da-2340-47c3-9d52-7a034b94b759",
+   "unread": 0,
+   "last": "2026-12-24 18:15:41",
+   "type": "TEXT"
+  },
+  {
+   "id": "d2845b5b-8947-4c8a-90d6-09b8d15ede65",
+   "unread": 0,
+   "last": "2026-12-21 19:21:51",
    "type": "TEXT"
   },
   {
@@ -27,12 +51,6 @@
    "type": "TEXT"
   },
   {
-   "id": "5b6ea01f-4df3-460a-b2cb-23461886a506",
-   "unread": 0,
-   "last": "2026-12-24 20:08:07",
-   "type": "TEXT"
-  },
-  {
    "id": "6baade64-b349-47ad-9a3c-73a41dade9a4",
    "unread": 0,
    "last": "2026-12-23 20:10:05",
@@ -43,37 +61,19 @@
    "unread": 0,
    "last": "2026-12-24 09:46:02",
    "type": "TEXT"
-  },
-  {
-   "id": "6d690934-70af-4830-8b47-07bd8cd2f34d",
-   "unread": 0,
-   "last": "2026-12-24 19:53:03",
-   "type": "IMAGE"
-  },
-  {
-   "id": "79455bea-737a-444b-bee1-edd1b89cb3ad",
-   "unread": 0,
-   "last": "2026-12-24 19:21:52",
-   "type": "TEXT"
-  },
-  {
-   "id": "9d769357-b687-4508-8ef9-ea254c59ecd2",
-   "unread": 0,
-   "last": "2026-12-24 19:23:20",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "aeddb7cc-91f8-45c1-8fc3-f42a78d13f44",
+   "room": "93aacf68-b1dc-4964-bb6a-04d69a817348",
    "unread": 1,
-   "buyer": "a9b35348-c913-4b9a-a7b3-8d42959125a7",
+   "buyer": "3298c68e-dfc8-4cbe-ab22-631d2f770c91",
    "seller": null,
    "last": {
-    "sender": "a9b35348-c913-4b9a-a7b3-8d42959125a7",
+    "sender": "3298c68e-dfc8-4cbe-ab22-631d2f770c91",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 0
+    "ageMin": 1
    },
    "fromBuyer": true
   }
