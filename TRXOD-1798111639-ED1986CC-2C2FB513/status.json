@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798111639-ED1986CC-2C2FB513",
+ "action": "auto",
+ "nonce": "my1hfcrvjy5ax",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 500,
+ "user": "ANJAYGOMBAL",
+ "display": "Themoon",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4500 → 4000",
+ "balance": 4000,
+ "nick": "themoon",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ANJAYGOMBAL",
+ "to_nick": "themoon",
+ "shots": [
+  "auto_01_cari_ANJAYGOMBAL.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:34:55.447558+00:00"
+}
