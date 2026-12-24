@@ -1,16 +1,17 @@
 {
  "order": "TRXOD-1798096809-38AFDB3C-D4EC37CA",
  "action": "auto",
- "nonce": "my18g154maw08",
- "pad": "ACP67P8509ZGNTDE",
- "account": "navyha98",
+ "nonce": "my18pq18fv2xp",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
  "robux": 1000,
  "user": "reodopabo",
  "display": "Semp",
- "state": "akun_limit",
- "msg": "Akun navyha98 melampaui batas harian kirim Robux (popup Roblox) · saldo 1200 → 1200",
- "balance": 1200,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 4399 → 4399",
+ "balance": 4399,
  "nick": "SEMP",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
  "to_user": "reodopabo",
  "to_nick": "SEMP",
@@ -19,11 +20,7 @@
   "auto_02_hasil_cari.jpg",
   "auto_03_konfirmasi.jpg",
   "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg",
-  "auto_07_cek_saldo.jpg",
-  "auto_08_cek_saldo.jpg",
-  "auto_09_cek_saldo.jpg"
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-24T07:28:27.324908+00:00"
+ "at": "2026-12-24T07:30:39.192672+00:00"
 }
