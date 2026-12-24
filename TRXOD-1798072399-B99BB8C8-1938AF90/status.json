@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798072399-B99BB8C8-1938AF90",
+ "action": "auto",
+ "nonce": "my0u4jysgie11",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 400,
+ "user": "CrazAvellin",
+ "display": "DoraDream",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4999 → 4599",
+ "balance": 4599,
+ "nick": "DoraDream",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CrazAvellin",
+ "to_nick": "DoraDream",
+ "shots": [
+  "auto_01_cari_CrazAvellin.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T00:41:52.877390+00:00"
+}
