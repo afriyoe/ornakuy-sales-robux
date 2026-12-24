@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1798077971-C4C04CEC-1B3A32BA",
  "action": "auto",
- "nonce": "my0x7kouhg7zz",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw25",
+ "nonce": "my0xefa74ra88",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
  "robux": 400,
  "user": "ziiiiiiii754",
  "display": "Garciaaaaa",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (ziiiiiiii754 / Garciaaaaa)",
- "balance": 5000,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5099 → 4699",
+ "balance": 4699,
+ "nick": "Garciaaaaa",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "ziiiiiiii754",
+ "to_nick": "Garciaaaaa",
  "shots": [
   "auto_01_cari_ziiiiiiii754.jpg",
-  "auto_02_cari_ziiiiiiii75.jpg",
-  "auto_03_cari_iiiiiiii754.jpg",
-  "auto_04_cari_Garciaaaaa.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-24T02:11:36.422764+00:00"
+ "at": "2026-12-24T02:13:55.100090+00:00"
 }
