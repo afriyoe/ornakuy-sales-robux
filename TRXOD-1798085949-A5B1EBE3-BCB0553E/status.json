@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798085949-A5B1EBE3-BCB0553E",
  "action": "auto",
- "nonce": "my11zguylxoa8",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Tavuluni5",
+ "nonce": "my1251g1xu9nd",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
  "robux": 400,
  "user": "kerabesiBongBong",
  "display": "GUEST13375",
- "state": "konfirmasi",
- "msg": "Username @kerabesiBongBong ADA di Roblox, tapi display name-nya 'GUEST1337' — di pesanan 'GUEST13375'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 4973132010,
- "rbx_name": "kerabesiBongBong",
- "rbx_display": "GUEST1337",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5099 → 4699",
+ "balance": 4699,
+ "nick": "GUEST1337",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T04:20:49.677457+00:00"
+ "to_user": "kerabesiBongBong",
+ "to_nick": "GUEST1337",
+ "shots": [
+  "auto_01_cari_kerabesiBongBong.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:26:33.969291+00:00"
 }
