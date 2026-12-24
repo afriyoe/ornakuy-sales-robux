@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798111974-9425CF99-4F221A36",
+ "action": "auto",
+ "nonce": "my1hix287wewi",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 1500,
+ "user": "Aseongkenz",
+ "display": "ASEONG",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.500 Robux · saldo 4000 → 2500",
+ "balance": 2500,
+ "nick": "ASEONG",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Aseongkenz",
+ "to_nick": "ASEONG",
+ "shots": [
+  "auto_01_cari_Aseongkenz.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:37:54.294208+00:00"
+}
