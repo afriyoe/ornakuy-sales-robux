@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798084538-C53A6D8D-D3F7181F",
+ "action": "auto",
+ "nonce": "my115ow4fqol4",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "dianzzceo",
+ "display": "Dianzzceo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1199 → 799",
+ "balance": 799,
+ "nick": "Dianzzceo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dianzzceo",
+ "to_nick": "Dianzzceo",
+ "shots": [
+  "auto_01_cari_dianzzceo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:59:19.611286+00:00"
+}
