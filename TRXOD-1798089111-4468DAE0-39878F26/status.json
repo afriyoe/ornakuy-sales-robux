@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798089111-4468DAE0-39878F26",
+ "action": "auto",
+ "nonce": "my13w267mvk6z",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "SaikiAja",
+ "display": "sky",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2599 → 2199",
+ "balance": 2199,
+ "nick": "sky",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SaikiAja",
+ "to_nick": "sky",
+ "shots": [
+  "auto_01_cari_SaikiAja.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:15:44.730705+00:00"
+}
