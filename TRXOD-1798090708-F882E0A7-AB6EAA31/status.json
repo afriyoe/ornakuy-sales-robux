@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798090708-F882E0A7-AB6EAA31",
+ "action": "auto",
+ "nonce": "my14t2hxdpw98",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 500,
+ "user": "balcikiwir0",
+ "display": "zelknjt",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1199 → 699",
+ "balance": 699,
+ "nick": "zelknjt",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "balcikiwir0",
+ "to_nick": "zelknjt",
+ "shots": [
+  "auto_01_cari_balcikiwir0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:41:30.104460+00:00"
+}
