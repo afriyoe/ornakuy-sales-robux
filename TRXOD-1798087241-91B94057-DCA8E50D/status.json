@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798087241-91B94057-DCA8E50D",
  "action": "auto",
- "nonce": "my12rkfi3oegl",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni9",
+ "nonce": "my12uztttiu6s",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
  "robux": 400,
  "user": "gillbert0205",
  "display": "GbXSC4R_lym",
- "state": "konfirmasi",
- "msg": "Username @gillbert0205 ADA di Roblox, tapi display name-nya 'GbXSC4R_lyn' — di pesanan 'GbXSC4R_lym'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 8969867322,
- "rbx_name": "gillbert0205",
- "rbx_display": "GbXSC4R_lyn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3899 → 3499",
+ "balance": 3499,
+ "nick": "GbXSC4R_lyn",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T04:42:26.701693+00:00"
+ "to_user": "gillbert0205",
+ "to_nick": "GbXSC4R_lyn",
+ "shots": [
+  "auto_01_cari_gillbert0205.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:46:57.182506+00:00"
 }
