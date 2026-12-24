@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798081526-C267B0BE-224DC075",
+ "action": "auto",
+ "nonce": "my0zbwxikjy2i",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 800,
+ "user": "Azrielcoolkids16",
+ "display": "heroblox",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3400 → 2600",
+ "balance": 2600,
+ "nick": "heroblox",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Azrielcoolkids16",
+ "to_nick": "heroblox",
+ "shots": [
+  "auto_01_cari_Azrielcoolkids16.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:07:56.374364+00:00"
+}
