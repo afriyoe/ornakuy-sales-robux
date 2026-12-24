@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798085949-A5B1EBE3-BCB0553E",
+ "action": "auto",
+ "nonce": "my11zguylxoa8",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "kerabesiBongBong",
+ "display": "GUEST13375",
+ "state": "konfirmasi",
+ "msg": "Username @kerabesiBongBong ADA di Roblox, tapi display name-nya 'GUEST1337' — di pesanan 'GUEST13375'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 4973132010,
+ "rbx_name": "kerabesiBongBong",
+ "rbx_display": "GUEST1337",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T04:20:49.677457+00:00"
+}
