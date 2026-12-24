@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798097098-92173FFE-15E2B8F2",
+ "action": "auto",
+ "nonce": "my18mgnamda7t",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 500,
+ "user": "raaa4y0uu",
+ "display": "NeraahennCLAW",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4899 → 4399",
+ "balance": 4399,
+ "nick": "NeraahennCLAW",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "raaa4y0uu",
+ "to_nick": "NeraahennCLAW",
+ "shots": [
+  "auto_01_cari_raaa4y0uu.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:28:01.470976+00:00"
+}
