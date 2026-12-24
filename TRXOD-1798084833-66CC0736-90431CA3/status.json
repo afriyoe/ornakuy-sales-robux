@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1798084833-66CC0736-90431CA3",
- "action": "auto",
- "nonce": "my11iqymq30wd",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni7",
- "robux": 500,
- "user": "Vlayforbet",
- "display": "BladeNM",
- "state": "gagal",
- "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
- "retry": true,
- "shots": [
-  "auto_01_gagal_paket_robux.jpg"
- ],
- "at": "2026-12-24T04:08:25.625903+00:00"
-}
+{"order":"TRXOD-1798084833-66CC0736-90431CA3","state":"terkirim","bukti":"bukti_tim.jpg","account":"Nsnxh_4","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-24T04:27:40.302Z","to_user":"Vlayforbet","user":"Vlayforbet","display":"BladeNM","amount":500,"msg":"Dikirim manual oleh tim (yori) ke @Vlayforbet"}
