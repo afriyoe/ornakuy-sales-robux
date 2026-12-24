@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798110148-50616E4D-8EF9121B",
+ "action": "auto",
+ "nonce": "my1gegjxx24up",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 400,
+ "user": "dafav17",
+ "display": "dewa_kipas",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2000 → 1600",
+ "balance": 1600,
+ "nick": "dewa_kipas",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "dafav17",
+ "to_nick": "dewa_kipas",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_dafav17.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:06:51.531790+00:00"
+}
