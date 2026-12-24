@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1798105959-ED727F68-A18618E7",
- "action": "auto",
- "nonce": "my1dxwmsbscbe",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw13",
- "robux": 400,
- "user": "5321fdxhyo",
- "display": "agungajanian@gmail.com",
- "state": "tidak_ketemu",
- "msg": "Username & display name pesanan (@5321fdxhyo / agungajanian@gmail.com) tidak cocok dengan akun Roblox mana pun — @5321fdxhyo: tidak ada; @agungajanian@gmail.com: tidak ada — minta data yang benar ke pembeli",
- "retry": false,
- "shots": [],
- "at": "2026-12-24T09:55:24.987296+00:00"
-}
+{"order":"TRXOD-1798105959-ED727F68-A18618E7","state":"terkirim","bukti":"bukti_tim.jpg","account":"Nsnxh_4","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-24T10:44:07.397Z","to_user":"5321fdxhyo","user":"5321fdxhyo","display":"agungajanian@gmail.com","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @5321fdxhyo"}
