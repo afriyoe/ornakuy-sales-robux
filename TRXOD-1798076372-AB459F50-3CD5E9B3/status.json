@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798076372-AB459F50-3CD5E9B3",
+ "action": "auto",
+ "nonce": "my0wasd0e7f5p",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 800,
+ "user": "Satoru16103",
+ "display": "Satoru16103",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3800 → 3800",
+ "balance": 3800,
+ "nick": "Satoru16103",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Satoru16103",
+ "to_nick": "Satoru16103",
+ "shots": [
+  "auto_01_cari_Satoru16103.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:43:07.710554+00:00"
+}
