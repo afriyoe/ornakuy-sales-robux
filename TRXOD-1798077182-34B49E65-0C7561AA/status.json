@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798077182-34B49E65-0C7561AA",
+ "action": "auto",
+ "nonce": "my0wqok3n902m",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "manusia_67714",
+ "display": "kaaa_67",
+ "state": "saldo_kurang",
+ "msg": "Saldo navyha100 0 Robux (dari panel Kirim Robux), kurang dari 400",
+ "balance": 0,
+ "retry": false,
+ "shots": [
+  "auto_01_saldo.jpg"
+ ],
+ "at": "2026-12-24T01:54:08.336148+00:00"
+}
