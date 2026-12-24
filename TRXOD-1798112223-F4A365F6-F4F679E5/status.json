@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798112223-F4A365F6-F4F679E5",
+ "action": "auto",
+ "nonce": "my1hq6pny57m4",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 800,
+ "user": "SUBSCRIBENOWVEXO",
+ "display": "San",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah",
+ "balance": 1100,
+ "nick": "San",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "SUBSCRIBENOWVEXO",
+ "to_nick": "San",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_SUBSCRIBENOWVEXO.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:44:00.657677+00:00"
+}
