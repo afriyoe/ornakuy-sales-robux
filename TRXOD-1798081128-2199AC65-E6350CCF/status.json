@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798081128-2199AC65-E6350CCF",
+ "action": "auto",
+ "nonce": "my0z4sw0sjwff",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 1000,
+ "user": "mie_goreng7789",
+ "display": "Young",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2999 → 2999",
+ "balance": 2999,
+ "nick": "Young",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "mie_goreng7789",
+ "to_nick": "Young",
+ "shots": [
+  "auto_01_cari_mie_goreng7789.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:02:22.688999+00:00"
+}
