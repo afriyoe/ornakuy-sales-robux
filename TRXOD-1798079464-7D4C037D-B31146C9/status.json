@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798079464-7D4C037D-B31146C9",
+ "action": "auto",
+ "nonce": "my0y4libc863r",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 400,
+ "user": "astaketan0",
+ "display": "RAJA_MOUNT",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4200 → 3800",
+ "balance": 3800,
+ "nick": "RAJA_MOUNT",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "astaketan0",
+ "to_nick": "RAJA_MOUNT",
+ "shots": [
+  "auto_01_cari_astaketan0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T02:34:19.913827+00:00"
+}
