@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798078546-1614F67A-BE3F2E9F",
+ "action": "auto",
+ "nonce": "my0xnustflpss",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 800,
+ "user": "Pencuri_433",
+ "display": "Pencuri_433",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4200 → 4200",
+ "balance": 4200,
+ "nick": "Pencuri_433",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Pencuri_433",
+ "to_nick": "Pencuri_433",
+ "shots": [
+  "auto_01_cari_Pencuri_433.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T02:21:21.450362+00:00"
+}
