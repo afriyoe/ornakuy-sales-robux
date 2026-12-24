@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798078513-AB14A6E3-29C01025",
+ "action": "auto",
+ "nonce": "my0xjs61dnp83",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "Gonxxxxxxx14",
+ "display": "GonEXCE",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4699 → 4299",
+ "balance": 4299,
+ "nick": "GonEXCE",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Gonxxxxxxx14",
+ "to_nick": "GonEXCE",
+ "shots": [
+  "auto_01_cari_Gonxxxxxxx14.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T02:18:02.014654+00:00"
+}
