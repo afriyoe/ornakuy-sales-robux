@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798109598-55EC23BE-9C79EDDE",
+ "action": "auto",
+ "nonce": "my1g31fk4katr",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 400,
+ "user": "ZERO_GM88",
+ "display": "FAJAR_TAU",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "FAJAR_TAU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ZERO_GM88",
+ "to_nick": "FAJAR_TAU",
+ "shots": [
+  "auto_01_cari_ZERO_GM88.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T10:57:07.443576+00:00"
+}
