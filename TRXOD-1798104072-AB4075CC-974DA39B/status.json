@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798104072-AB4075CC-974DA39B",
+ "action": "auto",
+ "nonce": "my1ctvdt7gtig",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 400,
+ "user": "terte12317",
+ "display": "Terte12317",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3200 → 2800",
+ "balance": 2800,
+ "nick": "terte12317",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "terte12317",
+ "to_nick": "terte12317",
+ "shots": [
+  "auto_01_cari_terte12317.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:25:45.604420+00:00"
+}
