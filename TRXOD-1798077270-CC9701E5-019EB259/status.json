@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798077270-CC9701E5-019EB259",
+ "action": "auto",
+ "nonce": "my0wssmn1byxs",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 800,
+ "user": "Ellijah_378",
+ "display": "Ellijah_378",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5099 → 5099",
+ "balance": 5099,
+ "nick": "Ellijah_378",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Ellijah_378",
+ "to_nick": "Ellijah_378",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Ellijah_378.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:57:54.596401+00:00"
+}
