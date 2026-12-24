@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798110110-3B612F89-63B0A235",
+ "action": "auto",
+ "nonce": "my1gegby99wju",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 400,
+ "user": "alya002533",
+ "display": "ALIYA_ZZzz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 600 → 200",
+ "balance": 200,
+ "nick": "ALIYA_ZZzz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "alya002533",
+ "to_nick": "ALIYA_ZZzz",
+ "shots": [
+  "auto_01_cari_alya002533.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:05:55.596225+00:00"
+}
