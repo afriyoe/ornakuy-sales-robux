@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798075862-69E400C4-CCCBD3E2",
+ "action": "auto",
+ "nonce": "my0vyrn16vugq",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 400,
+ "user": "dedesyah_Fz",
+ "display": "dedesyah",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1599 → 1199",
+ "balance": 1199,
+ "nick": "dedesyah",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dedesyah_Fz",
+ "to_nick": "dedesyah",
+ "shots": [
+  "auto_01_cari_dedesyah_Fz.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:33:36.687377+00:00"
+}
