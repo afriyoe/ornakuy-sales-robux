@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1798099252-A78EF649-C976021D",
- "action": "prepare",
- "nonce": "my1bx4bjdbbyc",
+ "action": "send",
+ "nonce": "my1c29uyryyii",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Setaiw13",
  "robux": 1000,
  "user": "miyunaa03",
  "display": "yunaa",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke yunaa (@miyunaa03)",
- "balance": 5000,
- "nick": "yunaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 4000,
  "retry": false,
- "to_user": "miyunaa03",
- "to_nick": "yunaa",
  "shots": [
-  "prepare_01_cari_miyunaa03.jpg",
-  "prepare_02_cari_miyunaa0.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-24T09:02:01.270202+00:00"
+ "at": "2026-12-24T09:02:41.710799+00:00"
 }
