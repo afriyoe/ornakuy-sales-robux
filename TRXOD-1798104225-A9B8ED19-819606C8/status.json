@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798104225-A9B8ED19-819606C8",
+ "action": "auto",
+ "nonce": "my1cwwpckh9o6",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 500,
+ "user": "yanxz2014",
+ "display": "Monyet_ganteng",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2800 → 2300",
+ "balance": 2300,
+ "nick": "monyet_ganteng",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "yanxz2014",
+ "to_nick": "monyet_ganteng",
+ "shots": [
+  "auto_01_cari_yanxz2014.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:28:35.994696+00:00"
+}
