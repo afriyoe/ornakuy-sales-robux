@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798107855-311F2342-300A733B",
+ "action": "auto",
+ "nonce": "my1f1bprf5psi",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 400,
+ "user": "kopimanis0987",
+ "display": "GenZ",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1900 → 1500",
+ "balance": 1500,
+ "nick": "GenZ",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kopimanis0987",
+ "to_nick": "GenZ",
+ "shots": [
+  "auto_01_cari_kopimanis0987.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T10:27:47.996599+00:00"
+}
