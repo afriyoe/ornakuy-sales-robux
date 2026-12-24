@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1798107340-2EFDE1DA-211E9692",
- "action": "prepare",
- "nonce": "my1es6hlwyajj",
+ "action": "send",
+ "nonce": "my1f5wdl20coj",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Setaiw17",
  "robux": 4500,
- "user": "Kagome0088",
+ "user": "kagome0088",
  "display": "kyomi",
- "state": "siap",
- "msg": "Siap kirim 4500 Robux ke Kyomi (@Kagome0088)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5000 → 5000",
+ "bukti": "send_02_bukti.jpg",
  "balance": 5000,
- "nick": "Kyomi",
  "retry": false,
- "to_user": "Kagome0088",
- "to_nick": "Kyomi",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_Kagome0088.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-24T10:21:10.381727+00:00"
+ "at": "2026-12-24T10:29:31.869715+00:00"
 }
