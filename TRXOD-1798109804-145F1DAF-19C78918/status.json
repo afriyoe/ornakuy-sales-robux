@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798109804-145F1DAF-19C78918",
+ "action": "auto",
+ "nonce": "my1g70jdbw1ez",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 500,
+ "user": "ezrananda8",
+ "display": "ezrananda8",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1100 → 600",
+ "balance": 600,
+ "nick": "ezrananda8",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ezrananda8",
+ "to_nick": "ezrananda8",
+ "shots": [
+  "auto_01_cari_ezrananda8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:00:10.622262+00:00"
+}
