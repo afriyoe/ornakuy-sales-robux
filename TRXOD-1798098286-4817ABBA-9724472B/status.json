@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798098286-4817ABBA-9724472B",
+ "action": "auto",
+ "nonce": "my19ig4810qnn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 1000,
+ "user": "kopimanis0987",
+ "display": "GenZ",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (kopimanis0987 / GenZ)",
+ "balance": 2499,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_kopimanis0987.jpg",
+  "auto_02_cari_kopimanis098.jpg",
+  "auto_03_cari_opimanis0987.jpg",
+  "auto_04_cari_GenZ.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-24T07:55:06.390459+00:00"
+}
