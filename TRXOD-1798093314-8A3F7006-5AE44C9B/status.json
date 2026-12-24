@@ -1,16 +1,17 @@
 {
  "order": "TRXOD-1798093314-8A3F7006-5AE44C9B",
  "action": "auto",
- "nonce": "my16d0sye87e7",
+ "nonce": "my16hyzb0jyq7",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni7",
+ "account": "Tavuluni9",
  "robux": 400,
  "user": "opaysupermercy",
  "display": "opalm3rcy",
- "state": "akun_limit",
- "msg": "Akun Tavuluni7 melampaui batas harian kirim Robux (popup Roblox) · saldo 409 → 409",
- "balance": 409,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1299 → 899",
+ "balance": 899,
  "nick": "opalm3rcy",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "opaysupermercy",
  "to_nick": "opalm3rcy",
@@ -20,8 +21,7 @@
   "auto_03_hasil_cari.jpg",
   "auto_04_konfirmasi.jpg",
   "auto_05_setelah_kirim.jpg",
-  "auto_06_limit_harian.jpg",
-  "auto_07_cek_saldo.jpg"
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-24T06:26:23.124097+00:00"
+ "at": "2026-12-24T06:30:03.364412+00:00"
 }
