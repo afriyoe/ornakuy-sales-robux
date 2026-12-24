@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798085670-16844A4E-D9DF9094",
  "action": "auto",
- "nonce": "my11t3zmnk55b",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni7",
+ "nonce": "my1210zl17nqh",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
  "robux": 500,
  "user": "papilupoo0",
  "display": "juliannn",
- "state": "konfirmasi",
- "msg": "Username @papilupoo0 ADA di Roblox, tapi display name-nya 'juliann' — di pesanan 'juliannn'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11594237327,
- "rbx_name": "papilupoo0",
- "rbx_display": "juliann",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5099 → 5099",
+ "balance": 5099,
+ "nick": "juliann",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T04:17:01.624946+00:00"
+ "to_user": "papilupoo0",
+ "to_nick": "juliann",
+ "shots": [
+  "auto_01_cari_papilupoo0.jpg",
+  "auto_02_cari_papilupoo.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:24:56.706130+00:00"
 }
