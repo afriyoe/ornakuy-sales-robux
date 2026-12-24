@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798113112-F871E1DE-EE7FB941",
+ "action": "auto",
+ "nonce": "my1ia4nmdfxaf",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 800,
+ "user": "jdn7eirn",
+ "display": "jdn7eirn",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2100 → 2100",
+ "balance": 2100,
+ "nick": "nemotampan",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "jdn7eirn",
+ "to_nick": "nemotampan",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_jdn7eirn.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:59:32.588639+00:00"
+}
