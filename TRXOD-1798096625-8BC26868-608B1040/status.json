@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798096625-8BC26868-608B1040",
+ "action": "auto",
+ "nonce": "my18c685log22",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
+ "robux": 2000,
+ "user": "zwickyy4",
+ "display": "zwickyy4",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 3200 → 1200",
+ "balance": 1200,
+ "nick": "zwickyy4",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zwickyy4",
+ "to_nick": "zwickyy4",
+ "shots": [
+  "auto_01_cari_zwickyy4.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:20:13.018828+00:00"
+}
