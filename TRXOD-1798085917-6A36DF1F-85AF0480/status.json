@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798085917-6A36DF1F-85AF0480",
  "action": "auto",
- "nonce": "my123ytnvacnt",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni9",
+ "nonce": "my12aec4a0fid",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
  "robux": 400,
  "user": "dayat_12121",
  "display": "Abizarwoi",
- "state": "konfirmasi",
- "msg": "Username @dayat_12121 ADA di Roblox, tapi display name-nya 'Bizar' — di pesanan 'Abizarwoi'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 5446740731,
- "rbx_name": "dayat_12121",
- "rbx_display": "Bizar",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4699 → 4299",
+ "balance": 4299,
+ "nick": "Bizar",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T04:24:20.400677+00:00"
+ "to_user": "dayat_12121",
+ "to_nick": "Bizar",
+ "shots": [
+  "auto_01_cari_dayat_12121.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:30:48.641269+00:00"
 }
