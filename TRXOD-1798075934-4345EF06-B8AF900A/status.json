@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798075934-4345EF06-B8AF900A",
+ "action": "auto",
+ "nonce": "my0w1knwcsh0s",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 1000,
+ "user": "urartyom",
+ "display": "Artyom",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1199 → 199",
+ "balance": 199,
+ "nick": "Artyom",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "urartyom",
+ "to_nick": "Artyom",
+ "shots": [
+  "auto_01_cari_urartyom.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:36:13.649932+00:00"
+}
