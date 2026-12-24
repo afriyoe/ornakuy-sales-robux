@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798085158-59F45D1B-75095E71",
+ "action": "auto",
+ "nonce": "my11jtzihb705",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "ProgOT",
+ "display": "@Xusbesj",
+ "state": "konfirmasi",
+ "msg": "Username @progot ADA di Roblox, tapi display name-nya 'progot' — di pesanan '@Xusbesj'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 19649742,
+ "rbx_name": "progot",
+ "rbx_display": "progot",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-24T04:09:20.427663+00:00"
+}
