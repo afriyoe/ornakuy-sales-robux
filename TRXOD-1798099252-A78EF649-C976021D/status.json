@@ -1,27 +1,24 @@
 {
  "order": "TRXOD-1798099252-A78EF649-C976021D",
- "action": "auto",
- "nonce": "my1bjbdbccuyt",
+ "action": "prepare",
+ "nonce": "my1bx4bjdbbyc",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw26",
+ "account": "Setaiw13",
  "robux": 1000,
  "user": "miyunaa03",
  "display": "yunaa",
- "state": "akun_limit",
- "msg": "Akun Ldofiw26 melampaui batas harian kirim Robux (popup Roblox) · saldo 1199 → 199",
- "balance": 1199,
+ "state": "siap",
+ "msg": "Siap kirim 1000 Robux ke yunaa (@miyunaa03)",
+ "balance": 5000,
  "nick": "yunaa",
  "retry": false,
  "to_user": "miyunaa03",
  "to_nick": "yunaa",
  "shots": [
-  "auto_01_cari_miyunaa03.jpg",
-  "auto_02_cari_miyunaa0.jpg",
-  "auto_03_hasil_cari.jpg",
-  "auto_04_konfirmasi.jpg",
-  "auto_05_setelah_kirim.jpg",
-  "auto_06_limit_harian.jpg",
-  "auto_07_cek_saldo.jpg"
+  "prepare_01_cari_miyunaa03.jpg",
+  "prepare_02_cari_miyunaa0.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
  ],
- "at": "2026-12-24T08:51:17.481954+00:00"
+ "at": "2026-12-24T09:02:01.270202+00:00"
 }
