@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798092154-78F29C75-9B078F2F",
+ "action": "auto",
+ "nonce": "my15odb5vc42a",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 500,
+ "user": "SanzNeon",
+ "display": "SanzNeon",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1799 → 1299",
+ "balance": 1299,
+ "nick": "SanzNeon",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SanzNeon",
+ "to_nick": "SanzNeon",
+ "shots": [
+  "auto_01_cari_SanzNeon.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T06:05:34.918103+00:00"
+}
