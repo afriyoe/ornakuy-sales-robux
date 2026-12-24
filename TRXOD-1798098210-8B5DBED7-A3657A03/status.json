@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798098210-8B5DBED7-A3657A03",
+ "action": "auto",
+ "nonce": "my19bw4ykek24",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 1000,
+ "user": "rheooow",
+ "display": "leo",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3999 → 2999",
+ "balance": 2999,
+ "nick": "leo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rheooow",
+ "to_nick": "leo",
+ "shots": [
+  "auto_01_cari_rheooow.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:48:08.468896+00:00"
+}
