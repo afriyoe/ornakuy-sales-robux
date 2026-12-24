@@ -1,20 +1,26 @@
 {
  "order": "TRXOD-1798082266-6C414FFB-4137D694",
  "action": "auto",
- "nonce": "my0zt0q7smygd",
- "pad": "ACP67P8509ZGNTDE",
- "account": "navyha100",
+ "nonce": "my0zza7fqmd01",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
  "robux": 400,
- "user": "PPOK9992",
+ "user": "ppok9992",
  "display": "PPOK9992",
- "state": "konfirmasi",
- "msg": "Username @ppok9992 ADA di Roblox, tapi display name-nya 'DZIKRI' — di pesanan 'PPOK9992'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9515760593,
- "rbx_name": "ppok9992",
- "rbx_display": "DZIKRI",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2100 → 1700",
+ "balance": 1700,
+ "nick": "DZIKRI",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "ppok9992",
+ "to_nick": "DZIKRI",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_cari_ppok9992.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-24T03:20:27.270484+00:00"
+ "at": "2026-12-24T03:26:18.133325+00:00"
 }
