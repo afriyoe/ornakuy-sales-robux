@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798098900-69DF1765-799BDB22",
+ "action": "auto",
+ "nonce": "my19sjgm1y1jd",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 500,
+ "user": "violett0197",
+ "display": "ViGrace",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 1999 → 1499",
+ "balance": 1499,
+ "nick": "ViGrace",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "violett0197",
+ "to_nick": "ViGrace",
+ "shots": [
+  "auto_01_cari_violett0197.jpg",
+  "auto_02_cari_violett019.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T08:01:45.970567+00:00"
+}
