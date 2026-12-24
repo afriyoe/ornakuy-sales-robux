@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798105571-56A5BCFD-2057EB2F",
+ "action": "auto",
+ "nonce": "my1dqiq8iyqxk",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 1000,
+ "user": "ShalsaAndita221",
+ "display": "ashaAndTheAir",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (ShalsaAndita221 / ashaAndTheAir)",
+ "balance": 2400,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_ShalsaAndita221.jpg",
+  "auto_02_cari_ShalsaAndita22.jpg",
+  "auto_03_cari_halsaAndita221.jpg",
+  "auto_04_cari_ashaAndTheAir.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-24T09:54:04.309823+00:00"
+}
