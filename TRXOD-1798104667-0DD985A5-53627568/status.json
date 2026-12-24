@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798104667-0DD985A5-53627568",
+ "action": "auto",
+ "nonce": "my1d4587ju20e",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 500,
+ "user": "ririy_03",
+ "display": "@ririy_03",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2300 → 2300",
+ "balance": 2300,
+ "nick": "ririy_03",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ririy_03",
+ "to_nick": "ririy_03",
+ "shots": [
+  "auto_01_cari_ririy_03.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:33:40.716449+00:00"
+}
