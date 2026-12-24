@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798086077-45BCAB31-041F8ED5",
+ "action": "auto",
+ "nonce": "my121m4jr0m5q",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 500,
+ "user": "FITT_5413",
+ "display": "XD_BTDL3",
+ "state": "konfirmasi",
+ "msg": "Username @FITT_5413 ADA di Roblox, tapi display name-nya 'XD_BTDL2' — di pesanan 'XD_BTDL3'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11244584320,
+ "rbx_name": "FITT_5413",
+ "rbx_display": "XD_BTDL2",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-24T04:23:28.126917+00:00"
+}
