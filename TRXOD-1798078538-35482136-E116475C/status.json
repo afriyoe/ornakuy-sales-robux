@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798078538-35482136-E116475C",
+ "action": "auto",
+ "nonce": "my0xk7xxivm2f",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 800,
+ "user": "Cassiopeia100100",
+ "display": "Risss",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5000 → 4200",
+ "balance": 4200,
+ "nick": "Risss",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Cassiopeia100100",
+ "to_nick": "Risss",
+ "shots": [
+  "auto_01_cari_Cassiopeia100100.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T02:18:30.573639+00:00"
+}
