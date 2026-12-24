@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798088974-D8C01873-9C357534",
+ "action": "auto",
+ "nonce": "my13rrt7ajsjp",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 500,
+ "user": "Dylanprossultan1",
+ "display": "MalikStr",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3099 → 2599",
+ "balance": 2599,
+ "nick": "MalikStr",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Dylanprossultan1",
+ "to_nick": "MalikStr",
+ "shots": [
+  "auto_01_cari_Dylanprossultan1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:12:27.542312+00:00"
+}
