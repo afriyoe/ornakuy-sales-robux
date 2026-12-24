@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798075231-EFFA8644-24EEACD9",
+ "action": "auto",
+ "nonce": "my0vku2t63dzj",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 400,
+ "user": "UHgDUWlqXfw",
+ "display": "Mizu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (UHgDUWlqXfw / Mizu)",
+ "balance": 2599,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_UHgDUWlqXfw.jpg",
+  "auto_02_cari_UHgDUWlqXf.jpg",
+  "auto_03_cari_HgDUWlqXfw.jpg",
+  "auto_04_cari_Mizu.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-24T01:26:03.551817+00:00"
+}
