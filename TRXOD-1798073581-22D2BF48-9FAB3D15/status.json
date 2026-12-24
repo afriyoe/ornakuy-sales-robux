@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798073581-22D2BF48-9FAB3D15",
+ "action": "auto",
+ "nonce": "my0ulws3w74nc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 1000,
+ "user": "Michaellllzy",
+ "display": "BramVesper",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4599 → 3599",
+ "balance": 3599,
+ "nick": "BramVesper",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Michaellllzy",
+ "to_nick": "BramVesper",
+ "shots": [
+  "auto_01_cari_Michaellllzy.jpg",
+  "auto_02_cari_Michaellllz.jpg",
+  "auto_03_cari_ichaellllzy.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-24T00:56:44.689301+00:00"
+}
