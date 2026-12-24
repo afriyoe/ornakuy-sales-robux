@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798079915-33BD9EC3-D38C7AC7",
+ "action": "auto",
+ "nonce": "my0ypx8wsxii3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 1700,
+ "user": "AFZ_DRAGON943",
+ "display": "AFZ_DRAGON943",
+ "state": "konfirmasi",
+ "msg": "Username @AFZ_DRAGON943 ADA di Roblox, tapi display name-nya 'RODGERS' — di pesanan 'AFZ_DRAGON943'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8665091380,
+ "rbx_name": "AFZ_DRAGON943",
+ "rbx_display": "RODGERS",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T02:49:16.085563+00:00"
+}
