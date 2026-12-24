@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798099280-324B1E3F-E03A83B3",
+ "action": "auto",
+ "nonce": "my1c314npjqly",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1500,
+ "user": "jeffzy73",
+ "display": "StevyMuph",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4000 → 4000",
+ "balance": 4000,
+ "nick": "StevyMuph",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "jeffzy73",
+ "to_nick": "StevyMuph",
+ "shots": [
+  "auto_01_cari_jeffzy73.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:05:15.364735+00:00"
+}
