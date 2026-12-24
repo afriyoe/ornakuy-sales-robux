@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798113535-75BBF0D7-E51580E8",
+ "action": "auto",
+ "nonce": "my1iemscxh4zn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 400,
+ "user": "Sky_Blues18",
+ "display": "JetSki",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2100 → 1700",
+ "balance": 1700,
+ "nick": "JetSki",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Sky_Blues18",
+ "to_nick": "JetSki",
+ "shots": [
+  "auto_01_cari_Sky_Blues18.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T12:02:11.961594+00:00"
+}
