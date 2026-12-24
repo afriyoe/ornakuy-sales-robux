@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798075858-E9D56EBF-3A8329C5",
+ "action": "auto",
+ "nonce": "my0w14s5b1v7x",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "adi132854",
+ "display": "Adizzz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4200 → 3800",
+ "balance": 3800,
+ "nick": "Adizzz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "adi132854",
+ "to_nick": "Adizzz",
+ "shots": [
+  "auto_01_cari_adi132854.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:35:47.382065+00:00"
+}
