@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798113926-E1D33126-35775165",
+ "action": "auto",
+ "nonce": "my1iml2a15pwr",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 800,
+ "user": "fajarRamdan122",
+ "display": "TFxJarR",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1700 → 1700",
+ "balance": 1700,
+ "nick": "TFxJarR",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "fajarRamdan122",
+ "to_nick": "TFxJarR",
+ "shots": [
+  "auto_01_cari_fajarRamdan122.jpg",
+  "auto_02_cari_fajarRamdan12.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T12:09:54.923008+00:00"
+}
