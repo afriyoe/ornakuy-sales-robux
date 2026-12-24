@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798075640-C9FEE435-0BD625A5",
+ "action": "auto",
+ "nonce": "my0vx3izk5xx9",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "Lannn0047",
+ "display": "lannnqt",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4600 → 4200",
+ "balance": 4200,
+ "nick": "Lannnqt",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Lannn0047",
+ "to_nick": "Lannnqt",
+ "shots": [
+  "auto_01_cari_Lannn0047.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:33:14.276857+00:00"
+}
