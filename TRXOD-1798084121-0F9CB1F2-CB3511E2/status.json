@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798084121-0F9CB1F2-CB3511E2",
+ "action": "auto",
+ "nonce": "my10w1j04um2c",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 400,
+ "user": "7_ulf4n7",
+ "display": "Azufa2015",
+ "state": "konfirmasi",
+ "msg": "Username @7_ulf4n7 ADA di Roblox, tapi display name-nya '7_ulf4n7' — di pesanan 'Azufa2015'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 12202391882,
+ "rbx_name": "7_ulf4n7",
+ "rbx_display": "7_ulf4n7",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T03:49:58.387318+00:00"
+}
