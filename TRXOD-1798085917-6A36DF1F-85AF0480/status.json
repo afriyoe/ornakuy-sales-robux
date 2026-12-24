@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798085917-6A36DF1F-85AF0480",
+ "action": "auto",
+ "nonce": "my123ytnvacnt",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 400,
+ "user": "dayat_12121",
+ "display": "Abizarwoi",
+ "state": "konfirmasi",
+ "msg": "Username @dayat_12121 ADA di Roblox, tapi display name-nya 'Bizar' — di pesanan 'Abizarwoi'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 5446740731,
+ "rbx_name": "dayat_12121",
+ "rbx_display": "Bizar",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T04:24:20.400677+00:00"
+}
