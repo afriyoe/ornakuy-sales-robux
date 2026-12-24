@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798098113-19F9DA5B-1D79EF87",
+ "action": "auto",
+ "nonce": "my198sk814p0v",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 400,
+ "user": "Nukaini008",
+ "display": "Kaynu",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4399 → 3999",
+ "balance": 3999,
+ "nick": "Kaynu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Nukaini008",
+ "to_nick": "Kaynu",
+ "shots": [
+  "auto_01_cari_Nukaini008.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:45:28.495002+00:00"
+}
