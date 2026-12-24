@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798112076-7E5CC8AD-964725E5",
+ "action": "auto",
+ "nonce": "my1hml8nljkaw",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 400,
+ "user": "bian_makan677",
+ "display": "B14N_4JEE",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2500 → 2100",
+ "balance": 2100,
+ "nick": "B14N_4JEE",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bian_makan677",
+ "to_nick": "B14N_4JEE",
+ "shots": [
+  "auto_01_cari_bian_makan677.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:40:29.070768+00:00"
+}
