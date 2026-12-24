@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798090963-6FB6AA0B-3FA1A1CF",
+ "action": "auto",
+ "nonce": "my14y7mhakzb5",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "Taajulbae0",
+ "display": "Ratnabe3",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 699 → 299",
+ "balance": 299,
+ "nick": "Ratnabe3",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Taajulbae0",
+ "to_nick": "Ratnabe3",
+ "shots": [
+  "auto_01_cari_Taajulbae0.jpg",
+  "auto_02_cari_Taajulbae.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:46:21.881932+00:00"
+}
