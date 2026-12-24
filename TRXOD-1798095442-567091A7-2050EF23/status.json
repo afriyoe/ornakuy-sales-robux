@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798095442-567091A7-2050EF23",
+ "action": "auto",
+ "nonce": "my17ne6r4ab7i",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
+ "robux": 400,
+ "user": "Aliabok010",
+ "display": "OHC_Axell",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5300 → 4900",
+ "balance": 4900,
+ "nick": "OHC_Axell",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Aliabok010",
+ "to_nick": "OHC_Axell",
+ "shots": [
+  "auto_01_cari_Aliabok010.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:00:56.746215+00:00"
+}
