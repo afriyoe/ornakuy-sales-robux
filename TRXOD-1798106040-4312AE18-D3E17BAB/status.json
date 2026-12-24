@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798106040-4312AE18-D3E17BAB",
+ "action": "auto",
+ "nonce": "my1dysmae95m3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1000,
+ "user": "IM_JustRay0",
+ "display": "X_XRayy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2300 → 1300",
+ "balance": 1300,
+ "nick": "X_XRayy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "IM_JustRay0",
+ "to_nick": "X_XRayy",
+ "shots": [
+  "auto_01_cari_IM_JustRay0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:57:42.389587+00:00"
+}
