@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798088703-FF3F5BEC-4C417AA2",
+ "action": "auto",
+ "nonce": "my13mmkssgl20",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni5",
+ "robux": 400,
+ "user": "020608theo",
+ "display": "Poly_Lute",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3499 → 3099",
+ "balance": 3099,
+ "nick": "Poly_Lute",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "020608theo",
+ "to_nick": "Poly_Lute",
+ "shots": [
+  "auto_01_cari_020608theo.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:08:28.922689+00:00"
+}
