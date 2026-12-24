@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798114736-48B5FC1D-5314ACB9",
+ "action": "auto",
+ "nonce": "my1j5nk8yjv7g",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 800,
+ "user": "azzam991026",
+ "display": "azzam991026",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 900 → 100",
+ "balance": 100,
+ "nick": "bapaknya_roblox",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "azzam991026",
+ "to_nick": "bapaknya_roblox",
+ "shots": [
+  "auto_01_cari_azzam991026.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T12:22:56.390600+00:00"
+}
