@@ -830,9 +830,21 @@ class Robux:
         self.log(f"akun siap ({time.time() - t0:.0f} dtk)")
         self.account = account
         if bal is not None and bal < amount:
-            self.balance = bal
-            self.screen("saldo")
-            raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
+            # angka di menu bisa salah baca (mis. "2,199" terbaca "99") → pastikan lewat halaman Robux sebelum menyatakan kurang
+            try:
+                pb = self.robux_page_balance()
+            except Exception as e:
+                pb = None
+                self.log(f"cek ulang saldo lewat halaman Robux gagal: {e}")
+            self.ensure_home()
+            if pb is not None and pb >= amount:
+                self.log(f"saldo menu terbaca {bal}, halaman Robux {pb} → pakai {pb}")
+                bal = pb
+            else:
+                bal = pb if pb is not None else bal
+                self.balance = bal
+                self.screen("saldo")
+                raise Fail("saldo_kurang", f"Saldo {account} {bal} Robux, kurang dari {amount}")
         # cek ke server Roblox dulu (data persis, tanpa baca layar): username DAN display name harus cocok.
         # Kalau pembeli menulisnya terbalik, akun dengan username = display name pesanan & display name = username pesanan
         # yang dipakai — tetap harus sama keduanya.
