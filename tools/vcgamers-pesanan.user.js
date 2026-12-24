@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.6
+// @version      6.7
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -825,7 +825,7 @@
       const cat = classify(text, hasImage, ctx);
       tpl = tpl || await replyTemplates();
       let reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
-      if (['limit_pembeli', 'terkirim_belum_masuk', 'minta_batal_komplain'].includes(cat)) reply = tutorSekali(tpl, r.id, reply);
+      if (['terkirim_belum_masuk', 'minta_batal_komplain'].includes(cat)) reply = tutorSekali(tpl, r.id, reply);
       await vreqSend('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer || last.sender_id }) });
       state[r.id] = { date: r.last_message_date, done: last.id, at: Date.now() };
@@ -1004,7 +1004,7 @@
             if (q.state !== 'terkirim') {   // akun pembeli limit → jelaskan lengkap (variasi) + tutorial cek riwayat
               const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
               const tp = await replyTemplates();
-              text = tutorSekali(tp, 'o' + order, pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user }));
+              text = pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user });   // limit: singkat & jelas, tanpa tutorial
             }
             if (q.state === 'terkirim' && GM_getValue('kompIds2', {})[String(order).toUpperCase()]) {   // pesanan ini dikomplain → minta batalkan komplain
               const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};

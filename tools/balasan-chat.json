@@ -1,5 +1,5 @@
 {
- "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x (dipilih acak). {user} = username Roblox pembeli. tutor_cek_riwayat ditambahkan sekali per room di bawah balasan limit / sudah terkirim / minta batal komplain. Pesan yang tidak dikenali dibalas 'lainnya' + notif Discord.",
+ "_catatan": "Balasan cepat otomatis chat VCGamers. Dalam 1 room kalimat yang sama tidak dipakai 2x (dipilih acak). {user} = username Roblox pembeli. tutor_cek_riwayat ditambahkan sekali per room di bawah balasan sudah terkirim / minta batal komplain (tidak untuk limit). Pesan yang tidak dikenali dibalas 'lainnya' + notif Discord.",
  "nk_belum_ss": [
   "kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏",
   "boleh minta ss profil roblox nya kak? yg ada username & nickname nya",
@@ -17,16 +17,14 @@
   "noted kak, bentar ya lg diproses ulang"
  ],
  "limit_pembeli": [
-  "kak mohon maaf, akun roblox @{user} lagi kena limit dari pihak Roblox jadi belum bisa nerima kiriman robux. ini bukan dari toko ya kak, sistem Roblox yg nahan. bisa ajukan komplain/cancel aja biar saldonya balik utuh 🙏",
-  "halo kak, robuxnya udh kita coba kirim tp ditolak sistem Roblox krn akun @{user} masih limit (belum bisa nerima robux). solusinya kakak ajukan komplain cancel ya, dana dikembalikan full 🙏",
-  "maaf ya kak, akun @{user} belum memenuhi syarat Roblox buat nerima robux (limit). kita gak bisa paksa kirim, jadi mohon ajukan komplain biar refund ya kak",
-  "kak dari Roblox muncul keterangan akun @{user} gak bisa nerima robux sekarang (limit). jadi pesanan ini gak bisa diproses dulu ya, silakan komplain/cancel supaya saldo kakak balik 🙏",
-  "info ya kak, akun roblox kakak (@{user}) lagi dibatasi Roblox buat nerima robux. kalo dipaksa juga gak akan masuk. mohon ajukan komplain di pesanan ini ya, nanti dana balik ke saldo kakak",
-  "kak mohon maaf banget, pengiriman ke @{user} ditolak Roblox krn akunnya lagi limit nerima robux. buktinya udh aku kirim di atas ya. kakak bisa ajukan komplain cancel biar uangnya balik 🙏",
-  "halo kak, akun @{user} belum bisa nerima robux dari Roblox (kena limit). ini aturan Roblox ya kak, bukan dari kita. bantu ajukan komplain aja ya, refund full kok",
-  "kak akunnya kena pembatasan Roblox, jadi robuxnya gak bisa masuk ke @{user} untuk sekarang. biar gak nunggu lama, ajukan komplain/cancel ya kak, saldo balik utuh 🙏",
-  "maaf kak, robux gak bisa dikirim ke @{user} karena akunnya lagi limit dari Roblox. kalau nanti limitnya udah kebuka boleh order lagi ya kak, untuk pesanan ini mohon ajukan komplain biar dana kembali",
-  "kak sistem Roblox ngasih tau akun @{user} belum bisa nerima kiriman robux (limit). mohon ajukan komplain di pesanan ini ya kak supaya saldonya dibalikin, makasih pengertiannya 🙏"
+  "kak, akun @{user} kena limit Roblox, jadi belum bisa nerima robux 🙏",
+  "maaf kak, akun @{user} lagi limit dari Roblox, robuxnya gak bisa masuk 🙏",
+  "kak akun @{user} limit ya, belum bisa nerima robux dari Roblox 🙏",
+  "info kak, akun @{user} kena limit Roblox, robux belum bisa dikirim ke akun itu 🙏",
+  "kak mohon maaf, akun @{user} limit dari Roblox jadi pengiriman ditolak 🙏",
+  "akun @{user} kena limit Roblox ya kak, jadi robuxnya belum bisa diterima 🙏",
+  "maaf ya kak, akun @{user} lagi dibatasi Roblox (limit), gak bisa nerima robux 🙏",
+  "kak, pengiriman ke @{user} ditolak Roblox karena akunnya limit 🙏"
  ],
  "terkirim_belum_masuk": [
   "udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux",
