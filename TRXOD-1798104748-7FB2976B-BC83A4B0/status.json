@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798104748-7FB2976B-BC83A4B0",
+ "action": "auto",
+ "nonce": "my1d6p7wpo8vj",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 500,
+ "user": "Arylraa",
+ "display": "Sen",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3700 → 3200",
+ "balance": 3200,
+ "nick": "Sen",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Arylraa",
+ "to_nick": "Sen",
+ "shots": [
+  "auto_01_cari_Arylraa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:35:54.472761+00:00"
+}
