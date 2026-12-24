@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798096382-2ABC2242-2419BC62",
  "action": "auto",
- "nonce": "my186dvo1m7hd",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw26",
+ "nonce": "my18724g3pgjp",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha98",
  "robux": 400,
  "user": "LATICACANTIK",
  "display": "LATICACANTIK",
- "state": "saldo_kurang",
- "msg": "Saldo Ldofiw26 99 Robux, kurang dari 400",
- "balance": 99,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3600 → 3200",
+ "balance": 3200,
+ "nick": "LATICACANTIK",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "LATICACANTIK",
+ "to_nick": "LATICACANTIK",
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_cari_LATICACANTIK.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-24T07:13:55.207550+00:00"
+ "at": "2026-12-24T07:16:22.084568+00:00"
 }
