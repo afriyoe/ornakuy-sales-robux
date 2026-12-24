@@ -379,11 +379,13 @@ class Robux:
         self.tap_rel("menu", 1.2)
         img, _ = self.screen()
         ls = self.lines(img, (0, 0.35))
-        if not any(l[0].strip().startswith("@") for l in ls):   # menu belum terbuka penuh
+        # baris @username = "@" diikuti ≥3 huruf/angka (ikon badge Roblox Plus di samping nama sering terbaca "@" saja)
+        isu = lambda l: bool(re.match(r"@\s*[A-Za-z0-9_]{3,}", l[0].strip()))
+        if not any(isu(l) for l in ls):   # menu belum terbuka penuh
             time.sleep(1)
             img, _ = self.screen()
             ls = self.lines(img, (0, 0.35))
-        user = next((l for l in ls if l[2] < self.h * 0.2 and l[0].strip().startswith("@")), None)
+        user = next((l for l in ls if l[2] < self.h * 0.2 and isu(l)), None)
         uname = self.read_user_line(img, user) if user else ""
         bal = None
         # saldo = baris yang sebaris dengan tombol "Beli Robux" (foto profil/avatar pernah terbaca "9" → dianggap saldo)
