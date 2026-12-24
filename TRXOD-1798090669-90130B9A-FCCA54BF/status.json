@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798090669-90130B9A-FCCA54BF",
+ "action": "auto",
+ "nonce": "my14vog3odhre",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 500,
+ "user": "chiara_78937",
+ "display": "cheyzx",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2299 → 1799",
+ "balance": 1799,
+ "nick": "cheyzx",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "chiara_78937",
+ "to_nick": "cheyzx",
+ "shots": [
+  "auto_01_cari_chiara_78937.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T05:43:44.386420+00:00"
+}
