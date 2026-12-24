@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798106951-B692B6EF-C8510126",
+ "action": "auto",
+ "nonce": "my1egzjh8canc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 400,
+ "user": "sprunkioren7808",
+ "display": "Cicak",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1300 → 900",
+ "balance": 900,
+ "nick": "Cicak",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sprunkioren7808",
+ "to_nick": "Cicak",
+ "shots": [
+  "auto_01_cari_sprunkioren7808.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T10:11:40.799064+00:00"
+}
