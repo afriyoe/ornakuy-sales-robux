@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798079783-9580D966-7E964607",
+ "action": "auto",
+ "nonce": "my0yakv20xy7d",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 400,
+ "user": "zahdan0295",
+ "display": "zahdan0295",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3800 → 3400",
+ "balance": 3400,
+ "nick": "zahdan0295",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zahdan0295",
+ "to_nick": "zahdan0295",
+ "shots": [
+  "auto_01_cari_zahdan0295.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T02:38:56.051599+00:00"
+}
