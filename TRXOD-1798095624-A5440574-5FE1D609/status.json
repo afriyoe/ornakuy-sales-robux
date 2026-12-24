@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798095624-A5440574-5FE1D609",
+ "action": "auto",
+ "nonce": "my17qydct1vtj",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw26",
+ "robux": 1000,
+ "user": "imilbinmadi",
+ "display": "Amr_27",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right · saldo 3099 → 3099",
+ "balance": 3099,
+ "nick": "Amr_27",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "imilbinmadi",
+ "to_nick": "Amr_27",
+ "shots": [
+  "auto_01_cari_imilbinmadi.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:03:55.013011+00:00"
+}
