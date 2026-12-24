@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798105490-AE06B19C-4A134138",
+ "action": "auto",
+ "nonce": "my1dnep5z11hs",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 400,
+ "user": "Asnansaputra22",
+ "display": "sam",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "sam",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Asnansaputra22",
+ "to_nick": "sam",
+ "shots": [
+  "auto_01_cari_Asnansaputra22.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T09:48:49.269514+00:00"
+}
