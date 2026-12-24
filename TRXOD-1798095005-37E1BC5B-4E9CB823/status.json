@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798095005-37E1BC5B-4E9CB823",
+ "action": "auto",
+ "nonce": "my17dw4ayc4c3",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw26",
+ "robux": 400,
+ "user": "jam3sgame",
+ "display": "Guest",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 3899 → 3499",
+ "balance": 3499,
+ "nick": "Guest",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "jam3sgame",
+ "to_nick": "Guest",
+ "shots": [
+  "auto_01_cari_jam3sgame.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T06:54:12.351673+00:00"
+}
