@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798111335-BF72DD14-6CD25ED0",
+ "action": "auto",
+ "nonce": "my1h3hak9gzrw",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 500,
+ "user": "yejitzy18",
+ "display": "SIGMABOY",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · dicek ulang: saldo 1600 → 11100",
+ "balance": 11100,
+ "nick": "SIGMABOY",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "yejitzy18",
+ "to_nick": "SIGMABOY",
+ "shots": [
+  "auto_01_cari_yejitzy18.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-24T11:26:02.940012+00:00"
+}
