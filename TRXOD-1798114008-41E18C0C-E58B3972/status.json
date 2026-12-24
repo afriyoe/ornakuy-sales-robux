@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798114008-41E18C0C-E58B3972",
+ "action": "auto",
+ "nonce": "my1irxnhclnqd",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 400,
+ "user": "123abizar_95",
+ "display": "ABIZAR",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1700 → 1300",
+ "balance": 1300,
+ "nick": "ABIZAR",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "123abizar_95",
+ "to_nick": "ABIZAR",
+ "shots": [
+  "auto_01_cari_123abizar_95.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T12:12:31.535029+00:00"
+}
