@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798077971-C4C04CEC-1B3A32BA",
+ "action": "auto",
+ "nonce": "my0x7kouhg7zz",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
+ "robux": 400,
+ "user": "ziiiiiiii754",
+ "display": "Garciaaaaa",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (ziiiiiiii754 / Garciaaaaa)",
+ "balance": 5000,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_ziiiiiiii754.jpg",
+  "auto_02_cari_ziiiiiiii75.jpg",
+  "auto_03_cari_iiiiiiii754.jpg",
+  "auto_04_cari_Garciaaaaa.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-24T02:11:36.422764+00:00"
+}
