@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798079915-33BD9EC3-D38C7AC7",
  "action": "auto",
- "nonce": "my0ypx8wsxii3",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Ldofiw25",
+ "nonce": "my0zo36en5g6u",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
  "robux": 1700,
  "user": "AFZ_DRAGON943",
  "display": "AFZ_DRAGON943",
- "state": "konfirmasi",
- "msg": "Username @AFZ_DRAGON943 ADA di Roblox, tapi display name-nya 'RODGERS' — di pesanan 'AFZ_DRAGON943'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 8665091380,
- "rbx_name": "AFZ_DRAGON943",
- "rbx_display": "RODGERS",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5099 → 5099",
+ "balance": 5099,
+ "nick": "RODGERS",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T02:49:16.085563+00:00"
+ "to_user": "AFZ_DRAGON943",
+ "to_nick": "RODGERS",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_AFZ_DRAGON943.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:18:31.489129+00:00"
 }
