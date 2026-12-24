@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798093314-8A3F7006-5AE44C9B",
+ "action": "auto",
+ "nonce": "my16d0sye87e7",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "opaysupermercy",
+ "display": "opalm3rcy",
+ "state": "akun_limit",
+ "msg": "Akun Tavuluni7 melampaui batas harian kirim Robux (popup Roblox) · saldo 409 → 409",
+ "balance": 409,
+ "nick": "opalm3rcy",
+ "retry": false,
+ "to_user": "opaysupermercy",
+ "to_nick": "opalm3rcy",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_opaysupermercy.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_limit_harian.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-24T06:26:23.124097+00:00"
+}
