@@ -1,14 +1,6 @@
 {
- "at": "2026-12-24T01:49:32.771Z",
+ "at": "2026-12-24T01:52:10.205Z",
  "orders": [
-  {
-   "order": "TRXOD-1798076967-DEB5BB68-FBD17C45",
-   "user": "V3ra4ngel",
-   "display": "YCCA1_ANGELxCOOWNUB",
-   "robux": 1000,
-   "pendapatan": 115104,
-   "deadline": 0
-  },
   {
    "order": "TRXOD-1797540366-3BF3AB3C-0BD28C62",
    "user": "ManisAbiss",
