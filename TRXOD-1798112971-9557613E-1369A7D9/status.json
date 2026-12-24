@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798112971-9557613E-1369A7D9",
+ "action": "auto",
+ "nonce": "my1i2fe9n1quz",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 500,
+ "user": "Xiao_lih64",
+ "display": "aufa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1100 → 600",
+ "balance": 600,
+ "nick": "aufa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Xiao_lih64",
+ "to_nick": "aufa",
+ "shots": [
+  "auto_01_cari_Xiao_lih64.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T11:52:31.702717+00:00"
+}
