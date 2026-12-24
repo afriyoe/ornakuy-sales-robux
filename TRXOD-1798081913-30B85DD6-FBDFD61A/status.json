@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798081913-30B85DD6-FBDFD61A",
+ "action": "auto",
+ "nonce": "my0zl3laylmts",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 500,
+ "user": "certlau755",
+ "display": "リオキ・ファディル",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2199 → 1699",
+ "balance": 1699,
+ "nick": "リオキ・ファディル",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "certlau755",
+ "to_nick": "リオキ・ファディル",
+ "shots": [
+  "auto_01_cari_certlau755.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:15:05.037900+00:00"
+}
