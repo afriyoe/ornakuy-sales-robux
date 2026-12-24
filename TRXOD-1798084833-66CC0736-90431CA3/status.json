@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1798084833-66CC0736-90431CA3",
+ "action": "auto",
+ "nonce": "my11glszvuwxl",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 500,
+ "user": "Vlayforbet",
+ "display": "BladeNM",
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-24T04:06:56.052672+00:00"
+}
