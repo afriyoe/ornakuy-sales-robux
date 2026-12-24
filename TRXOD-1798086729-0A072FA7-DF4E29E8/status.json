@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798086729-0A072FA7-DF4E29E8",
+ "action": "auto",
+ "nonce": "my12ger3z8txp",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni9",
+ "robux": 400,
+ "user": "dundenyup",
+ "display": "jr_yayaEmBeGee",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4699 → 4299",
+ "balance": 4299,
+ "nick": "jr_yayaEmBeGee",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "dundenyup",
+ "to_nick": "jr_yayaEmBeGee",
+ "shots": [
+  "auto_01_cari_dundenyup.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:35:24.694867+00:00"
+}
