@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798096660-1E9C82F4-19A30744",
+ "action": "auto",
+ "nonce": "my18d13lsrj5j",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw27",
+ "robux": 400,
+ "user": "ceyaa1661",
+ "display": "ceyaa1661",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 5299 → 4899",
+ "balance": 4899,
+ "nick": "ceyaa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "ceyaa1661",
+ "to_nick": "ceyaa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_ceyaa1661.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-24T07:21:40.808084+00:00"
+}
