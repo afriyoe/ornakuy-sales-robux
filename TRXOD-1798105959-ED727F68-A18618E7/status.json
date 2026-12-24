@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1798105959-ED727F68-A18618E7",
  "action": "auto",
- "nonce": "my1dvzme0u7ug",
+ "nonce": "my1dxwmsbscbe",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Setaiw13",
  "robux": 400,
@@ -10,8 +10,6 @@
  "state": "tidak_ketemu",
  "msg": "Username & display name pesanan (@5321fdxhyo / agungajanian@gmail.com) tidak cocok dengan akun Roblox mana pun — @5321fdxhyo: tidak ada; @agungajanian@gmail.com: tidak ada — minta data yang benar ke pembeli",
  "retry": false,
- "shots": [
-  "auto_01_daftar_akun.jpg"
- ],
- "at": "2026-12-24T09:54:41.466988+00:00"
+ "shots": [],
+ "at": "2026-12-24T09:55:24.987296+00:00"
 }
