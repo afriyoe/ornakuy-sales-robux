@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1798099252-A78EF649-C976021D",
+ "action": "auto",
+ "nonce": "my1b12bmo1j9v",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw26",
+ "robux": 1000,
+ "user": "miyunaa03",
+ "display": "yunaa",
+ "state": "saldo_kurang",
+ "msg": "Saldo Ldofiw26 99 Robux, kurang dari 1000",
+ "balance": 99,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_saldo.jpg"
+ ],
+ "at": "2026-12-24T08:35:00.544051+00:00"
+}
