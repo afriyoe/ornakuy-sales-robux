@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798085711-0F870A2E-11D85759",
+ "action": "auto",
+ "nonce": "my11xz86duk4a",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "ridz_sukacoklat",
+ "display": "sup_RID",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 799 → 399",
+ "balance": 399,
+ "nick": "sup_RID",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ridz_sukacoklat",
+ "to_nick": "sup_RID",
+ "shots": [
+  "auto_01_cari_ridz_sukacoklat.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T04:21:04.560040+00:00"
+}
