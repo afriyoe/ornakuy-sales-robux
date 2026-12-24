@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798078718-4050E736-A1F0055C",
  "action": "auto",
- "nonce": "my0xohz3az5c1",
- "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni7",
+ "nonce": "my0zmt1rtcloo",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Ldofiw25",
  "robux": 500,
- "user": "Mardin2538",
+ "user": "mardin2538",
  "display": "Aang",
- "state": "konfirmasi",
- "msg": "Username @mardin2538 ADA di Roblox, tapi display name-nya 'mardin2538' — di pesanan 'Aang'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11173522388,
- "rbx_name": "mardin2538",
- "rbx_display": "mardin2538",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2600 → 2100",
+ "balance": 2100,
+ "nick": "mardin2538",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-24T02:20:07.220263+00:00"
+ "to_user": "mardin2538",
+ "to_nick": "mardin2538",
+ "shots": [
+  "auto_01_cari_mardin2538.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-24T03:16:18.839684+00:00"
 }
