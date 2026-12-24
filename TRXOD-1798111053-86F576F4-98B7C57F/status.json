@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798111053-86F576F4-98B7C57F",
+ "action": "auto",
+ "nonce": "my1gxa7baxlhj",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 500,
+ "user": "gamon9821",
+ "display": "gamon9821",
+ "state": "konfirmasi",
+ "msg": "Username @gamon9821 ADA di Roblox, tapi display name-nya 'Kaizen' — di pesanan 'gamon9821'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11591596253,
+ "rbx_name": "gamon9821",
+ "rbx_display": "Kaizen",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T11:18:47.420744+00:00"
+}
