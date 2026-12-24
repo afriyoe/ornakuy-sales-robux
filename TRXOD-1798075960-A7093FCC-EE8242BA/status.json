@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798075960-A7093FCC-EE8242BA",
+ "action": "auto",
+ "nonce": "my0w4jxhvccjf",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "navyha100",
+ "robux": 400,
+ "user": "mas_BENDENG",
+ "display": "mas_BENDENGa",
+ "state": "konfirmasi",
+ "msg": "Username @mas_BENDENG ADA di Roblox, tapi display name-nya 'mas_BENDENG' — di pesanan 'mas_BENDENGa'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10580022695,
+ "rbx_name": "mas_BENDENG",
+ "rbx_display": "mas_BENDENG",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-24T01:37:10.678541+00:00"
+}
