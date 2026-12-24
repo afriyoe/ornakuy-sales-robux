@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-23T16:46:03.627Z",
-  "order": "TRXOD-1798044172-FABC9E33-F2C128AB",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-23T16:56:33.479Z",
   "order": "TRXOD-1798025971-077779EA-C206F9E7",
   "step": "komplain-minta-batal",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-24T03:36:45.997Z",
   "order": "TRXOD-1798083320-D52EDFEB-33419EC9",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-24T03:49:57.408Z",
+  "order": "TRXOD-1798084121-0F9CB1F2-CB3511E2",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
