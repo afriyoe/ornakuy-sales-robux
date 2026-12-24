@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798075561-9FB8DF08-799E7A42",
+ "action": "auto",
+ "nonce": "my0vsz95nekuu",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni66",
+ "robux": 1000,
+ "user": "Gierayya22",
+ "display": "SADIKEN5",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2599 → 1599",
+ "balance": 1599,
+ "nick": "SADIKEN5",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Gierayya22",
+ "to_nick": "SADIKEN5",
+ "shots": [
+  "auto_01_cari_Gierayya22.jpg",
+  "auto_02_cari_Gierayya2.jpg",
+  "auto_03_cari_ierayya22.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-24T01:30:24.760950+00:00"
+}
