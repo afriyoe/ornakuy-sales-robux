@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798190058-01241123-D6C90D5E",
+ "action": "auto",
+ "nonce": "my2rys85nh6xw",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 400,
+ "user": "LUXVREE",
+ "display": "lux",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4600 → 4200",
+ "balance": 4200,
+ "nick": "Lux",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LUXVREE",
+ "to_nick": "Lux",
+ "shots": [
+  "auto_01_cari_LUXVREE.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:17:22.762838+00:00"
+}
