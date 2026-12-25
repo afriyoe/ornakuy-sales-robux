@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798217791-1B08D8F0-E83DBA7C",
+ "action": "auto",
+ "nonce": "my38gkzo1434k",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "rehan136863",
+ "display": "Rehan136863",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "rehan136863",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rehan136863",
+ "to_nick": "rehan136863",
+ "shots": [
+  "auto_01_cari_rehan136863.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:58:58.814488+00:00"
+}
