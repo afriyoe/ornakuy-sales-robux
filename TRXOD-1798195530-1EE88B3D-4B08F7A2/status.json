@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798195530-1EE88B3D-4B08F7A2",
+ "action": "auto",
+ "nonce": "my2v7m9tgywpk",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 1000,
+ "user": "Mrar221",
+ "display": "Mrar221",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2200 → 1200",
+ "balance": 1200,
+ "nick": "Mrar",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Mrar221",
+ "to_nick": "Mrar",
+ "shots": [
+  "auto_01_cari_Mrar221.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T10:47:55.868813+00:00"
+}
