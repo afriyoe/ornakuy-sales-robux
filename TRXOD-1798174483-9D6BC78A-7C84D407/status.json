@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798174483-9D6BC78A-7C84D407",
+ "action": "auto",
+ "nonce": "my2ir7b87823c",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
+ "robux": 1000,
+ "user": "s3bl4kp3d4z",
+ "display": "adek",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (s3bl4kp3d4z / adek)",
+ "balance": 1300,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_s3bl4kp3d4z.jpg",
+  "auto_02_cari_s3bl4kp3d4.jpg",
+  "auto_03_cari_3bl4kp3d4z.jpg",
+  "auto_04_cari_adek.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-25T05:02:33.676147+00:00"
+}
