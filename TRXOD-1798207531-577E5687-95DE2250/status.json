@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798207531-577E5687-95DE2250",
  "action": "auto",
- "nonce": "my32lge5oemn3",
+ "nonce": "my338mod4qd4l",
  "pad": "ACP6C3A0GKFF57H7",
- "account": "Haffiw15",
+ "account": "Haffiw17",
  "robux": 800,
  "user": "oven_batu",
  "display": "AFN4NxST4R",
- "state": "konfirmasi",
- "msg": "Username @oven_batu ADA di Roblox, tapi display name-nya 'Royal_skywhale571' — di pesanan 'AFN4NxST4R'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10488056097,
- "rbx_name": "oven_batu",
- "rbx_display": "Royal_skywhale571",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Royal_skywhale571",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-25T14:13:24.836357+00:00"
+ "to_user": "oven_batu",
+ "to_nick": "Royal_skywhale571",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_oven_batu.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:33:37.658718+00:00"
 }
