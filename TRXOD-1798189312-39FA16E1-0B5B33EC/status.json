@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798189312-39FA16E1-0B5B33EC",
+ "action": "auto",
+ "nonce": "my2rk05lqyfhk",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 400,
+ "user": "Castelofusa2929",
+ "display": "Catselofusa",
+ "state": "konfirmasi",
+ "msg": "Username @Castelofusa2929 ADA di Roblox, tapi display name-nya 'Castelofusa' — di pesanan 'Catselofusa'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 3483446067,
+ "rbx_name": "Castelofusa2929",
+ "rbx_display": "Castelofusa",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-25T09:04:41.705274+00:00"
+}
