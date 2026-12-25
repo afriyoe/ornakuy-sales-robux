@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798212645-0AB46D1F-E71D7C9C",
+ "action": "auto",
+ "nonce": "my35elu1atatc",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "cewek_lucu12345",
+ "display": "cewek_lucu12345",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4600 → 4200",
+ "balance": 4200,
+ "nick": "cewek_lucu12345",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "cewek_lucu12345",
+ "to_nick": "cewek_lucu12345",
+ "shots": [
+  "auto_01_cari_cewek_lucu12345.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T15:35:21.436463+00:00"
+}
