@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798171149-5E9EEC29-DCD74A3C",
+ "action": "auto",
+ "nonce": "my2gp9mdwyx6b",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "gojekinya",
+ "display": "わおん",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 409 → 9",
+ "balance": 9,
+ "nick": "わおん",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "gojekinya",
+ "to_nick": "わおん",
+ "shots": [
+  "auto_01_cari_gojekinya.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T04:01:58.829592+00:00"
+}
