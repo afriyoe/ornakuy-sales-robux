@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798191165-B93AA00F-1807C966",
+ "action": "auto",
+ "nonce": "my2soqfvjypt6",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 800,
+ "user": "khairani_ashika",
+ "display": "Khairani_ashika",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1399 → 1399",
+ "balance": 1399,
+ "nick": "khairani_ashika",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "khairani_ashika",
+ "to_nick": "khairani_ashika",
+ "shots": [
+  "auto_01_cari_khairani_ashika.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:37:34.702719+00:00"
+}
