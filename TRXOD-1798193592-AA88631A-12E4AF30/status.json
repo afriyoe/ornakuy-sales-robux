@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798193592-AA88631A-12E4AF30",
+ "action": "auto",
+ "nonce": "my2u2o7yw5gzb",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 1000,
+ "user": "Oreokael9",
+ "display": "AdmKPKxNAa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5099 → 4099",
+ "balance": 4099,
+ "nick": "AdmKPKxNAa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Oreokael9",
+ "to_nick": "AdmKPKxNAa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Oreokael9.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T10:17:35.253624+00:00"
+}
