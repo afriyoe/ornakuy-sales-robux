@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798213567-F63D8027-BC5644BA",
+ "action": "auto",
+ "nonce": "my361jq279dr3",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 800,
+ "user": "ibnusd06",
+ "display": "sid19",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 1400 → 600",
+ "balance": 600,
+ "nick": "sid19",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ibnusd06",
+ "to_nick": "sid19",
+ "shots": [
+  "auto_01_cari_ibnusd06.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T15:51:25.065200+00:00"
+}
