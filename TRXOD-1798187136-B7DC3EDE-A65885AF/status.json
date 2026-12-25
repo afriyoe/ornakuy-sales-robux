@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798187136-B7DC3EDE-A65885AF",
+ "action": "auto",
+ "nonce": "my2q7k37892i8",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 1000,
+ "user": "Rey_Lt",
+ "display": "ceymyluvv",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1499 → 499",
+ "balance": 499,
+ "nick": "ceymyluvv",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rey_Lt",
+ "to_nick": "ceymyluvv",
+ "shots": [
+  "auto_01_cari_Rey_Lt.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T08:28:05.944069+00:00"
+}
