@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798189312-39FA16E1-0B5B33EC",
  "action": "auto",
- "nonce": "my2rk05lqyfhk",
+ "nonce": "my2sydi4qokte",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Setaiw17",
  "robux": 400,
  "user": "Castelofusa2929",
  "display": "Catselofusa",
- "state": "konfirmasi",
- "msg": "Username @Castelofusa2929 ADA di Roblox, tapi display name-nya 'Castelofusa' — di pesanan 'Catselofusa'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 3483446067,
- "rbx_name": "Castelofusa2929",
- "rbx_display": "Castelofusa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1399 → 999",
+ "balance": 999,
+ "nick": "Castelofusa",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-25T09:04:41.705274+00:00"
+ "to_user": "Castelofusa2929",
+ "to_nick": "Castelofusa",
+ "shots": [
+  "auto_01_cari_Castelofusa2929.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:45:40.278353+00:00"
 }
