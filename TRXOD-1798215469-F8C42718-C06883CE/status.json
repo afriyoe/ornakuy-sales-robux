@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798215469-F8C42718-C06883CE",
+ "action": "auto",
+ "nonce": "my373hncckyq0",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "SheCuteeeeeeeee",
+ "display": "floren",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2700 → 2300",
+ "balance": 2300,
+ "nick": "floren",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SheCuteeeeeeeee",
+ "to_nick": "floren",
+ "shots": [
+  "auto_01_cari_SheCuteeeeeeeee.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:20:44.841783+00:00"
+}
