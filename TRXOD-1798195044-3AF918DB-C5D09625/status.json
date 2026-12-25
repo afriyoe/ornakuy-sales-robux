@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798195044-3AF918DB-C5D09625",
+ "action": "auto",
+ "nonce": "my2v067oslieo",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 1000,
+ "user": "Bacon_girl20098",
+ "display": "@Bacon_girl20098",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 2200 → 2200",
+ "balance": 2200,
+ "nick": "Bacon_girl20098",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Bacon_girl20098",
+ "to_nick": "Bacon_girl20098",
+ "shots": [
+  "auto_01_cari_Bacon_girl20098.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T10:42:16.339141+00:00"
+}
