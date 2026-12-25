@@ -1,21 +1,24 @@
 {
  "order": "TRXOD-1798174701-9314943E-548CF239",
- "action": "auto",
- "nonce": "my2iwzc5a1t82",
- "pad": "ACP67P8509ZGNTDE",
- "account": "reaffie108",
+ "action": "prepare",
+ "nonce": "my2jaswp7xqnr",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
  "robux": 400,
- "user": "Karma",
+ "user": "K4rma0001",
  "display": "K4rma0001",
- "state": "gagal",
- "msg": "Jumlah 400 tidak terlihat di layar",
- "retry": true,
+ "state": "siap",
+ "msg": "Siap kirim 400 Robux ke Karma (@K4rma0001)",
+ "balance": 1300,
+ "nick": "Karma",
+ "retry": false,
  "to_user": "K4rma0001",
  "to_nick": "Karma",
  "shots": [
-  "auto_01_cari_K4rma0001.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_K4rma0001.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
  ],
- "at": "2026-12-25T05:04:15.753779+00:00"
+ "at": "2026-12-25T05:15:42.248094+00:00"
 }
