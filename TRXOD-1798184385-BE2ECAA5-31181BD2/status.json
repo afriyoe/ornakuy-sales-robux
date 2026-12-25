@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798184385-BE2ECAA5-31181BD2",
+ "action": "auto",
+ "nonce": "my2ol32pudr6h",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 500,
+ "user": "Kucingsengsara",
+ "display": "Songsengsong",
+ "state": "gagal",
+ "msg": "Jumlah 500 tidak terlihat di layar",
+ "balance": 1000,
+ "retry": true,
+ "to_user": "KucingSengsara",
+ "to_nick": "songsengsong",
+ "shots": [
+  "auto_01_cari_KucingSengsara.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
+ ],
+ "at": "2026-12-25T07:42:37.301794+00:00"
+}
