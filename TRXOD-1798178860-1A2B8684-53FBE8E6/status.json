@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798178860-1A2B8684-53FBE8E6",
+ "action": "auto",
+ "nonce": "my2lbks6b45o5",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1500,
+ "user": "PUTRAPPP95",
+ "display": "SYPMAKANNASI",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 1599 → 1599",
+ "balance": 1599,
+ "nick": "SYPMAKANNASI",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "PUTRAPPP95",
+ "to_nick": "SYPMAKANNASI",
+ "shots": [
+  "auto_01_cari_PUTRAPPP95.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T06:11:09.184561+00:00"
+}
