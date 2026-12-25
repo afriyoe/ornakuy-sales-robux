@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798214871-83FB7AB3-921AB32F",
+ "action": "auto",
+ "nonce": "my36pzg2i4nf6",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "predosambas99",
+ "display": "predosambas99",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3500 → 3500",
+ "balance": 3500,
+ "nick": "predosambas99",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "predosambas99",
+ "to_nick": "predosambas99",
+ "shots": [
+  "auto_01_cari_predosambas99.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:10:14.775801+00:00"
+}
