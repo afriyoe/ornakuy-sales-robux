@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1798174701-9314943E-548CF239",
- "action": "prepare",
- "nonce": "my2jaswp7xqnr",
+ "action": "send",
+ "nonce": "my2jezh0lj3j7",
  "pad": "ACP6B19K20M01Z4V",
  "account": "Setaiw14",
  "robux": 400,
- "user": "K4rma0001",
+ "user": "Karma",
  "display": "K4rma0001",
- "state": "siap",
- "msg": "Siap kirim 400 Robux ke Karma (@K4rma0001)",
- "balance": 1300,
- "nick": "Karma",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1300 → 900",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 900,
  "retry": false,
- "to_user": "K4rma0001",
- "to_nick": "Karma",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_K4rma0001.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-25T05:15:42.248094+00:00"
+ "at": "2026-12-25T05:16:23.858537+00:00"
 }
