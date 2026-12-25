@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798214482-BAC336CA-CF07B2F7",
+ "action": "auto",
+ "nonce": "my36lxzprvkvw",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 500,
+ "user": "akuben96",
+ "display": "akuben96",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4000 → 3500",
+ "balance": 3500,
+ "nick": "akuben96",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "akuben96",
+ "to_nick": "akuben96",
+ "shots": [
+  "auto_01_cari_akuben96.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:07:23.311456+00:00"
+}
