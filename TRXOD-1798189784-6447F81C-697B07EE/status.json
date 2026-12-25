@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798189784-6447F81C-697B07EE",
+ "action": "auto",
+ "nonce": "my2rtn2ada5lh",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 1000,
+ "user": "nonazee99",
+ "display": "Tencha",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (nonazee99 / Tencha)",
+ "balance": 1899,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_nonazee99.jpg",
+  "auto_02_cari_nonazee9.jpg",
+  "auto_03_cari_onazee99.jpg",
+  "auto_04_cari_Tencha.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-25T09:16:44.006652+00:00"
+}
