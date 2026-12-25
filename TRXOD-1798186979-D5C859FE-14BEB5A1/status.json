@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798186979-D5C859FE-14BEB5A1",
+ "action": "auto",
+ "nonce": "my2q5u5bob0fg",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 800,
+ "user": "FozzyIsheree",
+ "display": "Fozzyisheree",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1000 → 200",
+ "balance": 200,
+ "nick": "FozzyIsheree",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "FozzyIsheree",
+ "to_nick": "FozzyIsheree",
+ "shots": [
+  "auto_01_cari_FozzyIsheree.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T08:27:27.191752+00:00"
+}
