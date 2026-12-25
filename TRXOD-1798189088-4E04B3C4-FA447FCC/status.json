@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798189088-4E04B3C4-FA447FCC",
+ "action": "auto",
+ "nonce": "my2rdcqfmbqb0",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 400,
+ "user": "NextStoop",
+ "display": "Buttercup",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3099 → 2699",
+ "balance": 2699,
+ "nick": "Buttercup",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "NextStoop",
+ "to_nick": "Buttercup",
+ "shots": [
+  "auto_01_cari_NextStoop.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:00:45.925727+00:00"
+}
