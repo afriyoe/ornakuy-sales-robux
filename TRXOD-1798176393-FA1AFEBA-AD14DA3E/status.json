@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798176393-FA1AFEBA-AD14DA3E",
+ "action": "auto",
+ "nonce": "my2ju89s1u28q",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 400,
+ "user": "shadowwdarknesss",
+ "display": "zara",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4199 → 3799",
+ "balance": 3799,
+ "nick": "zara",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "shadowwdarknesss",
+ "to_nick": "zara",
+ "shots": [
+  "auto_01_cari_shadowwdarknesss.jpg",
+  "auto_02_cari_shadowwdarkness.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T05:30:59.304291+00:00"
+}
