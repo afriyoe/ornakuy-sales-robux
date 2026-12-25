@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798175799-106735FA-233A5396",
+ "action": "auto",
+ "nonce": "my2jhs447o9d9",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
+ "robux": 500,
+ "user": "zeroxyamadaanna",
+ "display": "zeroxyamadaanna",
+ "state": "konfirmasi",
+ "msg": "Username @zeroxyamadaanna ADA di Roblox, tapi display name-nya 'Van' — di pesanan 'zeroxyamadaanna'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10087055243,
+ "rbx_name": "zeroxyamadaanna",
+ "rbx_display": "Van",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-25T05:18:29.546599+00:00"
+}
