@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798183154-B0D80466-945B211D",
+ "action": "auto",
+ "nonce": "my2nuapdtbohg",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 800,
+ "user": "ArxioVarell",
+ "display": "Varka",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3799 → 2999",
+ "balance": 2999,
+ "nick": "Varka",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ArxioVarell",
+ "to_nick": "Varka",
+ "shots": [
+  "auto_01_cari_ArxioVarell.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T07:21:44.545811+00:00"
+}
