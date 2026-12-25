@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798208349-8383D79F-71F1E0C9",
+ "action": "auto",
+ "nonce": "my32u8aystac4",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "Yonzkalahsegalanya",
+ "display": "Arya",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 900 → 900",
+ "balance": 900,
+ "nick": "arya",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Yonzkalahsegalanya",
+ "to_nick": "arya",
+ "shots": [
+  "auto_01_cari_Yonzkalahsegalanya.jpg",
+  "auto_02_cari_Yonzkalahsegalany.jpg",
+  "auto_03_cari_onzkalahsegalanya.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:22:58.632062+00:00"
+}
