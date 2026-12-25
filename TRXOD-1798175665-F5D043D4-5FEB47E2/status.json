@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798175665-F5D043D4-5FEB47E2",
+ "action": "auto",
+ "nonce": "my2jekoa5rn03",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 500,
+ "user": "Bayitabung168",
+ "display": "Anya",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5000 → 4500",
+ "balance": 4500,
+ "nick": "Anya",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Bayitabung168",
+ "to_nick": "Anya",
+ "shots": [
+  "auto_01_cari_Bayitabung168.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T05:18:34.189161+00:00"
+}
