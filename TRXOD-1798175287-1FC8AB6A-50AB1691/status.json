@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798175287-1FC8AB6A-50AB1691",
+ "action": "auto",
+ "nonce": "my2j67g5yx0au",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 1000,
+ "user": "07SevenX",
+ "display": "7SeveenYSC",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5199 → 4199",
+ "balance": 4199,
+ "nick": "7SeveenYSC",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "07SevenX",
+ "to_nick": "7SeveenYSC",
+ "shots": [
+  "auto_01_cari_07SevenX.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T05:11:21.406232+00:00"
+}
