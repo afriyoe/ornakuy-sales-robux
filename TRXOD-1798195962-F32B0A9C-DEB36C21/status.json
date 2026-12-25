@@ -1,24 +1,21 @@
 {
  "order": "TRXOD-1798195962-F32B0A9C-DEB36C21",
- "action": "prepare",
- "nonce": "my2viqxydqtkh",
+ "action": "send",
+ "nonce": "my2wnhc3nsa2o",
  "pad": "ACP67C7Y9NCIPPNN",
  "account": "orlasiw40",
  "robux": 5000,
  "user": "KayyTuru",
  "display": "Kikuo",
- "state": "siap",
- "msg": "Siap kirim 5000 Robux ke KIKUO (@KayyTuru)",
- "balance": 5000,
- "nick": "KIKUO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 5.000 Robux (saldo belum terbaca, dihitung 5000 → 0)",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 0,
  "retry": false,
- "to_user": "KayyTuru",
- "to_nick": "KIKUO",
  "shots": [
-  "prepare_01_daftar_akun.jpg",
-  "prepare_02_cari_KayyTuru.jpg",
-  "prepare_03_hasil_cari.jpg",
-  "prepare_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg",
+  "send_03_cek_saldo.jpg"
  ],
- "at": "2026-12-25T10:57:17.489166+00:00"
+ "at": "2026-12-25T11:27:51.566386+00:00"
 }
