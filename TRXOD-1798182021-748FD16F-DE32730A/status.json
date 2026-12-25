@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798182021-748FD16F-DE32730A",
+ "action": "auto",
+ "nonce": "my2n68q4s71sr",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 1700,
+ "user": "michael_134557",
+ "display": "michael_134557",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3799 → 3799",
+ "balance": 3799,
+ "nick": "michael_134557",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "michael_134557",
+ "to_nick": "michael_134557",
+ "shots": [
+  "auto_01_cari_michael_134557.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T07:03:59.143174+00:00"
+}
