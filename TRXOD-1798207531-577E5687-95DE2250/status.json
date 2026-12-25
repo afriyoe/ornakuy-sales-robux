@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798207531-577E5687-95DE2250",
+ "action": "auto",
+ "nonce": "my32lge5oemn3",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 800,
+ "user": "oven_batu",
+ "display": "AFN4NxST4R",
+ "state": "konfirmasi",
+ "msg": "Username @oven_batu ADA di Roblox, tapi display name-nya 'Royal_skywhale571' — di pesanan 'AFN4NxST4R'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10488056097,
+ "rbx_name": "oven_batu",
+ "rbx_display": "Royal_skywhale571",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-25T14:13:24.836357+00:00"
+}
