@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798189551-5CB1AEE2-4FAA87C2",
+ "action": "auto",
+ "nonce": "my2rogck6rt7y",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 400,
+ "user": "sultanrakabumi",
+ "display": "Sultan_ululu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "Sultan_ululu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sultanrakabumi",
+ "to_nick": "Sultan_ululu",
+ "shots": [
+  "auto_01_cari_sultanrakabumi.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:09:20.532122+00:00"
+}
