@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798206459-F6BB697E-7DB64987",
+ "action": "auto",
+ "nonce": "my321i8e3foh9",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "erdosiman",
+ "display": "Glitch_horor",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3700 → 3300",
+ "balance": 3300,
+ "nick": "Glitch_horor",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "erdosiman",
+ "to_nick": "Glitch_horor",
+ "shots": [
+  "auto_01_cari_erdosiman.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T13:59:26.165437+00:00"
+}
