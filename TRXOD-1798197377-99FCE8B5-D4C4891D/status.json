@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798197377-99FCE8B5-D4C4891D",
+ "action": "auto",
+ "nonce": "my2watrybekhi",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 2000,
+ "user": "Viyadhita",
+ "display": "DUG0NG",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 4099 → 2099",
+ "balance": 2099,
+ "nick": "DUG0NG",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Viyadhita",
+ "to_nick": "DUG0NG",
+ "shots": [
+  "auto_01_cari_Viyadhita.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T11:19:05.020094+00:00"
+}
