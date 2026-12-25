@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798168551-E5F90338-7DCF83EB",
+ "action": "auto",
+ "nonce": "my2f6sw32gg0w",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 2000,
+ "user": "Abnklio150516",
+ "display": "Jayden",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 5199 → 5199",
+ "balance": 5199,
+ "nick": "Jayden",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Abnklio150516",
+ "to_nick": "Jayden",
+ "shots": [
+  "auto_01_cari_Abnklio150516.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T03:19:53.124228+00:00"
+}
