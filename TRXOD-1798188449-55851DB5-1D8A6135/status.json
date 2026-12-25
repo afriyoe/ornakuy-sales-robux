@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798188449-55851DB5-1D8A6135",
+ "action": "auto",
+ "nonce": "my2r0plu3an59",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 800,
+ "user": "Boycutee01",
+ "display": "XMarimas",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
+ "balance": 3099,
+ "nick": "xMarimas",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Boycutee01",
+ "to_nick": "xMarimas",
+ "shots": [
+  "auto_01_cari_Boycutee01.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T08:51:17.663047+00:00"
+}
