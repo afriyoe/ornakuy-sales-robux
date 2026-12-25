@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798189187-FBA10752-04370D31",
+ "action": "auto",
+ "nonce": "my2rgfetblwwn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw17",
+ "robux": 400,
+ "user": "VannCupel",
+ "display": "イルファンシャ",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2699 → 2299",
+ "balance": 2299,
+ "nick": "イルファンシャ",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "VannCupel",
+ "to_nick": "イルファンシャ",
+ "shots": [
+  "auto_01_cari_VannCupel.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:03:32.025403+00:00"
+}
