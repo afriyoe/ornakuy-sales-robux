@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798207147-56304B9F-4B1BE9C9",
+ "action": "auto",
+ "nonce": "my32i7vjjp6sz",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 800,
+ "user": "abidkerenA_11",
+ "display": "ST4R",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 900 → 900",
+ "balance": 900,
+ "nick": "ST4R",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "abidkerenA_11",
+ "to_nick": "ST4R",
+ "shots": [
+  "auto_01_cari_abidkerenA_11.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:12:34.158799+00:00"
+}
