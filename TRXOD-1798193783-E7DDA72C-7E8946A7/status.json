@@ -1,22 +1,27 @@
 {
  "order": "TRXOD-1798193783-E7DDA72C-7E8946A7",
  "action": "auto",
- "nonce": "my2u7e6f40azg",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Tavuluni10",
+ "nonce": "my2ucy5w2uvlo",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
  "robux": 1000,
  "user": "xxxstart0",
  "display": "07x_dapzz",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (xxxstart0 / 07x_dapzz)",
- "balance": 4099,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "07x_dapzz",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "xxxstart0",
+ "to_nick": "07x_dapzz",
  "shots": [
-  "auto_01_cari_xxxstart0.jpg",
-  "auto_02_cari_xxxstart.jpg",
-  "auto_03_cari_xxstart0.jpg",
-  "auto_04_cari_07x_dapzz.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_xxxstart0.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-25T10:22:05.629194+00:00"
+ "at": "2026-12-25T10:26:53.145055+00:00"
 }
