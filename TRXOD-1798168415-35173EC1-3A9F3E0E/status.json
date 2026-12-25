@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798168415-35173EC1-3A9F3E0E",
+ "action": "auto",
+ "nonce": "my2f6njhol32l",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 800,
+ "user": "Fionel_123embun",
+ "display": "BuburKacangIjo",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
+ "balance": 3099,
+ "nick": "BuburKacangIjo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Fionel_123embun",
+ "to_nick": "BuburKacangIjo",
+ "shots": [
+  "auto_01_cari_Fionel_123embun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T03:19:19.245255+00:00"
+}
