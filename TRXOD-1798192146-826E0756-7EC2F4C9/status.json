@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798192146-826E0756-7EC2F4C9",
+ "action": "auto",
+ "nonce": "my2t6iuw6d57y",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 1000,
+ "user": "ceciliagemeuc",
+ "display": "nelaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2200 → 1200",
+ "balance": 1200,
+ "nick": "nelaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ceciliagemeuc",
+ "to_nick": "nelaa",
+ "shots": [
+  "auto_01_cari_ceciliagemeuc.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T09:51:28.175781+00:00"
+}
