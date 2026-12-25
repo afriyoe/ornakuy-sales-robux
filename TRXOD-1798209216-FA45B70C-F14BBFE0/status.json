@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798209216-FA45B70C-F14BBFE0",
+ "action": "auto",
+ "nonce": "my33e62i10xnf",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "aqudaf57",
+ "display": "embape",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "embape",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "aqudaf57",
+ "to_nick": "embape",
+ "shots": [
+  "auto_01_cari_aqudaf57.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:37:09.933869+00:00"
+}
