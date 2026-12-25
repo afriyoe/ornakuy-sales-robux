@@ -1,20 +1,27 @@
 {
  "order": "TRXOD-1798170970-5E6FEC01-09C8B07F",
  "action": "auto",
- "nonce": "my2gllu9ll5p1",
+ "nonce": "my2h96uj343g9",
  "pad": "ACP67P8509ZGNTDE",
- "account": "Tavuluni7",
+ "account": "Tavuluni9",
  "robux": 400,
  "user": "KrazyRed_Fox",
  "display": "KrazyRed_Fox",
- "state": "konfirmasi",
- "msg": "Username @KrazyRed_Fox ADA di Roblox, tapi display name-nya 'law' — di pesanan 'KrazyRed_Fox'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 8710766487,
- "rbx_name": "KrazyRed_Fox",
- "rbx_display": "law",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 409 → 9",
+ "balance": 9,
+ "nick": "law",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "KrazyRed_Fox",
+ "to_nick": "law",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_KrazyRed_Fox.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-25T03:58:18.744233+00:00"
+ "at": "2026-12-25T04:18:54.225388+00:00"
 }
