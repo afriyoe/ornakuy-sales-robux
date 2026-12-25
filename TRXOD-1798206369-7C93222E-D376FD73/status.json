@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1798206369-7C93222E-D376FD73",
  "action": "auto",
- "nonce": "my31wm6fcyxhe",
+ "nonce": "my32mi9ttt4tc",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "Haffiw15",
  "robux": 400,
@@ -9,7 +9,7 @@
  "display": "Nicole",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (alun4aaaaa / Nicole)",
- "balance": 3700,
+ "balance": 900,
  "retry": false,
  "shots": [
   "auto_01_cari_alun4aaaaa.jpg",
@@ -18,5 +18,5 @@
   "auto_04_cari_Nicole.jpg",
   "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-25T13:57:07.506344+00:00"
+ "at": "2026-12-25T14:17:06.602116+00:00"
 }
