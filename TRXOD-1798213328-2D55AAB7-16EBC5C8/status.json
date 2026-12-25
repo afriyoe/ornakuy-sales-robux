@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798213328-2D55AAB7-16EBC5C8",
+ "action": "auto",
+ "nonce": "my35tu0r8tjtk",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 1000,
+ "user": "Cimma599",
+ "display": "SLP_Cimmaa",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 2800 → 1800",
+ "balance": 1800,
+ "nick": "SLP_Cimmaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Cimma599",
+ "to_nick": "SLP_Cimmaa",
+ "shots": [
+  "auto_01_cari_Cimma599.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T15:45:12.996146+00:00"
+}
