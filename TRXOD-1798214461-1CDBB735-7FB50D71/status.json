@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798214461-1CDBB735-7FB50D71",
+ "action": "auto",
+ "nonce": "my36h7fdm0gm5",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 1000,
+ "user": "aurorae1414",
+ "display": "tamtam",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "tamtam",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "aurorae1414",
+ "to_nick": "tamtam",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_aurorae1414.jpg",
+  "auto_03_cari_aurorae141.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:04:56.562765+00:00"
+}
