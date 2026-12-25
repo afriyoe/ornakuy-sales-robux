@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-24T10:31:12.338Z",
-  "order": "TRXOD-1798107886-1BD4050C-8BC87741",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-24T10:33:12.521Z",
   "order": "TRXOD-1798107941-EEAC17BC-1BE251BA",
   "step": "chat",
@@ -418,5 +411,12 @@
   "step": "chat",
   "ok": true,
   "msg": "bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-25T02:48:34.095Z",
+  "order": "TRXOD-1798164604-43779929-ED23A5A6",
+  "step": "komplain-jawab",
+  "ok": true,
+  "msg": "komplain dijawab otomatis: Tolak Komplain + SS history"
  }
 ]
