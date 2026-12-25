@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798210573-73821619-384FF50E",
  "action": "auto",
- "nonce": "my347jp0t4iia",
+ "nonce": "my35jsfng9hku",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "Haffiw17",
  "robux": 400,
  "user": "sakha_091020",
  "display": "gus",
- "state": "konfirmasi",
- "msg": "Username @sakha_091020 ADA di Roblox, tapi display name-nya 'hacker' — di pesanan 'gus'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 5774781352,
- "rbx_name": "sakha_091020",
- "rbx_display": "hacker",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4200 → 3800",
+ "balance": 3800,
+ "nick": "hacker",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-25T14:58:36.000471+00:00"
+ "to_user": "sakha_091020",
+ "to_nick": "hacker",
+ "shots": [
+  "auto_01_cari_sakha_091020.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T15:37:46.384637+00:00"
 }
