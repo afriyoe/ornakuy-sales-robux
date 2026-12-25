@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798167889-05B00D7C-FF7007F4",
+ "action": "auto",
+ "nonce": "my2esywn5h7gg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1000,
+ "user": "no736270100",
+ "display": "Mora",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
+ "balance": 3099,
+ "nick": "Mora",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "no736270100",
+ "to_nick": "Mora",
+ "shots": [
+  "auto_01_cari_no736270100.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T03:08:54.467630+00:00"
+}
