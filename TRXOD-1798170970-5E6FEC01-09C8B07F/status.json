@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798170970-5E6FEC01-09C8B07F",
+ "action": "auto",
+ "nonce": "my2gllu9ll5p1",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "Tavuluni7",
+ "robux": 400,
+ "user": "KrazyRed_Fox",
+ "display": "KrazyRed_Fox",
+ "state": "konfirmasi",
+ "msg": "Username @KrazyRed_Fox ADA di Roblox, tapi display name-nya 'law' — di pesanan 'KrazyRed_Fox'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8710766487,
+ "rbx_name": "KrazyRed_Fox",
+ "rbx_display": "law",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-25T03:58:18.744233+00:00"
+}
