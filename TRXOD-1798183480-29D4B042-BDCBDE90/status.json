@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798183480-29D4B042-BDCBDE90",
+ "action": "auto",
+ "nonce": "my2o1dmmnxct5",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 400,
+ "user": "RIANZZ581",
+ "display": "ALDAN894",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1400 → 1000",
+ "balance": 1000,
+ "nick": "ALDAN894",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RIANZZ581",
+ "to_nick": "ALDAN894",
+ "shots": [
+  "auto_01_cari_RIANZZ581.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T07:27:33.798749+00:00"
+}
