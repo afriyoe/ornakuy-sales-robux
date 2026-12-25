@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798208653-37BA9CF5-3BE661B9",
+ "action": "auto",
+ "nonce": "my3326ctrseiw",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "5firewolf5",
+ "display": "RIN2YU",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "RIN2YU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "5firewolf5",
+ "to_nick": "RIN2YU",
+ "shots": [
+  "auto_01_cari_5firewolf5.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-25T14:29:02.873032+00:00"
+}
