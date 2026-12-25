@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798181778-A857FA15-749C2D69",
+ "action": "auto",
+ "nonce": "my2n0xelee1vn",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 800,
+ "user": "Y001932",
+ "display": "Y001932",
+ "state": "konfirmasi",
+ "msg": "Username @Y001932 ADA di Roblox, tapi display name-nya 'UwU' — di pesanan 'Y001932'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11098191127,
+ "rbx_name": "Y001932",
+ "rbx_display": "UwU",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-25T06:58:33.946197+00:00"
+}
