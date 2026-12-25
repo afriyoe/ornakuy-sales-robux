@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1798174701-9314943E-548CF239",
  "action": "auto",
- "nonce": "my2it7egkrkuf",
+ "nonce": "my2iwzc5a1t82",
  "pad": "ACP67P8509ZGNTDE",
  "account": "reaffie108",
  "robux": 400,
@@ -13,10 +13,9 @@
  "to_user": "K4rma0001",
  "to_nick": "Karma",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_K4rma0001.jpg",
-  "auto_03_hasil_cari.jpg",
-  "auto_04_jumlah.jpg"
+  "auto_01_cari_K4rma0001.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
  ],
- "at": "2026-12-25T05:01:38.299076+00:00"
+ "at": "2026-12-25T05:04:15.753779+00:00"
 }
