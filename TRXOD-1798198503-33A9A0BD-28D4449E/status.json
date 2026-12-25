@@ -1,17 +1,27 @@
 {
  "order": "TRXOD-1798198503-33A9A0BD-28D4449E",
  "action": "auto",
- "nonce": "my312ziw2hlhf",
+ "nonce": "my31i8byspx42",
  "pad": "ACP6C3A0GKFF57H7",
- "account": "Haffiw16",
+ "account": "Haffiw17",
  "robux": 1000,
- "user": "Zaznx8",
+ "user": "zaznx8",
  "display": "アルファン",
- "state": "akun_salah",
- "msg": "Akun Haffiw16 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 21.31 % @, Haffiw19 ©, ‘, @Haffiw19, Y, Pengalih akun dipindahkan, X, Sekarang kamu bisa beralih akun di sini.)",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "アルファン",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "zaznx8",
+ "to_nick": "アルファン",
  "shots": [
-  "auto_01_daftar_akun.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_zaznx8.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-25T13:31:19.669831+00:00"
+ "at": "2026-12-25T13:45:09.743382+00:00"
 }
