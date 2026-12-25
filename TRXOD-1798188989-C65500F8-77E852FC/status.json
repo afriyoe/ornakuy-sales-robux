@@ -1,26 +1,18 @@
 {
  "order": "TRXOD-1798188989-C65500F8-77E852FC",
  "action": "auto",
- "nonce": "my2rbumaxdr05",
- "pad": "ACP67P8509ZGNTDE",
- "account": "reaffie108",
+ "nonce": "my2rfnssbhu3l",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
  "robux": 400,
  "user": "ehhsgssggssh",
  "display": "bacon",
- "state": "akun_limit",
- "msg": "Akun reaffie108 melampaui batas harian kirim Robux (popup Roblox) · saldo 499 → 499",
- "balance": 499,
- "nick": "bacon",
- "retry": false,
- "to_user": "ehhsgssggssh",
- "to_nick": "bacon",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
  "shots": [
-  "auto_01_cari_ehhsgssggssh.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_gagal_beranda.jpg"
  ],
- "at": "2026-12-25T09:00:16.941724+00:00"
+ "at": "2026-12-25T09:02:30.980830+00:00"
 }
