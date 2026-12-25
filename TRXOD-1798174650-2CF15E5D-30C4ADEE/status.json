@@ -1,22 +1,17 @@
 {
  "order": "TRXOD-1798174650-2CF15E5D-30C4ADEE",
  "action": "auto",
- "nonce": "my2ispo6rv12n",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "raiosiw36",
+ "nonce": "my2j42wwhiy20",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
  "robux": 500,
  "user": "m1lky4v0c4d1sh",
  "display": "ppayy",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (m1lky4v0c4d1sh / ppayy)",
- "retry": false,
+ "state": "gagal",
+ "msg": "Layar 'Paket Robux' tidak muncul (paket_robux)",
+ "retry": true,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_m1lky4v0c4d1sh.jpg",
-  "auto_03_cari_m1lky4v0c4d1s.jpg",
-  "auto_04_cari_1lky4v0c4d1sh.jpg",
-  "auto_05_cari_ppayy.jpg",
-  "auto_06_tidak_ketemu.jpg"
+  "auto_01_gagal_paket_robux.jpg"
  ],
- "at": "2026-12-25T05:07:06.339142+00:00"
+ "at": "2026-12-25T05:08:38.900144+00:00"
 }
