@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798193127-C0256527-E2B22797",
+ "action": "auto",
+ "nonce": "my2tuayismsfh",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 1000,
+ "user": "HAK1AZ",
+ "display": "Chifuyu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1200 → 200",
+ "balance": 200,
+ "nick": "Chifuyu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HAK1AZ",
+ "to_nick": "Chifuyu",
+ "shots": [
+  "auto_01_cari_HAK1AZ.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T10:10:34.911186+00:00"
+}
