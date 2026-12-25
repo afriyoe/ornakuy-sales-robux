@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1798185965-D307391E-49ED4CF8",
- "action": "auto",
- "nonce": "my2pl28vym6dc",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "raiosiw36",
- "robux": 1000,
- "user": "Viviiiiiiiii_48",
- "display": "Vii",
- "state": "gagal",
- "msg": "Screenshot HP gagal diambil: HTTPSConnectionPool(host='edge-hk-04-eo.armcloud.net', port=443): Max retries exceeded with url: /api/agent/pad/screenshot?cbsIp=172.21.41.71&padCode=ACP67C7Y9NCIPPNN&format=jpg&width=1080&height=2340&quality=90&expireAt=1798187894&sign=Jnlfq4-AFRnYtP-o7gagAffLyhxHUU3DTMRrSf2a65A= (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)')))",
- "retry": true,
- "shots": [],
- "at": "2026-12-25T08:08:59.842941+00:00"
-}
+{"order":"TRXOD-1798185965-D307391E-49ED4CF8","state":"terkirim","bukti":"bukti_tim.jpg","account":"ikfneaizxvc02","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-25T08:23:21.242Z","to_user":"Viviiiiiiiii_48","user":"Viviiiiiiiii_48","display":"Vii","amount":1000,"msg":"Dikirim manual oleh tim (yori) ke @Viviiiiiiiii_48"}
