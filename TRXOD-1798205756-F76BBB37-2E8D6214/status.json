@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798205756-F76BBB37-2E8D6214",
+ "action": "auto",
+ "nonce": "my31qcrro8gpo",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "yudal62",
+ "display": "YUDA_indo106",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4500 → 4100",
+ "balance": 4100,
+ "nick": "YUDA_indo106",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "yudal62",
+ "to_nick": "YUDA_indo106",
+ "shots": [
+  "auto_01_cari_yudal62.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T13:50:54.252692+00:00"
+}
