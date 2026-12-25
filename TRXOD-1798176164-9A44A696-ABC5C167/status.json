@@ -1,23 +1,26 @@
 {
  "order": "TRXOD-1798176164-9A44A696-ABC5C167",
  "action": "auto",
- "nonce": "my2jpbrp9g023",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw13",
+ "nonce": "my2jx1zwahs8i",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
  "robux": 1000,
  "user": "krinaan17",
  "display": "キラナ",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (krinaan17 / キラナ)",
- "balance": 2099,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4500 → 3500",
+ "balance": 3500,
+ "nick": "キラナ",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "krinaan17",
+ "to_nick": "キラナ",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_krinaan17.jpg",
-  "auto_03_cari_krinaan1.jpg",
-  "auto_04_cari_rinaan17.jpg",
-  "auto_05_cari_キラナ.jpg",
-  "auto_06_tidak_ketemu.jpg"
+  "auto_01_cari_krinaan17.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-25T05:29:39.332574+00:00"
+ "at": "2026-12-25T05:32:33.766791+00:00"
 }
