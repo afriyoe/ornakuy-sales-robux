@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798169429-B640FFE6-DDC90029",
+ "action": "auto",
+ "nonce": "my2fot4zswsjc",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
+ "robux": 1000,
+ "user": "Aku_bocilsD",
+ "display": "@pria_saw398",
+ "state": "konfirmasi",
+ "msg": "Username @aku_bocilsd ADA di Roblox, tapi display name-nya 'aku_bocilsd' — di pesanan '@pria_saw398'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9220209518,
+ "rbx_name": "aku_bocilsd",
+ "rbx_display": "aku_bocilsd",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-25T03:32:47.285081+00:00"
+}
