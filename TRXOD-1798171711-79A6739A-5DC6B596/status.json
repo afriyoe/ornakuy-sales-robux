@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798171711-79A6739A-5DC6B596",
+ "action": "auto",
+ "nonce": "my2h19p69az35",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 800,
+ "user": "risschaa09",
+ "display": "ichaaa",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 2099 → 2099",
+ "balance": 2099,
+ "nick": "ichaaa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "risschaa09",
+ "to_nick": "ichaaa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_risschaa09.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T04:12:45.744973+00:00"
+}
