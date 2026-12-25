@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798215519-A2878578-DEF87ED0",
+ "action": "auto",
+ "nonce": "my379iar5o0nw",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 500,
+ "user": "m1lky4v0c4d1sh",
+ "display": "ppayy",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @m1lky4v0c4d1sh (terbaca: KirimRobux, Bergabungpada2025, © 1.800, Kirim Robux, a, Ppayy)",
+ "balance": 1800,
+ "retry": false,
+ "to_user": "m1lky4v0c4d1sh",
+ "to_nick": "ppayy",
+ "shots": [
+  "auto_01_cari_m1lky4v0c4d1sh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_cek_username.jpg"
+ ],
+ "at": "2026-12-25T16:25:27.678291+00:00"
+}
