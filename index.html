@@ -652,7 +652,17 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     normalize();
   }
   function persistLocal(){
-    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ storageOk = false; }
+    const tulis = () => { localStorage.setItem(KEY, JSON.stringify(db)); storageOk = true; };
+    try { tulis(); }
+    catch(e){
+      // penyimpanan browser penuh (biasanya karena cadangan otomatis menumpuk) → kurangi cadangan lama lalu coba lagi
+      let ok = false;
+      for (const n of [3, 1, 0]){
+        try { const L = JSON.parse(localStorage.getItem('ornakuy-auto-backup') || '[]'); if (n) localStorage.setItem('ornakuy-auto-backup', JSON.stringify(L.slice(0, n))); else localStorage.removeItem('ornakuy-auto-backup'); } catch(_){ try { localStorage.removeItem('ornakuy-auto-backup'); } catch(__){} }
+        try { tulis(); ok = true; break; } catch(_){}
+      }
+      if (!ok) storageOk = false;
+    }
     $('#storageBanner').style.display = storageOk ? 'none' : 'block';
   }
   // simpan lokal + kirim otomatis ke spreadsheet (kalau tersambung)
@@ -724,7 +734,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function autoBackup(next){
     if (!MERGE_KEYS.some(k => (next[k] || []).length < db[k].length)) return;
     const L = autoBackups(); L.unshift({ at: Date.now(), data: db });
-    try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 10))); } catch(e){ try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 3))); } catch(_){} }
+    try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 3))); } catch(e){ try { localStorage.setItem(AUTO_BK, JSON.stringify(L.slice(0, 1))); } catch(_){ try { localStorage.removeItem(AUTO_BK); } catch(__){} } }
   }
   function save(delId){ try { phStamp(); } catch(e){} persistLocal(); if (connected()) markDirty(delId); schedulePush(); try { phSchedule(); } catch(e){} }
 
