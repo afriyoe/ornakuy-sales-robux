@@ -1,0 +1,25 @@
+{
+ "order": "TRXOD-1798164604-43779929-ED23A5A6",
+ "action": "auto",
+ "nonce": "my2csv1p76nau",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1500,
+ "user": "m1jul24",
+ "display": "MIJUL",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @m1jul24 (terbaca: mijul, Bergabungpada2016, © 4.299, Kirim Robux, mijul, @mijul)",
+ "balance": 4299,
+ "retry": false,
+ "to_user": "m1jul24",
+ "to_nick": "mijul",
+ "shots": [
+  "auto_01_cari_m1jul24.jpg",
+  "auto_02_cari_m1jul2.jpg",
+  "auto_03_cari_1jul24.jpg",
+  "auto_04_cari_MIJUL.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_cek_username.jpg"
+ ],
+ "at": "2026-12-25T02:15:14.761651+00:00"
+}
