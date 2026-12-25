@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798165927-76DE631A-365696F5",
+ "action": "auto",
+ "nonce": "my2dnrysmtc68",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 800,
+ "user": "JaroTTempuR",
+ "display": "OmKuya",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3899 → 3099",
+ "balance": 3099,
+ "nick": "OmKuya",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "JaroTTempuR",
+ "to_nick": "OmKuya",
+ "shots": [
+  "auto_01_cari_JaroTTempuR.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T02:37:17.184607+00:00"
+}
