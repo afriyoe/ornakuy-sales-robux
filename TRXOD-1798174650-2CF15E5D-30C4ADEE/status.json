@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798174650-2CF15E5D-30C4ADEE",
+ "action": "auto",
+ "nonce": "my2ispo6rv12n",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 500,
+ "user": "m1lky4v0c4d1sh",
+ "display": "ppayy",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (m1lky4v0c4d1sh / ppayy)",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_m1lky4v0c4d1sh.jpg",
+  "auto_03_cari_m1lky4v0c4d1s.jpg",
+  "auto_04_cari_1lky4v0c4d1sh.jpg",
+  "auto_05_cari_ppayy.jpg",
+  "auto_06_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-25T05:07:06.339142+00:00"
+}
