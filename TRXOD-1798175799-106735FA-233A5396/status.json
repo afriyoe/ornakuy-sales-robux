@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798175799-106735FA-233A5396",
  "action": "auto",
- "nonce": "my2jhs447o9d9",
+ "nonce": "my2kzklq1mdzf",
  "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw14",
+ "account": "Setaiw13",
  "robux": 500,
  "user": "zeroxyamadaanna",
  "display": "zeroxyamadaanna",
- "state": "konfirmasi",
- "msg": "Username @zeroxyamadaanna ADA di Roblox, tapi display name-nya 'Van' — di pesanan 'zeroxyamadaanna'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10087055243,
- "rbx_name": "zeroxyamadaanna",
- "rbx_display": "Van",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2099 → 1599",
+ "balance": 1599,
+ "nick": "Van",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-25T05:18:29.546599+00:00"
+ "to_user": "zeroxyamadaanna",
+ "to_nick": "Van",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_zeroxyamadaanna.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T06:02:41.482340+00:00"
 }
