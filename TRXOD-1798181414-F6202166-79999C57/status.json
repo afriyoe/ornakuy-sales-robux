@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798181414-F6202166-79999C57",
+ "action": "auto",
+ "nonce": "my2mtt23j51dw",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
+ "robux": 400,
+ "user": "BILALF66",
+ "display": "V4MP_JOY1XP26",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · dicek ulang: saldo 400 → 0",
+ "balance": 0,
+ "nick": "V4MP_JOY1XP26",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "BILALF66",
+ "to_nick": "V4MP_JOY1XP26",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_BILALF66.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-25T06:55:21.341263+00:00"
+}
