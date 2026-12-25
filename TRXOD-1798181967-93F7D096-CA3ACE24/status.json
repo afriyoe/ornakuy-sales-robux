@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798181967-93F7D096-CA3ACE24",
+ "action": "auto",
+ "nonce": "my2n50xtpyha1",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 1000,
+ "user": "lusiapedahhhh",
+ "display": "Churchill",
+ "state": "gagal",
+ "msg": "Jumlah 1000 tidak terlihat di layar",
+ "balance": 2700,
+ "retry": true,
+ "to_user": "lusiapedahhhh",
+ "to_nick": "Churchill",
+ "shots": [
+  "auto_01_cari_lusiapedahhhh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
+ ],
+ "at": "2026-12-25T07:02:09.775460+00:00"
+}
