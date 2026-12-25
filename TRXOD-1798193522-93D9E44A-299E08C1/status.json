@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1798193522-93D9E44A-299E08C1",
  "action": "auto",
- "nonce": "my2u0b0nq5pum",
+ "nonce": "my2u45r1o7uvk",
  "pad": "ACP67C7Y9NCIPPNN",
  "account": "orlasiw41",
  "robux": 2000,
  "user": "zengqal",
  "display": "zengqal",
- "state": "gagal",
- "msg": "Jumlah 2000 tidak terlihat di layar",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 5000 → 3000",
+ "balance": 3000,
+ "nick": "zengqal",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "to_user": "zengqal",
  "to_nick": "zengqal",
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_zengqal.jpg",
-  "auto_03_hasil_cari.jpg",
-  "auto_04_jumlah.jpg"
+  "auto_01_cari_zengqal.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-25T10:15:14.843549+00:00"
+ "at": "2026-12-25T10:18:40.307401+00:00"
 }
