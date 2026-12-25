@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798210573-73821619-384FF50E",
+ "action": "auto",
+ "nonce": "my347jp0t4iia",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "sakha_091020",
+ "display": "gus",
+ "state": "konfirmasi",
+ "msg": "Username @sakha_091020 ADA di Roblox, tapi display name-nya 'hacker' — di pesanan 'gus'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 5774781352,
+ "rbx_name": "sakha_091020",
+ "rbx_display": "hacker",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-25T14:58:36.000471+00:00"
+}
