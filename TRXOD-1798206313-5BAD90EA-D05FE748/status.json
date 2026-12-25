@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798206313-5BAD90EA-D05FE748",
+ "action": "auto",
+ "nonce": "my31tkrew5488",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "bler042",
+ "display": "Bjord",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4100 → 3700",
+ "balance": 3700,
+ "nick": "bjord",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bler042",
+ "to_nick": "bjord",
+ "shots": [
+  "auto_01_cari_bler042.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T13:53:18.045063+00:00"
+}
