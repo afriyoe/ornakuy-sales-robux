@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798214072-FC49C4AA-BD28DDD0",
+ "action": "auto",
+ "nonce": "my3691kwd1949",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "Naruto_ganteng24",
+ "display": "Akbarbf",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 600 → 200",
+ "balance": 200,
+ "nick": "AkbarBF",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Naruto_ganteng24",
+ "to_nick": "AkbarBF",
+ "shots": [
+  "auto_01_cari_Naruto_ganteng24.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T15:57:04.705849+00:00"
+}
