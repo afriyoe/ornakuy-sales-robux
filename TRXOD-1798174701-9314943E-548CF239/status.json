@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798174701-9314943E-548CF239",
+ "action": "auto",
+ "nonce": "my2it7egkrkuf",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 400,
+ "user": "Karma",
+ "display": "K4rma0001",
+ "state": "gagal",
+ "msg": "Jumlah 400 tidak terlihat di layar",
+ "retry": true,
+ "to_user": "K4rma0001",
+ "to_nick": "Karma",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_K4rma0001.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_jumlah.jpg"
+ ],
+ "at": "2026-12-25T05:01:38.299076+00:00"
+}
