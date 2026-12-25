@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798216760-8A648341-2F2935D5",
+ "action": "auto",
+ "nonce": "my38001ytmsuv",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "Alex_kenway01",
+ "display": "kenway",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1400 → 1000",
+ "balance": 1000,
+ "nick": "kenway",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Alex_kenway01",
+ "to_nick": "kenway",
+ "shots": [
+  "auto_01_cari_Alex_kenway01.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T16:46:32.976006+00:00"
+}
