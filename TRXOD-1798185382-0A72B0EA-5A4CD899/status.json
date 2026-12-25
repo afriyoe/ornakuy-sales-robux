@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798185382-0A72B0EA-5A4CD899",
+ "action": "auto",
+ "nonce": "my2p6hsyzztzj",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 1000,
+ "user": "Adrelio14",
+ "display": "azell",
+ "state": "gagal",
+ "msg": "Jumlah 1000 tidak terlihat di layar",
+ "balance": 1000,
+ "retry": true,
+ "to_user": "Adrelio14",
+ "to_nick": "azell",
+ "shots": [
+  "auto_01_cari_Adrelio14.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_jumlah.jpg"
+ ],
+ "at": "2026-12-25T08:00:11.556624+00:00"
+}
