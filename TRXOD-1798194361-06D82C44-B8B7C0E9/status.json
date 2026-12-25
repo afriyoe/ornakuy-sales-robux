@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798194361-06D82C44-B8B7C0E9",
+ "action": "auto",
+ "nonce": "my2uknzd86dnp",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 800,
+ "user": "j_n30n",
+ "display": "j4904N",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3000 → 3000",
+ "balance": 3000,
+ "nick": "j4904N",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "j_n30n",
+ "to_nick": "j4904N",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_j_n30n.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-25T10:30:58.254719+00:00"
+}
