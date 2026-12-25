@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1798195962-F32B0A9C-DEB36C21",
+ "action": "prepare",
+ "nonce": "my2viqxydqtkh",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
+ "robux": 5000,
+ "user": "KayyTuru",
+ "display": "Kikuo",
+ "state": "siap",
+ "msg": "Siap kirim 5000 Robux ke KIKUO (@KayyTuru)",
+ "balance": 5000,
+ "nick": "KIKUO",
+ "retry": false,
+ "to_user": "KayyTuru",
+ "to_nick": "KIKUO",
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_KayyTuru.jpg",
+  "prepare_03_hasil_cari.jpg",
+  "prepare_04_konfirmasi.jpg"
+ ],
+ "at": "2026-12-25T10:57:17.489166+00:00"
+}
