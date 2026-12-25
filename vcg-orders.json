@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:03:14.567Z",
+ "at": "2026-12-25T06:04:15.314Z",
  "orders": [
   {
    "order": "TRXOD-1797573816-F0B6A316-03056186",
@@ -159,14 +159,6 @@
    "display": "KingOneng",
    "robux": 500,
    "pendapatan": 57792,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1798166688-355BE710-0DC41886",
-   "user": "Bayu_YTB",
-   "display": "PPLxDedeBayu",
-   "robux": 1000,
-   "pendapatan": 115008,
    "deadline": 0
   },
   {
