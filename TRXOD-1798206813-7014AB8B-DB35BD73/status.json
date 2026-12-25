@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798206813-7014AB8B-DB35BD73",
+ "action": "auto",
+ "nonce": "my327psvwf0ul",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "zil_20160",
+ "display": "badut_sipenjoget123",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "badut_sipenjoget123",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zil_20160",
+ "to_nick": "badut_sipenjoget123",
+ "shots": [
+  "auto_01_cari_zil_20160.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:04:24.579981+00:00"
+}
