@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798170354-CF432F32-813D44E0",
+ "action": "auto",
+ "nonce": "my2g83oi0jmmf",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw14",
+ "robux": 1000,
+ "user": "zenshuu_01",
+ "display": "GNXSHINICHI",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "GNXSHINICHI",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "zenshuu_01",
+ "to_nick": "GNXSHINICHI",
+ "shots": [
+  "auto_01_cari_zenshuu_01.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T03:48:40.376348+00:00"
+}
