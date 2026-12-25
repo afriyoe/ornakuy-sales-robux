@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798208510-27F34D62-B1036022",
+ "action": "auto",
+ "nonce": "my32yxuyiqu36",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 500,
+ "user": "Aquantiense",
+ "display": "Aquantiense",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 900 → 400",
+ "balance": 400,
+ "nick": "Aquantiense",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Aquantiense",
+ "to_nick": "Aquantiense",
+ "shots": [
+  "auto_01_cari_Aquantiense.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T14:25:31.491940+00:00"
+}
