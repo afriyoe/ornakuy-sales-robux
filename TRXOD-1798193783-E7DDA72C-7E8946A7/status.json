@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798193783-E7DDA72C-7E8946A7",
+ "action": "auto",
+ "nonce": "my2u7e6f40azg",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 1000,
+ "user": "xxxstart0",
+ "display": "07x_dapzz",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (xxxstart0 / 07x_dapzz)",
+ "balance": 4099,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_xxxstart0.jpg",
+  "auto_02_cari_xxxstart.jpg",
+  "auto_03_cari_xxstart0.jpg",
+  "auto_04_cari_07x_dapzz.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-25T10:22:05.629194+00:00"
+}
