@@ -1,19 +1,27 @@
 {
  "order": "TRXOD-1798164059-2BEA2B1F-BD583BAC",
  "action": "auto",
- "nonce": "my2cizdo1bgpq",
- "pad": "ACP67P8509ZGNTDE",
- "account": "navyha98",
+ "nonce": "my2clffm5xcbn",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
  "robux": 800,
  "user": "Satoru16103",
  "display": "Satoru16103",
- "state": "saldo_kurang",
- "msg": "Saldo navyha98 0 Robux (dari panel Kirim Robux), kurang dari 800",
- "balance": 0,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5099 → 4299",
+ "balance": 4299,
+ "nick": "Satoru16103",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "Satoru16103",
+ "to_nick": "Satoru16103",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_saldo.jpg"
+  "auto_02_cari_Satoru16103.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-25T02:04:52.015731+00:00"
+ "at": "2026-12-25T02:08:19.367323+00:00"
 }
