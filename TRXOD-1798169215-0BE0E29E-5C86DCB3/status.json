@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798169215-0BE0E29E-5C86DCB3",
+ "action": "auto",
+ "nonce": "my2fkb7m58vir",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1000,
+ "user": "sishi667",
+ "display": "Zzz_yyyy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3099 → 2099",
+ "balance": 2099,
+ "nick": "Zzz_yyyy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sishi667",
+ "to_nick": "Zzz_yyyy",
+ "shots": [
+  "auto_01_cari_sishi667.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T03:30:05.081357+00:00"
+}
