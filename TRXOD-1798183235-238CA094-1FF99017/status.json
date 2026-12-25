@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798183235-238CA094-1FF99017",
+ "action": "auto",
+ "nonce": "my2nw69erqrfi",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 500,
+ "user": "KING_FROST1945",
+ "display": "reza_CEO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1900 → 1400",
+ "balance": 1400,
+ "nick": "reza_CEO",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KING_FROST1945",
+ "to_nick": "reza_CEO",
+ "shots": [
+  "auto_01_cari_KING_FROST1945.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T07:23:25.725323+00:00"
+}
