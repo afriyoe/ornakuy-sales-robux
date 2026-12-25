@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1798181778-A857FA15-749C2D69",
  "action": "auto",
- "nonce": "my2nnlma76e0v",
+ "nonce": "my2nqt9muwxer",
  "pad": "ACP67C7Y9NCIPPNN",
  "account": "raiosiw36",
  "robux": 800,
  "user": "Y001932",
  "display": "Y001932",
- "state": "gagal",
- "msg": "Jumlah 800 tidak terlihat di layar",
- "balance": 2700,
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2700 → 1900",
+ "balance": 1900,
+ "nick": "UwU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
  "to_user": "Y001932",
  "to_nick": "UwU",
  "shots": [
   "auto_01_cari_Y001932.jpg",
   "auto_02_hasil_cari.jpg",
-  "auto_03_jumlah.jpg"
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-25T07:16:50.296996+00:00"
+ "at": "2026-12-25T07:20:19.056130+00:00"
 }
