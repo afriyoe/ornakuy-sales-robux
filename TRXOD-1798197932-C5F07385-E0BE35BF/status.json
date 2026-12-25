@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798197932-C5F07385-E0BE35BF",
+ "action": "auto",
+ "nonce": "my2wmm5yhvxsp",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Tavuluni10",
+ "robux": 1000,
+ "user": "tianayati",
+ "display": "Zhouyibell",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2099 → 1099",
+ "balance": 1099,
+ "nick": "Zhouyibell",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "tianayati",
+ "to_nick": "Zhouyibell",
+ "shots": [
+  "auto_01_cari_tianayati.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-25T11:27:46.767291+00:00"
+}
