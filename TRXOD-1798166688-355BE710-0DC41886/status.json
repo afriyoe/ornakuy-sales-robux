@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798166688-355BE710-0DC41886",
+ "action": "auto",
+ "nonce": "my2e1jqu25vk7",
+ "pad": "ACP6B19K20M01Z4V",
+ "account": "Setaiw13",
+ "robux": 1000,
+ "user": "Bayu_YTB",
+ "display": "PPLxDedeBayu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Bayu_YTB / PPLxDedeBayu)",
+ "balance": 3099,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Bayu_YTB.jpg",
+  "auto_02_cari_Bayu_YT.jpg",
+  "auto_03_cari_ayu_YTB.jpg",
+  "auto_04_cari_PPLxDedeBayu.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-25T02:51:11.709832+00:00"
+}
