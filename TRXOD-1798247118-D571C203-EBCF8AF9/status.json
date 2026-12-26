@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798247118-D571C203-EBCF8AF9",
+ "action": "auto",
+ "nonce": "my3pxa4xg8i0f",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "strwbrry404",
+ "display": "strwbrry404",
+ "state": "konfirmasi",
+ "msg": "Username @strwbrry404 ADA di Roblox, tapi display name-nya 'lemon' — di pesanan 'strwbrry404'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8960084793,
+ "rbx_name": "strwbrry404",
+ "rbx_display": "lemon",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-26T01:07:11.187688+00:00"
+}
