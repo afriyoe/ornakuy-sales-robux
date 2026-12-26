@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798263078-C58FEFCC-28C383B0",
+ "action": "auto",
+ "nonce": "my3zfmgrdwbux",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 1700,
+ "user": "mabadbadbad1",
+ "display": "nity1",
+ "state": "konfirmasi",
+ "msg": "Username @mabadbadbad1 ADA di Roblox, tapi display name-nya 'Nity' — di pesanan 'nity1'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 8317825180,
+ "rbx_name": "mabadbadbad1",
+ "rbx_display": "Nity",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T05:32:28.961901+00:00"
+}
