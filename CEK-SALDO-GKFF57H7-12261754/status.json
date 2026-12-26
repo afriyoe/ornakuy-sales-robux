@@ -1,0 +1,24 @@
+{
+ "order": "CEK-SALDO-GKFF57H7-12261754",
+ "action": "saldo_all",
+ "nonce": "cekmy4pxwwe",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Haffiw17": 409,
+  "Haffiw19": 400
+ },
+ "msg": "Cek saldo: Haffiw17 409, Haffiw19 400\n\n📊 **Rekap**\n• Haffiw17 · saldo 409 · limit 400\n• Haffiw19 · saldo 400 · limit 400",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Haffiw17.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Haffiw19.jpg"
+ ],
+ "at": "2026-12-26T17:57:28.309501+00:00"
+}
