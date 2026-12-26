@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798260232-28A89D91-BE97EA6F",
+ "action": "auto",
+ "nonce": "my3xqj8s9sk31",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 1000,
+ "user": "AVAEROZ",
+ "display": "Kazvto",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2900 → 1900",
+ "balance": 1900,
+ "nick": "Kazvto",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "AVAEROZ",
+ "to_nick": "Kazvto",
+ "shots": [
+  "auto_01_cari_AVAEROZ.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:46:28.346043+00:00"
+}
