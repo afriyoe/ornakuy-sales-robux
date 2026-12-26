@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1798291095-03662262-AC9B4FAB",
+ "action": "auto",
+ "nonce": "my4gowv2kds4k",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 1000,
+ "user": "ahmadkelvin27",
+ "display": "ASF_Kellv",
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "balance": 2100,
+ "retry": true,
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-26T13:37:54.129948+00:00"
+}
