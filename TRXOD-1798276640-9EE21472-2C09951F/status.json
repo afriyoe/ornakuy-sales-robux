@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798276640-9EE21472-2C09951F",
+ "action": "auto",
+ "nonce": "my47up1x1nll4",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 400,
+ "user": "TheSworddd",
+ "display": "Fynn",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Fynn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "TheSworddd",
+ "to_nick": "Fynn",
+ "shots": [
+  "auto_01_cari_TheSworddd.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:30:13.954164+00:00"
+}
