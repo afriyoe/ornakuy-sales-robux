@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798277686-47D2AD0A-F1F4DBAF",
+ "action": "auto",
+ "nonce": "my488ob475wcu",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 800,
+ "user": "the_future486",
+ "display": "the_future486",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3200 → 3200",
+ "balance": 3200,
+ "nick": "the_future486",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "the_future486",
+ "to_nick": "the_future486",
+ "shots": [
+  "auto_01_cari_the_future486.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:40:58.186829+00:00"
+}
