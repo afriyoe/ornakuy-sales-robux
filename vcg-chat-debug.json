@@ -1,17 +1,41 @@
 {
- "at": "2026-12-26T01:07:45.269Z",
+ "at": "2026-12-26T01:19:46.337Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "deafc9c2-7725-4151-afa8-78d4481dddea",
+   "id": "dbfaec54-d098-435b-986b-dfaa399e8ac7",
    "unread": 1,
-   "last": "2026-12-26 08:07:32",
-   "type": "TRANSACTION"
+   "last": "2026-12-26 08:19:32",
+   "type": "TEXT"
+  },
+  {
+   "id": "fa09290f-1939-479d-a95a-1c380273aa27",
+   "unread": 0,
+   "last": "2026-12-26 08:17:00",
+   "type": "TEXT"
+  },
+  {
+   "id": "7ab249a5-d21e-46a1-b326-2f9e22b8cdf7",
+   "unread": 0,
+   "last": "2026-12-26 08:16:23",
+   "type": "TEXT"
+  },
+  {
+   "id": "deafc9c2-7725-4151-afa8-78d4481dddea",
+   "unread": 0,
+   "last": "2026-12-26 08:15:16",
+   "type": "TEXT"
+  },
+  {
+   "id": "9fb77c39-84c0-4cf4-9927-b353adcf3b6c",
+   "unread": 0,
+   "last": "2026-12-26 08:12:15",
+   "type": "TEXT"
   },
   {
    "id": "ddd9e009-bf37-4f3e-ab70-95f2dd2f3b0c",
    "unread": 0,
-   "last": "2026-12-26 07:54:44",
+   "last": "2026-12-26 08:09:37",
    "type": "TEXT"
   },
   {
@@ -37,41 +61,17 @@
    "unread": 0,
    "last": "2026-12-25 18:28:24",
    "type": "TEXT"
-  },
-  {
-   "id": "2ce2d369-dc1b-41c5-b87d-43fa7df949ab",
-   "unread": 0,
-   "last": "2026-12-25 18:17:48",
-   "type": "TEXT"
-  },
-  {
-   "id": "5552b86c-c5fb-4f97-87f1-04b4463c0287",
-   "unread": 0,
-   "last": "2026-12-25 22:35:45",
-   "type": "TEXT"
-  },
-  {
-   "id": "a04fabf9-f52c-4dea-9c04-74b26dd77587",
-   "unread": 0,
-   "last": "2026-12-06 08:04:57",
-   "type": "TEXT"
-  },
-  {
-   "id": "3106626a-1f7c-4088-bfae-fe91485414c9",
-   "unread": 0,
-   "last": "2026-12-24 12:16:01",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "deafc9c2-7725-4151-afa8-78d4481dddea",
+   "room": "dbfaec54-d098-435b-986b-dfaa399e8ac7",
    "unread": 1,
-   "buyer": "b4ca0af7-bae1-46a3-83c3-a7d0b6ee2cf0",
+   "buyer": "351489cf-2536-434e-963c-af9d1acc8971",
    "seller": null,
    "last": {
-    "sender": "b4ca0af7-bae1-46a3-83c3-a7d0b6ee2cf0",
-    "type": "TRANSACTION",
+    "sender": "351489cf-2536-434e-963c-af9d1acc8971",
+    "type": "TEXT",
     "auto": false,
     "ageMin": 0
    },
