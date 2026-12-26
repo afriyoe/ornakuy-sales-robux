@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1798292118-1A8B9A42-8905FBE4",
  "action": "auto",
- "nonce": "my4hyv3xhqlpj",
- "pad": "ACP6BC9PNYFKTEV1",
- "account": "fhsae21",
+ "nonce": "my4i45lqc5hpx",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
  "robux": 500,
  "user": "sopo6898",
  "display": "BigBearPo",
  "state": "akun_limit",
- "msg": "Akun fhsae21 melampaui batas harian kirim Robux (popup Roblox) · saldo 600 → 600",
- "balance": 600,
+ "msg": "Akun raiosiw37 melampaui batas harian kirim Robux (popup Roblox) · saldo 599 → 599",
+ "balance": 599,
  "nick": "BigBearPo",
  "retry": false,
  "to_user": "sopo6898",
@@ -20,7 +20,10 @@
   "auto_03_konfirmasi.jpg",
   "auto_04_setelah_kirim.jpg",
   "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg"
+  "auto_06_cek_saldo.jpg",
+  "auto_07_cek_saldo.jpg",
+  "auto_08_cek_saldo.jpg",
+  "auto_09_cek_saldo.jpg"
  ],
- "at": "2026-12-26T14:14:34.995189+00:00"
+ "at": "2026-12-26T14:23:52.441894+00:00"
 }
