@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1798266089-39ADE6D0-FBA11402",
- "action": "auto",
- "nonce": "my41c7g17coim",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "orlasiw41",
- "robux": 400,
- "user": "alimuza27",
- "display": "Chao",
- "state": "gagal",
- "msg": "Error: task: [timeout] task 1703012404 belum selesai",
- "retry": true,
- "shots": [],
- "at": "2026-12-26T06:27:40.161460+00:00"
-}
+{"order":"TRXOD-1798266089-39ADE6D0-FBA11402","state":"terkirim","bukti":"bukti_tim.jpg","account":"Haffiw16","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-26T07:10:35.145Z","to_user":"alimuza27","user":"alimuza27","display":"Chao","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @alimuza27"}
