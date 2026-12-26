@@ -2855,8 +2855,18 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // URUTAN: pesanan PALING LAMA dulu (dulu pesanan baru bisa terus menyalip yang menunggu sejak sore).
     // Pesanan "cari ulang" (username tidak cocok) menunggu di belakang, tapi kalau sudah > 30 menit ikut urutan waktu biasa.
     const kqT = x => +((String(x.order).match(/-(\d{9,})-/) || [])[1] || 0) * 1000 || +x.added || +x.u || 0;
+    // 📦 stok HP otomatis habis: tidak ada akun robot (aktif) yang saldo & limitnya cukup → pesanan dipindah ke Tim Sales (kirim manual).
+    // Kalau stok terisi lagi sebelum diambil tim, pesanan kembali dikerjakan robot.
+    { let chS = false;
+      const bisa = x => phones().some(p => robotRow(p) && p.account && (!p.st || p.st === 'aktif') && !(x.skip || []).includes(rowKey(p)) && rowPakai(p) >= (+x.robux || 0));
+      for (const x of kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test && !x.padFixed && !x.timBy)){
+        const ok = bisa(x);
+        if (!ok && !x.noStok){ x.noStok = Date.now(); x.msg = 'Stok HP otomatis habis — dipindah ke Tim Sales (kirim manual)'; chS = true; }
+        else if (ok && x.noStok){ delete x.noStok; x.msg = 'Stok tersedia lagi — dikerjakan robot'; chS = true; }
+      }
+      if (chS) kqSave(); }
     const isNk = x => (x.nkTries || 0) > 0 && Date.now() - kqT(x) < 30 * 60e3;
-    const baru = kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test).sort((a, b) => isNk(a) - isNk(b) || kqT(a) - kqT(b));
+    const baru = kq.filter(x => x.status === 'baru' && (x.auto || VCG_DONE(x)) && !x.test && !x.noStok).sort((a, b) => isNk(a) - isNk(b) || kqT(a) - kqT(b));
     PLAN = planKirim(baru);
     for (const x of baru){
       if (isNk(x) && baru.some(y => !isNk(y) && y.status === 'baru')){
@@ -3264,8 +3274,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // hanya kalau robot sudah MENYERAH (gagal/dihentikan/saldo habis/akun bermasalah) — pesanan yang masih antre ("baru")
     // atau sedang dikerjakan robot TIDAK masuk Tim Sales (dulu antrian menumpuk ikut masuk → risiko kirim dobel)
     : (VCG_DONE(x) && x.vcgSince && Date.now() - x.vcgSince > 120000 && ['gagal', 'dihentikan', 'saldo_kurang', 'akun_salah', 'akun_limit'].includes(x.status) && !(x.status === 'gagal' && x.retryable)) ? 'vcg'
+    : (x.status === 'baru' && x.noStok && Date.now() - x.noStok > 60000) ? 'stok'
     : (+x.robux > TIM_BESAR && !x.resend && !['terkirim', 'tertahan', 'tim'].includes(x.status)) ? 'besar' : '';   // kirim ulang (setelah tertahan) = urusan pemilik
-  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'], gagal2: ['Robot gagal 2x — kirim manual', 'Pending'], komp: ['🚨 Komplain — upload SS history', 'Pending'] };
+  const TIM_KIND = { nk: ['Username tidak cocok', 'Pending'], periksa: ['Cek manual — Robux MUNGKIN SUDAH KELUAR, cek riwayat dulu', 'Pending'], vcg: ['Diproses VCG — Robux BELUM terkirim', 'Pending'], besar: ['Pesanan besar (> 2.000) — pantau', 'wait'], konf: ['Username ada, nickname beda — cek akun', 'wait'], gagal2: ['Robot gagal 2x — kirim manual', 'Pending'], komp: ['🚨 Komplain — upload SS history', 'Pending'], stok: ['📦 Stok HP otomatis habis — kirim manual', 'Pending'] };
   const timItem = x => !!timKind(x) || x.status === 'tim';
   const timUrut = x => kompPerlu(x) ? 0 : 1;   // pesanan dikomplain selalu paling atas   // sudah diproses tim (terkirim/limit) → langsung hilang dari daftar (riwayat ada di log tim)
   // akun/HP yang perlu tindakan manual: minta login ulang, akun tidak ada di HP / HP login akun lain, saldo gagal dibaca saat cek saldo
@@ -3721,7 +3732,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       if (!kcfg.token){ toast('Token GitHub belum diisi di perangkat ini'); return; }
       if (KQ_RUN.includes(it.status)){ toast('Robot sedang menyiapkan/mengirim pesanan ini — tunggu hasilnya dulu'); return; }
       if (it.status === 'periksa'){ toast('Robot sudah menekan Kirim — klik 🔎 Cek riwayat dulu, jangan langsung kirim manual'); return; }
-      if (it.status === 'baru' && !it.periksaNo){ toast('Pesanan masih antre di robot — tunggu robot, jangan diambil'); return; }
+      if (it.status === 'baru' && !it.periksaNo && !it.noStok){ toast('Pesanan masih antre di robot — tunggu robot, jangan diambil'); return; }
       if (!confirm(`Ambil pesanan ${it.order} (${fmtInt(it.robux)} Robux, @${it.user})?\nSetelah diambil, robot tidak akan mengirim pesanan ini — kamu yang kirim manual dari HP manual.`)) return;
       b.disabled = true;
       const me = timName || 'Pemilik';
