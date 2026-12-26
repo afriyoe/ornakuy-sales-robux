@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798287412-5BEBC303-8BA4F860",
+ "action": "auto",
+ "nonce": "my4dx4oal29rq",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "haminiyie",
+ "display": "yuay",
+ "state": "akun_limit",
+ "msg": "Akun Haffiw17 melampaui batas harian kirim Robux (popup Roblox) · saldo 409 → 409",
+ "balance": 409,
+ "nick": "yuay",
+ "retry": false,
+ "to_user": "haminiyie",
+ "to_nick": "yuay",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_haminiyie.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_limit_harian.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-26T12:21:52.314386+00:00"
+}
