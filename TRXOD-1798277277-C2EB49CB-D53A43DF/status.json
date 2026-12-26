@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798277277-C2EB49CB-D53A43DF",
+ "action": "auto",
+ "nonce": "my4822tmfa20z",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 400,
+ "user": "allowed_1945",
+ "display": "allowed_1945",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4100 → 3700",
+ "balance": 3700,
+ "nick": "allowed_1945",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "allowed_1945",
+ "to_nick": "allowed_1945",
+ "shots": [
+  "auto_01_cari_allowed_1945.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:35:38.322361+00:00"
+}
