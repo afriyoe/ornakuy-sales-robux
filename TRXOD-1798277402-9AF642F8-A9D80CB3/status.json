@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798277402-9AF642F8-A9D80CB3",
+ "action": "auto",
+ "nonce": "my4857a5a2vul",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 500,
+ "user": "TheGoddess09ll",
+ "display": "Pemay",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3700 → 3200",
+ "balance": 3200,
+ "nick": "pemay",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "TheGoddess09ll",
+ "to_nick": "pemay",
+ "shots": [
+  "auto_01_cari_TheGoddess09ll.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:38:19.982382+00:00"
+}
