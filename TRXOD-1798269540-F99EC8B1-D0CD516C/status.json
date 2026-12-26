@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798269540-F99EC8B1-D0CD516C",
+ "action": "auto",
+ "nonce": "my43ab3l9dq09",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "SigmaCihuyyy1",
+ "display": "zombie2170",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1500 → 1100",
+ "balance": 1100,
+ "nick": "zombie2170",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SigmaCihuyyy1",
+ "to_nick": "zombie2170",
+ "shots": [
+  "auto_01_cari_SigmaCihuyyy1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T07:21:48.999675+00:00"
+}
