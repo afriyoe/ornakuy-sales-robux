@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798266293-933FE603-B098C694",
+ "action": "auto",
+ "nonce": "my41d9wqzdh59",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
+ "robux": 400,
+ "user": "shazia_lova",
+ "display": "Best_friend",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2400 → 2000",
+ "balance": 2000,
+ "nick": "Best_friend",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "shazia_lova",
+ "to_nick": "Best_friend",
+ "shots": [
+  "auto_01_cari_shazia_lova.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:28:44.458209+00:00"
+}
