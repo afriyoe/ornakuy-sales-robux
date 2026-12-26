@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798276246-9FF35B56-76F5FD15",
+ "action": "auto",
+ "nonce": "my47d5v4qn37w",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "gonoma118",
+ "robux": 800,
+ "user": "zetsu_12312",
+ "display": "mine",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan gonoma118",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-26T09:16:48.511902+00:00"
+}
