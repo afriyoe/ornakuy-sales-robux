@@ -1,0 +1,24 @@
+{
+ "order": "TRXOD-1798278482-97FF3EE1-3B13A052",
+ "action": "auto",
+ "nonce": "my492f3h0u8bz",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "Cwekjake1",
+ "display": "Callmeaaaai",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @Cwekjake1 (terbaca: Joinedin2025, (@) Send Robux, © 4000, &, Callmeaaaai)",
+ "retry": false,
+ "to_user": "Cwekjake1",
+ "to_nick": "Callmeaaaai",
+ "shots": [
+  "auto_01_cari_Cwekjake1.jpg",
+  "auto_02_cari_Cwekjake.jpg",
+  "auto_03_cari_wekjake1.jpg",
+  "auto_04_cari_Callmeaaaai.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_cek_username.jpg"
+ ],
+ "at": "2026-12-26T10:06:46.370378+00:00"
+}
