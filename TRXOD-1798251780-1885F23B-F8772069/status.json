@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1798251780-1885F23B-F8772069",
  "action": "auto",
- "nonce": "my3v0r7ubofc4",
+ "nonce": "my3v9mvu9zn64",
  "pad": "ACP67C7Y9NCIPPNN",
  "account": "raiosiw37",
  "robux": 400,
@@ -12,12 +12,11 @@
  "balance": 4299,
  "retry": false,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_s3bl4kp3d4z.jpg",
-  "auto_03_cari_s3bl4kp3d4.jpg",
-  "auto_04_cari_3bl4kp3d4z.jpg",
-  "auto_05_cari_adek.jpg",
-  "auto_06_tidak_ketemu.jpg"
+  "auto_01_cari_s3bl4kp3d4z.jpg",
+  "auto_02_cari_s3bl4kp3d4.jpg",
+  "auto_03_cari_3bl4kp3d4z.jpg",
+  "auto_04_cari_adek.jpg",
+  "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-26T03:35:21.285137+00:00"
+ "at": "2026-12-26T03:41:29.026316+00:00"
 }
