@@ -1,20 +1,20 @@
 {
  "order": "TRXOD-1798287577-F2DA245E-4E5E3656",
  "action": "auto",
- "nonce": "my4ebx3ugs79t",
+ "nonce": "my4efi3ysvqlr",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw39",
+ "account": "fhsae21",
  "robux": 400,
  "user": "Rawrr_123632",
  "display": "Gilang_IDK",
- "state": "saldo_kurang",
- "msg": "Saldo tpafiw39 2 Robux, kurang dari 400",
- "balance": 2,
- "retry": false,
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "balance": 2100,
+ "retry": true,
  "shots": [
   "auto_01_daftar_akun.jpg",
   "auto_02_cek_saldo.jpg",
-  "auto_03_saldo.jpg"
+  "auto_03_gagal_panel_kirim.jpg"
  ],
- "at": "2026-12-26T12:31:43.892664+00:00"
+ "at": "2026-12-26T12:35:41.404006+00:00"
 }
