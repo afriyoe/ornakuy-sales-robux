@@ -1,18 +1,18 @@
 {
  "order": "TRXOD-1798275026-4B5AD520-85EE765E",
  "action": "auto",
- "nonce": "my46ool5nrz8e",
+ "nonce": "my46sz5cxcot3",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
+ "account": "gonoma118",
  "robux": 400,
  "user": "Alpin_Apa8",
  "display": "Alpin_Apa8",
- "state": "konfirmasi",
- "msg": "Username @Alpin_Apa8 ADA di Roblox, tapi display name-nya 'Alpin' — di pesanan 'Alpin_Apa8'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10635278004,
- "rbx_name": "Alpin_Apa8",
- "rbx_display": "Alpin",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @, bukan gonoma118",
  "retry": false,
- "shots": [],
- "at": "2026-12-26T08:55:45.988061+00:00"
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-26T09:00:59.693155+00:00"
 }
