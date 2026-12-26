@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798265797-5288E41A-FED9CA52",
+ "action": "auto",
+ "nonce": "my413014ccgq2",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
+ "robux": 400,
+ "user": "Just_Tommy18",
+ "display": "いつもトミー",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "いつもトミー",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Just_Tommy18",
+ "to_nick": "いつもトミー",
+ "shots": [
+  "auto_01_cari_Just_Tommy18.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:20:06.122162+00:00"
+}
