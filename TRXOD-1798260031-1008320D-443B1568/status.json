@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798260031-1008320D-443B1568",
+ "action": "auto",
+ "nonce": "my3xm1tmv6zb4",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 800,
+ "user": "fahfana_67",
+ "display": "fahfana_67",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 2900 → 2900",
+ "balance": 2900,
+ "nick": "fahfana_67",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fahfana_67",
+ "to_nick": "fahfana_67",
+ "shots": [
+  "auto_01_cari_fahfana_67.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:43:13.819260+00:00"
+}
