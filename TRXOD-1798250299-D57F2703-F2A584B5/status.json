@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1798250299-D57F2703-F2A584B5",
+ "action": "auto",
+ "nonce": "my3ru1a99wtdg",
+ "pad": "ACP67P8509ZGNTDE",
+ "account": "reaffie108",
+ "robux": 800,
+ "user": "Fionel_123embun",
+ "display": "BuburKacangIjo",
+ "state": "saldo_kurang",
+ "msg": "Saldo reaffie108 99 Robux, kurang dari 800",
+ "balance": 99,
+ "retry": false,
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_saldo.jpg"
+ ],
+ "at": "2026-12-26T02:00:50.072226+00:00"
+}
