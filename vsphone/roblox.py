@@ -551,6 +551,30 @@ class Robux:
                     nums.append((l[1], m.start(), int(re.sub(r"[.,]", "", m.group(1)))))
         return max(nums)[2] if nums else None
 
+    def panel_digits(self, img, ls):
+        """Baca saldo di kanan judul 'Kirim Robux' dengan OCR khusus angka (crop sempit, diperbesar, hanya 0-9,.).
+        OCR umum kadang membaca "2,100" sebagai "200"."""
+        try:
+            t = self.find(ls, ["Kirim Robux", "Send Robux"])
+            if not t:
+                return None
+            g = img.convert("L")
+            fx, fy = g.width / self.w, g.height / self.h
+            pad = (t[4] - t[2]) * 0.3
+            crop = g.crop((int(self.w * 0.765 * fx), int((t[2] - pad) * fy), int(self.w * 0.885 * fx), int((t[4] + pad) * fy)))
+            vals = []
+            for sc in (2, 3):
+                b = ImageOps.autocontrast(crop.resize((crop.width * sc, crop.height * sc)))
+                txt = pytesseract.image_to_string(b, config="--psm 7 -c tessedit_char_whitelist=0123456789,.").strip()
+                m = re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+|\d{1,6}", txt)
+                if m:
+                    vals.append(int(re.sub(r"[.,]", "", txt)))
+            if vals and all(v == vals[0] for v in vals):
+                return vals[0]
+        except Exception as e:
+            self.log(f"OCR angka saldo panel gagal: {e}")
+        return None
+
     def robux_page_balance(self):
         """Saldo terbaru: kembali ke beranda lalu buka logo Robux (kanan atas). Halaman Paket Robux selalu memuat
         ulang saldo dari server (halaman profil tidak ter-update)."""
@@ -855,12 +879,35 @@ class Robux:
         self.open_send_panel()
         # saldo di menu profil bisa basi → cek saldo terbaru di judul panel Kirim Robux sebelum mencari
         img0, _ = self.screen()
-        pb0 = self.panel_balance(self.lines(img0, (0, 0.45)))
+        ls0 = self.lines(img0, (0, 0.45))
+        pb0 = self.panel_balance(ls0)
+
         if pb0 is not None:
             self.balance = pb0
             if pb0 < amount:
-                self.screen("saldo")
-                raise Fail("saldo_kurang", f"Saldo {account} {pb0} Robux (dari panel Kirim Robux), kurang dari {amount}")
+                # angka panel sering salah baca (mis. "2,100" terbaca "200" / "2") → cek ulang angka besar di atas panel,
+                # lalu halaman Robux (dimuat langsung dari server) sebelum menyatakan saldo kurang
+                # halaman Robux = angka dari server (paling bisa dipercaya); OCR khusus angka hanya cadangan kalau halaman gagal
+                try:
+                    pg = self.robux_page_balance()
+                except Exception as e:
+                    pg = None
+                    self.log(f"cek ulang saldo lewat halaman Robux gagal: {e}")
+                if pg is None:
+                    pd0 = self.panel_digits(img0, ls0)
+                    pg = pd0 if pd0 is not None else pb0
+                top = pg
+                if top >= amount:
+                    self.log(f"saldo panel terbaca {pb0}, dicek ulang {top} → pakai {top}")
+                    self.balance = top
+                    self.open_send_panel()
+                if top < amount:
+                    self.balance = top
+                    self.screen("saldo")
+                    raise Fail("saldo_kurang", f"Saldo {account} {top} Robux (dari panel Kirim Robux), kurang dari {amount}")
+                if top != pb0:
+                    self.log(f"saldo panel terbaca {pb0} → dibaca ulang {top}")
+                self.balance = top
         hit = None
         # cari pakai username dulu; kalau tidak muncul, username tanpa huruf pertama (trik: "adila_putry" memunculkan
         # @Nadila_Putry di daftar), lalu display name. Pilihan akun tetap harus cocok aturan pick_row (username persis dsb.)
