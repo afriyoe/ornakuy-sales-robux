@@ -1,15 +1,14 @@
 {
  "order": "TRXOD-1798274669-2D163310-2399C42E",
  "action": "auto",
- "nonce": "my46hv3y9ye61",
+ "nonce": "my47ms57yxuzn",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
+ "account": "tpafiw39",
  "robux": 1000,
  "user": "Srinurazizahlebew",
  "display": "GUGUGAGA",
  "state": "tidak_ketemu",
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Srinurazizahlebew / GUGUGAGA)",
- "balance": 1600,
  "retry": false,
  "shots": [
   "auto_01_cari_Srinurazizahlebew.jpg",
@@ -18,5 +17,5 @@
   "auto_04_cari_GUGUGAGA.jpg",
   "auto_05_tidak_ketemu.jpg"
  ],
- "at": "2026-12-26T08:54:50.068227+00:00"
+ "at": "2026-12-26T09:27:33.301835+00:00"
 }
