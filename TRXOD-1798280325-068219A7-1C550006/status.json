@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798280325-068219A7-1C550006",
+ "action": "auto",
+ "nonce": "my4a1mb564o21",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 500,
+ "user": "Zoeycche",
+ "display": "Cherish",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4600 → 4100",
+ "balance": 4100,
+ "nick": "Cherish",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Zoeycche",
+ "to_nick": "Cherish",
+ "shots": [
+  "auto_01_cari_Zoeycche.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:31:31.681913+00:00"
+}
