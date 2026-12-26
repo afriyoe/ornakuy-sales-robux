@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:56:52.825Z",
+ "at": "2026-12-26T08:58:33.266Z",
  "orders": [
   {
    "order": "TRXOD-1798275365-AC4D0211-4957D23D",
@@ -125,14 +125,6 @@
    "order": "TRXOD-1798275026-4B5AD520-85EE765E",
    "user": "Alpin_Apa8",
    "display": "Alpin_Apa8",
-   "robux": 400,
-   "pendapatan": 47040,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1798275069-F36034AD-F9FAE71F",
-   "user": "KHOCIN012",
-   "display": "Sahru",
    "robux": 400,
    "pendapatan": 47040,
    "deadline": 0
