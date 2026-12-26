@@ -1,19 +1,20 @@
 {
  "order": "TRXOD-1798284388-2A1FDF0D-58A0DDD8",
  "action": "auto",
- "nonce": "my4dkuhyp2k64",
- "pad": "ACP6BC9PNYFKTEV1",
- "account": "fhsae21",
+ "nonce": "my4dpnot8ykf3",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
  "robux": 1000,
  "user": "Nayta7721",
  "display": "Inaya",
  "state": "saldo_kurang",
- "msg": "Saldo fhsae21 200 Robux (dari panel Kirim Robux), kurang dari 1000",
- "balance": 200,
+ "msg": "Saldo raiosiw37 599 Robux, kurang dari 1000",
+ "balance": 599,
  "retry": false,
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_saldo.jpg"
+  "auto_02_cek_saldo.jpg",
+  "auto_03_saldo.jpg"
  ],
- "at": "2026-12-26T12:10:01.661117+00:00"
+ "at": "2026-12-26T12:15:08.538587+00:00"
 }
