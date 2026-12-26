@@ -900,6 +900,7 @@ class Robux:
                 if top >= amount:
                     self.log(f"saldo panel terbaca {pb0}, dicek ulang {top} → pakai {top}")
                     self.balance = top
+                    self.ensure_home()          # dari halaman Paket Robux kembali ke beranda dulu, baru buka panel Kirim
                     self.open_send_panel()
                 if top < amount:
                     self.balance = top
