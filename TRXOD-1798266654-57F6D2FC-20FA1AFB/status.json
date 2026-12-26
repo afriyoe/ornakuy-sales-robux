@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798266654-57F6D2FC-20FA1AFB",
+ "action": "auto",
+ "nonce": "my41jq3cmu7pw",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "kaisarprogidy15",
+ "display": "luckyputraaaa",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3500 → 3500",
+ "balance": 3500,
+ "nick": "luckyputraaaa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kaisarprogidy15",
+ "to_nick": "luckyputraaaa",
+ "shots": [
+  "auto_01_cari_kaisarprogidy15.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:33:21.051213+00:00"
+}
