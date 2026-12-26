@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798252810-474373B1-7DFFC58D",
+ "action": "auto",
+ "nonce": "my3vhq02uj8ej",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 400,
+ "user": "Ciloangela857",
+ "display": "Ciloangela857",
+ "state": "konfirmasi",
+ "msg": "Username @ciloangela857 ADA di Roblox, tapi display name-nya 'cilaa' — di pesanan 'Ciloangela857'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9250440373,
+ "rbx_name": "ciloangela857",
+ "rbx_display": "cilaa",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T03:42:24.081663+00:00"
+}
