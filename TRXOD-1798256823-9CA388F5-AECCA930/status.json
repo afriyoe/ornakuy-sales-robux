@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798256823-9CA388F5-AECCA930",
+ "action": "auto",
+ "nonce": "my3w0l6dkaa34",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 1000,
+ "user": "bramss_prastyan",
+ "display": "bramss_prastyan",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3100 → 2100",
+ "balance": 2100,
+ "nick": "bramss_prastyan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bramss_prastyan",
+ "to_nick": "bramss_prastyan",
+ "shots": [
+  "auto_01_cari_bramss_prastyan.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:58:39.529041+00:00"
+}
