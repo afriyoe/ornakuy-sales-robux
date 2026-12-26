@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1798270979-5314579B-8E2BD695",
+ "action": "auto",
+ "nonce": "my444yfx5cg8l",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "gonoma118",
+ "robux": 1000,
+ "user": "anvorrrr",
+ "display": "Anvor",
+ "state": "akun_salah",
+ "msg": "Akun gonoma118 tidak ada di daftar Beralih Akun HP ini (terbaca: Beralih akun, tpafiw40, @tpafiw40, gonomat18, respinedekos, @respinedekos, tpafiw39, @tpafiw39)",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-26T07:44:46.305163+00:00"
+}
