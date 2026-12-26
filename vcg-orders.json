@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T04:40:56.368Z",
+ "at": "2026-12-26T04:41:23.512Z",
  "orders": [
   {
    "order": "TRXOD-1798260031-1008320D-443B1568",
@@ -133,14 +133,6 @@
    "order": "TRXOD-1798258884-3B17E476-B5F13CBB",
    "user": "Rzkymzmadrn96",
    "display": "R I C K",
-   "robux": 400,
-   "pendapatan": 47040,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1798259658-9B579302-ACDB058F",
-   "user": "RIDO119020",
-   "display": "spawn_divine",
    "robux": 400,
    "pendapatan": 47040,
    "deadline": 0
