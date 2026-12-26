@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798259658-9B579302-ACDB058F",
+ "action": "auto",
+ "nonce": "my3ximfq18rpw",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "RIDO119020",
+ "display": "spawn_divine",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3300 → 2900",
+ "balance": 2900,
+ "nick": "spawn_divine",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "RIDO119020",
+ "to_nick": "spawn_divine",
+ "shots": [
+  "auto_01_cari_RIDO119020.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:40:48.927575+00:00"
+}
