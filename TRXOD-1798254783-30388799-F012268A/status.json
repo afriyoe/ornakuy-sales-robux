@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798254783-30388799-F012268A",
+ "action": "auto",
+ "nonce": "my3vtr2y0nrqb",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 400,
+ "user": "Gerozzzi",
+ "display": "Gerozzzi",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4000 → 3600",
+ "balance": 3600,
+ "nick": "Gerozzzi",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Gerozzzi",
+ "to_nick": "Gerozzzi",
+ "shots": [
+  "auto_01_cari_Gerozzzi.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:53:21.915642+00:00"
+}
