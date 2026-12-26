@@ -1,18 +1,1 @@
-{
- "order": "TRXOD-1798270248-BF26037E-6ABA0716",
- "action": "auto",
- "nonce": "my43p3jari8qz",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "orlasiw41",
- "robux": 400,
- "user": "HENZ",
- "display": "@bsk_gared0173",
- "state": "konfirmasi",
- "msg": "Username @henz ADA di Roblox, tapi display name-nya 'henz' — di pesanan '@bsk_gared0173'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 1456408,
- "rbx_name": "henz",
- "rbx_display": "henz",
- "retry": false,
- "shots": [],
- "at": "2026-12-26T07:31:46.349029+00:00"
-}
+{"order":"TRXOD-1798270248-BF26037E-6ABA0716","state":"terkirim","bukti":"bukti_tim.jpg","account":"Haffiw16","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-26T07:50:11.681Z","to_user":"bsk_gared0173","user":"HENZ","display":"@bsk_gared0173","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @bsk_gared0173"}
