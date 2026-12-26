@@ -1,7 +1,7 @@
 {
  "order": "TRXOD-1798287577-F2DA245E-4E5E3656",
  "action": "auto",
- "nonce": "my4efi3ysvqlr",
+ "nonce": "my4ekopdtlpwr",
  "pad": "ACP6BC9PNYFKTEV1",
  "account": "fhsae21",
  "robux": 400,
@@ -12,9 +12,8 @@
  "balance": 2100,
  "retry": true,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cek_saldo.jpg",
-  "auto_03_gagal_panel_kirim.jpg"
+  "auto_01_cek_saldo.jpg",
+  "auto_02_gagal_panel_kirim.jpg"
  ],
- "at": "2026-12-26T12:35:41.404006+00:00"
+ "at": "2026-12-26T12:38:40.485709+00:00"
 }
