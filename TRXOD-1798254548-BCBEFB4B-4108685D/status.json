@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798254548-BCBEFB4B-4108685D",
+ "action": "auto",
+ "nonce": "my3vtao72r1fo",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 800,
+ "user": "Mintbrother24453",
+ "display": "Leo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 2299 → 1499",
+ "balance": 1499,
+ "nick": "Leo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Mintbrother24453",
+ "to_nick": "Leo",
+ "shots": [
+  "auto_01_cari_Mintbrother24453.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:53:10.628973+00:00"
+}
