@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798258037-018D8904-030829B4",
+ "action": "auto",
+ "nonce": "my3wgw88x0xza",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 1500,
+ "user": "NueeAndrasta18",
+ "display": "NueeAndrasta18",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5100 → 5100",
+ "balance": 5100,
+ "nick": "NueeAndrasta18",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "NueeAndrasta18",
+ "to_nick": "NueeAndrasta18",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_NueeAndrasta18.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:11:43.986949+00:00"
+}
