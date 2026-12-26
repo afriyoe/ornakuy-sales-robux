@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798252676-B3994556-D733E392",
+ "action": "auto",
+ "nonce": "my3v8xv5eoxzc",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 1000,
+ "user": "Vetty0390",
+ "display": "Vetty",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3099 → 2099",
+ "balance": 2099,
+ "nick": "Vetty",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Vetty0390",
+ "to_nick": "Vetty",
+ "shots": [
+  "auto_01_cari_Vetty0390.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:36:58.720297+00:00"
+}
