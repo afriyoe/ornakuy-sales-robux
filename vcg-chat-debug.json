@@ -1,11 +1,53 @@
 {
- "at": "2026-12-26T09:39:13.799Z",
+ "at": "2026-12-26T09:49:28.275Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "df4cf7f6-b642-4cc1-92c8-16a7bc71eaec",
+   "id": "2021de9d-c5fe-45b5-95d8-73f1d9f9facb",
+   "unread": 1,
+   "last": "2026-12-26 16:49:11",
+   "type": "TEXT"
+  },
+  {
+   "id": "8ba47789-f2c8-41ee-9e87-1d67d4ef4e7d",
    "unread": 3,
-   "last": "2026-12-26 16:38:34",
+   "last": "2026-12-26 16:48:42",
+   "type": "TEXT"
+  },
+  {
+   "id": "5c41ba3c-c7b5-4cd4-9c18-d0435c3eedbb",
+   "unread": 1,
+   "last": "2026-12-26 16:49:05",
+   "type": "TEXT"
+  },
+  {
+   "id": "65102f75-51e7-4a25-947c-0d2585f1eb3c",
+   "unread": 2,
+   "last": "2026-12-26 16:48:49",
+   "type": "TEXT"
+  },
+  {
+   "id": "c83a5241-9103-449f-af93-f496ce3d7b39",
+   "unread": 0,
+   "last": "2026-12-26 16:46:49",
+   "type": "TEXT"
+  },
+  {
+   "id": "f1023e34-144c-4a51-acf0-77117fd840ef",
+   "unread": 0,
+   "last": "2026-12-26 16:44:32",
+   "type": "TEXT"
+  },
+  {
+   "id": "35e0624f-549d-4708-8290-4f908212e5b8",
+   "unread": 0,
+   "last": "2026-12-26 16:41:17",
+   "type": "TEXT"
+  },
+  {
+   "id": "df4cf7f6-b642-4cc1-92c8-16a7bc71eaec",
+   "unread": 0,
+   "last": "2026-12-26 16:39:36",
    "type": "TEXT"
   },
   {
@@ -19,81 +61,26 @@
    "unread": 0,
    "last": "2026-12-26 16:24:48",
    "type": "TEXT"
-  },
-  {
-   "id": "2021de9d-c5fe-45b5-95d8-73f1d9f9facb",
-   "unread": 1,
-   "last": "2026-12-26 16:37:44",
-   "type": "TEXT"
-  },
-  {
-   "id": "5c41ba3c-c7b5-4cd4-9c18-d0435c3eedbb",
-   "unread": 1,
-   "last": "2026-12-26 16:37:19",
-   "type": "TEXT"
-  },
-  {
-   "id": "c83a5241-9103-449f-af93-f496ce3d7b39",
-   "unread": 0,
-   "last": "2026-12-26 16:36:04",
-   "type": "TEXT"
-  },
-  {
-   "id": "f1023e34-144c-4a51-acf0-77117fd840ef",
-   "unread": 0,
-   "last": "2026-12-26 16:33:36",
-   "type": "TEXT"
-  },
-  {
-   "id": "8ba47789-f2c8-41ee-9e87-1d67d4ef4e7d",
-   "unread": 0,
-   "last": "2026-12-26 16:33:59",
-   "type": "TEXT"
-  },
-  {
-   "id": "59085759-f83e-42ef-95ba-35b8320ed432",
-   "unread": 0,
-   "last": "2026-12-26 16:32:04",
-   "type": "TEXT"
-  },
-  {
-   "id": "a75e91f1-4b9a-4c10-86cc-df9b97a48fdf",
-   "unread": 0,
-   "last": "2026-12-26 16:33:23",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "df4cf7f6-b642-4cc1-92c8-16a7bc71eaec",
-   "unread": 3,
-   "buyer": "ceed05b7-bf14-45a1-82d3-1e7e18f190e5",
+   "room": "2021de9d-c5fe-45b5-95d8-73f1d9f9facb",
+   "unread": 1,
+   "buyer": "c0812fad-ca28-473e-9e46-8f80a590a606",
    "seller": null,
    "last": {
-    "sender": "ceed05b7-bf14-45a1-82d3-1e7e18f190e5",
+    "sender": "c0812fad-ca28-473e-9e46-8f80a590a606",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 1
+    "ageMin": 0
    },
    "fromBuyer": true
   },
   {
-   "room": "860ae93d-0083-4a70-9bdc-52b47376e087",
-   "unread": 0,
-   "buyer": "869d426c-e3d8-44d9-af5e-db28b0c9991a",
-   "seller": null,
-   "last": {
-    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 1
-   },
-   "fromBuyer": false
-  },
-  {
-   "room": "2021de9d-c5fe-45b5-95d8-73f1d9f9facb",
-   "unread": 1,
-   "buyer": "c0812fad-ca28-473e-9e46-8f80a590a606",
+   "room": "8ba47789-f2c8-41ee-9e87-1d67d4ef4e7d",
+   "unread": 3,
+   "buyer": "4f319b0d-4e30-4e07-b11b-0641b680abf0",
    "seller": null,
    "last": {
     "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
@@ -109,10 +96,23 @@
    "buyer": "484ccaf7-d025-4ed9-ae5c-10d083b41995",
    "seller": null,
    "last": {
-    "sender": "484ccaf7-d025-4ed9-ae5c-10d083b41995",
+    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
-    "ageMin": 2
+    "ageMin": 0
+   },
+   "fromBuyer": false
+  },
+  {
+   "room": "65102f75-51e7-4a25-947c-0d2585f1eb3c",
+   "unread": 2,
+   "buyer": "cd7e9d95-cf87-4e28-9258-5dbfbf8fce30",
+   "seller": null,
+   "last": {
+    "sender": "cd7e9d95-cf87-4e28-9258-5dbfbf8fce30",
+    "type": "TRANSACTION",
+    "auto": false,
+    "ageMin": 1
    },
    "fromBuyer": true
   }
