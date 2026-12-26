@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798261827-0D026DF7-61C87B50",
+ "action": "auto",
+ "nonce": "my3ypax5guzkv",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 800,
+ "user": "BlackCatOke",
+ "display": "BlackCatOke",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 4800 → 4800",
+ "balance": 4800,
+ "nick": "BlackCatOke",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "BlackCatOke",
+ "to_nick": "BlackCatOke",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_BlackCatOke.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:14:37.712135+00:00"
+}
