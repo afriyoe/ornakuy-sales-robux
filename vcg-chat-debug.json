@@ -1,17 +1,17 @@
 {
- "at": "2026-12-26T00:39:49.999Z",
+ "at": "2026-12-26T00:49:52.311Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "f4e16974-bd04-4c8d-a4f9-fce7804641ac",
+   "id": "ddd9e009-bf37-4f3e-ab70-95f2dd2f3b0c",
    "unread": 1,
-   "last": "2026-12-26 07:39:26",
+   "last": "2026-12-26 07:49:08",
    "type": "TEXT"
   },
   {
-   "id": "ddd9e009-bf37-4f3e-ab70-95f2dd2f3b0c",
-   "unread": 2,
-   "last": "2026-12-26 07:39:06",
+   "id": "f4e16974-bd04-4c8d-a4f9-fce7804641ac",
+   "unread": 0,
+   "last": "2026-12-26 07:46:32",
    "type": "TEXT"
   },
   {
@@ -65,30 +65,17 @@
  ],
  "diag": [
   {
-   "room": "f4e16974-bd04-4c8d-a4f9-fce7804641ac",
-   "unread": 1,
-   "buyer": "dcf5c655-6f3c-4e31-b2b6-e25475a99f67",
-   "seller": null,
-   "last": {
-    "sender": "dcf5c655-6f3c-4e31-b2b6-e25475a99f67",
-    "type": "TEXT",
-    "auto": false,
-    "ageMin": 0
-   },
-   "fromBuyer": true
-  },
-  {
    "room": "ddd9e009-bf37-4f3e-ab70-95f2dd2f3b0c",
-   "unread": 2,
+   "unread": 1,
    "buyer": "f55630e4-5b08-4450-a09d-bf6bc2bf5c87",
    "seller": null,
    "last": {
-    "sender": "f55630e4-5b08-4450-a09d-bf6bc2bf5c87",
+    "sender": "a4037a85-5f17-4365-b2a4-9c610b5e3008",
     "type": "TEXT",
     "auto": false,
     "ageMin": 1
    },
-   "fromBuyer": true
+   "fromBuyer": false
   }
  ]
 }
