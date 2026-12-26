@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798260297-315C56A1-DB4A5428",
+ "action": "auto",
+ "nonce": "my3xudtdvblhn",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 1000,
+ "user": "meron_alon",
+ "display": "Neru",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1900 → 900",
+ "balance": 900,
+ "nick": "Neru",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "meron_alon",
+ "to_nick": "Neru",
+ "shots": [
+  "auto_01_cari_meron_alon.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:49:32.017995+00:00"
+}
