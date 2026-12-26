@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798278515-28392839-FD482C71",
+ "action": "auto",
+ "nonce": "my4992avkrlwt",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "ada_dehtebaksiapa",
+ "display": "ada_dehtebaksiapa",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4000 → 3600",
+ "balance": 3600,
+ "nick": "ada_dehtebaksiapa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ada_dehtebaksiapa",
+ "to_nick": "ada_dehtebaksiapa",
+ "shots": [
+  "auto_01_cari_ada_dehtebaksiapa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:09:28.382100+00:00"
+}
