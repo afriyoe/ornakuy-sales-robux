@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798279738-D5641AA0-4B0BD917",
+ "action": "auto",
+ "nonce": "my49y5hu3wren",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "Orb9010",
+ "display": "Orb9010",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Orb9010",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Orb9010",
+ "to_nick": "Orb9010",
+ "shots": [
+  "auto_01_cari_Orb9010.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:28:52.137189+00:00"
+}
