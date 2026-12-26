@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798249347-AA68CB5D-BAD137E9",
+ "action": "auto",
+ "nonce": "my3remrebjwc1",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
+ "robux": 500,
+ "user": "kharis_567",
+ "display": "Stars_567",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 799 → 299",
+ "balance": 299,
+ "nick": "Stars_567",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kharis_567",
+ "to_nick": "Stars_567",
+ "shots": [
+  "auto_01_cari_kharis_567.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T01:49:43.914888+00:00"
+}
