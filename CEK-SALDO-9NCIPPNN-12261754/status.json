@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-9NCIPPNN-12261754",
+ "action": "saldo_all",
+ "nonce": "cekmy4pxun6",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "raiosiw37": null
+ },
+ "msg": "Cek saldo: raiosiw37 None\n\n📊 **Rekap**\n• raiosiw37 · saldo gagal dibaca · limit 1.100",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-26T17:56:15.358869+00:00"
+}
