@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798249005-2BC4AF7A-2E313B80",
+ "action": "auto",
+ "nonce": "my3r1qpxibj1c",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
+ "robux": 400,
+ "user": "Sinta99800",
+ "display": "@sinta99800",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2099 → 1699",
+ "balance": 1699,
+ "nick": "Sinta99800",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Sinta99800",
+ "to_nick": "Sinta99800",
+ "shots": [
+  "auto_01_cari_Sinta99800.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T01:39:26.583563+00:00"
+}
