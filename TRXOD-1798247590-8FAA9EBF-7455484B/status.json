@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798247590-8FAA9EBF-7455484B",
+ "action": "auto",
+ "nonce": "my3q8llkzdcq0",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
+ "robux": 2000,
+ "user": "cr_ronaldosuii1",
+ "display": "cr_ronaldosuii1",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 4499 → 2499",
+ "balance": 2499,
+ "nick": "cr_ronaldosuii1",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "cr_ronaldosuii1",
+ "to_nick": "cr_ronaldosuii1",
+ "shots": [
+  "auto_01_cari_cr_ronaldosuii1.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T01:16:48.298071+00:00"
+}
