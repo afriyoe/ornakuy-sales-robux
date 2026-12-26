@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798272975-F16AE5A6-22CBB3AE",
+ "action": "auto",
+ "nonce": "my45j4c41x1az",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "shinn136204",
+ "display": "f8x",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3200 → 2800",
+ "balance": 2800,
+ "nick": "f8x",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "shinn136204",
+ "to_nick": "f8x",
+ "shots": [
+  "auto_01_cari_shinn136204.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T08:24:50.382703+00:00"
+}
