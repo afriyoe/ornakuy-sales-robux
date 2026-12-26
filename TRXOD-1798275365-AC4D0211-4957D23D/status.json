@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798275365-AC4D0211-4957D23D",
+ "action": "auto",
+ "nonce": "my472ev0y6tzz",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1000,
+ "user": "Kopisusulatee",
+ "display": "Tata_manalu",
+ "state": "konfirmasi",
+ "msg": "Username @kopisusulatee ADA di Roblox, tapi display name-nya 'YSLxTata_manalu' — di pesanan 'Tata_manalu'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10969021046,
+ "rbx_name": "kopisusulatee",
+ "rbx_display": "YSLxTata_manalu",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2026-12-26T09:08:49.185353+00:00"
+}
