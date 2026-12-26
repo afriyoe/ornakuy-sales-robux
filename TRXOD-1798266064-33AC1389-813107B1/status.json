@@ -1,0 +1,21 @@
+{
+ "order": "TRXOD-1798266064-33AC1389-813107B1",
+ "action": "auto",
+ "nonce": "my417xdb8d3or",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
+ "robux": 400,
+ "user": "zealora1",
+ "display": "kath",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zealora1 / kath)",
+ "retry": false,
+ "shots": [
+  "auto_01_cari_zealora1.jpg",
+  "auto_02_cari_zealora.jpg",
+  "auto_03_cari_ealora1.jpg",
+  "auto_04_cari_kath.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-26T06:26:08.205780+00:00"
+}
