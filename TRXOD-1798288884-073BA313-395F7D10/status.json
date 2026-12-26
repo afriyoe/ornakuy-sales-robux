@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1798288884-073BA313-395F7D10",
+ "action": "auto",
+ "nonce": "my4fpmapueb25",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "VIPrendi",
+ "display": "VIPrendi",
+ "state": "gagal",
+ "msg": "Layar 'Kirim Robux' tidak muncul (panel_kirim)",
+ "balance": 2100,
+ "retry": true,
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_gagal_panel_kirim.jpg"
+ ],
+ "at": "2026-12-26T13:10:02.836131+00:00"
+}
