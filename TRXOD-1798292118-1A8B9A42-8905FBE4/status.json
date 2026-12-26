@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798292118-1A8B9A42-8905FBE4",
+ "action": "auto",
+ "nonce": "my4hyv3xhqlpj",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 500,
+ "user": "sopo6898",
+ "display": "BigBearPo",
+ "state": "akun_limit",
+ "msg": "Akun fhsae21 melampaui batas harian kirim Robux (popup Roblox) · saldo 600 → 600",
+ "balance": 600,
+ "nick": "BigBearPo",
+ "retry": false,
+ "to_user": "sopo6898",
+ "to_nick": "BigBearPo",
+ "shots": [
+  "auto_01_cari_sopo6898.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-26T14:14:34.995189+00:00"
+}
