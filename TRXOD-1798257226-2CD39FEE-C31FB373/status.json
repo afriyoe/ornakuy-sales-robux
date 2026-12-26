@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798257226-2CD39FEE-C31FB373",
+ "action": "auto",
+ "nonce": "my3w71f06cpc1",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw15",
+ "robux": 1000,
+ "user": "superlaujix",
+ "display": "Superlaujix",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1600 → 600",
+ "balance": 600,
+ "nick": "Master_Reality",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "superlaujix",
+ "to_nick": "Master_Reality",
+ "shots": [
+  "auto_01_cari_superlaujix.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T04:03:40.931381+00:00"
+}
