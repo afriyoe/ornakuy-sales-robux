@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798258884-3B17E476-B5F13CBB",
+ "action": "auto",
+ "nonce": "my3wy21au9cvw",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "Rzkymzmadrn96",
+ "display": "R I C K",
+ "state": "konfirmasi",
+ "msg": "Username @rzkymzmadrn96 ADA di Roblox, tapi display name-nya 'Rick' — di pesanan 'R I C K'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 11696889611,
+ "rbx_name": "rzkymzmadrn96",
+ "rbx_display": "Rick",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T04:22:48.399842+00:00"
+}
