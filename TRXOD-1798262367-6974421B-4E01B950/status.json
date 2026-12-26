@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798262367-6974421B-4E01B950",
+ "action": "auto",
+ "nonce": "my3z12awo41dc",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Paw09009",
+ "display": "Pau",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4300 → 3900",
+ "balance": 3900,
+ "nick": "Pau",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Paw09009",
+ "to_nick": "Pau",
+ "shots": [
+  "auto_01_cari_Paw09009.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:22:42.267539+00:00"
+}
