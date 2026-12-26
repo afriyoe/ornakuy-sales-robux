@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798282896-9492AD42-3CB15DC2",
+ "action": "auto",
+ "nonce": "my4b8fz99n72d",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 800,
+ "user": "Zain_Vannestein",
+ "display": "Zain_vannestein",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 2400 → 1600",
+ "balance": 1600,
+ "nick": "Zain_Vannestein",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Zain_Vannestein",
+ "to_nick": "Zain_Vannestein",
+ "shots": [
+  "auto_01_cari_Zain_Vannestein.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T11:04:26.590818+00:00"
+}
