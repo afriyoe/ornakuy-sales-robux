@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798252725-D706DC84-A461AE4E",
+ "action": "auto",
+ "nonce": "my3vby0drhxc4",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 500,
+ "user": "Junazaheerardian8",
+ "display": "Junazaheerardian8",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 2099 → 2099",
+ "balance": 2099,
+ "nick": "Junazaheerardian8",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Junazaheerardian8",
+ "to_nick": "Junazaheerardian8",
+ "shots": [
+  "auto_01_cari_Junazaheerardian8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:39:23.641926+00:00"
+}
