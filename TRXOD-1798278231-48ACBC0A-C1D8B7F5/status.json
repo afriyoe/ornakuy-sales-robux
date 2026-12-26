@@ -1,18 +1,22 @@
 {
  "order": "TRXOD-1798278231-48ACBC0A-C1D8B7F5",
  "action": "auto",
- "nonce": "my49jnb444okm",
+ "nonce": "my49l8jmp3m9l",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "fhsae21",
+ "account": "respinedekos",
  "robux": 800,
  "user": "Zerz",
  "display": "ngainmyas_8",
- "state": "saldo_kurang",
- "msg": "Saldo fhsae21 200 Robux (dari panel Kirim Robux), kurang dari 800",
- "balance": 200,
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (ngainmyas_8 / zerz)",
  "retry": false,
  "shots": [
-  "auto_01_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_ngainmyas_8.jpg",
+  "auto_03_cari_ngainmyas_.jpg",
+  "auto_04_cari_gainmyas_8.jpg",
+  "auto_05_cari_zerz.jpg",
+  "auto_06_tidak_ketemu.jpg"
  ],
- "at": "2026-12-26T10:16:13.679486+00:00"
+ "at": "2026-12-26T10:23:07.010940+00:00"
 }
