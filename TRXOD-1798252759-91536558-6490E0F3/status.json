@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798252759-91536558-6490E0F3",
+ "action": "auto",
+ "nonce": "my3vey37q20ga",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 500,
+ "user": "Titarasmita",
+ "display": "MANZ_V",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 2099 → 1599",
+ "balance": 1599,
+ "nick": "MANZ_V",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Titarasmita",
+ "to_nick": "MANZ_V",
+ "shots": [
+  "auto_01_cari_Titarasmita.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:41:50.966755+00:00"
+}
