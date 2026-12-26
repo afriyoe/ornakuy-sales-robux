@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798279662-1FCE5887-26C08D76",
+ "action": "auto",
+ "nonce": "my49g6ykpg1k0",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 500,
+ "user": "apippp_sigmaa",
+ "display": "doraemonnn",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 2600 → 2100",
+ "balance": 2100,
+ "nick": "doraemonnn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "apippp_sigmaa",
+ "to_nick": "doraemonnn",
+ "shots": [
+  "auto_01_cari_apippp_sigmaa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:14:51.210242+00:00"
+}
