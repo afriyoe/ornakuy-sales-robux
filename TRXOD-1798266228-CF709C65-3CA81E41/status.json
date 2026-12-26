@@ -1,17 +1,20 @@
 {
  "order": "TRXOD-1798266228-CF709C65-3CA81E41",
  "action": "auto",
- "nonce": "my41cwi6of430",
+ "nonce": "my41e2j1vs3e0",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
+ "account": "tpafiw39",
  "robux": 800,
  "user": "BUDE2002",
  "display": "Munhte032",
- "state": "akun_salah",
- "msg": "Akun tpafiw40 tidak ada di daftar Beralih Akun HP ini (terbaca: Singtel 14.26 4 @, respinedekos @, @respinedekos, Account switcher moved, X, © 5,00 You can now switch accounts here., ©, Continue Playing)",
+ "state": "konfirmasi",
+ "msg": "Username @bude2002 ADA di Roblox, tapi display name-nya 'bude2002' — di pesanan 'Munhte032'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 3939492653,
+ "rbx_name": "bude2002",
+ "rbx_display": "bude2002",
  "retry": false,
  "shots": [
   "auto_01_daftar_akun.jpg"
  ],
- "at": "2026-12-26T06:26:41.459648+00:00"
+ "at": "2026-12-26T06:28:17.302738+00:00"
 }
