@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798263714-509D408B-27481AE3",
+ "action": "auto",
+ "nonce": "my3ztk18p5yug",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Jyjo7L",
+ "display": "Junet",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3900 → 3500",
+ "balance": 3500,
+ "nick": "Junet",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Jyjo7L",
+ "to_nick": "Junet",
+ "shots": [
+  "auto_01_cari_Jyjo7L.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:44:57.899985+00:00"
+}
