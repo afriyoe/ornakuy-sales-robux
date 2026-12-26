@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798268076-3E45AEF0-39590744",
+ "action": "auto",
+ "nonce": "my42elbaawp1v",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Ayaalia357",
+ "display": "Ayaalia357",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2700 → 2300",
+ "balance": 2300,
+ "nick": "TataaImutt",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ayaalia357",
+ "to_nick": "TataaImutt",
+ "shots": [
+  "auto_01_cari_Ayaalia357.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:57:07.584180+00:00"
+}
