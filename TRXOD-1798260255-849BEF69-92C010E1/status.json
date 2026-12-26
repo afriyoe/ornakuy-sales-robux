@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798260255-849BEF69-92C010E1",
+ "action": "auto",
+ "nonce": "my3xtbgux6ndy",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 1000,
+ "user": "Zeva_vio",
+ "display": "Vcgzeva",
+ "state": "konfirmasi",
+ "msg": "Username @Zeva_vio ADA di Roblox, tapi display name-nya 'ItsZeva' — di pesanan 'Vcgzeva'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 7206823850,
+ "rbx_name": "Zeva_vio",
+ "rbx_display": "ItsZeva",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T04:47:21.193234+00:00"
+}
