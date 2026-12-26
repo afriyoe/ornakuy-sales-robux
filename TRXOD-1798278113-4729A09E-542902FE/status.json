@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798278113-4729A09E-542902FE",
+ "action": "auto",
+ "nonce": "my48o2jr8a0so",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 500,
+ "user": "seameraa",
+ "display": "10seaKazama",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 3200 → 2700",
+ "balance": 2700,
+ "nick": "10seaKazama",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "seameraa",
+ "to_nick": "10seaKazama",
+ "shots": [
+  "auto_01_cari_seameraa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:53:04.979098+00:00"
+}
