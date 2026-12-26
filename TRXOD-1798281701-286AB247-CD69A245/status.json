@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798281701-286AB247-CD69A245",
+ "action": "auto",
+ "nonce": "my4akgeslbfl5",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "kenzie_railfans3",
+ "display": "Kenzie_railfansdaop1",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "kenzie_railfansdaop1",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "kenzie_railfans3",
+ "to_nick": "kenzie_railfansdaop1",
+ "shots": [
+  "auto_01_cari_kenzie_railfans3.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:45:51.093916+00:00"
+}
