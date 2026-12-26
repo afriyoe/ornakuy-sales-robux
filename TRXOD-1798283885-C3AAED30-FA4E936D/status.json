@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798283885-C3AAED30-FA4E936D",
+ "action": "auto",
+ "nonce": "my4bv5s4q9arp",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "Roymarchh",
+ "display": "ILOVU",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1200 → 800",
+ "balance": 800,
+ "nick": "ILOVU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Roymarchh",
+ "to_nick": "ILOVU",
+ "shots": [
+  "auto_01_cari_Roymarchh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T11:22:23.735079+00:00"
+}
