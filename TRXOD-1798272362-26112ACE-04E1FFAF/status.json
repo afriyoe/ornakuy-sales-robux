@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798272362-26112ACE-04E1FFAF",
+ "action": "auto",
+ "nonce": "my44ybe27eani",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 800,
+ "user": "FOX171004",
+ "display": "Felix",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3200 → 3200",
+ "balance": 3200,
+ "nick": "Felix",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "FOX171004",
+ "to_nick": "Felix",
+ "shots": [
+  "auto_01_cari_FOX171004.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T08:08:37.162706+00:00"
+}
