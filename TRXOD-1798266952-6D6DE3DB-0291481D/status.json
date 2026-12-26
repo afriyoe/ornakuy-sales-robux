@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798266952-6D6DE3DB-0291481D",
+ "action": "auto",
+ "nonce": "my41qkirlcj2j",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "V4LL_rbx",
+ "display": "V4ll0V3",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3500 → 3100",
+ "balance": 3100,
+ "nick": "V4ll0V3",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "V4LL_rbx",
+ "to_nick": "V4ll0V3",
+ "shots": [
+  "auto_01_cari_V4LL_rbx.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:38:32.477159+00:00"
+}
