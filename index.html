@@ -547,6 +547,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // bersihkan sisa data demo (id diawali "demo-")
     let cleaned = 0;
     ['sales','payouts','accounts'].forEach(k => { const n = db[k].length; db[k] = db[k].filter(r => !String(r.id || '').startsWith('demo-')); cleaned += n - db[k].length; });
+    // penjualan dobel (ID pesanan sama tercatat >1x) → sisakan satu: yang tanggalnya paling awal
+    { const best = new Map();
+      db.sales.forEach((r, i) => { const k = String(r.idPesanan || '').trim().toUpperCase(); if (!k) return;
+        const b = best.get(k); if (b === undefined || String(r.tanggal || '') < String(db.sales[b].tanggal || '')) best.set(k, i); });
+      const n = db.sales.length;
+      db.sales = db.sales.filter((r, i) => { const k = String(r.idPesanan || '').trim().toUpperCase(); return !k || best.get(k) === i; });
+      cleaned += n - db.sales.length; }
     db.accounts.forEach(initLimit);
     // akun lama yang belum punya catatan payout (payout terjadi sebelum tab Payout dipakai): dianggap menerima sebesar total terjualnya
     // saldo awal dobel (dashboard terbuka di 2 tempat) → sisakan satu per akun
@@ -1822,6 +1829,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     try {
       const d = await apiGet();
       if (!remoteEmpty(d)){ const m = mergeRemote(d); if (tablesJson(m) !== tablesJson(db)) applyRemote(m); }
+      const rs = (d.sales || []).length, ls = db.sales.length;
+      if (rs - ls > 30 && ls < rs * 0.8){ st.pending = false; setSync('error', `Dibatalkan: data penjualan di browser ini (${ls}) jauh lebih sedikit dari spreadsheet (${rs}) — refresh halaman (Ctrl+Shift+R)`); return; }
       await apiSave(); rememberIds(db); st.at = new Date(); st.trusted = true; st.pending = false; clearDirty(v); setSync('ok'); if (isDirty()) schedulePush(); }
     catch(e){ st.pending = false; setSync('error', netErr(e)); }
   }
@@ -2456,7 +2465,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   function kqRecord(it){
     if (db.sales.some(s => (s.idPesanan || '').toUpperCase() === it.order.toUpperCase())) return;
-    db.sales.push({ id: uid(), tanggal: today(), sumber: 'VCGamers', idPesanan: it.order, pengirim: '@' + noAt(it.akun), robux: +it.robux || 0, pendapatan: +it.pendapatan || 0 });
+    const tgl = (() => { const t = +((String(it.order).match(/-(\d{9,})-/) || [])[1] || 0); return t ? new Date(t * 1000 + 7 * 3600e3).toISOString().slice(0, 10) : today(); })();
+    db.sales.push({ id: uid(), tanggal: tgl, sumber: 'VCGamers', idPesanan: it.order, pengirim: '@' + noAt(it.akun), robux: +it.robux || 0, pendapatan: +it.pendapatan || 0 });
     save(); renderAll();
   }
   async function kqPoll(){
