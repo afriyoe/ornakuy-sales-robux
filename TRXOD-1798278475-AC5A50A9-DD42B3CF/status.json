@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798278475-AC5A50A9-DD42B3CF",
+ "action": "auto",
+ "nonce": "my48z0k2sugk8",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "early150588",
+ "display": "early_lovefiii",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4400 → 4000",
+ "balance": 4000,
+ "nick": "early_lovefiii",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "early150588",
+ "to_nick": "early_lovefiii",
+ "shots": [
+  "auto_01_cari_early150588.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:01:24.886607+00:00"
+}
