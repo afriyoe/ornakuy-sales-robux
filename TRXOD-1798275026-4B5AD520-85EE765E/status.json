@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798275026-4B5AD520-85EE765E",
  "action": "auto",
- "nonce": "my46sz5cxcot3",
+ "nonce": "my46wh3gkvxrs",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "gonoma118",
+ "account": "tpafiw40",
  "robux": 400,
  "user": "Alpin_Apa8",
  "display": "Alpin_Apa8",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan gonoma118",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 1200 → 1200",
+ "balance": 1200,
+ "nick": "Alpin",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "Alpin_Apa8",
+ "to_nick": "Alpin",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_02_cari_Alpin_Apa8.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-26T09:00:59.693155+00:00"
+ "at": "2026-12-26T09:05:37.532919+00:00"
 }
