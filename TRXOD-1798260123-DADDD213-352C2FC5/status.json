@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1798260123-DADDD213-352C2FC5",
+ "action": "auto",
+ "nonce": "my3xnyy68w2x4",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 500,
+ "user": "RiP_tngoidn",
+ "display": "YANTO_SLEPET",
+ "state": "akun_limit",
+ "msg": "Akun raiosiw37 melampaui batas harian kirim Robux (popup Roblox) · saldo 599 → 599",
+ "balance": 599,
+ "nick": "YANTO_SLEPET",
+ "retry": false,
+ "to_user": "RiP_tngoidn",
+ "to_nick": "YANTO_SLEPET",
+ "shots": [
+  "auto_01_cari_RiP_tngoidn.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg",
+  "auto_07_cek_saldo.jpg",
+  "auto_08_cek_saldo.jpg",
+  "auto_09_cek_saldo.jpg"
+ ],
+ "at": "2026-12-26T04:50:26.434787+00:00"
+}
