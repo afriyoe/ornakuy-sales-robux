@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798271188-7E453ED8-9D84785C",
+ "action": "auto",
+ "nonce": "my44d5yedb8xr",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "wildanhazani109",
+ "display": "Dompet_Kosong",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3600 → 3600",
+ "balance": 3600,
+ "nick": "Dompet_Kosong",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "wildanhazani109",
+ "to_nick": "Dompet_Kosong",
+ "shots": [
+  "auto_01_cari_wildanhazani109.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T07:52:22.924266+00:00"
+}
