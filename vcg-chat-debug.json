@@ -1,11 +1,41 @@
 {
- "at": "2026-12-26T11:47:32.691Z",
+ "at": "2026-12-26T12:16:03.836Z",
  "ver": "2.8",
  "rooms": [
   {
-   "id": "71302503-cdbe-443c-a179-220fdac739d8",
+   "id": "bb0b36f9-a8b1-4958-8209-1c04a8bbd091",
    "unread": 2,
-   "last": "2026-12-26 18:47:31",
+   "last": "2026-12-26 19:15:58",
+   "type": "TEXT"
+  },
+  {
+   "id": "71302503-cdbe-443c-a179-220fdac739d8",
+   "unread": 0,
+   "last": "2026-12-26 18:48:39",
+   "type": "TEXT"
+  },
+  {
+   "id": "9d20d41e-236b-41f4-b93b-2ed1108a0097",
+   "unread": 0,
+   "last": "2026-12-25 16:05:48",
+   "type": "TEXT"
+  },
+  {
+   "id": "8ba47789-f2c8-41ee-9e87-1d67d4ef4e7d",
+   "unread": 0,
+   "last": "2026-12-26 18:51:37",
+   "type": "TEXT"
+  },
+  {
+   "id": "65102f75-51e7-4a25-947c-0d2585f1eb3c",
+   "unread": 0,
+   "last": "2026-12-26 18:02:10",
+   "type": "TEXT"
+  },
+  {
+   "id": "e99f2dee-8b2a-4adc-9b6a-d27213a00c30",
+   "unread": 0,
+   "last": "2026-12-26 18:36:25",
    "type": "TEXT"
   },
   {
@@ -21,12 +51,6 @@
    "type": "TEXT"
   },
   {
-   "id": "e99f2dee-8b2a-4adc-9b6a-d27213a00c30",
-   "unread": 0,
-   "last": "2026-12-26 18:36:25",
-   "type": "TEXT"
-  },
-  {
    "id": "df4cf7f6-b642-4cc1-92c8-16a7bc71eaec",
    "unread": 0,
    "last": "2026-12-26 17:30:50",
@@ -37,41 +61,17 @@
    "unread": 0,
    "last": "2026-12-23 23:16:13",
    "type": "TEXT"
-  },
-  {
-   "id": "93aacf68-b1dc-4964-bb6a-04d69a817348",
-   "unread": 0,
-   "last": "2026-12-26 18:26:47",
-   "type": "TEXT"
-  },
-  {
-   "id": "40f880a8-49b3-4218-adc6-abaae074dcd6",
-   "unread": 0,
-   "last": "2026-12-26 18:27:55",
-   "type": "TEXT"
-  },
-  {
-   "id": "8ba47789-f2c8-41ee-9e87-1d67d4ef4e7d",
-   "unread": 0,
-   "last": "2026-12-26 18:08:55",
-   "type": "TEXT"
-  },
-  {
-   "id": "ed839d98-46d8-43f2-8fc7-e7218b16ca52",
-   "unread": 0,
-   "last": "2026-12-26 18:25:28",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
-   "room": "71302503-cdbe-443c-a179-220fdac739d8",
+   "room": "bb0b36f9-a8b1-4958-8209-1c04a8bbd091",
    "unread": 2,
-   "buyer": "905eebd0-83bd-491e-8816-2a3c715aad3e",
+   "buyer": "3ba03687-53de-4f95-97b5-54db9ffe562e",
    "seller": null,
    "last": {
-    "sender": "905eebd0-83bd-491e-8816-2a3c715aad3e",
-    "type": "TRANSACTION",
+    "sender": "3ba03687-53de-4f95-97b5-54db9ffe562e",
+    "type": "TEXT",
     "auto": false,
     "ageMin": 0
    },
