@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T01:34:12.381Z",
-  "order": "TRXOD-1798248644-F8644ECF-E3BF7361",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-26T01:37:45.988Z",
   "order": "TRXOD-1798249005-2BC4AF7A-2E313B80",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-26T04:05:02.529Z",
+  "order": "TRXOD-1798255117-7AD69E8E-9EAA85B2",
+  "step": "komplain-jawab",
+  "ok": false,
+  "msg": "tombol \"Tolak Komplain\" tidak muncul"
  }
 ]
