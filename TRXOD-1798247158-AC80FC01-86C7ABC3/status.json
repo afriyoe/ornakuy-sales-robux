@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798247158-AC80FC01-86C7ABC3",
+ "action": "auto",
+ "nonce": "my3pyk7aaeg2a",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 500,
+ "user": "akbargunawan3",
+ "display": "Hantu_Maniss",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5199 → 5199",
+ "balance": 5199,
+ "nick": "Hantu_Maniss",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "akbargunawan3",
+ "to_nick": "Hantu_Maniss",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_akbargunawan3.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-26T01:09:56.275777+00:00"
+}
