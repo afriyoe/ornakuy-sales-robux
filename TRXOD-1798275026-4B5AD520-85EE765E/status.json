@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798275026-4B5AD520-85EE765E",
+ "action": "auto",
+ "nonce": "my46ool5nrz8e",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "Alpin_Apa8",
+ "display": "Alpin_Apa8",
+ "state": "konfirmasi",
+ "msg": "Username @Alpin_Apa8 ADA di Roblox, tapi display name-nya 'Alpin' — di pesanan 'Alpin_Apa8'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 10635278004,
+ "rbx_name": "Alpin_Apa8",
+ "rbx_display": "Alpin",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T08:55:45.988061+00:00"
+}
