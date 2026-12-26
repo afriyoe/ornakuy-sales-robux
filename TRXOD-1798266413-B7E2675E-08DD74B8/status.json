@@ -1,17 +1,26 @@
 {
  "order": "TRXOD-1798266413-B7E2675E-08DD74B8",
  "action": "auto",
- "nonce": "my41ffe39ybwn",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "orlasiw41",
+ "nonce": "my41imruwr9p4",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
  "robux": 500,
  "user": "SyaNouMa",
  "display": "SyaNouMa",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2000 → 1500",
+ "balance": 1500,
+ "nick": "SyaNouMa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "SyaNouMa",
+ "to_nick": "SyaNouMa",
  "shots": [
-  "auto_01_gagal_beranda.jpg"
+  "auto_01_cari_SyaNouMa.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-26T06:30:08.545884+00:00"
+ "at": "2026-12-26T06:32:15.276549+00:00"
 }
