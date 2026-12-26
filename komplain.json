@@ -511,7 +511,8 @@
   },
   "TRXOD-1798266654-57F6D2FC-20FA1AFB": {
    "at": 1798266992811,
-   "uuid": "09aa5c0b-e090-41fc-b2bc-e9d8405ec12a"
+   "uuid": "09aa5c0b-e090-41fc-b2bc-e9d8405ec12a",
+   "deadline": "2026-12-27 08:00:00"
   }
  }
 }
