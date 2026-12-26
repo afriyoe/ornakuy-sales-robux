@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798276246-9FF35B56-76F5FD15",
  "action": "auto",
- "nonce": "my47d5v4qn37w",
+ "nonce": "my47gsvlcazz8",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "gonoma118",
+ "account": "tpafiw39",
  "robux": 800,
- "user": "zetsu_12312",
+ "user": "ZETSU_12312",
  "display": "mine",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @, bukan gonoma118",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "Mine",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "ZETSU_12312",
+ "to_nick": "Mine",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_02_cari_ZETSU_12312.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-26T09:16:48.511902+00:00"
+ "at": "2026-12-26T09:21:24.387434+00:00"
 }
