@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798276759-728A2213-B8AE0C15",
+ "action": "auto",
+ "nonce": "my47y4jdza1pm",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw39",
+ "robux": 500,
+ "user": "KuoLoveYou",
+ "display": "KuosSayangTalon",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4600 → 4100",
+ "balance": 4100,
+ "nick": "KuosSayangTalon",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KuoLoveYou",
+ "to_nick": "KuosSayangTalon",
+ "shots": [
+  "auto_01_cari_KuoLoveYou.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T09:33:02.485818+00:00"
+}
