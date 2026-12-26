@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1798266413-B7E2675E-08DD74B8",
+ "action": "auto",
+ "nonce": "my41ffe39ybwn",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 500,
+ "user": "SyaNouMa",
+ "display": "SyaNouMa",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-26T06:30:08.545884+00:00"
+}
