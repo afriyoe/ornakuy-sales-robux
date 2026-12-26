@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798270491-122DEE85-CD76B5F8",
+ "action": "auto",
+ "nonce": "my43ufzes5tu5",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Zharx_36",
+ "display": "Zharx_36",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1100 → 700",
+ "balance": 700,
+ "nick": "Zharx_36",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Zharx_36",
+ "to_nick": "Zharx_36",
+ "shots": [
+  "auto_01_cari_Zharx_36.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T07:37:33.416985+00:00"
+}
