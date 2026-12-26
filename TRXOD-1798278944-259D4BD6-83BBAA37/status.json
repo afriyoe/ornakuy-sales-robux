@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798278944-259D4BD6-83BBAA37",
+ "action": "auto",
+ "nonce": "my49cpi7488rf",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 1000,
+ "user": "mpajpleketouthh",
+ "display": "Mxpaza",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 3600 → 2600",
+ "balance": 2600,
+ "nick": "Mxpaza",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "mpajpleketouthh",
+ "to_nick": "Mxpaza",
+ "shots": [
+  "auto_01_cari_mpajpleketouthh.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:12:14.464418+00:00"
+}
