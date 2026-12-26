@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798265104-A923176F-28F198B2",
+ "action": "auto",
+ "nonce": "my40mx7q7j9g3",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Piaawgrls",
+ "display": "Piaawgrls",
+ "state": "konfirmasi",
+ "msg": "Username @piaawgrls ADA di Roblox, tapi display name-nya 'piowww' — di pesanan 'Piaawgrls'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9877029918,
+ "rbx_name": "piaawgrls",
+ "rbx_display": "piowww",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-26T06:06:09.610683+00:00"
+}
