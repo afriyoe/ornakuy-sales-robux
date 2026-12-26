@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798252810-474373B1-7DFFC58D",
  "action": "auto",
- "nonce": "my3vhq02uj8ej",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "raiosiw37",
+ "nonce": "my3vma0u0m606",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
  "robux": 400,
- "user": "Ciloangela857",
+ "user": "ciloangela857",
  "display": "Ciloangela857",
- "state": "konfirmasi",
- "msg": "Username @ciloangela857 ADA di Roblox, tapi display name-nya 'cilaa' — di pesanan 'Ciloangela857'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9250440373,
- "rbx_name": "ciloangela857",
- "rbx_display": "cilaa",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 799 → 399",
+ "balance": 399,
+ "nick": "cilaa",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-26T03:42:24.081663+00:00"
+ "to_user": "ciloangela857",
+ "to_nick": "cilaa",
+ "shots": [
+  "auto_01_cari_ciloangela857.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T03:47:35.689254+00:00"
 }
