@@ -1,19 +1,27 @@
 {
  "order": "TRXOD-1798275365-AC4D0211-4957D23D",
  "action": "auto",
- "nonce": "my48rj5i91hna",
+ "nonce": "my48ub20fm7hk",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw39",
+ "account": "fhsae21",
  "robux": 1000,
- "user": "Kopisusulatee",
+ "user": "kopisusulatee",
  "display": "Tata_manalu",
- "state": "saldo_kurang",
- "msg": "Saldo tpafiw39 2 Robux, kurang dari 1000",
- "balance": 2,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,000 Robux · saldo 5400 → 4400",
+ "balance": 4400,
+ "nick": "YSLxTata_manalu",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "kopisusulatee",
+ "to_nick": "YSLxTata_manalu",
  "shots": [
-  "auto_01_cek_saldo.jpg",
-  "auto_02_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_kopisusulatee.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-26T09:55:19.942588+00:00"
+ "at": "2026-12-26T09:58:47.285818+00:00"
 }
