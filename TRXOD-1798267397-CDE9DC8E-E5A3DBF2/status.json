@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798267397-CDE9DC8E-E5A3DBF2",
+ "action": "auto",
+ "nonce": "my42134phg4mo",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
+ "robux": 400,
+ "user": "haiZaylus",
+ "display": "claaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 500 → 100",
+ "balance": 100,
+ "nick": "Claaa",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "haiZaylus",
+ "to_nick": "Claaa",
+ "shots": [
+  "auto_01_cari_haiZaylus.jpg",
+  "auto_02_cari_haiZaylu.jpg",
+  "auto_03_cari_aiZaylus.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:48:08.697436+00:00"
+}
