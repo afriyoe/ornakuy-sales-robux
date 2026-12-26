@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798261802-7430D7B2-97DF1D5E",
+ "action": "auto",
+ "nonce": "my3ynyqz4w8ze",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "ikfneaizxvc02",
+ "robux": 800,
+ "user": "OconDesi",
+ "display": "OconDesi",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "OconDesi",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "OconDesi",
+ "to_nick": "OconDesi",
+ "shots": [
+  "auto_01_cari_OconDesi.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:13:03.374532+00:00"
+}
