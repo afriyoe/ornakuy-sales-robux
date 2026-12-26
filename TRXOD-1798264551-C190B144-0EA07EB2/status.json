@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798264551-C190B144-0EA07EB2",
+ "action": "auto",
+ "nonce": "my40bclvbpsh9",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 1000,
+ "user": "CiMey_Moimoy",
+ "display": "Amey",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3500 → 3500",
+ "balance": 3500,
+ "nick": "Amey",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "CiMey_Moimoy",
+ "to_nick": "Amey",
+ "shots": [
+  "auto_01_cari_CiMey_Moimoy.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:58:47.227579+00:00"
+}
