@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798262468-54850A51-CA3DEBEE",
+ "action": "auto",
+ "nonce": "my3z3ujhfvi91",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 1000,
+ "user": "ndr_april",
+ "display": "ciaaaaaaxOmG",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3900 → 3900",
+ "balance": 3900,
+ "nick": "ciaaaaaaxOmG",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ndr_april",
+ "to_nick": "ciaaaaaaxOmG",
+ "shots": [
+  "auto_01_cari_ndr_april.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:25:22.638326+00:00"
+}
