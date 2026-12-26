@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798261737-6208BDB7-0F4F1368",
+ "action": "auto",
+ "nonce": "my3ymhht79aq2",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw36",
+ "robux": 400,
+ "user": "karasaja6",
+ "display": "KEIRA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 700 → 300",
+ "balance": 300,
+ "nick": "KEIRA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "karasaja6",
+ "to_nick": "KEIRA",
+ "shots": [
+  "auto_01_cari_karasaja6.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T05:11:20.508277+00:00"
+}
