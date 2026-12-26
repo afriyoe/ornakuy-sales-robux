@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T08:47:23.961Z",
-  "order": "TRXOD-1798274753-DEE45DD4-E265F4DF",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-26T08:49:53.848Z",
   "order": "TRXOD-1798274669-2D163310-2399C42E",
   "step": "proses",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-26T12:17:59.475Z",
   "order": "TRXOD-1798287412-5BEBC303-8BA4F860",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-26T12:19:08.133Z",
+  "order": "TRXOD-1798287328-CF9D0A56-7037372D",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
