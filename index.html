@@ -2551,7 +2551,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const lines = [];
     for (const [acc, val] of Object.entries(balances || {})){
       if (typeof val !== 'number'){ recon.result[acc] = { at: Date.now(), err: String(val) }; const pe = phoneExact(pad, acc); if (pe){ pe.cekErr = { msg: String(val).replace(/^gagal:\s*/, '').slice(0, 140), at: Date.now() }; pe.u = Date.now(); } continue; }
-      const ph = phoneExact(pad, acc); if (ph){ ph.saldo = val; if (ph.cekErr){ ph.cekErr = null; ph.u = Date.now(); }
+      const ph = phoneExact(pad, acc); if (ph){ if (+ph.saldo !== val){ ph.saldo = val; ph.u = Date.now(); }   // cap waktu baru → hasil cek robot tidak kalah oleh angka lama di spreadsheet
+        if (ph.cekErr){ ph.cekErr = null; ph.u = Date.now(); }
         // ditandai "Saldo habis" (bisa karena salah baca) tapi cek saldo menunjukkan ≥1000 → aktif lagi otomatis
         if (ph.st === 'saldo_habis' && val >= 1000){ ph.st = 'aktif'; ph.stMsg = `aktif lagi otomatis: cek saldo ${val}`; ph.stAt = Date.now(); ph.u = Date.now(); } }
       const a = findAcc(acc), calc = a ? calcSaldo(a) : null, diff = calc == null ? null : val - calc;
