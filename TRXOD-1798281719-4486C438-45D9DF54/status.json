@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798281719-4486C438-45D9DF54",
+ "action": "auto",
+ "nonce": "my4aniyhdgic4",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 1000,
+ "user": "wadadadeng_404",
+ "display": "Eyula",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 2400 → 2400",
+ "balance": 2400,
+ "nick": "Eyula",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "wadadadeng_404",
+ "to_nick": "Eyula",
+ "shots": [
+  "auto_01_cari_wadadadeng_404.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T10:48:31.713828+00:00"
+}
