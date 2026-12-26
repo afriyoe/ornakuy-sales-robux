@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798267541-22124EC0-02B5739E",
+ "action": "auto",
+ "nonce": "my4244p012cf1",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw41",
+ "robux": 400,
+ "user": "Rui_agriche",
+ "display": "NoySy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3100 → 2700",
+ "balance": 2700,
+ "nick": "NoySy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Rui_agriche",
+ "to_nick": "NoySy",
+ "shots": [
+  "auto_01_cari_Rui_agriche.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T06:49:01.513853+00:00"
+}
