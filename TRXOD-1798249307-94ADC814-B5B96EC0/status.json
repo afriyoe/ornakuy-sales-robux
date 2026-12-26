@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798249307-94ADC814-B5B96EC0",
+ "action": "auto",
+ "nonce": "my3r7yxo76kx4",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "orlasiw40",
+ "robux": 400,
+ "user": "accountforhoneyshop",
+ "display": "Potatauruz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1699 → 1299",
+ "balance": 1299,
+ "nick": "Potatauruz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "accountforhoneyshop",
+ "to_nick": "Potatauruz",
+ "shots": [
+  "auto_01_cari_accountforhoneyshop.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-26T01:44:21.737406+00:00"
+}
