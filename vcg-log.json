@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T03:55:02.560Z",
-  "order": "TRXOD-1798250299-D57F2703-F2A584B5",
-  "step": "komplain-jawab",
-  "ok": true,
-  "msg": "komplain dijawab otomatis: Tolak Komplain + SS history"
- },
- {
   "at": "2026-12-26T03:55:58.397Z",
   "order": "TRXOD-1798255117-7AD69E8E-9EAA85B2",
   "step": "chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-26T06:18:39.036Z",
   "order": "TRXOD-1798265797-5288E41A-FED9CA52",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-26T06:22:22.102Z",
+  "order": "TRXOD-1798266064-33AC1389-813107B1",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
