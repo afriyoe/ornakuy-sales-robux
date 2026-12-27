@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798342426-E879CBF1-A889FC16",
+ "action": "auto",
+ "nonce": "my5c83rygbj48",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "Akufan147",
+ "display": "Akufan147",
+ "state": "konfirmasi",
+ "msg": "Username @akufan147 ADA di Roblox, tapi display name-nya 'IalfannI' — di pesanan 'Akufan147'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 9864100500,
+ "rbx_name": "akufan147",
+ "rbx_display": "IalfannI",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-27T04:18:41.191135+00:00"
+}
