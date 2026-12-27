@@ -2468,8 +2468,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   function kqRecord(it){
     if (db.sales.some(s => (s.idPesanan || '').toUpperCase() === it.order.toUpperCase())) return;
     const tgl = (() => { const t = +((String(it.order).match(/-(\d{9,})-/) || [])[1] || 0); return t ? new Date(t * 1000 + 7 * 3600e3).toISOString().slice(0, 10) : today(); })();
-    db.sales.push({ id: uid(), tanggal: tgl, sumber: 'VCGamers', idPesanan: it.order, pengirim: '@' + noAt(it.akun), robux: +it.robux || 0, pendapatan: +it.pendapatan || 0 });
+    db.sales.push({ id: uid(), tanggal: tgl, sumber: it.sumber || (/^ORNA-/i.test(it.order) ? 'ORNA Store' : 'VCGamers'), idPesanan: it.order, pengirim: '@' + noAt(it.akun), robux: +it.robux || 0, pendapatan: +it.pendapatan || 0 });
     save(); renderAll();
+    // pesanan ORNA Store: kabari website kalau ditandai terkirim manual (robot tidak menulis status terkirim)
+    if ((it.sumber || '') === 'ORNA Store' || /^ORNA-/i.test(it.order)) ghPutJson(`${safeId(it.order)}/orna-done.json`, { state: 'terkirim', account: it.akun || '', at: Date.now() }, 'ORNA Store terkirim ' + it.order).catch(() => {});
   }
   async function kqPoll(){
     if (!isLeader) return;   // hanya dashboard pengendali yang membaca hasil & mencatat penjualan (cegah catat dobel)
@@ -2643,7 +2645,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // Otomatis: baca pesanan dari skrip VCGamers (vcg-orders.json), siapkan satu per satu,
   // dan kalau mode Mulai aktif, kirim otomatis pesanan yang siap (maks. batas Robux per pesanan).
-  let lastOrdersAt = '';
+  let lastOrdersAt = '', lastOrnaAt = '';
   const KQ_WAIT = 'Menunggu — mode Stop (klik Mulai, atau Siapkan manual)';
   // Hanya 1 dashboard yang boleh menjadi pengendali otomatis (kalau dibuka di laptop & VPS sekaligus)
   const DASH_ID = (() => { try { return sessionStorage.kqDash || (sessionStorage.kqDash = Math.random().toString(36).slice(2)); } catch(e){ return 'x'; } })();
@@ -2793,12 +2795,29 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         }
         // pesanan yang sudah tidak ada di "Perlu Diproses" VCGamers (sudah diproses/dibatalkan) → keluarkan dari antrian
         const live = new Set((f.orders || []).map(o => o.order));
-        const stale = kq.filter(x => x.auto && !x.test && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status)
+        const stale = kq.filter(x => x.auto && !x.test && x.sumber !== 'ORNA Store' && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status)
           && !live.has(x.order) && !/Proses VCG ✓/.test(x.vcg || '') && f.at - (+x.added || +x.u || 0) > 120000);
         if (stale.length){ stale.forEach(kqRemove); renderKirim(); toast(`${stale.length} pesanan lama dikeluarkan (sudah tidak ada di Perlu Diproses VCGamers)`); }
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
       }
     } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent = 'Gagal membaca pesanan VCGamers: ' + e.message); }
+    // 🛍️ Pesanan dari website ORNA Store (ornakuy.com): admin web mengoper pesanan Robux via username yang sudah LUNAS
+    // ke robux-status/orna-orders.json. Diproses robot sama seperti VCGamers; hasil (status.json + bukti) dibaca balik oleh web.
+    try {
+      const fo = await ghFile('orna-orders.json');
+      if (fo && fo.at !== lastOrnaAt){
+        lastOrnaAt = fo.at;
+        const fresh = (fo.orders || []).filter(o => o.order && /^ORNA-robux-/.test(o.order) && o.user && +o.robux > 0 && !(kqDel[o.order] && kqDel[o.order] > (+o.t || 0)) && !kq.some(x => x.order === o.order) && !db.sales.some(s => (s.idPesanan || '').toUpperCase() === o.order.toUpperCase()));
+        if (fresh.length){
+          kqAdd(fresh.map(o => ({ order: o.order, user: o.user, display: o.display || '', robux: +o.robux, pendapatan: +o.pendapatan || 0, sumber: 'ORNA Store', auto: true, added: Date.now() })));
+          ownHookSend('neu', `🛍️ **${fresh.length} pesanan ORNA Store**\n` + fresh.map(o => `• ${fmtInt(o.robux)} Robux · ${o.display || ''} (@${o.user || ''}) · ${o.order}`).join('\n')).catch(() => {});
+        }
+        // ditarik kembali / dibatalkan di web → keluarkan dari antrian selama robot belum mulai
+        const liveO = new Set((fo.orders || []).map(o => o.order));
+        const goneO = kq.filter(x => x.sumber === 'ORNA Store' && !x.test && ['baru', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status) && !liveO.has(x.order));
+        if (goneO.length){ goneO.forEach(kqRemove); renderKirim(); toast(`${goneO.length} pesanan ORNA Store ditarik dari antrian (dibatalkan/ditarik di web)`); }
+      }
+    } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent += ' · gagal membaca pesanan ORNA Store: ' + e.message); }
     // (tidak lagi menunggu pesanan lain selesai: tiap HP dikunci sendiri lewat padBusy, jadi HP lain yang kosong langsung bekerja)
     // Mode Stop = robot diam total: pesanan baru hanya menunggu, HP bebas dipakai (tombol Siapkan/Kirim manual tetap bisa)
     if (!kAuto){
