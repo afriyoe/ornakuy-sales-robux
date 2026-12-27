@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-27T06:38:19.803Z",
-  "order": "TRXOD-1798353234-7E58A198-5B502E35",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-27T06:39:51.286Z",
   "order": "TRXOD-1798352823-94514437-B7693139",
   "step": "chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-27T08:50:43.486Z",
   "order": "TRXOD-1798356209-E4A562E2-8B6EAFAD",
+  "step": "chat",
+  "ok": false,
+  "msg": "SS BELUM TERKIRIM (percobaan 75): VCGamers 500: [Chat.SellerGetRoomID] Upsert get store: store is not valid. — dicoba lagi otomatis"
+ },
+ {
+  "at": "2026-12-27T08:51:59.824Z",
+  "order": "TRXOD-1798356115-B377E93B-95F29FD5",
   "step": "chat",
   "ok": false,
   "msg": "SS BELUM TERKIRIM (percobaan 75): VCGamers 500: [Chat.SellerGetRoomID] Upsert get store: store is not valid. — dicoba lagi otomatis"
