@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798341078-C58C4263-AAF28E71",
+ "action": "auto",
+ "nonce": "my5boyy98aqly",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 500,
+ "user": "Raruby9",
+ "display": "Awraa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · dicek ulang: saldo 599 → 99",
+ "balance": 99,
+ "nick": "Awraa",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Raruby9",
+ "to_nick": "Awraa",
+ "shots": [
+  "auto_01_cari_Raruby9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-27T04:06:25.377166+00:00"
+}
