@@ -586,9 +586,9 @@ class Robux:
         for i in range(8):
             time.sleep(1 if i else 1.5)
             img, _ = self.screen()
-            val = None
+            val = self.head_digits(img)
             cands = []
-            for l in self.lines(img, (0, 0.15)):
+            for l in ([] if val is not None else self.lines(img, (0, 0.15))):
                 # lewati bilah status HP (jam, baterai, sinyal — ikon baterai pernah terbaca "940")
                 if l[2] < self.h * 0.045 or re.search(r"[A-Za-z]{2}", l[0]):
                     continue
@@ -607,6 +607,23 @@ class Robux:
                 return val
         self.screen("cek_saldo")
         return None
+
+    def head_digits(self, img):
+        """Angka saldo di kepala halaman Paket Robux: potong area angka saja (kanan logo ◎, kiri tombol Kirim) lalu
+        OCR khusus digit. OCR satu layar pernah memecah "3,199" jadi "99" / "2,199" jadi "99". Dua skala harus sama."""
+        try:
+            W, H = img.size
+            c = img.crop((int(W * 0.265), int(H * 0.04), int(W * 0.74), int(H * 0.115)))
+            vals = []
+            for sc in (1, 2):
+                b = c.resize((c.width * sc, c.height * sc)) if sc > 1 else c
+                t = pytesseract.image_to_string(ocr_ready(b), config="--psm 7 -c tessedit_char_whitelist=0123456789,.").strip()
+                if not re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+|\d{1,6}", t):
+                    return None
+                vals.append(int(re.sub(r"[.,]", "", t)))
+            return vals[0] if vals[0] == vals[1] else None
+        except Exception:
+            return None
 
     def verify_sent(self, amount):
         """Setelah tombol Kirim ditekan tapi hasilnya tidak jelas/error: bandingkan saldo sebelum & sesudah."""
