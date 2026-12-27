@@ -2260,6 +2260,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const KQ_AUTO = 'ornakuy-kirim-auto';
   let kAuto = false; try { kAuto = localStorage.getItem(KQ_AUTO) === '1'; } catch(e){}
   const autoMax = () => +db.settings.kirimMax || 1000;
+  const LIMIT_WAIT = 2 * 3600e3;   // pembeli limit ditunggu maks 2 jam (sama dengan skrip VCGamers)
   // HP yang sedang dipakai (sedang disiapkan/mengirim, atau layar kirimnya menunggu klik Kirim)
   const padBusy = (pad, except) => kq.some(x => x !== except && x.pad === pad && ['menyiapkan','mengirim','siap'].includes(x.status));
   const padOf = u => pads()[ukey(u)] || '';
@@ -2798,6 +2799,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
         const stale = kq.filter(x => x.auto && !x.test && x.sumber !== 'ORNA Store' && ['baru', 'siap', 'gagal', 'tidak_ketemu', 'saldo_kurang', 'akun_salah', 'dihentikan'].includes(x.status)
           && !live.has(x.order) && !/Proses VCG ✓/.test(x.vcg || '') && f.at - (+x.added || +x.u || 0) > 120000);
         if (stale.length){ stale.forEach(kqRemove); renderKirim(); toast(`${stale.length} pesanan lama dikeluarkan (sudah tidak ada di Perlu Diproses VCGamers)`); }
+        // pembeli limit bilang sudah aktifkan 2FA (dibaca skrip VCGamers dari chat) → tandai minta kirim ulang
+        let chR = false;
+        for (const o of (f.orders || []).filter(o => +o.retry)){ const x = kq.find(y => y.order === o.order); if (x && +o.retry > (+x.limReq || 0)){ x.limReq = +o.retry; chR = true; } }
+        if (chR) kqSave();
         $('#kqFeed') && ($('#kqFeed').textContent = `Pesanan VCGamers dicek ${new Date(f.at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} · ${f.orders.length} perlu diproses`);
       }
     } catch(e){ $('#kqFeed') && ($('#kqFeed').textContent = 'Gagal membaca pesanan VCGamers: ' + e.message); }
@@ -2871,6 +2876,22 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     }
     // Tiap HP bekerja sendiri-sendiri → pesanan dibagi ke semua HP yang kosong sekaligus (paralel).
     // Satu HP tetap hanya mengerjakan satu pesanan pada satu waktu.
+    // 🔁 PEMBELI LIMIT (VCGamers, aturan baru): pesanan TIDAK diproses dulu. Pembeli dikabari & diminta aktifkan 2FA;
+    // robot coba kirim ulang otomatis tiap 30 menit selama 2 jam, atau segera kalau pembeli bilang sudah aktif.
+    // Setelah 2 jam masih limit → skrip VCGamers memproses pesanan & minta pembeli ajukan komplain (refund).
+    { let chL = false;
+      for (const x of kq.filter(x => x.status === 'tertahan' && !x.test && /^TRXOD-/i.test(x.order) && !VCG_DONE(x))){
+        if (!x.limAt){ x.limAt = Date.now(); chL = true; }
+        const last = +x.limTry || x.limAt, minta = +x.limReq > last;
+        if (Date.now() - x.limAt > LIMIT_WAIT || (x.limTries || 0) >= 6 || +x.robux > autoMax()) continue;
+        if (!minta && Date.now() - last < 30 * 60e3) continue;
+        if (!pickRow(x.robux, [])) continue;
+        x.limTry = Date.now(); x.limTries = (x.limTries || 0) + 1;
+        Object.assign(x, { resend: true, resendAt: Date.now(), skip: [], nkTries: 0, failBy: {}, prevStatus: 'tertahan' });
+        x.msg = `Pembeli limit — kirim ulang otomatis ke-${x.limTries}${minta ? ' (pembeli bilang sudah aktifkan 2FA)' : ''}`;
+        kqRun(x, 'auto', false); chL = false;
+      }
+      if (chL) kqSave(); }
     for (const x of kq.filter(x => x.status === 'siap' && !x.test && +x.robux <= autoMax())) kqRun(x, 'send', false);
     // pesanan yang dicari ulang (username tidak cocok) dikerjakan PALING AKHIR: tunggu pesanan lain di antrian jalan dulu
     // URUTAN: pesanan PALING LAMA dulu (dulu pesanan baru bisa terus menyalip yang menunggu sejak sore).

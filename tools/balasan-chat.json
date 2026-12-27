@@ -17,14 +17,10 @@
   "noted kak, bentar ya lg diproses ulang"
  ],
  "limit_pembeli": [
-  "kak, akun @{user} kena limit Roblox, jadi belum bisa nerima robux 🙏",
-  "maaf kak, akun @{user} lagi limit dari Roblox, robuxnya gak bisa masuk 🙏",
-  "kak akun @{user} limit ya, belum bisa nerima robux dari Roblox 🙏",
-  "info kak, akun @{user} kena limit Roblox, robux belum bisa dikirim ke akun itu 🙏",
-  "kak mohon maaf, akun @{user} limit dari Roblox jadi pengiriman ditolak 🙏",
-  "akun @{user} kena limit Roblox ya kak, jadi robuxnya belum bisa diterima 🙏",
-  "maaf ya kak, akun @{user} lagi dibatasi Roblox (limit), gak bisa nerima robux 🙏",
-  "kak, pengiriman ke @{user} ditolak Roblox karena akunnya limit 🙏"
+  "kak, akun @{user} kena limit dari Roblox jd robuxnya blm bisa masuk & blm kita kirim ya. coba aktifin keamanan 2 langkah (2FA) di pengaturan akun roblox, abis itu kabarin di sini biar kita coba kirim ulang 🙏",
+  "maaf kak, pas mau dikirim akun @{user} ternyata lagi limit dr Roblox, jd robux blm keluar. bisa aktifin 2FA dulu di Pengaturan > Keamanan, nanti kabarin aja ya kita kirim lg",
+  "info kak, akun @{user} lg dibatasi Roblox (limit) jd blm bisa nerima robux. coba nyalain verifikasi 2 langkah dulu ya kak, kalo udh chat aja kita coba ulang 🙏",
+  "kak akun @{user} limit nih dari Roblox, robuxnya blm kita kirim kok. aktifin 2FA di akun robloxnya ya, kita tunggu & coba kirim lg. kalo smp ±2 jam msh limit, nanti dibantu refund lewat komplain"
  ],
  "terkirim_belum_masuk": [
   "udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux",
@@ -94,5 +90,10 @@
   "📌 cara cek di Roblox: buka app Roblox → tap ikon Robux (segi enam) di atas → pilih *Riwayat Transaksi / My Transactions* → lihat bagian *Robux masuk* & *Pending Robux*. kalo ada kiriman dari kita berarti udh masuk, kalo gak ada sama sekali berarti ditolak Roblox (akun limit) 🙏",
   "📌 cek sendiri bisa kak: Roblox → ikon Robux di pojok atas → *My Transactions* (Riwayat Transaksi) → cek *Pending Robux* / *Incoming*. robux yg pending masuk otomatis nanti, kalo kosong berarti akun lagi limit dari Roblox",
   "📌 tutor cek kak: di web/app Roblox buka ikon Robux → *Riwayat Transaksi* → lihat saldo *Pending* dan daftar robux masuk. dari situ keliatan robuxnya udh masuk, masih pending, atau gak bisa diterima (limit)"
+ ],
+ "minta_komplain_refund": [
+  "kak udh kita tunggu tp akun @{user} msh limit, robuxnya tetep gk bisa masuk. bantu ajukan komplain di VCGamers ya (robux tidak masuk), nanti dananya kita balikin full 🙏",
+  "maaf ya kak lama, akun @{user} sampe skrg msh kena limit Roblox. silakan ajukan komplain di pesanan ini ya kak, nanti kita proses refund penuh",
+  "kak akun @{user} msh limit jd robux blm bisa dikirim. biar dana kakak balik, ajukan komplain aja ya di VCGamers, nanti kita refund full 🙏"
  ]
 }

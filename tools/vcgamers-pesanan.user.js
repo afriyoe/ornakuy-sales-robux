@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      6.7
+// @version      7.0
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -707,7 +707,7 @@
       if (!g.ok) return new Set();
       const j = await g.json();
       const arr = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))));
-      return new Set(arr.filter(x => x.ok && /^chat-(nk|ulang)/.test(x.step)).map(x => x.step.slice(5) + '|' + x.order));
+      return new Set(arr.filter(x => x.ok && /^chat-(nk|ulang|lim|komp)/.test(x.step)).map(x => x.step.slice(5) + '|' + x.order));
     } catch (e) { return new Set(); }
   }
   async function ghHead() {
@@ -744,7 +744,8 @@
   const REPLY_DEF = {
     nk_belum_ss: ['kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏', 'boleh minta ss profil roblox nya kak? yg ada username & nickname nya'],
     nk_sudah_ss: ['oke kak ss nya udh masuk, lg kita cek ya 🙏', 'siap kak, bentar ya lg dicek akunnya'],
-    limit_pembeli: ['kak akunnya kena limit dr roblox, bisa komplain cancel ya biar saldo balik'],
+    limit_pembeli: ['kak akun @{user} kena limit dr roblox jd robuxnya blm kita kirim. coba aktifin 2FA di akun robloxnya ya, kabarin kalo udh biar kita coba ulang 🙏'],
+    minta_komplain_refund: ['kak akun @{user} msh limit, robux tetep gk bisa masuk. bantu ajukan komplain di VCGamers ya, nanti dananya kita balikin full 🙏'],
     terkirim_belum_masuk: ['udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux'],
     diproses: ['lg diproses ya kak, bentar lg masuk 🙏', 'siap kak, antrian dikit, ditunggu ya'],
     terima_kasih: ['sama2 kak 🙏', 'makasih jg kak, jgn lupa bintang 5 nya ya hehe'],
@@ -780,6 +781,61 @@
     for (const k of Object.keys(tu)) if (Date.now() - tu[k] > 7 * 864e5) delete tu[k];
     GM_setValue('tutorDone', tu);
     return text + '\n\n' + list[Math.floor(Math.random() * list.length)];
+  }
+  // ===== BALASAN NATURAL (AI Gemini + data pesanan) =====
+  // Kunci API Gemini diisi sendiri lewat menu Tampermonkey (tersimpan di browser ini saja, tidak masuk GitHub).
+  // Jatah harian & per room dibatasi; kalau AI gagal / jatah habis → kembali ke balasan bot biasa.
+  const LIMIT_WAIT = 2 * 3600e3;   // tunggu pembeli limit maks 2 jam sebelum pesanan diproses & pembeli diminta komplain
+  const AI_MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+  GM_registerMenuCommand('🤖 Isi API key Gemini (balasan chat AI)', () => { const t = prompt('API key Google AI Studio (Gemini). Kosongkan untuk mematikan AI:', ''); if (t != null) { GM_setValue('geminiKey', t.trim()); alert(t.trim() ? 'API key tersimpan di browser ini.' : 'AI dimatikan (pakai balasan bot biasa).'); } });
+  GM_registerMenuCommand('🤖 Balasan AI: ON/OFF', () => { const v = !GM_getValue('aiOn', true); GM_setValue('aiOn', v); alert('Balasan AI: ' + (v ? 'ON' : 'OFF')); });
+  GM_registerMenuCommand('🤖 Pemakaian AI hari ini', () => { const u = GM_getValue('aiUse', {}); alert(`AI chat hari ini: ${u.d === new Date().toLocaleDateString('sv') ? u.n : 0} / ${GM_getValue('aiPerDay', 600)}\nKunci: ${GM_getValue('geminiKey', '') ? 'terisi' : 'BELUM diisi'} · AI ${GM_getValue('aiOn', true) ? 'ON' : 'OFF'}`); });
+  GM_registerMenuCommand('🤖 Ubah batas AI per hari', () => { const t = prompt('Maksimal balasan AI per hari:', GM_getValue('aiPerDay', 600)); if (t && +t > 0) GM_setValue('aiPerDay', +t); });
+  const AI_SYS = `Kamu admin toko Robux "ROBLOXKU" di marketplace VCGamers yang lagi bales chat pembeli.
+Gaya: bahasa sehari-hari yang santai tapi sopan, panggil "kak", boleh singkatan wajar (udh, blm, yg, bntr, gk, aja, kok), 1-3 kalimat pendek, maks 1 emoji, jangan kaku, jangan formal, jangan pakai daftar/poin/format template.
+Aturan:
+- Jawab spesifik sesuai pertanyaan/pesan terakhir pembeli dan pakai fakta dari DATA PESANAN (username, jumlah Robux, status). Jangan ulang kalimat yang sama dengan balasan toko sebelumnya.
+- Jangan mengarang fakta, jam, nominal, atau janji yang tidak ada di DATA. Kalau gak bisa dijawab dari DATA, bilang mau dicek admin dulu.
+- Jangan pernah bilang kamu bot/AI. Jangan minta password, kode verifikasi, atau data pribadi. Jangan ajak transaksi di luar VCGamers, jangan kasih nomor WA/link.
+- Tulis isi balasannya saja.`;
+  function gmPost(url, headers, body) {
+    return new Promise((res, rej) => GM_xmlhttpRequest({ method: 'POST', url, headers, data: JSON.stringify(body), timeout: 20000,
+      onload: r => res(r), onerror: () => rej(new Error('jaringan')), ontimeout: () => rej(new Error('timeout')) }));
+  }
+  function orderFacts(x, order) {
+    if (!x || !(x.order || order)) return 'Pembeli ini tidak punya pesanan aktif yang tercatat (mungkin pesanan lama/sudah selesai).';
+    const st = x.status || 'baru', lim = GM_getValue('limAt', {})[x.order || order];
+    const ket = st === 'terkirim' ? 'Robux SUDAH terkirim ke akun pembeli' + (x.msg ? ` (${String(x.msg).slice(0, 80)})` : '')
+      : st === 'tertahan' ? `akun pembeli kena LIMIT penerimaan Robux dari Roblox, Robux BELUM terkirim & pesanan belum diproses${lim ? `; sudah ditunggu ${Math.round((Date.now() - lim) / 60000)} menit dari maks ${Math.round(LIMIT_WAIT / 60000)} menit, robot coba kirim ulang berkala` : ''}. Solusi: aktifkan keamanan 2 langkah (2FA) di akun Roblox lalu kabari; kalau tetap limit sampai batas waktu, pesanan diproses lalu pembeli ajukan komplain dan dana dikembalikan penuh`
+      : ['tidak_ketemu', 'tim'].includes(st) ? 'username Roblox pembeli tidak ketemu saat dicari / sedang dicek tim, perlu screenshot profil Roblox yang kelihatan username & nickname'
+      : ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(st) ? 'pesanan lagi di antrian pengiriman, Robux belum terkirim tapi sedang diproses (biasanya beberapa menit)'
+      : 'pesanan lagi dicek admin (ada kendala teknis), Robux belum dipastikan terkirim';
+    return `ID pesanan: ${x.order || order}\nUsername Roblox: @${x.user || '-'}${x.display ? ` (nickname ${x.display})` : ''}\nJumlah: ${x.robux || '-'} Robux\nStatus: ${ket}`;
+  }
+  // task = apa yang harus disampaikan; convo = riwayat chat (opsional); fallback = balasan bot biasa
+  async function aiReply(task, facts, convo, fallback, room) {
+    const key = GM_getValue('geminiKey', '');
+    if (!key || !GM_getValue('aiOn', true)) return fallback;
+    const day = new Date().toLocaleDateString('sv'), hr = Math.floor(Date.now() / 3600e3);
+    let u = GM_getValue('aiUse', {}); if (u.d !== day) u = { d: day, n: 0, r: {} };
+    const rk = room + '|' + hr;
+    if (u.n >= +GM_getValue('aiPerDay', 600) || (u.r[rk] || 0) >= 12) return fallback;
+    const prompt = `DATA PESANAN:\n${facts}\n\n${convo ? 'CHAT TERAKHIR (lama → baru):\n' + convo + '\n\n' : ''}TUGAS: ${task}`;
+    for (const m of AI_MODELS) {
+      try {
+        const r = await gmPost(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          { systemInstruction: { parts: [{ text: AI_SYS }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.9, maxOutputTokens: 220 } });
+        if (r.status !== 200) continue;
+        const j = JSON.parse(r.responseText || '{}');
+        let t = (((j.candidates || [])[0] || {}).content || {}).parts;
+        t = (t || []).map(p => p.text || '').join('').trim().replace(/^["'“]+|["'”]+$/g, '').replace(/\*\*/g, '').replace(/\n{3,}/g, '\n\n');
+        if (t.length < 4 || t.length > 420 || /https?:|www\.|wa\.me|whatsapp|\bwa\b|rekening|password|kata sandi|\b(ai|bot|chatbot|gemini)\b/i.test(t)) continue;
+        u.n++; u.r = Object.fromEntries(Object.entries(u.r).filter(([k]) => k.endsWith('|' + hr))); u.r[rk] = (u.r[rk] || 0) + 1;
+        GM_setValue('aiUse', u);
+        return t;
+      } catch (e) {}
+    }
+    return fallback;
   }
   function classify(text, hasImage, ctx) {
     const s = String(text || '').toLowerCase();
@@ -825,7 +881,18 @@
       const cat = classify(text, hasImage, ctx);
       tpl = tpl || await replyTemplates();
       let reply = pickReply(tpl, cat, r.id, { user: ctx && ctx.user });
+      // balasan natural: AI baca riwayat chat + data pesanan; balasan bot di atas jadi cadangan
+      const kx = ctx ? ((kqItems || []).find(x => String(x.order).toUpperCase() === String(ctx.order).toUpperCase()) || { order: ctx.order, user: ctx.user, status: ctx.status }) : null;
+      const convo = msgs.slice(-8).map(m => `${fromBuyer(m) ? 'Pembeli' : 'Toko'}: ${m.type === 'TEXT' ? String(m.message || '').slice(0, 200) : '[gambar]'}`).join('\n');
+      const hint = { nk_belum_ss: 'minta screenshot profil Roblox yang kelihatan username & nickname', nk_sudah_ss: 'screenshot sudah diterima, bilang lagi dicek', terima_kasih: 'balas ucapan terima kasih',
+        minta_batal_komplain: 'Robux sudah terkirim tapi pembeli komplain → minta komplain dibatalkan & cek riwayat transaksi Roblox', limit_pembeli: 'jelaskan akunnya limit & solusinya (2FA, ditunggu, kalau tetap limit diproses lalu komplain → dana balik)',
+        terkirim_belum_masuk: 'Robux sudah terkirim → arahkan cek riwayat transaksi Roblox (Robux masuk / pending)', diproses: 'jelaskan pesanan lagi diproses/antri', lainnya: 'jawab sesuai pesannya' }[cat] || 'jawab sesuai pesannya';
+      reply = await aiReply(`Balas pesan terakhir pembeli. Arah jawaban: ${hint}.`, orderFacts(kx, ctx && ctx.order), convo, reply, r.id);
       if (['terkirim_belum_masuk', 'minta_batal_komplain'].includes(cat)) reply = tutorSekali(tpl, r.id, reply);
+      // pembeli limit bilang sudah aktifkan 2FA / minta coba lagi → minta robot coba kirim ulang sekarang
+      if (ctx && ctx.status === 'tertahan' && /(udah|sudah|udh|dah|done|aktif|2fa|verifikasi|keamanan|coba lagi|kirim lagi|ulang|sekarang)/i.test(text || '')) {
+        const rq = GM_getValue('limRetry', {}); rq[ctx.order] = Date.now(); GM_setValue('limRetry', rq);
+      }
       await vreqSend('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'TEXT', message: reply, requester: 'SELLER', room_id: r.id, receiver: buyer || last.sender_id }) });
       state[r.id] = { date: r.last_message_date, done: last.id, at: Date.now() };
@@ -885,9 +952,12 @@
       if (Date.now() - GM_getValue('chatTabAt', 0) > 90000) { try { await chatReplyTick(orders, early); } catch (e) { say('balas chat: ' + e.message); } }
       const liveIds = new Set(orders.map(o => o.order));
       const all = [...orders, ...Object.values(early).map(v => v.o).filter(o => !liveIds.has(o.order))];
-      const sig = JSON.stringify(all.map(o => o.order).sort());
+      // pembeli limit yang bilang "udah aktif 2FA" → tanda retry ikut terkirim ke dashboard (robot coba kirim ulang)
+      const limRetry = Object.fromEntries(Object.entries(GM_getValue('limRetry', {})).filter(([, t]) => Date.now() - t < 3 * 3600e3));
+      GM_setValue('limRetry', limRetry);
+      const sig = JSON.stringify(all.map(o => o.order + (limRetry[o.order] || '')).sort());
       if (sig !== GM_getValue('lastSig', '') || Date.now() - GM_getValue('lastAt', 0) > 10 * 60000) {
-        await write(all.map(({ tdid, member, buyer, ...o }) => o));
+        await write(all.map(({ tdid, member, buyer, ...o }) => limRetry[o.order] ? { ...o, retry: limRetry[o.order] } : o));
         GM_setValue('lastSig', sig); GM_setValue('lastAt', Date.now());
       }
       const chatQ = GM_getValue('chatQ', {});
@@ -902,7 +972,7 @@
         window.__ornaUlangAt = Date.now();
         await kqStatus();
         const ud = GM_getValue('ulangDone', {});
-        for (const x of kqItems.filter(x => x.resend && x.status === 'terkirim' && !x.test && !ud[x.order])) {
+        for (const x of kqItems.filter(x => x.resend && x.status === 'terkirim' && !x.test && !ud[x.order] && !liveIds.has(x.order))) {
           const st = await statusOf(x.order).catch(() => null);
           if (!st || st.state !== 'terkirim') continue;
           ud[x.order] = Date.now();
@@ -964,27 +1034,34 @@
           if (d && Date.now() - d.t < (d.ok ? 120000 : 20000)) continue;
           const st = await statusOf(o.order).catch(() => null);
           const fin = st && ['terkirim', 'tertahan'].includes(st.state);
-          // Proses Kilat (batas 10 menit): SEMUA pesanan diproses di VCGamers paling lambat 3 menit setelah masuk,
-          // atau lebih cepat begitu robot mulai menyiapkan — apa pun hasil robotnya nanti (username tidak cocok juga).
-          // Dashboard GitHub menyusul dan mencatat status Robux yang sebenarnya; chat bukti dikirim setelah hasil keluar.
-          const started = ['menyiapkan', 'mengirim', 'siap', 'terkirim', 'tertahan', 'periksa'].includes(kqm[o.order]);
-          const ts = +((o.order.match(/-(\d{9,11})-/) || [])[1] || 0) * 1000;
-          const age = Date.now() - (ts && Math.abs(Date.now() - ts) < 864e5 ? ts : (seen[o.order] || Date.now()));
-          // URGENT: hitung mundur "Potensi Batal" sisa < 5 menit → langsung Proses (Robux menyusul dari antrian)
-          const urgent = remainingOf(o) < 5 * 60000;
-          if (!fin && !started && !urgent && age < 3 * 60000) continue;
-          if (urgent && !fin && !started) say(`⏰ ${o.order}: sisa < 5 menit → diproses sekarang`);
+          // ATURAN VCGamers: pesanan baru di-Proses SETELAH Robux benar-benar terkirim (tidak boleh "dikirim dulu baru diproses").
+          // Akun pembeli limit → kabari pembeli dulu (minta aktifkan 2FA), JANGAN Proses; robot mencoba kirim ulang berkala.
+          // Kalau setelah LIMIT_WAIT masih limit → baru Proses + minta pembeli ajukan komplain (refund dari kita).
+          const limAt = GM_getValue('limAt', {});
+          if (st && st.state === 'tertahan' && !limAt[o.order]) { limAt[o.order] = Date.now(); GM_setValue('limAt', limAt); }
+          const limLama = !!(st && st.state === 'tertahan' && Date.now() - limAt[o.order] >= LIMIT_WAIT);
+          if (st && st.state === 'tertahan' && !limLama) {
+            if (!GM_getValue('chatted', []).includes(o.order + '|lim') && !chatQ[o.order + '|lim'])
+              chatQ[o.order + '|lim'] = { ord: o.order, kind: 'lim', state: 'tertahan', bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
+            continue;
+          }
+          const sent = (st && st.state === 'terkirim') || kqm[o.order] === 'terkirim';   // robot / tim / ditandai terkirim manual
+          if (!sent && !limLama) continue;
           // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
           let pok = false;
-          try { await apiProcess(o); pok = true; note(o.order, 'proses', true, (urgent && !fin && !started ? '⏰ URGENT sisa < 5 menit · ' : '') + 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
+          try { await apiProcess(o); pok = true; note(o.order, 'proses', true, (limLama ? 'limit > ' + Math.round(LIMIT_WAIT / 60000) + ' mnt, diproses → pembeli diminta komplain · ' : 'Robux sudah terkirim → ') + 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
           catch (e) {
             note(o.order, 'proses', false, `API: ${e.message} — coba lewat tombol`);
             try { note(o.order, 'proses', true, await markShipped(o.order)); pok = true; } catch (e2) { note(o.order, 'proses', false, e2.message); }
           }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1, ok: pok };
-          if (!fin) { early[o.order] = { o, t: Date.now() }; continue; }   // chat menyusul setelah hasil robot keluar
+          if (limLama) {
+            if (pok && !GM_getValue('chatted', []).includes(o.order + '|komp') && !chatQ[o.order + '|komp'])
+              chatQ[o.order + '|komp'] = { ord: o.order, kind: 'komp', state: 'tertahan', bukti: '', member: o.member, n: 0, t: Date.now() };
+            continue;
+          }
           if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order])
-            chatQ[o.order] = { state: st.state, bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
+            chatQ[o.order] = { state: 'terkirim', bukti: (st && st.bukti) || '', member: o.member, n: 0, t: Date.now() };
         }
         done = Object.fromEntries(Object.entries(done).filter(([, v]) => Date.now() - v.t < 3 * 864e5));
         GM_setValue('marked2', done);
@@ -993,28 +1070,34 @@
       // 2) SS bukti + pesan ke pembeli (wajib, dicoba terus)
       if (!GM_getValue('chatOff', false) && Object.keys(chatQ).length) {
         const shared = await chattedShared();
-        const sharedU = Object.keys(chatQ).some(k => /\|ulang$/.test(k)) ? await sharedSteps() : new Set();
+        const sharedU = Object.keys(chatQ).some(k => /\|(ulang|lim|komp)$/.test(k)) ? await sharedSteps() : new Set();
         for (const [key, q] of Object.entries(chatQ)) {
-          const order = q.ord || key, step = q.ord ? 'chat-ulang' : 'chat';
-          if (q.ord ? sharedU.has('ulang|' + order) : shared.has(order)) { delete chatQ[key]; continue; }   // sudah dikirim dari komputer lain
+          const kind = q.kind || (q.ord ? 'ulang' : ''), order = q.ord || key, step = kind ? 'chat-' + kind : 'chat';
+          if (kind ? sharedU.has(kind + '|' + order) : shared.has(order)) { delete chatQ[key]; continue; }   // sudah dikirim dari komputer lain
           if (q.next && Date.now() < q.next) continue;
           try {
             const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
-            let text = q.state === 'terkirim' ? GM_getValue('msgOk', MSG_OK_DEF) : GM_getValue('msgLimit', MSG_LIMIT_DEF);
-            if (q.state !== 'terkirim') {   // akun pembeli limit → jelaskan lengkap (variasi) + tutorial cek riwayat
-              const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
-              const tp = await replyTemplates();
-              text = pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user });   // limit: singkat & jelas, tanpa tutorial
-            }
-            if (q.state === 'terkirim' && GM_getValue('kompIds2', {})[String(order).toUpperCase()]) {   // pesanan ini dikomplain → minta batalkan komplain
-              const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
-              const tp = await replyTemplates();
-              text = tutorSekali(tp, 'o' + order, pickReply(tp, 'minta_batal_komplain', 'k' + order, { user: ku.timTo || ku.user }));
+            const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
+            const tp = await replyTemplates();
+            const facts = orderFacts(ku, order);
+            let text;
+            if (kind === 'komp') {
+              text = await aiReply(`Sudah ditunggu ${Math.round(LIMIT_WAIT / 60000)} menit tapi akun @${ku.user || ''} masih limit, jadi Robux tetap TIDAK terkirim. Pesanan sekarang diproses di sistem. Minta pembeli ajukan komplain di VCGamers (pilih Robux tidak masuk), nanti dana dikembalikan penuh oleh toko. Minta maaf singkat.`,
+                facts, '', pickReply(tp, 'minta_komplain_refund', 'c' + order, { user: ku.user }), 'o' + order);
+            } else if (q.state !== 'terkirim') {   // akun pembeli limit → jelaskan spesifik, minta aktifkan 2FA, kita tunggu & coba ulang
+              text = await aiReply(`Beri tahu pembeli: akun Roblox @${ku.user || ''} kena limit penerimaan Robux dari Roblox, jadi ${ku.robux || ''} Robux BELUM terkirim dan pesanan belum diproses. Sarankan aktifkan keamanan 2 langkah (2FA) di Pengaturan > Keamanan akun Roblox lalu kabari di chat ini, nanti kita coba kirim ulang. Jelaskan kalau sampai sekitar ${Math.round(LIMIT_WAIT / 3600e3)} jam masih limit, pesanan diproses lalu kakak ajukan komplain biar dana balik penuh.`,
+                facts, '', pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user }), 'o' + order);
+            } else if (GM_getValue('kompIds2', {})[String(order).toUpperCase()]) {   // pesanan ini dikomplain → minta batalkan komplain
+              text = tutorSekali(tp, 'o' + order, await aiReply(`Robux SUDAH terkirim (bukti screenshot dilampirkan). Pembeli sedang mengajukan komplain; minta dengan sopan komplainnya dibatalkan karena Robux sudah masuk, dan sarankan cek riwayat transaksi Roblox.`,
+                facts, '', pickReply(tp, 'minta_batal_komplain', 'k' + order, { user: ku.timTo || ku.user }), 'o' + order));
               const mb = GM_getValue('kompMinta', {}); mb[String(order).toUpperCase()] = Date.now(); GM_setValue('kompMinta', mb);
+            } else {
+              text = await aiReply(`Kabari pembeli Robux SUDAH terkirim ke akunnya (bukti screenshot dilampirkan). Ucapkan terima kasih dan minta bantu bintang 5 untuk toko ROBLOXKU.`,
+                facts, '', GM_getValue('msgOk', MSG_OK_DEF), 'o' + order);
             }
             if (q.member) await apiChat(q.member, blob, text);
             else await chatSend(order, blob, text);
-            const c = GM_getValue('chatted', []); c.push(key); GM_setValue('chatted', c.slice(-300));
+            const c = GM_getValue('chatted', []); c.push(key); GM_setValue('chatted', c.slice(-400));
             delete chatQ[key];
             note(order, step, true, (q.ord ? 'kirim ulang: ' : '') + (blob ? 'bukti + pesan terkirim' : 'pesan terkirim (tanpa bukti)'));
           } catch (e) {
