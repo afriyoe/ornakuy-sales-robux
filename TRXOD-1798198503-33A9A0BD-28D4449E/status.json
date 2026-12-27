@@ -1,23 +1,20 @@
 {
  "order": "TRXOD-1798198503-33A9A0BD-28D4449E",
- "action": "auto",
- "nonce": "my5oip8115ju2",
+ "action": "send",
+ "nonce": "my5ypv84sc372",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "Tedking825",
  "robux": 1000,
- "user": "zaznx8",
+ "user": "Zaznx8",
  "display": "アルファン",
- "state": "siap",
- "msg": "Siap kirim 1000 Robux ke アルファン (@zaznx8) · mode Stop: menunggu klik Kirim",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 4200 → 4200",
+ "bukti": "send_02_bukti.jpg",
  "balance": 4200,
- "nick": "アルファン",
  "retry": false,
- "to_user": "zaznx8",
- "to_nick": "アルファン",
  "shots": [
-  "auto_01_cari_zaznx8.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-27T10:04:22.034823+00:00"
+ "at": "2026-12-27T14:48:28.299298+00:00"
 }
