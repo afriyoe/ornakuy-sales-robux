@@ -1,22 +1,26 @@
 {
  "order": "TRXOD-1798356115-B377E93B-95F29FD5",
  "action": "auto",
- "nonce": "my5ius78w2o7f",
- "pad": "ACP6C3A0GKFF57H7",
- "account": "binned9264",
+ "nonce": "my5izhq6pv9i2",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
  "robux": 1000,
  "user": "Nagala18",
  "display": "Scooby",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nagala18 / Scooby)",
- "balance": 1502,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3201 → 2201",
+ "balance": 2201,
+ "nick": "Scooby",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
+ "to_user": "Nagala18",
+ "to_nick": "Scooby",
  "shots": [
   "auto_01_cari_Nagala18.jpg",
-  "auto_02_cari_Nagala1.jpg",
-  "auto_03_cari_agala18.jpg",
-  "auto_04_cari_Scooby.jpg",
-  "auto_05_tidak_ketemu.jpg"
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
  ],
- "at": "2026-12-27T07:26:57.085345+00:00"
+ "at": "2026-12-27T07:29:50.565687+00:00"
 }
