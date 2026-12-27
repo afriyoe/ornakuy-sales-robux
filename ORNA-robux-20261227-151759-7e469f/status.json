@@ -1,23 +1,20 @@
 {
  "order": "ORNA-robux-20261227-151759-7e469f",
- "action": "prepare",
- "nonce": "my5ktwwbqpoj5",
+ "action": "send",
+ "nonce": "my5kwsui81d6t",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "binned9264",
  "robux": 100,
  "user": "afriyeo",
  "display": "Afrie",
- "state": "siap",
- "msg": "Siap kirim 100 Robux ke Afrie (@afriyeo)",
- "balance": 1102,
- "nick": "Afrie",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 100 Robux · saldo 1102 → 1002",
+ "bukti": "send_02_bukti.jpg",
+ "balance": 1002,
  "retry": false,
- "to_user": "afriyeo",
- "to_nick": "Afrie",
  "shots": [
-  "prepare_01_cari_afriyeo.jpg",
-  "prepare_02_hasil_cari.jpg",
-  "prepare_03_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-27T08:20:49.540463+00:00"
+ "at": "2026-12-27T08:21:30.573905+00:00"
 }
