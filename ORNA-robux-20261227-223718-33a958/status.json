@@ -1,0 +1,26 @@
+{
+ "order": "ORNA-robux-20261227-223718-33a958",
+ "action": "auto",
+ "nonce": "my61isftt571h",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 300,
+ "user": "iwanfirmansyah99",
+ "display": "MsIwann",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 300 Robux · saldo 1002 → 702",
+ "balance": 702,
+ "nick": "MsIwann",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "iwanfirmansyah99",
+ "to_nick": "MsIwann",
+ "shots": [
+  "auto_01_cari_iwanfirmansyah99.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T16:08:46.375813+00:00"
+}
