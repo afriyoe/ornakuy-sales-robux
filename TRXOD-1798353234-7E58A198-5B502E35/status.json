@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798353234-7E58A198-5B502E35",
+ "action": "auto",
+ "nonce": "my5h4euphh32i",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 400,
+ "user": "wowowiwi553",
+ "display": "wowowiwi553",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 3601 → 3201",
+ "balance": 3201,
+ "nick": "wowowiwi553",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "wowowiwi553",
+ "to_nick": "wowowiwi553",
+ "shots": [
+  "auto_01_cari_wowowiwi553.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:37:12.836797+00:00"
+}
