@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798356115-B377E93B-95F29FD5",
+ "action": "auto",
+ "nonce": "my5ius78w2o7f",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 1000,
+ "user": "Nagala18",
+ "display": "Scooby",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Nagala18 / Scooby)",
+ "balance": 1502,
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Nagala18.jpg",
+  "auto_02_cari_Nagala1.jpg",
+  "auto_03_cari_agala18.jpg",
+  "auto_04_cari_Scooby.jpg",
+  "auto_05_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-27T07:26:57.085345+00:00"
+}
