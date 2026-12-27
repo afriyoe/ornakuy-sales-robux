@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798353232-D1E8949D-050CB740",
+ "action": "auto",
+ "nonce": "my5h40d0ruvm9",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "siuuuuuu123067",
+ "display": "LUKMANCESS",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 2802 → 2302",
+ "balance": 2302,
+ "nick": "LUKMANCESS",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "siuuuuuu123067",
+ "to_nick": "LUKMANCESS",
+ "shots": [
+  "auto_01_cari_siuuuuuu123067.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:36:35.728249+00:00"
+}
