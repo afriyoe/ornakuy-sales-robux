@@ -1,0 +1,19 @@
+{
+ "order": "TRXOD-1798347191-3DCF4898-E4FECAAE",
+ "action": "auto",
+ "nonce": "my5fxyxnhyv3u",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "Luzzy1789",
+ "display": "LUZY",
+ "state": "saldo_kurang",
+ "msg": "Saldo respinedekos 99 Robux, kurang dari 400",
+ "balance": 99,
+ "retry": false,
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_saldo.jpg"
+ ],
+ "at": "2026-12-27T06:04:00.354136+00:00"
+}
