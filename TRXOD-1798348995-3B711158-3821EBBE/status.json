@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798348995-3B711158-3821EBBE",
+ "action": "auto",
+ "nonce": "my5gbw99ozpue",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1000,
+ "user": "Meixyz12",
+ "display": "lxmiMiuw",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4601 → 3601",
+ "balance": 3601,
+ "nick": "lxmiMiuw",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Meixyz12",
+ "to_nick": "lxmiMiuw",
+ "shots": [
+  "auto_01_cari_Meixyz12.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:15:30.498449+00:00"
+}
