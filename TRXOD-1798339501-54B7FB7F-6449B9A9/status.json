@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798339501-54B7FB7F-6449B9A9",
+ "action": "auto",
+ "nonce": "my5bho66reia2",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "raiosiw37",
+ "robux": 500,
+ "user": "Bude2002",
+ "display": "Munhte032",
+ "state": "konfirmasi",
+ "msg": "Username @bude2002 ADA di Roblox, tapi display name-nya 'bude2002' — di pesanan 'Munhte032'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 3939492653,
+ "rbx_name": "bude2002",
+ "rbx_display": "bude2002",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-27T03:58:23.620567+00:00"
+}
