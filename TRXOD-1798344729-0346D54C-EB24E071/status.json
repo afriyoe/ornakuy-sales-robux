@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798344729-0346D54C-EB24E071",
+ "action": "auto",
+ "nonce": "my5emdv4zpq3e",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1000,
+ "user": "sammskiee6",
+ "display": "Galen",
+ "state": "saldo_kurang",
+ "msg": "Saldo tpafiw40 500 Robux, kurang dari 1000",
+ "balance": 500,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cek_saldo.jpg",
+  "auto_03_saldo.jpg"
+ ],
+ "at": "2026-12-27T05:27:55.589194+00:00"
+}
