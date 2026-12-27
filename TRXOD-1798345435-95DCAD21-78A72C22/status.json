@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798345435-95DCAD21-78A72C22",
+ "action": "auto",
+ "nonce": "my5f772doychv",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "JABAKONCO",
+ "display": "Nathan",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1600 → 1200",
+ "balance": 1200,
+ "nick": "Nathan",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "JABAKONCO",
+ "to_nick": "Nathan",
+ "shots": [
+  "auto_01_cari_JABAKONCO.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T05:43:58.517108+00:00"
+}
