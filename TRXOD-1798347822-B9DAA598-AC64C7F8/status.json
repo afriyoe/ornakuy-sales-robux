@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798347822-B9DAA598-AC64C7F8",
+ "action": "auto",
+ "nonce": "my5g34391u157",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 400,
+ "user": "kyosukavd",
+ "display": "Kyo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5001 → 4601",
+ "balance": 4601,
+ "nick": "Kyo",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "kyosukavd",
+ "to_nick": "Kyo",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_kyosukavd.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:10:37.676493+00:00"
+}
