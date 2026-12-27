@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798348531-7284433C-503444EC",
+ "action": "auto",
+ "nonce": "my5g94brkpfgb",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 1700,
+ "user": "Berjalan_90",
+ "display": "Sifu",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,700 Robux · saldo 4502 → 2802",
+ "balance": 2802,
+ "nick": "Sifu",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Berjalan_90",
+ "to_nick": "Sifu",
+ "shots": [
+  "auto_01_cari_Berjalan_90.jpg",
+  "auto_02_cari_Berjalan_9.jpg",
+  "auto_03_cari_erjalan_90.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:16:03.108185+00:00"
+}
