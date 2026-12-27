@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798346940-8A801527-7C83DE95",
+ "action": "auto",
+ "nonce": "my5fryjozj3ud",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "Gunss0816",
+ "display": "Gunsz",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 3599 → 3199",
+ "balance": 3199,
+ "nick": "Gunsz",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "Gunss0816",
+ "to_nick": "Gunsz",
+ "shots": [
+  "auto_01_cari_Gunss0816.jpg",
+  "auto_02_cari_Gunss081.jpg",
+  "auto_03_cari_unss0816.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:01:41.874831+00:00"
+}
