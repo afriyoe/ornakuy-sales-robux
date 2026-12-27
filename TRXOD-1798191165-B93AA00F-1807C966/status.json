@@ -1,24 +1,20 @@
 {
  "order": "TRXOD-1798191165-B93AA00F-1807C966",
- "action": "auto",
- "nonce": "my5ogzk7hyjh6",
+ "action": "send",
+ "nonce": "my5ypuskqjeip",
  "pad": "ACP6BC9PNYFKTEV1",
  "account": "respinedekos",
  "robux": 800,
- "user": "khairani_ashika",
+ "user": "Khairani_ashika",
  "display": "Khairani_ashika",
- "state": "siap",
- "msg": "Siap kirim 800 Robux ke khairani_ashika (@khairani_ashika) · mode Stop: menunggu klik Kirim",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 3199 → 3199",
+ "bukti": "send_02_bukti.jpg",
  "balance": 3199,
- "nick": "khairani_ashika",
  "retry": false,
- "to_user": "khairani_ashika",
- "to_nick": "khairani_ashika",
  "shots": [
-  "auto_01_cek_saldo.jpg",
-  "auto_02_cari_khairani_ashika.jpg",
-  "auto_03_hasil_cari.jpg",
-  "auto_04_konfirmasi.jpg"
+  "send_01_setelah_kirim.jpg",
+  "send_02_bukti.jpg"
  ],
- "at": "2026-12-27T10:04:01.389284+00:00"
+ "at": "2026-12-27T14:48:38.488689+00:00"
 }
