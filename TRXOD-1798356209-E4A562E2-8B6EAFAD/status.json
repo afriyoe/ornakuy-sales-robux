@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798356209-E4A562E2-8B6EAFAD",
+ "action": "auto",
+ "nonce": "my5iw2ozo1i68",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 800,
+ "user": "qedvusueh",
+ "display": "qedvusueh",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 3199 → 3199",
+ "balance": 3199,
+ "nick": "qedvusueh",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "qedvusueh",
+ "to_nick": "qedvusueh",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cek_saldo.jpg",
+  "auto_03_cari_qedvusueh.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-27T07:29:04.629136+00:00"
+}
