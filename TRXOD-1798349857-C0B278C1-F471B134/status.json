@@ -1,15 +1,1 @@
-{
- "order": "TRXOD-1798349857-C0B278C1-F471B134",
- "action": "auto",
- "nonce": "my5gfrtoscpa6",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "nelson529996",
- "robux": 1000,
- "user": "akbargunawan3",
- "display": "Hantu_Maniss",
- "state": "gagal",
- "msg": "Server Roblox tidak bisa dihubungi untuk cek username & display name — diulang nanti",
- "retry": true,
- "shots": [],
- "at": "2026-12-27T06:16:38.842641+00:00"
-}
+{"order":"TRXOD-1798349857-C0B278C1-F471B134","state":"terkirim","bukti":"bukti_tim.jpg","account":"Haffiw16","pad":"MANUAL BROSWER","manual":true,"by":"yori","at":"2026-12-27T07:40:36.908Z","to_user":"akbargunawan3","user":"akbargunawan3","display":"Hantu_Maniss","amount":1000,"msg":"Dikirim manual oleh tim (yori) ke @akbargunawan3"}
