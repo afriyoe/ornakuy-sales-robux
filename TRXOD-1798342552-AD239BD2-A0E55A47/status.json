@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798342552-AD239BD2-A0E55A47",
+ "action": "auto",
+ "nonce": "my5c9bcnd09u6",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "boboboy_12389",
+ "display": "JR_GAAMING",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 5600 → 5200",
+ "balance": 5200,
+ "nick": "JR_GAAMING",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "boboboy_12389",
+ "to_nick": "JR_GAAMING",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_boboboy_12389.jpg",
+  "auto_03_cari_boboboy_1238.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:23:29.741426+00:00"
+}
