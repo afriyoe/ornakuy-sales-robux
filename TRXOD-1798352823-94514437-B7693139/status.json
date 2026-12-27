@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798352823-94514437-B7693139",
+ "action": "auto",
+ "nonce": "my5gwgypbjxi9",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "kenzieg918",
+ "display": "Kenzieg918",
+ "state": "akun_limit",
+ "msg": "Akun fhsae21 melampaui batas harian kirim Robux (popup Roblox) · saldo 800 → 800",
+ "balance": 800,
+ "nick": "kenz",
+ "retry": false,
+ "to_user": "kenzieg918",
+ "to_nick": "kenz",
+ "shots": [
+  "auto_01_cari_kenzieg918.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-27T06:32:24.297563+00:00"
+}
