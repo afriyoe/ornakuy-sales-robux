@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798339376-E5A7D6FA-E5D05A38",
+ "action": "auto",
+ "nonce": "my5bho5iqj42r",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw17",
+ "robux": 400,
+ "user": "yabg99",
+ "display": "Diveee7",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 409 → 409",
+ "balance": 409,
+ "nick": "Diveee7",
+ "bukti": "auto_07_bukti.jpg",
+ "retry": false,
+ "to_user": "yabg99",
+ "to_nick": "Diveee7",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_yabg99.jpg",
+  "auto_03_cari_yabg9.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:01:34.125217+00:00"
+}
