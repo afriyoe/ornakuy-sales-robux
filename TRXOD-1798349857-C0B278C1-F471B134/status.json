@@ -1,0 +1,15 @@
+{
+ "order": "TRXOD-1798349857-C0B278C1-F471B134",
+ "action": "auto",
+ "nonce": "my5gfrtoscpa6",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1000,
+ "user": "akbargunawan3",
+ "display": "Hantu_Maniss",
+ "state": "gagal",
+ "msg": "Server Roblox tidak bisa dihubungi untuk cek username & display name — diulang nanti",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-27T06:16:38.842641+00:00"
+}
