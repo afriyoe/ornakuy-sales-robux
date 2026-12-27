@@ -1,26 +1,29 @@
 {
  "order": "TRXOD-1798168415-35173EC1-3A9F3E0E",
  "action": "auto",
- "nonce": "my2f6njhol32l",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw13",
+ "nonce": "my5o1cqfr4bvf",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
  "robux": 800,
  "user": "Fionel_123embun",
  "display": "BuburKacangIjo",
- "state": "tertahan",
- "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
- "balance": 3099,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5000 → 4200",
+ "balance": 4200,
  "nick": "BuburKacangIjo",
- "bukti": "auto_05_bukti.jpg",
+ "bukti": "auto_08_bukti.jpg",
  "retry": false,
  "to_user": "Fionel_123embun",
  "to_nick": "BuburKacangIjo",
  "shots": [
-  "auto_01_cari_Fionel_123embun.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_bukti.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Fionel_123embun.jpg",
+  "auto_03_cari_Fionel_123embu.jpg",
+  "auto_04_cari_ionel_123embun.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_konfirmasi.jpg",
+  "auto_07_setelah_kirim.jpg",
+  "auto_08_bukti.jpg"
  ],
- "at": "2026-12-25T03:19:19.245255+00:00"
+ "at": "2026-12-27T09:53:51.514954+00:00"
 }
