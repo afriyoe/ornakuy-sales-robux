@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798341868-453112A1-1BD981D0",
+ "action": "auto",
+ "nonce": "my5bsy4aorjoj",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Haffiw19",
+ "robux": 400,
+ "user": "manaka3khayrassky",
+ "display": "manaka3khayrassky",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux (saldo belum terbaca, dihitung 400 → 0)",
+ "balance": 0,
+ "nick": "manaka3khayrassky",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "manaka3khayrassky",
+ "to_nick": "manaka3khayrassky",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_manaka3khayrassky.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-27T04:10:32.330078+00:00"
+}
