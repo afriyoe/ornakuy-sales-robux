@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798341026-31FF58AF-2DEAE3BE",
+ "action": "auto",
+ "nonce": "my5boyw1iukqi",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1000,
+ "user": "bca22245",
+ "display": "Mas_rikoBEP",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4700 → 3700",
+ "balance": 3700,
+ "nick": "Mas_RikoBEP",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "bca22245",
+ "to_nick": "Mas_RikoBEP",
+ "shots": [
+  "auto_01_cari_bca22245.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:05:31.719995+00:00"
+}
