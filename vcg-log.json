@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T09:51:04.598Z",
-  "order": "TRXOD-1798278482-97FF3EE1-3B13A052",
-  "step": "proses",
-  "ok": true,
-  "msg": "diproses (API)"
- },
- {
   "at": "2026-12-26T09:51:47.895Z",
   "order": "TRXOD-1798278475-AC5A50A9-DD42B3CF",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "komplain-jawab",
   "ok": true,
   "msg": "komplain dijawab otomatis: Tolak Komplain + SS history"
+ },
+ {
+  "at": "2026-12-27T00:09:35.509Z",
+  "order": "TRXOD-1798288884-073BA313-395F7D10",
+  "step": "komplain-minta-batal",
+  "ok": true,
+  "msg": "chat: kak robuxnya udh terkirim ya ke @VIPrendi, buktinya ada di atas 🙏 mohon bantu batalkan komplainnya ya kak, makasih banyak\n\n📌 cek sendiri bisa kak: R"
  }
 ]
