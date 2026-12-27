@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798345658-93C6DFB2-A74939E6",
+ "action": "auto",
+ "nonce": "my5fkhzsbklbx",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 500,
+ "user": "LICYTD",
+ "display": "RV_JUNIOR1",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 4499 → 3999",
+ "balance": 3999,
+ "nick": "RV_JUNIOR1",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LICYTD",
+ "to_nick": "RV_JUNIOR1",
+ "shots": [
+  "auto_01_cari_LICYTD.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T05:54:09.252440+00:00"
+}
