@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798344097-432B44D1-C9A6CECA",
+ "action": "auto",
+ "nonce": "my5dtvxk309yn",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "adaajalah67",
+ "display": "adaajalah67",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 4700 → 4300",
+ "balance": 4300,
+ "nick": "adaajalah67",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "adaajalah67",
+ "to_nick": "adaajalah67",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_adaajalah67.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-27T05:13:54.648226+00:00"
+}
