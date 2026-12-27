@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798348520-C9543B0D-BBFF161D",
+ "action": "auto",
+ "nonce": "my5g4gdcf59wz",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "Oreokael9",
+ "display": "AdmKPKxNAa",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 5002 → 4502",
+ "balance": 4502,
+ "nick": "AdmKPKxNAa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Oreokael9",
+ "to_nick": "AdmKPKxNAa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Oreokael9.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:10:22.907414+00:00"
+}
