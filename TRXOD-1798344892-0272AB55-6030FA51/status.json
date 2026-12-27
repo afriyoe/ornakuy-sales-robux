@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798344892-0272AB55-6030FA51",
+ "action": "auto",
+ "nonce": "my5evdp95hqyd",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 800,
+ "user": "NicoAnakJahat",
+ "display": "Nico",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 3300 → 2500",
+ "balance": 2500,
+ "nick": "nico",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "NicoAnakJahat",
+ "to_nick": "nico",
+ "shots": [
+  "auto_01_cari_NicoAnakJahat.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T05:34:48.764841+00:00"
+}
