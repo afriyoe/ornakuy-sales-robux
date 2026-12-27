@@ -2281,7 +2281,9 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // Pilih akun dari HP yang kosong menurut urutan daftar (paling atas dulu). Kalau HP atas sedang sibuk,
   // pesanan lain langsung dikerjakan HP berikutnya (paralel).
   // HP yang boleh dipakai robot: bukan HP manual tim, dan HP otomatis tim hanya kalau sudah diaktifkan pemilik
-  function robotRow(p){ return !p.manual && (!p.tim || !!db.settings.timRobot); }
+  // HP otomatis tanpa kode pad tidak dihitung stok aktif (robot tidak bisa memakainya walau statusnya Aktif)
+  function hasPad(p){ return /\S/.test(p.pad || ''); }
+  function robotRow(p){ return hasPad(p) && !p.manual && (!p.tim || !!db.settings.timRobot); }
   // Robux yang masih bisa dipakai akun ini = min(saldo, sisa limit hari ini)
   const rowPakai = p => { const a = findAcc(p.account), sa = p.saldo == null ? 5000 : +p.saldo || 0; return Math.max(0, Math.min(sa, a ? calcSisa(a) : sa)); };
   const SISA_KECIL = 400;   // sisa di bawah ini susah terpakai (pesanan terkecil ±400)
@@ -3570,7 +3572,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // hanya HP OTOMATIS (HP manual tidak dihitung & tidak ditampilkan); total = stok yang benar-benar bisa dipakai robot
     const rows = phones().filter(p => p.tim && !p.manual && p.account);
     const L = rows.map(p => { const a = findAcc(p.account);
-      return `• ${p.account} · stok ${fmtInt(p.saldo || 0)} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
+      return `• ${p.account} · stok ${fmtInt(p.saldo || 0)} · sisa limit ${a ? fmtInt(calcSisa(a)) : '?'}${!hasPad(p) ? ' · belum ada kode pad (tidak dihitung)' : p.st && p.st !== 'aktif' ? ' · ' + (AKUN_ST[p.st] || [p.st])[0] : ''}`; });
     const total = timUsable().reduce((t, p) => t + (+p.saldo || 0), 0);
     return `${title}\n${L.join('\n') || '• (belum ada akun di HP tim)'}\nTotal stok aktif: **${fmtInt(total)} Robux**`;
   }
@@ -3578,7 +3580,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     && (+p.saldo || 0) >= TIM_MIN && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= TIM_MIN));
   let timStokAt = 0;
   // akun Tim otomatis yang masih bisa dipakai (aktif, stok & sisa limit ≥ 400)
-  const timUsable = () => phones().filter(p => p.tim && !p.manual && p.account && (!p.st || p.st === 'aktif')
+  const timUsable = () => phones().filter(p => p.tim && !p.manual && hasPad(p) && p.account && (!p.st || p.st === 'aktif')
     && (+p.saldo || 0) >= TIM_MIN && (!findAcc(p.account) || calcSisa(findAcc(p.account)) >= TIM_MIN));
   async function timStokTick(){
     if (!isLeader || !timHooks().length) return;
