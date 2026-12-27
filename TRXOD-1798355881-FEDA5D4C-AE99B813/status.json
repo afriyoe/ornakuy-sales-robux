@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798355881-FEDA5D4C-AE99B813",
+ "action": "auto",
+ "nonce": "my5iol4nyl3yr",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 800,
+ "user": "survinew",
+ "display": "survinew",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 1502 → 1502",
+ "balance": 1502,
+ "nick": "survinew",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "survinew",
+ "to_nick": "survinew",
+ "shots": [
+  "auto_01_cari_survinew.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T07:20:28.684649+00:00"
+}
