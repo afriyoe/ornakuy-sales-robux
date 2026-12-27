@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1798343853-E6E8BBE9-93EC88F8",
+ "action": "auto",
+ "nonce": "my5crrfy4honh",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 500,
+ "user": "josephStalin903",
+ "display": "joji",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 5200 → 4700",
+ "balance": 4700,
+ "nick": "Joji",
+ "bukti": "auto_08_bukti.jpg",
+ "retry": false,
+ "to_user": "josephStalin903",
+ "to_nick": "Joji",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_josephStalin903.jpg",
+  "auto_03_cari_josephStalin90.jpg",
+  "auto_04_cari_osephStalin903.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_konfirmasi.jpg",
+  "auto_07_setelah_kirim.jpg",
+  "auto_08_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:40:24.976402+00:00"
+}
