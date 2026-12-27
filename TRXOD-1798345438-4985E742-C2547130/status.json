@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798345438-4985E742-C2547130",
+ "action": "auto",
+ "nonce": "my5fb18ak9873",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 800,
+ "user": "gorgonz001",
+ "display": "BagindaYoga",
+ "state": "akun_limit",
+ "msg": "Akun fhsae21 melampaui batas harian kirim Robux (popup Roblox) · saldo 1200 → 1200",
+ "balance": 1200,
+ "nick": "BagindaYoga",
+ "retry": false,
+ "to_user": "gorgonz001",
+ "to_nick": "BagindaYoga",
+ "shots": [
+  "auto_01_cari_gorgonz001.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-27T05:47:38.244224+00:00"
+}
