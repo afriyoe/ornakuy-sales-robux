@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1798175582-EDF64029-E62719E5",
  "action": "auto",
- "nonce": "my2jcuuyfwu5i",
- "pad": "ACP67P8509ZGNTDE",
- "account": "reaffie108",
+ "nonce": "my5o8ezv8yhyf",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
  "robux": 1000,
  "user": "Kican_Cantik",
  "display": "Mynameiskican",
  "state": "tertahan",
- "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 4199 → 4199",
- "balance": 4199,
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 4200 → 4200",
+ "balance": 4200,
  "nick": "Mynameiskican",
  "bukti": "auto_05_bukti.jpg",
  "retry": false,
@@ -22,5 +22,5 @@
   "auto_04_setelah_kirim.jpg",
   "auto_05_bukti.jpg"
  ],
- "at": "2026-12-25T05:16:32.273733+00:00"
+ "at": "2026-12-27T09:56:38.935333+00:00"
 }
