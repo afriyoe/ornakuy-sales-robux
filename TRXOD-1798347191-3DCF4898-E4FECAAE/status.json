@@ -1,16 +1,17 @@
 {
  "order": "TRXOD-1798347191-3DCF4898-E4FECAAE",
  "action": "auto",
- "nonce": "my5g1tw6kw5kj",
+ "nonce": "my5gdtm881ioi",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
+ "account": "fhsae21",
  "robux": 400,
  "user": "Luzzy1789",
  "display": "LUZY",
- "state": "akun_limit",
- "msg": "Akun tpafiw40 melampaui batas harian kirim Robux (popup Roblox) · saldo 500 → 500",
- "balance": 500,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1200 → 800",
+ "balance": 800,
  "nick": "LUZY",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "Luzzy1789",
  "to_nick": "LUZY",
@@ -20,11 +21,7 @@
   "auto_03_hasil_cari.jpg",
   "auto_04_konfirmasi.jpg",
   "auto_05_setelah_kirim.jpg",
-  "auto_06_limit_harian.jpg",
-  "auto_07_cek_saldo.jpg",
-  "auto_08_cek_saldo.jpg",
-  "auto_09_cek_saldo.jpg",
-  "auto_10_cek_saldo.jpg"
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-27T06:14:42.707558+00:00"
+ "at": "2026-12-27T06:19:39.681137+00:00"
 }
