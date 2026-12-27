@@ -1,26 +1,27 @@
 {
  "order": "TRXOD-1798345438-4985E742-C2547130",
  "action": "auto",
- "nonce": "my5fb18ak9873",
+ "nonce": "my5ffora1coc3",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "fhsae21",
+ "account": "respinedekos",
  "robux": 800,
  "user": "gorgonz001",
  "display": "BagindaYoga",
- "state": "akun_limit",
- "msg": "Akun fhsae21 melampaui batas harian kirim Robux (popup Roblox) · saldo 1200 → 1200",
- "balance": 1200,
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 800 Robux · saldo 5299 → 4499",
+ "balance": 4499,
  "nick": "BagindaYoga",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "gorgonz001",
  "to_nick": "BagindaYoga",
  "shots": [
-  "auto_01_cari_gorgonz001.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_gorgonz001.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-27T05:47:38.244224+00:00"
+ "at": "2026-12-27T05:51:19.831971+00:00"
 }
