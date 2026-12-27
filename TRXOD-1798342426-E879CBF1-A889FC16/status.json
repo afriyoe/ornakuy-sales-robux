@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798342426-E879CBF1-A889FC16",
  "action": "auto",
- "nonce": "my5c83rygbj48",
+ "nonce": "my5d1e602nu26",
  "pad": "ACP6BC9PNYFKTEV1",
  "account": "tpafiw40",
  "robux": 400,
- "user": "Akufan147",
+ "user": "akufan147",
  "display": "Akufan147",
- "state": "konfirmasi",
- "msg": "Username @akufan147 ADA di Roblox, tapi display name-nya 'IalfannI' — di pesanan 'Akufan147'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9864100500,
- "rbx_name": "akufan147",
- "rbx_display": "IalfannI",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1400 → 1000",
+ "balance": 1000,
+ "nick": "IalfannI",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-27T04:18:41.191135+00:00"
+ "to_user": "akufan147",
+ "to_nick": "IalfannI",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_akufan147.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:44:15.135463+00:00"
 }
