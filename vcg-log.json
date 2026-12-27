@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T09:59:01.211Z",
-  "order": "TRXOD-1798275365-AC4D0211-4957D23D",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-26T10:01:48.374Z",
   "order": "TRXOD-1798278475-AC5A50A9-DD42B3CF",
   "step": "chat",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-27T02:56:36.010Z",
   "order": "TRXOD-1798340013-EEFF9DEE-5411C20F",
+  "step": "proses",
+  "ok": true,
+  "msg": "diproses (API)"
+ },
+ {
+  "at": "2026-12-27T03:08:51.739Z",
+  "order": "TRXOD-1798340742-9801B75A-7DB2DB4D",
   "step": "proses",
   "ok": true,
   "msg": "diproses (API)"
