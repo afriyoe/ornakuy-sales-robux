@@ -1,0 +1,18 @@
+{
+ "order": "ORNA-robux-20261227-210215-08ac3f",
+ "action": "prepare",
+ "nonce": "my5yqznejbau7",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "4yyiee6",
+ "display": "4yqueenRZYN",
+ "state": "dihentikan",
+ "msg": "Dihentikan paksa dari dashboard (Robux belum dikirim)",
+ "retry": false,
+ "shots": [
+  "prepare_01_daftar_akun.jpg",
+  "prepare_02_cari_4yyiee6.jpg"
+ ],
+ "at": "2026-12-27T14:51:46.586447+00:00"
+}
