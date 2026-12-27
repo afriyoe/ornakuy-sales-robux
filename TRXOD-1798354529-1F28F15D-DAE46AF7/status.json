@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798354529-1F28F15D-DAE46AF7",
+ "action": "auto",
+ "nonce": "my5hvmg8p441i",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 400,
+ "user": "yourmoons5",
+ "display": "winter",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1902 → 1502",
+ "balance": 1502,
+ "nick": "Winter",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "yourmoons5",
+ "to_nick": "Winter",
+ "shots": [
+  "auto_01_cari_yourmoons5.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T06:58:02.330388+00:00"
+}
