@@ -1,15 +1,15 @@
 {
  "order": "TRXOD-1798167889-05B00D7C-FF7007F4",
  "action": "auto",
- "nonce": "my2esywn5h7gg",
- "pad": "ACP6B19K20M01Z4V",
- "account": "Setaiw13",
+ "nonce": "my5o1cjjqkqqr",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
  "robux": 1000,
  "user": "no736270100",
  "display": "Mora",
- "state": "tertahan",
- "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah · saldo 3099 → 3099",
- "balance": 3099,
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 2201 → 1201",
+ "balance": 1201,
  "nick": "Mora",
  "bukti": "auto_05_bukti.jpg",
  "retry": false,
@@ -22,5 +22,5 @@
   "auto_04_setelah_kirim.jpg",
   "auto_05_bukti.jpg"
  ],
- "at": "2026-12-25T03:08:54.467630+00:00"
+ "at": "2026-12-27T09:51:55.789698+00:00"
 }
