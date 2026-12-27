@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798342229-F8084DFA-B4556055",
+ "action": "auto",
+ "nonce": "my5bwn9d08zop",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "Junazaheerardian8",
+ "display": "Junazaheerardian8",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 3200 → 3200",
+ "balance": 3200,
+ "nick": "Junazaheerardian8",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Junazaheerardian8",
+ "to_nick": "Junazaheerardian8",
+ "shots": [
+  "auto_01_cari_Junazaheerardian8.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:11:20.211500+00:00"
+}
