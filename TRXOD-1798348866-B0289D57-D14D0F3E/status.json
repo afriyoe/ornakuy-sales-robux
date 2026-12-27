@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798348866-B0289D57-D14D0F3E",
  "action": "auto",
- "nonce": "my5g9jrau837u",
- "pad": "ACP67C7Y9NCIPPNN",
- "account": "nelson529996",
+ "nonce": "my5jba3bh3rki",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
  "robux": 400,
  "user": "mysticrosee7",
  "display": "noeline",
- "state": "konfirmasi",
- "msg": "Username @mysticrosee7 ADA di Roblox, tapi display name-nya 'alyaagrecc' — di pesanan 'noeline'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11692809058,
- "rbx_name": "mysticrosee7",
- "rbx_display": "alyaagrecc",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 1502 → 1102",
+ "balance": 1102,
+ "nick": "alyaagrecc",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2026-12-27T06:12:36.539519+00:00"
+ "to_user": "mysticrosee7",
+ "to_nick": "alyaagrecc",
+ "shots": [
+  "auto_01_cari_mysticrosee7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-27T07:38:11.552158+00:00"
 }
