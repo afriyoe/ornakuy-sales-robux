@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      7.0
+// @version      7.1
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -744,9 +744,10 @@
   const REPLY_DEF = {
     nk_belum_ss: ['kak bantu kirim ss akun robloxnya ya, yg keliatan username sama nickname nya 🙏', 'boleh minta ss profil roblox nya kak? yg ada username & nickname nya'],
     nk_sudah_ss: ['oke kak ss nya udh masuk, lg kita cek ya 🙏', 'siap kak, bentar ya lg dicek akunnya'],
-    limit_pembeli: ['kak akun @{user} kena limit dr roblox jd robuxnya blm kita kirim. coba aktifin 2FA di akun robloxnya ya, kabarin kalo udh biar kita coba ulang 🙏'],
+    limit_pembeli: ['kak akun @{user} kena limit dr Roblox jd robuxnya blm kita kirim. coba aktifin 2FA trs cek limitnya udh naik jd 5000 blm, kabarin ya. atau boleh langsung ajukan komplain biar uangnya direfund 🙏'],
     minta_komplain_refund: ['kak akun @{user} msh limit, robux tetep gk bisa masuk. bantu ajukan komplain di VCGamers ya, nanti dananya kita balikin full 🙏'],
     terkirim_belum_masuk: ['udh dikirim ya kak sesuai username, coba cek lg di riwayat transaksi robux'],
+    terkirim_sukses: ['done ya kak, ini buktinya. bantu bintang 5 nya ya & inget toko ROBLOXKU 🙏'],
     diproses: ['lg diproses ya kak, bentar lg masuk 🙏', 'siap kak, antrian dikit, ditunggu ya'],
     terima_kasih: ['sama2 kak 🙏', 'makasih jg kak, jgn lupa bintang 5 nya ya hehe'],
     lainnya: ['oke siap kak, tunggu sebentar ya 🙏', 'siap kak, bentar ya'],
@@ -806,7 +807,7 @@ Aturan:
     if (!x || !(x.order || order)) return 'Pembeli ini tidak punya pesanan aktif yang tercatat (mungkin pesanan lama/sudah selesai).';
     const st = x.status || 'baru', lim = GM_getValue('limAt', {})[x.order || order];
     const ket = st === 'terkirim' ? 'Robux SUDAH terkirim ke akun pembeli' + (x.msg ? ` (${String(x.msg).slice(0, 80)})` : '')
-      : st === 'tertahan' ? `akun pembeli kena LIMIT penerimaan Robux dari Roblox, Robux BELUM terkirim & pesanan belum diproses${lim ? `; sudah ditunggu ${Math.round((Date.now() - lim) / 60000)} menit dari maks ${Math.round(LIMIT_WAIT / 60000)} menit, robot coba kirim ulang berkala` : ''}. Solusi: aktifkan keamanan 2 langkah (2FA) di akun Roblox lalu kabari; kalau tetap limit sampai batas waktu, pesanan diproses lalu pembeli ajukan komplain dan dana dikembalikan penuh`
+      : st === 'tertahan' ? `akun pembeli kena LIMIT penerimaan Robux dari Roblox, Robux BELUM terkirim & pesanan belum diproses${lim ? `; sudah ditunggu ${Math.round((Date.now() - lim) / 60000)} menit dari maks ${Math.round(LIMIT_WAIT / 60000)} menit, robot coba kirim ulang berkala` : ''}. Solusi: aktifkan keamanan 2 langkah (2FA) di akun Roblox lalu cek apakah limitnya naik jadi 5000, kalau sudah kabari biar dikirim ulang; ATAU pembeli boleh langsung ajukan komplain untuk refund uangnya penuh`
       : ['tidak_ketemu', 'tim'].includes(st) ? 'username Roblox pembeli tidak ketemu saat dicari / sedang dicek tim, perlu screenshot profil Roblox yang kelihatan username & nickname'
       : ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(st) ? 'pesanan lagi di antrian pengiriman, Robux belum terkirim tapi sedang diproses (biasanya beberapa menit)'
       : 'pesanan lagi dicek admin (ada kendala teknis), Robux belum dipastikan terkirim';
@@ -885,7 +886,7 @@ Aturan:
       const kx = ctx ? ((kqItems || []).find(x => String(x.order).toUpperCase() === String(ctx.order).toUpperCase()) || { order: ctx.order, user: ctx.user, status: ctx.status }) : null;
       const convo = msgs.slice(-8).map(m => `${fromBuyer(m) ? 'Pembeli' : 'Toko'}: ${m.type === 'TEXT' ? String(m.message || '').slice(0, 200) : '[gambar]'}`).join('\n');
       const hint = { nk_belum_ss: 'minta screenshot profil Roblox yang kelihatan username & nickname', nk_sudah_ss: 'screenshot sudah diterima, bilang lagi dicek', terima_kasih: 'balas ucapan terima kasih',
-        minta_batal_komplain: 'Robux sudah terkirim tapi pembeli komplain → minta komplain dibatalkan & cek riwayat transaksi Roblox', limit_pembeli: 'jelaskan akunnya limit & solusinya (2FA, ditunggu, kalau tetap limit diproses lalu komplain → dana balik)',
+        minta_batal_komplain: 'Robux sudah terkirim tapi pembeli komplain → minta komplain dibatalkan & cek riwayat transaksi Roblox', limit_pembeli: 'jelaskan akunnya limit & solusinya: aktifkan 2FA lalu cek limit naik jadi 5000 (kabari biar dikirim ulang), atau boleh langsung ajukan komplain untuk refund',
         terkirim_belum_masuk: 'Robux sudah terkirim → arahkan cek riwayat transaksi Roblox (Robux masuk / pending)', diproses: 'jelaskan pesanan lagi diproses/antri', lainnya: 'jawab sesuai pesannya' }[cat] || 'jawab sesuai pesannya';
       reply = await aiReply(`Balas pesan terakhir pembeli. Arah jawaban: ${hint}.`, orderFacts(kx, ctx && ctx.order), convo, reply, r.id);
       if (['terkirim_belum_masuk', 'minta_batal_komplain'].includes(cat)) reply = tutorSekali(tpl, r.id, reply);
@@ -1079,21 +1080,17 @@ Aturan:
             const blob = q.bukti ? await shotBlob(order, q.bukti) : null;
             const ku = (kqItems || []).find(x => String(x.order).toUpperCase() === String(order).toUpperCase()) || {};
             const tp = await replyTemplates();
-            const facts = orderFacts(ku, order);
             let text;
+            // pesan otomatis (bukti / limit / minta komplain) memakai 50 variasi bot — isi wajibnya selalu ada
             if (kind === 'komp') {
-              text = await aiReply(`Sudah ditunggu ${Math.round(LIMIT_WAIT / 60000)} menit tapi akun @${ku.user || ''} masih limit, jadi Robux tetap TIDAK terkirim. Pesanan sekarang diproses di sistem. Minta pembeli ajukan komplain di VCGamers (pilih Robux tidak masuk), nanti dana dikembalikan penuh oleh toko. Minta maaf singkat.`,
-                facts, '', pickReply(tp, 'minta_komplain_refund', 'c' + order, { user: ku.user }), 'o' + order);
-            } else if (q.state !== 'terkirim') {   // akun pembeli limit → jelaskan spesifik, minta aktifkan 2FA, kita tunggu & coba ulang
-              text = await aiReply(`Beri tahu pembeli: akun Roblox @${ku.user || ''} kena limit penerimaan Robux dari Roblox, jadi ${ku.robux || ''} Robux BELUM terkirim dan pesanan belum diproses. Sarankan aktifkan keamanan 2 langkah (2FA) di Pengaturan > Keamanan akun Roblox lalu kabari di chat ini, nanti kita coba kirim ulang. Jelaskan kalau sampai sekitar ${Math.round(LIMIT_WAIT / 3600e3)} jam masih limit, pesanan diproses lalu kakak ajukan komplain biar dana balik penuh.`,
-                facts, '', pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user }), 'o' + order);
+              text = pickReply(tp, 'minta_komplain_refund', 'c' + order, { user: ku.user });
+            } else if (q.state !== 'terkirim') {   // chat PERTAMA limit: wajib berisi aktifkan 2FA, cek limit naik ke 5000, atau langsung komplain untuk refund
+              text = pickReply(tp, 'limit_pembeli', 'l' + order, { user: ku.user });
             } else if (GM_getValue('kompIds2', {})[String(order).toUpperCase()]) {   // pesanan ini dikomplain → minta batalkan komplain
-              text = tutorSekali(tp, 'o' + order, await aiReply(`Robux SUDAH terkirim (bukti screenshot dilampirkan). Pembeli sedang mengajukan komplain; minta dengan sopan komplainnya dibatalkan karena Robux sudah masuk, dan sarankan cek riwayat transaksi Roblox.`,
-                facts, '', pickReply(tp, 'minta_batal_komplain', 'k' + order, { user: ku.timTo || ku.user }), 'o' + order));
+              text = tutorSekali(tp, 'o' + order, pickReply(tp, 'minta_batal_komplain', 'k' + order, { user: ku.timTo || ku.user }));
               const mb = GM_getValue('kompMinta', {}); mb[String(order).toUpperCase()] = Date.now(); GM_setValue('kompMinta', mb);
             } else {
-              text = await aiReply(`Kabari pembeli Robux SUDAH terkirim ke akunnya (bukti screenshot dilampirkan). Ucapkan terima kasih dan minta bantu bintang 5 untuk toko ROBLOXKU.`,
-                facts, '', GM_getValue('msgOk', MSG_OK_DEF), 'o' + order);
+              text = pickReply(tp, 'terkirim_sukses', 's' + order, { user: ku.user });
             }
             if (q.member) await apiChat(q.member, blob, text);
             else await chatSend(order, blob, text);
