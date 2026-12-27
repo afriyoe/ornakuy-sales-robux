@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1798343134-21491EA3-DA2F953D",
+ "action": "auto",
+ "nonce": "my5cfjjkg2t72",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 800,
+ "user": "DORAMON170786",
+ "display": "NIGHTMARE",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 1800 → 1800",
+ "balance": 1800,
+ "nick": "NIGHTMARE",
+ "bukti": "auto_08_bukti.jpg",
+ "retry": false,
+ "to_user": "DORAMON170786",
+ "to_nick": "NIGHTMARE",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_DORAMON170786.jpg",
+  "auto_03_cari_DORAMON17078.jpg",
+  "auto_04_cari_ORAMON170786.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_konfirmasi.jpg",
+  "auto_07_setelah_kirim.jpg",
+  "auto_08_bukti.jpg"
+ ],
+ "at": "2026-12-27T04:29:02.574880+00:00"
+}
