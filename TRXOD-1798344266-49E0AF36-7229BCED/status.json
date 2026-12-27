@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798344266-49E0AF36-7229BCED",
+ "action": "auto",
+ "nonce": "my5ehis4cbef8",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 500,
+ "user": "Iwanawan7",
+ "display": "Iwanawan7",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (Iwanawan7 / Iwanawan7)",
+ "retry": false,
+ "shots": [
+  "auto_01_cari_Iwanawan7.jpg",
+  "auto_02_cari_Iwanawan.jpg",
+  "auto_03_cari_wanawan7.jpg",
+  "auto_04_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-27T05:24:54.930322+00:00"
+}
