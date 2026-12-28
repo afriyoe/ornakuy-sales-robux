@@ -1,0 +1,33 @@
+{
+ "order": "CEK-SALDO-GKFF57H7-12281203",
+ "action": "saldo_all",
+ "nonce": "cekmy78agz4",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "Tedking825": 4200,
+  "Uafiew325": 5000,
+  "Uafiew329": 5000,
+  "Uafiew330": 5000,
+  "binned9264": 202
+ },
+ "msg": "Cek saldo: Tedking825 4200, Uafiew325 5000, Uafiew329 5000, Uafiew330 5000, binned9264 202\n\n📊 **Rekap**\n• Tedking825 · saldo 4.200 · limit 9.200\n• Uafiew325 · saldo 5.000 · limit 10.000\n• Uafiew329 · saldo 5.000 · limit 10.000\n• Uafiew330 · saldo 5.000 · limit 10.000\n• binned9264 · saldo 202 · limit 5.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_Tedking825.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Uafiew325.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_Uafiew329.jpg",
+  "saldo_all_07_daftar_akun.jpg",
+  "saldo_all_08_saldo_Uafiew330.jpg",
+  "saldo_all_09_daftar_akun.jpg",
+  "saldo_all_10_saldo_binned9264.jpg"
+ ],
+ "at": "2026-12-28T12:09:30.167327+00:00"
+}
