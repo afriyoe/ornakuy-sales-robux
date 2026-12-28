@@ -1,0 +1,26 @@
+{
+ "order": "ORNA-robux-20261228-130358-4ec7cb",
+ "action": "auto",
+ "nonce": "my6wdy35m0279",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "aghnvxdzrg",
+ "display": "Zikopalepale",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 702 → 202",
+ "balance": 202,
+ "nick": "Zikopalepale",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "aghnvxdzrg",
+ "to_nick": "Zikopalepale",
+ "shots": [
+  "auto_01_cari_aghnvxdzrg.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-28T06:32:02.427830+00:00"
+}
