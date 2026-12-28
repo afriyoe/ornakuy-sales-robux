@@ -1,0 +1,27 @@
+{
+ "order": "CEK-SALDO-NYFKTEV1-12281203",
+ "action": "saldo_all",
+ "nonce": "cekmy78adf9",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "tpafiw40": 500,
+  "fhsae21": 800,
+  "respinedekos": 99
+ },
+ "msg": "Cek saldo: tpafiw40 500, fhsae21 800, respinedekos 99\n\n📊 **Rekap**\n• tpafiw40 · saldo 500 · limit 1.000\n• fhsae21 · saldo 800 · limit 800\n• respinedekos · saldo 99 · limit 3.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_tpafiw40.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_fhsae21.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_respinedekos.jpg"
+ ],
+ "at": "2026-12-28T12:07:03.331191+00:00"
+}
