@@ -1,0 +1,26 @@
+{
+ "order": "CEK-SALDO-NYFKTEV1-12281532",
+ "action": "saldo_all",
+ "nonce": "cekmy7fr5py",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "tpafiw40": "gagal: setelah beralih, HP login sebagai @tpa",
+  "fhsae21": 800,
+  "respinedekos": 99
+ },
+ "msg": "Cek saldo: tpafiw40 gagal: setelah beralih, HP login sebagai @tpa, fhsae21 800, respinedekos 99\n\n📊 **Rekap**\n• tpafiw40 · saldo gagal dibaca · limit 1.000\n• fhsae21 · saldo 800 · limit 800\n• respinedekos · saldo 99 · limit 3.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_saldo_fhsae21.jpg",
+  "saldo_all_04_daftar_akun.jpg",
+  "saldo_all_05_saldo_respinedekos.jpg"
+ ],
+ "at": "2026-12-28T15:36:34.895968+00:00"
+}
