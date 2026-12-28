@@ -1,0 +1,33 @@
+{
+ "order": "CEK-SALDO-9NCIPPNN-12281133",
+ "action": "saldo_all",
+ "nonce": "cekmy777tyo",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "taafiw34": 5010,
+  "Idkdf45": 6210,
+  "Tedhalo467": 5000,
+  "Tedhalo776": 5000,
+  "nelson529996": 201
+ },
+ "msg": "Cek saldo: taafiw34 5010, Idkdf45 6210, Tedhalo467 5000, Tedhalo776 5000, nelson529996 201\n\n📊 **Rekap**\n• taafiw34 · saldo 5.010 · limit 10.000\n• Idkdf45 · saldo 6.210 · limit 10.000\n• Tedhalo467 · saldo 5.000 · limit 10.000\n• Tedhalo776 · saldo 5.000 · limit 10.000\n• nelson529996 · saldo 201 · limit 5.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_saldo_taafiw34.jpg",
+  "saldo_all_03_daftar_akun.jpg",
+  "saldo_all_04_saldo_Idkdf45.jpg",
+  "saldo_all_05_daftar_akun.jpg",
+  "saldo_all_06_saldo_Tedhalo467.jpg",
+  "saldo_all_07_daftar_akun.jpg",
+  "saldo_all_08_saldo_Tedhalo776.jpg",
+  "saldo_all_09_daftar_akun.jpg",
+  "saldo_all_10_saldo_nelson529996.jpg"
+ ],
+ "at": "2026-12-28T11:40:30.855484+00:00"
+}
