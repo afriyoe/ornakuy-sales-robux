@@ -1,0 +1,27 @@
+{
+ "order": "ORNA-robux-20261228-205638-df3af8",
+ "action": "auto",
+ "nonce": "my7ceayqv7mwe",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 1000,
+ "user": "Axelargntr",
+ "display": "Axel",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 4200 → 3200",
+ "balance": 3200,
+ "nick": "Axel",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Axelargntr",
+ "to_nick": "Axel",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Axelargntr.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-28T14:01:21.933555+00:00"
+}
