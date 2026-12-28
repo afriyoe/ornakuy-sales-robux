@@ -1,0 +1,26 @@
+{
+ "order": "ORNA-robux-20261227-233329-e7045a",
+ "action": "auto",
+ "nonce": "my6ikof0z8pdf",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1000,
+ "user": "Archanist24",
+ "display": "Archanist_REBIRTH",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1201 → 201",
+ "balance": 201,
+ "nick": "Archanist_REBIRTH",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Archanist24",
+ "to_nick": "Archanist_REBIRTH",
+ "shots": [
+  "auto_01_cari_Archanist24.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-28T00:05:41.633034+00:00"
+}
