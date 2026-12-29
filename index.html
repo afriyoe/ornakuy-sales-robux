@@ -2593,6 +2593,38 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   }
   // sisa limit tiap akun (aturan 10.000 / 31 hari) untuk rekap di notifikasi Discord cek saldo
   const limitsOf = accs => accs.map(a => { const x = findAcc(a); return x ? `${noAt(a)}:${Math.round(calcSisa(x))}` : ''; }).filter(Boolean).join(',');
+  // 🔍 CEK SALDO HP MANUAL — hanya lewat tombol (tidak pernah otomatis). Robot cuma membaca saldo, tidak mengirim Robux.
+  const cekManualRun = {};
+  async function cekSaldoManual(pad){
+    if (!pad) return toast('Isi kode pad HP ini dulu');
+    if (!kcfg.token) return toast('Token GitHub belum diisi di perangkat ini');
+    if (cekManualRun[pad]) return toast('Cek saldo HP ini sedang berjalan…');
+    if (padBusy(pad)) return toast('HP sedang dipakai robot, coba lagi nanti');
+    const accs = phones().filter(p => p.pad === pad && p.manual && p.account).map(p => noAt(p.account));
+    if (!accs.length) return toast('Belum ada akun di HP manual ini');
+    if (!confirm(`Cek saldo ${accs.map(a => '@' + a).join(', ')} di HP …${pad.slice(-4)}?\n\nRobot hanya MEMBACA saldo (tidak mengirim Robux), ±1–3 menit per akun.${accs.length > 1 ? '\nRobot akan pindah-pindah akun di HP ini; setelah selesai, cek lagi akun mana yang sedang login.' : ''}\nPastikan tim tidak sedang memakai HP ini.`)) return;
+    const nonce = 'cek' + Date.now().toString(36), order = 'CEK-SALDO-' + safeId(pad).slice(-8) + '-MANUAL' + Date.now().toString(36).slice(-4);
+    cekManualRun[pad] = Date.now(); renderAll();
+    try {
+      await enqueue(pad, { action: 'saldo_all', order, account: accs[0], accounts: accs.join(','), limits: limitsOf(accs), user: '', display: '', amount: '1', balance: '',
+        nonce, t: Date.now(), manual: false, known: db.accounts.map(a => noAt(a.username)).filter(Boolean).join(',').slice(0, 3000) });
+      ensureWorker(pad).catch(() => {});
+      toast(`🔍 Robot mengecek saldo ${accs.length} akun di HP manual… hasil muncul ±2–5 menit`);
+      for (let i = 0; i < 48; i++){
+        await new Promise(r => setTimeout(r, 15000));
+        const st = await ghFile(`${order}/status.json`).catch(() => null);
+        if (st && st.nonce === nonce){
+          applyRecon(pad, st.balances || {});
+          phones().filter(p => p.pad === pad && p.manual).forEach(p => { p.cekAt = Date.now(); p.cekBy = 'Robot (cek saldo)'; p.u = Date.now(); });
+          save(); return;
+        }
+      }
+      toast('⚠ Cek saldo HP manual belum selesai dalam 12 menit — cek apakah HP menyala');
+    } catch(e){ toast('Cek saldo gagal: ' + e.message); }
+    finally { delete cekManualRun[pad]; renderAll(); }
+  }
+  const cekManualBtn = p => p.manual && p.pad ? `<button class="btn sm" style="padding:2px 8px;margin-top:3px" data-cekman="${esc(p.pad)}" ${cekManualRun[p.pad] ? 'disabled' : ''}>${cekManualRun[p.pad] ? '⏳ Mengecek…' : '🔍 Cek saldo'}</button>` : '';
+  document.addEventListener('click', e => { const b = e.target.closest('[data-cekman]'); if (b) cekSaldoManual(b.dataset.cekman); });
   async function reconTick(){
     if (!isLeader || !kcfg.token) return;
     reconAdjustSaved();
@@ -3091,7 +3123,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td class="r"><input class="f num" type="number" min="0" style="width:100px;padding:4px 8px;text-align:right" data-ph="${i}" data-phk="saldo" value="${p.saldo ?? ''}" placeholder="0"></td>
           <td><select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-ph="${i}" data-phk="st" title="${esc(p.stMsg || '')}">${Object.entries(AKUN_ST).map(([k, [l]]) => `<option value="${k}" ${(p.st || 'aktif') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.st && p.st !== 'aktif' ? `<div class="muted" style="font-size:11px;max-width:180px;white-space:normal">${esc(p.stMsg || '')}${p.stAt ? ' · ' + new Date(p.stAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</div>` : ''}</td>
           <td class="r num">${a ? fmtInt(calcSisa(a)) : '—'}</td>
-          <td class="actions">${busy ? '<span class="pill wait">dipakai</span>' : `<button class="icon-btn del" data-kq="phdel" data-id="${i}" title="Hapus HP">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table>
+          <td class="actions">${busy ? '<span class="pill wait">dipakai</span>' : `${cekManualBtn(p)}<button class="icon-btn del" data-kq="phdel" data-id="${i}" title="Hapus HP">${TRASH}</button>`}</td></tr>`; }).join('')}</tbody></table>
       <div class="muted" style="font-size:12px;margin-top:6px">Isi akun yang sedang login di tiap HP dan saldonya. Pesanan dikirim dari akun paling atas yang <b>Aktif</b> dan saldo &amp; sisa limitnya cukup. Akun yang kena limit / saldo habis / minta login ditandai otomatis dan dilewati — ubah ke Aktif kalau sudah normal. Saldo diperbarui robot tiap menyiapkan dan berkurang otomatis setelah terkirim.</div></div>`;
   }
 
@@ -3467,7 +3499,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
           <td class="r"><input class="f num" type="number" min="0" style="width:90px;padding:4px 8px;text-align:right" data-ph="${i}" data-phk="saldo" value="${p.saldo ?? ''}" placeholder="0"></td>
           <td><select class="f" style="width:auto;padding:3px 8px;font-size:12px" data-ph="${i}" data-phk="st">${Object.entries(AKUN_ST).map(([k, [l]]) => `<option value="${k}" ${(p.st || 'aktif') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.st && p.st !== 'aktif' && p.stMsg ? `<div class="muted" style="font-size:11px;max-width:170px;white-space:normal">${esc(p.stMsg)}</div>` : ''}</td>
           <td class="r num">${a ? fmtInt(calcSisa(a)) : '—'}</td>
-          <td style="font-size:11.5px">${p.cekAt ? `<span class="muted">${fmtWaktu(p.cekAt)}<br>${esc(p.cekBy || '')}</span>` : '<span style="color:var(--red,#f87171)">belum</span>'}<br><button class="btn sm" style="padding:2px 8px;margin-top:3px" data-tim="hpcek" data-id="${i}">✓ Sudah dicek</button></td>
+          <td style="font-size:11.5px">${p.cekAt ? `<span class="muted">${fmtWaktu(p.cekAt)}<br>${esc(p.cekBy || '')}</span>` : '<span style="color:var(--red,#f87171)">belum</span>'}<br><button class="btn sm" style="padding:2px 8px;margin-top:3px" data-tim="hpcek" data-id="${i}">✓ Sudah dicek</button> ${cekManualBtn(p)}</td>
           <td class="actions">${padBusy(p.pad) ? '<span class="pill wait">dipakai</span>' : `<button class="icon-btn del" data-tim="hpdel" data-id="${i}" title="Hapus HP">${TRASH}</button>`}</td></tr>`; }).join('') ||
         '<tr><td colspan="8" class="muted">Belum ada HP tim. Tambahkan 2 HP otomatis dan 1 HP manual.</td></tr>'}</tbody></table></div>
       <div class="muted" style="font-size:12px;margin-top:6px">HP <b>Otomatis</b> dikerjakan robot${db.settings.timRobot ? '' : ' <b>(belum aktif — menunggu kunci API VSPhone tim dipasang pemilik)</b>'}. HP <b>Manual</b> tidak pernah dipakai robot — khusus kirim pesanan bermasalah. Isi 1 baris per akun yang login. Klik <b>✓ Sudah dicek</b> tiap kali mengecek HP (jalan / ada error).</div></div>`;
