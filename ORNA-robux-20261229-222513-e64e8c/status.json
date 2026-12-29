@@ -1,0 +1,26 @@
+{
+ "order": "ORNA-robux-20261229-222513-e64e8c",
+ "action": "auto",
+ "nonce": "my8v1sogdg53x",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 1000,
+ "user": "aeraaaaaa9",
+ "display": "naeHIHU",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 1700 → 700",
+ "balance": 700,
+ "nick": "naeHIHU",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "aeraaaaaa9",
+ "to_nick": "naeHIHU",
+ "shots": [
+  "auto_01_cari_aeraaaaaa9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-29T15:30:19.661027+00:00"
+}
