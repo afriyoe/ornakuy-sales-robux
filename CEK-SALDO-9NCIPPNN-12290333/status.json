@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-9NCIPPNN-12290333",
+ "action": "saldo_all",
+ "nonce": "cekmy85iwye",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "nelson529996": 201
+ },
+ "msg": "Cek saldo: nelson529996 201\n\n📊 **Rekap**\n• nelson529996 · saldo 201 · limit 5.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-29T03:35:25.449753+00:00"
+}
