@@ -1,0 +1,15 @@
+{
+ "order": "ORNA-robux-20261229-133328-eefe03",
+ "action": "auto",
+ "nonce": "my8c3bs6jrc3p",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 1000,
+ "user": "youkha4",
+ "display": "yucca",
+ "state": "gagal",
+ "msg": "Error: task: [-1] 【板卡IP: 172.21.198.87】签名时间戳超出有效期: sign timestamp expired: ageMs=17642 skewMs=17642",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-29T06:38:39.531150+00:00"
+}
