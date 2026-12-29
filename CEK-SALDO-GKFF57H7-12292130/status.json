@@ -1,0 +1,23 @@
+{
+ "order": "CEK-SALDO-GKFF57H7-12292130",
+ "action": "saldo_all",
+ "nonce": "cekmy9802ml",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "binned9264": "gagal: setelah beralih, HP login sebagai @binne",
+  "Tedking825": 700
+ },
+ "msg": "Cek saldo: binned9264 gagal: setelah beralih, HP login sebagai @binne, Tedking825 700\n\n📊 **Rekap**\n• binned9264 · saldo gagal dibaca · limit 5.200\n• Tedking825 · saldo 700 · limit 5.700",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_daftar_akun.jpg",
+  "saldo_all_03_saldo_Tedking825.jpg"
+ ],
+ "at": "2026-12-29T21:33:41.507719+00:00"
+}
