@@ -1,0 +1,18 @@
+{
+ "order": "ORNA-robux-20261229-123846-1ed203",
+ "action": "auto",
+ "nonce": "my8a3yxfel6hw",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 500,
+ "user": "malviswigoto",
+ "display": "Durga",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @tpa, bukan tpafiw40",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-29T05:43:17.801586+00:00"
+}
