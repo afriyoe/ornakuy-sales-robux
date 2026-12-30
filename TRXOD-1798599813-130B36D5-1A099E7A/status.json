@@ -1,18 +1,1 @@
-{
- "order": "TRXOD-1798599813-130B36D5-1A099E7A",
- "action": "auto",
- "nonce": "my9l763272vfo",
- "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew330",
- "robux": 1500,
- "user": "godok_obui",
- "display": "FaHmi",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @Tedking825, bukan Uafiew330",
- "retry": false,
- "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
- ],
- "at": "2026-12-30T03:41:43.309929+00:00"
-}
+{"order":"TRXOD-1798599813-130B36D5-1A099E7A","state":"terkirim","bukti":"bukti_tim.jpg","account":"gonoma118","pad":"MANUAL BROWSER","manual":true,"by":"yori","at":"2026-12-30T04:33:06.998Z","to_user":"godok_obui","user":"godok_obui","display":"FaHmi","amount":1500,"msg":"Dikirim manual oleh tim (yori) ke @godok_obui"}
