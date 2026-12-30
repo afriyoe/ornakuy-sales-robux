@@ -1,0 +1,27 @@
+{
+ "order": "ORNA-robux-20261230-015345-f5c356",
+ "action": "auto",
+ "nonce": "my9h3xqxmzuae",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 700,
+ "user": "Yawii969",
+ "display": "Kyouu",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 700 Robux (saldo belum terbaca, dihitung 700 → 0)",
+ "balance": 0,
+ "nick": "Kyouu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Yawii969",
+ "to_nick": "Kyouu",
+ "shots": [
+  "auto_01_cari_Yawii969.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-30T01:48:52.246068+00:00"
+}
