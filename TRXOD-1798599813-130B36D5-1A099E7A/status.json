@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798599813-130B36D5-1A099E7A",
+ "action": "auto",
+ "nonce": "my9l2pexoabel",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 1500,
+ "user": "godok_obui",
+ "display": "FaHmi",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @Tedking825, bukan Uafiew325",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-30T03:38:24.996240+00:00"
+}
