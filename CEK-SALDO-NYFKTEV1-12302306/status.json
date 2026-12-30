@@ -1,0 +1,25 @@
+{
+ "order": "CEK-SALDO-NYFKTEV1-12302306",
+ "action": "saldo_all",
+ "nonce": "cekmyaqvc8g",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "tpafiw40": "gagal: Beranda Roblox tidak terbuka",
+  "fhsae21": "gagal: Beranda Roblox tidak terbuka",
+  "respinedekos": "gagal: Beranda Roblox tidak terbuka"
+ },
+ "msg": "Cek saldo: tpafiw40 gagal: Beranda Roblox tidak terbuka, fhsae21 gagal: Beranda Roblox tidak terbuka, respinedekos gagal: Beranda Roblox tidak terbuka\n\n📊 **Rekap**\n• tpafiw40 · saldo gagal dibaca · limit 1.000\n• fhsae21 · saldo gagal dibaca · limit 800\n• respinedekos · saldo gagal dibaca · limit 3.200",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_daftar_akun.jpg",
+  "saldo_all_02_gagal_beranda.jpg",
+  "saldo_all_03_gagal_beranda.jpg",
+  "saldo_all_04_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-30T23:10:37.237626+00:00"
+}
