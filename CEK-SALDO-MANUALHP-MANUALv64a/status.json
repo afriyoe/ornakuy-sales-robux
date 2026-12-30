@@ -1,0 +1,15 @@
+{
+ "order": "CEK-SALDO-MANUALHP-MANUALv64a",
+ "action": "saldo_all",
+ "nonce": "cekmya1v64a",
+ "pad": "MANUAL HP",
+ "account": "Tedhalo776",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-30T11:27:21.062570+00:00"
+}
