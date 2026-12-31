@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798684179-BD77B076-0FC625E0",
+ "action": "auto",
+ "nonce": "myay5382e6k80",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 400,
+ "user": "Kyouru_chan14",
+ "display": "Lamiloey",
+ "state": "akun_salah",
+ "msg": "HP ini login sebagai @tpa, bukan tpafiw40",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_akun_salah.jpg"
+ ],
+ "at": "2026-12-31T02:31:36.650550+00:00"
+}
