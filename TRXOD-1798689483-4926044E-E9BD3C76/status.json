@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798689483-4926044E-E9BD3C76",
+ "action": "auto",
+ "nonce": "myb1hs41k2210",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 400,
+ "user": "creepergg5567",
+ "display": "Eggfinity",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 5000 → 4600",
+ "balance": 4600,
+ "nick": "Eggfinity",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "creepergg5567",
+ "to_nick": "Eggfinity",
+ "shots": [
+  "auto_01_cari_creepergg5567.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T04:06:50.249618+00:00"
+}
