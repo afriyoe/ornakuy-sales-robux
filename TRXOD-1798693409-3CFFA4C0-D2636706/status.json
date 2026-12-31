@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798693409-3CFFA4C0-D2636706",
+ "action": "auto",
+ "nonce": "myb3mtjd4jn5a",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 500,
+ "user": "xyus0231",
+ "display": "666YoussDotzVHL",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1100 → 600",
+ "balance": 600,
+ "nick": "666YoussDotzVHL",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "xyus0231",
+ "to_nick": "666YoussDotzVHL",
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_cari_xyus0231.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T05:06:36.654417+00:00"
+}
