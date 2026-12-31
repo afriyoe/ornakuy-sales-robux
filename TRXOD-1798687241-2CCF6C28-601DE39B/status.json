@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798687241-2CCF6C28-601DE39B",
+ "action": "auto",
+ "nonce": "myazzie5sur3k",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "dila_168987",
+ "display": "RSNF_EVADE",
+ "state": "periksa",
+ "msg": "Robux tidak keluar (saldo tetap 400) — kemungkinan limit akun pembeli, cek manual. Layar: © 400 · Send Robux · You have exceeded your monthly limit for · sending Robux. Check back in later to try again",
+ "balance": 400,
+ "nick": "RSNF_EVADE",
+ "same": true,
+ "retry": false,
+ "to_user": "dila_168987",
+ "to_nick": "RSNF_EVADE",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_dila_168987.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-31T03:27:35.559962+00:00"
+}
