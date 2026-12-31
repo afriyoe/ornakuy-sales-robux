@@ -1,0 +1,20 @@
+{
+ "order": "CEK-SALDO-NYFKTEV1-12312043",
+ "action": "saldo_all",
+ "nonce": "cekmyc17lr4",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "saldo",
+ "balances": {
+  "respinedekos": 399
+ },
+ "msg": "Cek saldo: respinedekos 399\n\n📊 **Rekap**\n• respinedekos · saldo 399 · limit 400",
+ "retry": false,
+ "shots": [
+  "saldo_all_01_cek_saldo.jpg"
+ ],
+ "at": "2026-12-31T20:45:13.184022+00:00"
+}
