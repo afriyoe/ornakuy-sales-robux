@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798696495-0D828E62-DA7D2C18",
+ "action": "auto",
+ "nonce": "myb5jkndcy980",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 1000,
+ "user": "Jeremiah_Masako86",
+ "display": "MasakoSerenceng",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 3799 → 2799",
+ "balance": 2799,
+ "nick": "MasakoSerenceng",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Jeremiah_Masako86",
+ "to_nick": "MasakoSerenceng",
+ "shots": [
+  "auto_01_cari_Jeremiah_Masako86.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:00:01.969765+00:00"
+}
