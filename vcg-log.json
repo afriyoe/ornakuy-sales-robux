@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-27T09:54:08.550Z",
-  "order": "TRXOD-1798167889-05B00D7C-FF7007F4",
-  "step": "chat-ulang",
-  "ok": false,
-  "msg": "SS BELUM TERKIRIM (percobaan 5): VCGamers 400: get store: store is not valid. — dicoba lagi otomatis"
- },
- {
   "at": "2026-12-27T09:54:18.206Z",
   "order": "TRXOD-1798168415-35173EC1-3A9F3E0E",
   "step": "kirim-ulang",
@@ -415,6 +408,13 @@
  {
   "at": "2026-12-31T02:54:55.963Z",
   "order": "TRXOD-1798685163-7F3452DA-1A165306",
+  "step": "chat-lim",
+  "ok": true,
+  "msg": "kirim ulang: bukti + pesan terkirim"
+ },
+ {
+  "at": "2026-12-31T03:01:19.772Z",
+  "order": "TRXOD-1798685510-F4796101-57ED4E3F",
   "step": "chat-lim",
   "ok": true,
   "msg": "kirim ulang: bukti + pesan terkirim"
