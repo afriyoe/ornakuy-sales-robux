@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA KUY — baca pesanan VCGamers
 // @namespace    afriyoe.ornakuy
-// @version      7.1
+// @version      7.2
 // @updateURL    https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/ornakuy-sales-robux/main/tools/vcgamers-pesanan.user.js
 // @description  Membaca pesanan "Perlu Diproses" di seller VCGamers tiap 1 menit, mengirimnya ke antrian kirim Robux (dashboard Sales Robux), dan menandai pesanan terkirim setelah Robux-nya sampai.
@@ -807,7 +807,7 @@ Aturan:
     if (!x || !(x.order || order)) return 'Pembeli ini tidak punya pesanan aktif yang tercatat (mungkin pesanan lama/sudah selesai).';
     const st = x.status || 'baru', lim = GM_getValue('limAt', {})[x.order || order];
     const ket = st === 'terkirim' ? 'Robux SUDAH terkirim ke akun pembeli' + (x.msg ? ` (${String(x.msg).slice(0, 80)})` : '')
-      : st === 'tertahan' ? `akun pembeli kena LIMIT penerimaan Robux dari Roblox, Robux BELUM terkirim & pesanan belum diproses${lim ? `; sudah ditunggu ${Math.round((Date.now() - lim) / 60000)} menit dari maks ${Math.round(LIMIT_WAIT / 60000)} menit, robot coba kirim ulang berkala` : ''}. Solusi: aktifkan keamanan 2 langkah (2FA) di akun Roblox lalu cek apakah limitnya naik jadi 5000, kalau sudah kabari biar dikirim ulang; ATAU pembeli boleh langsung ajukan komplain untuk refund uangnya penuh`
+      : st === 'tertahan' ? `akun pembeli kena LIMIT penerimaan Robux dari Roblox, jadi Robux TIDAK terkirim (saldo pembeli aman). Solusi: aktifkan keamanan 2 langkah (2FA) di akun Roblox lalu cek apakah limitnya naik jadi 5000, kalau sudah kabari admin; ATAU ajukan komplain di VCGamers supaya uangnya direfund penuh`
       : ['tidak_ketemu', 'tim'].includes(st) ? 'username Roblox pembeli tidak ketemu saat dicari / sedang dicek tim, perlu screenshot profil Roblox yang kelihatan username & nickname'
       : ['baru', 'menyiapkan', 'mengirim', 'siap'].includes(st) ? 'pesanan lagi di antrian pengiriman, Robux belum terkirim tapi sedang diproses (biasanya beberapa menit)'
       : 'pesanan lagi dicek admin (ada kendala teknis), Robux belum dipastikan terkirim';
@@ -1036,11 +1036,13 @@ Aturan:
           const st = await statusOf(o.order).catch(() => null);
           const fin = st && ['terkirim', 'tertahan'].includes(st.state);
           // ATURAN VCGamers: pesanan baru di-Proses SETELAH Robux benar-benar terkirim (tidak boleh "dikirim dulu baru diproses").
-          // Akun pembeli limit → kabari pembeli dulu (minta aktifkan 2FA), JANGAN Proses; robot mencoba kirim ulang berkala.
-          // Kalau setelah LIMIT_WAIT masih limit → baru Proses + minta pembeli ajukan komplain (refund dari kita).
+          // Akun pembeli limit → kabari pembeli dulu lewat chat, JANGAN Proses sebelum chat itu terkirim.
+          // Setelah chat limit (berisi arahan 2FA ATAU komplain untuk refund) terkirim → baru Proses.
           const limAt = GM_getValue('limAt', {});
           if (st && st.state === 'tertahan' && !limAt[o.order]) { limAt[o.order] = Date.now(); GM_setValue('limAt', limAt); }
-          const limLama = !!(st && st.state === 'tertahan' && Date.now() - limAt[o.order] >= LIMIT_WAIT);
+          // pembeli limit: kirim chat limit dulu (isi: aktifkan 2FA / cek limit 5000 ATAU ajukan komplain untuk refund),
+          // begitu chat itu terkirim → pesanan langsung di-Proses (tidak menunggu 2 jam)
+          const limLama = !!(st && st.state === 'tertahan' && GM_getValue('chatted', []).includes(o.order + '|lim'));
           if (st && st.state === 'tertahan' && !limLama) {
             if (!GM_getValue('chatted', []).includes(o.order + '|lim') && !chatQ[o.order + '|lim'])
               chatQ[o.order + '|lim'] = { ord: o.order, kind: 'lim', state: 'tertahan', bukti: st.bukti || '', member: o.member, n: 0, t: Date.now() };
@@ -1050,17 +1052,13 @@ Aturan:
           if (!sent && !limLama) continue;
           // 1) Proses lewat API (juga untuk yang tertahan, menjaga kecepatan kirim toko)
           let pok = false;
-          try { await apiProcess(o); pok = true; note(o.order, 'proses', true, (limLama ? 'limit > ' + Math.round(LIMIT_WAIT / 60000) + ' mnt, diproses → pembeli diminta komplain · ' : 'Robux sudah terkirim → ') + 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
+          try { await apiProcess(o); pok = true; note(o.order, 'proses', true, (limLama ? 'pembeli limit, chat limit & arahan komplain/refund sudah dikirim → ' : 'Robux sudah terkirim → ') + 'diproses (API)' + (d ? ` · percobaan ${d.n + 1}` : '')); }
           catch (e) {
             note(o.order, 'proses', false, `API: ${e.message} — coba lewat tombol`);
             try { note(o.order, 'proses', true, await markShipped(o.order)); pok = true; } catch (e2) { note(o.order, 'proses', false, e2.message); }
           }
           done[o.order] = { t: Date.now(), n: (d ? d.n : 0) + 1, ok: pok };
-          if (limLama) {
-            if (pok && !GM_getValue('chatted', []).includes(o.order + '|komp') && !chatQ[o.order + '|komp'])
-              chatQ[o.order + '|komp'] = { ord: o.order, kind: 'komp', state: 'tertahan', bukti: '', member: o.member, n: 0, t: Date.now() };
-            continue;
-          }
+          if (limLama) continue;   // chat limit + arahan komplain/refund sudah terkirim sebelum diproses
           if (!GM_getValue('chatted', []).includes(o.order) && !chatQ[o.order])
             chatQ[o.order] = { state: 'terkirim', bukti: (st && st.bukti) || '', member: o.member, n: 0, t: Date.now() };
         }
