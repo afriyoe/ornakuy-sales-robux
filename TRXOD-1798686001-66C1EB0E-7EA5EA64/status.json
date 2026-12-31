@@ -1,9 +1,9 @@
 {
  "order": "TRXOD-1798686001-66C1EB0E-7EA5EA64",
  "action": "auto",
- "nonce": "myaznx68qw546",
+ "nonce": "myb1a9gs5n72z",
  "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew329",
+ "account": "Uafiew330",
  "robux": 1000,
  "user": "Zezizee1",
  "display": "Zezizee1",
@@ -11,12 +11,12 @@
  "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zezizee1 / limauu)",
  "retry": false,
  "shots": [
-  "auto_01_cek_saldo.jpg",
+  "auto_01_daftar_akun.jpg",
   "auto_02_cari_zezizee1.jpg",
   "auto_03_cari_zezizee.jpg",
   "auto_04_cari_ezizee1.jpg",
   "auto_05_cari_limauu.jpg",
   "auto_06_tidak_ketemu.jpg"
  ],
- "at": "2026-12-31T03:18:55.309545+00:00"
+ "at": "2026-12-31T04:03:55.001512+00:00"
 }
