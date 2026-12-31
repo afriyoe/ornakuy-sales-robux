@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798697801-4F99FB69-43DF4BA8",
+ "action": "auto",
+ "nonce": "myb68uf0lwzdv",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 1000,
+ "user": "HARUTYAxZat",
+ "display": "Aruuu",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 1099 → 1099",
+ "balance": 1099,
+ "nick": "Aruuu",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "HARUTYAxZat",
+ "to_nick": "Aruuu",
+ "shots": [
+  "auto_01_cari_HARUTYAxZat.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:19:30.591078+00:00"
+}
