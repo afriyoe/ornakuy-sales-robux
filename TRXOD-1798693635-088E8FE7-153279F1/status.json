@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798693635-088E8FE7-153279F1",
+ "action": "auto",
+ "nonce": "myb3sd5uk1kws",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 500,
+ "user": "tothepixel",
+ "display": "JoblessToT",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 600 → 100",
+ "balance": 100,
+ "nick": "JoblessToT",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "tothepixel",
+ "to_nick": "JoblessToT",
+ "shots": [
+  "auto_01_cari_tothepixel.jpg",
+  "auto_02_cari_tothepixe.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T05:10:48.257730+00:00"
+}
