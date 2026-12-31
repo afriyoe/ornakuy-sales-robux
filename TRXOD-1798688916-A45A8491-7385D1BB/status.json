@@ -1,22 +1,27 @@
 {
  "order": "TRXOD-1798688916-A45A8491-7385D1BB",
  "action": "auto",
- "nonce": "myb0yh60kf79u",
- "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew329",
+ "nonce": "myb1nl4nibkj7",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
  "robux": 1000,
- "user": "Unknowplayer_134",
+ "user": "unknowplayer_134",
  "display": "SNOWMAN",
- "state": "tidak_ketemu",
- "msg": "Layar konfirmasi tidak menunjukkan @unknowplayer_134 (terbaca: , KirimRobux, Bergabungpada2025, (® Kirim Robux, © 1.300, SNOWMAN, as 0 Teman bersama @ Bergabung pada 2025)",
- "balance": 1300,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: This user can't receive this amount right now · saldo 3199 → 3199",
+ "balance": 3199,
+ "nick": "SNOWMAN",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "unknowplayer_134",
  "to_nick": "SNOWMAN",
  "shots": [
-  "auto_01_cari_unknowplayer_134.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_cek_username.jpg"
+  "auto_01_cek_saldo.jpg",
+  "auto_02_cari_unknowplayer_134.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-31T03:51:04.965686+00:00"
+ "at": "2026-12-31T04:11:57.739571+00:00"
 }
