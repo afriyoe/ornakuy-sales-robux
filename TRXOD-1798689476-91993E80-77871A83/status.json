@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798689476-91993E80-77871A83",
+ "action": "auto",
+ "nonce": "myb1d9inmqt7g",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "fhsae21",
+ "robux": 400,
+ "user": "cewek_lucu12345",
+ "display": "cewek_manja",
+ "state": "periksa",
+ "msg": "Robux tidak keluar (saldo tetap 400) — kemungkinan limit akun pembeli, cek manual. Layar: © 400 · Send Robux · You have exceeded your monthly limit for · sending Robux. Check back in later to try again",
+ "balance": 400,
+ "nick": "cewek_manja",
+ "same": true,
+ "retry": false,
+ "to_user": "cewek_lucu12345",
+ "to_nick": "cewek_manja",
+ "shots": [
+  "auto_01_cari_cewek_lucu12345.jpg",
+  "auto_02_cari_cewek_lucu1234.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2026-12-31T04:05:18.237020+00:00"
+}
