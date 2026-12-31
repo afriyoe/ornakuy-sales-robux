@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798686288-11608DE2-751C40E1",
+ "action": "auto",
+ "nonce": "myazebrggaolk",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "no_name99284",
+ "display": "georvy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4000 → 3500",
+ "balance": 3500,
+ "nick": "georvy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "no_name99284",
+ "to_nick": "georvy",
+ "shots": [
+  "auto_01_cari_no_name99284.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T03:07:34.930915+00:00"
+}
