@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798692883-A03B6111-5D93F9A5",
+ "action": "auto",
+ "nonce": "myb3b89pvmvlc",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 1000,
+ "user": "ZIKRIE117",
+ "display": "XD_ZIK",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 1100 → 1100",
+ "balance": 1100,
+ "nick": "XD_ZIK",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "ZIKRIE117",
+ "to_nick": "XD_ZIK",
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_cari_ZIKRIE117.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T04:57:34.680095+00:00"
+}
