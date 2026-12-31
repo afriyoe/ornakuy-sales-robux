@@ -1,0 +1,23 @@
+{
+ "order": "TRXOD-1798699729-477ED27D-F701276C",
+ "action": "auto",
+ "nonce": "mybd9k969vmvq",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 2000,
+ "user": "krinaan17",
+ "display": "キラナ",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (krinaan17 / キラナ)",
+ "balance": 5199,
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_krinaan17.jpg",
+  "auto_03_cari_krinaan1.jpg",
+  "auto_04_cari_rinaan17.jpg",
+  "auto_05_cari_キラナ.jpg",
+  "auto_06_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-31T09:40:48.861979+00:00"
+}
