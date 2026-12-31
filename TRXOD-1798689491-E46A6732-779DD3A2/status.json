@@ -1,21 +1,28 @@
 {
  "order": "TRXOD-1798689491-E46A6732-779DD3A2",
  "action": "auto",
- "nonce": "myb1jhr9vnn9x",
+ "nonce": "myb28e2hulsvl",
  "pad": "ACP6BC9PNYFKTEV1",
  "account": "respinedekos",
  "robux": 1500,
  "user": "mmhdibnuh15",
  "display": "mmhdibnuh15",
- "state": "konfirmasi",
- "msg": "Username @mmhdibnuh15 ADA di Roblox, tapi display name-nya 'Manusia' — di pesanan 'mmhdibnuh15'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9428318367,
- "rbx_name": "mmhdibnuh15",
- "rbx_display": "Manusia",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 1,500 Robux · saldo 3199 → 1699",
+ "balance": 1699,
+ "nick": "Manusia",
+ "bukti": "auto_07_bukti.jpg",
  "retry": false,
+ "to_user": "mmhdibnuh15",
+ "to_nick": "Manusia",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_cek_saldo.jpg"
+  "auto_02_cek_saldo.jpg",
+  "auto_03_cari_mmhdibnuh15.jpg",
+  "auto_04_hasil_cari.jpg",
+  "auto_05_konfirmasi.jpg",
+  "auto_06_setelah_kirim.jpg",
+  "auto_07_bukti.jpg"
  ],
- "at": "2026-12-31T04:08:20.311523+00:00"
+ "at": "2026-12-31T04:29:40.846527+00:00"
 }
