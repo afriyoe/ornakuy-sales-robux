@@ -1,0 +1,15 @@
+{
+ "order": "CEK-SALDO-LBROWSER-MANUAL9o24",
+ "action": "saldo_all",
+ "nonce": "cekmyb19o24",
+ "pad": "MANUAL BROWSER",
+ "account": "gonoma118",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Error: /vsphone/api/padApi/asyncCmd: [2020] Instance not found",
+ "retry": true,
+ "shots": [],
+ "at": "2026-12-31T03:58:20.119439+00:00"
+}
