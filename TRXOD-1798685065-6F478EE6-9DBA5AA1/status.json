@@ -1,0 +1,28 @@
+{
+ "order": "TRXOD-1798685065-6F478EE6-9DBA5AA1",
+ "action": "auto",
+ "nonce": "myayolcyvhkwo",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 500,
+ "user": "Yorizxw",
+ "display": "Yorizxw",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux (saldo belum terbaca, dihitung 500 → 0)",
+ "balance": 0,
+ "nick": "Yorizxw",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Yorizxw",
+ "to_nick": "Yorizxw",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Yorizxw.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-31T02:49:53.546429+00:00"
+}
