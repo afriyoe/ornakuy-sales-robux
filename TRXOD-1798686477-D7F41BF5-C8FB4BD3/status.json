@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798686477-D7F41BF5-C8FB4BD3",
+ "action": "auto",
+ "nonce": "myazjm9ntec1s",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 800,
+ "user": "anesta_11",
+ "display": "NESSxDANN",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 3500 → 2700",
+ "balance": 2700,
+ "nick": "NESSxDANN",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "anesta_11",
+ "to_nick": "NESSxDANN",
+ "shots": [
+  "auto_01_cari_anesta_11.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T03:11:36.666027+00:00"
+}
