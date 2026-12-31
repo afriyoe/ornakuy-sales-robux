@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798685348-3F46008F-D341EBF8",
+ "action": "auto",
+ "nonce": "myaz0uuqsrtez",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 1000,
+ "user": "nyunyilnyu",
+ "display": "chaozz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.000 Robux · saldo 5000 → 4000",
+ "balance": 4000,
+ "nick": "chaozz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "nyunyilnyu",
+ "to_nick": "chaozz",
+ "shots": [
+  "auto_01_cari_nyunyilnyu.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T02:57:22.779976+00:00"
+}
