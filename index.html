@@ -550,6 +550,10 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     // tanggal yang terbaca sebagai objek Date dari spreadsheet ("Thu Dec 24 2026 …" / ISO) → kembalikan ke YYYY-MM-DD (WIB)
     ['sales','payouts'].forEach(k => db[k].forEach(r => { const t = r.tanggal; if (t == null || t === '' || /^\d{4}-\d{2}-\d{2}$/.test(String(t))) return;
       const d = new Date(t); if (isNaN(d)) return; r.tanggal = d.toLocaleDateString('sv', { timeZone: 'Asia/Jakarta' }); cleaned++; }));
+    // koreksi pengirim pesanan yang dulu dikirim manual di luar dashboard (dicocokkan pemilik, 31 Des) — hanya mengisi yang masih kosong
+    { const FIX = { 'TRXOD-1798217231-9DE1F507-0D81A2EE': '@Haffiw16', 'TRXOD-1798291095-03662262-AC9B4FAB': '@gonoma118',
+        'ORNA-ROBUX-20261227-114705-8FD130': '@gonoma118', 'ORNA-ROBUX-20261227-011056-07011D': '@gonoma118' };
+      db.sales.forEach(r => { const f = FIX[String(r.idPesanan || '').trim().toUpperCase()]; if (f && !String(r.pengirim || '').trim()){ r.pengirim = f; cleaned++; } }); }
     // penjualan dobel (ID pesanan sama tercatat >1x) → sisakan satu: yang tanggalnya paling awal
     { const best = new Map();
       db.sales.forEach((r, i) => { const k = String(r.idPesanan || '').trim().toUpperCase(); if (!k) return;
