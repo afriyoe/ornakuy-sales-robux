@@ -1,0 +1,17 @@
+{
+ "order": "TRXOD-1798702148-C2612341-488E9D4C",
+ "action": "auto",
+ "nonce": "mybfbah10zk0o",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "tamquanlech04",
+ "robux": 400,
+ "user": "zenKAGEN0U",
+ "display": "Chito",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "auto_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-31T10:32:53.004513+00:00"
+}
