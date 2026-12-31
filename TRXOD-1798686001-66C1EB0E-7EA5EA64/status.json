@@ -1,18 +1,22 @@
 {
  "order": "TRXOD-1798686001-66C1EB0E-7EA5EA64",
  "action": "auto",
- "nonce": "myaz8qn5yep0d",
+ "nonce": "myaznx68qw546",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "Uafiew329",
  "robux": 1000,
  "user": "Zezizee1",
  "display": "Zezizee1",
- "state": "konfirmasi",
- "msg": "Username @zezizee1 ADA di Roblox, tapi display name-nya 'limauu' — di pesanan 'Zezizee1'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 9445625833,
- "rbx_name": "zezizee1",
- "rbx_display": "limauu",
+ "state": "tidak_ketemu",
+ "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (zezizee1 / limauu)",
  "retry": false,
- "shots": [],
- "at": "2026-12-31T03:01:56.940495+00:00"
+ "shots": [
+  "auto_01_cek_saldo.jpg",
+  "auto_02_cari_zezizee1.jpg",
+  "auto_03_cari_zezizee.jpg",
+  "auto_04_cari_ezizee1.jpg",
+  "auto_05_cari_limauu.jpg",
+  "auto_06_tidak_ketemu.jpg"
+ ],
+ "at": "2026-12-31T03:18:55.309545+00:00"
 }
