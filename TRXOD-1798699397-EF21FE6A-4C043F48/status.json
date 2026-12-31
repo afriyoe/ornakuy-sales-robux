@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798699397-EF21FE6A-4C043F48",
+ "action": "auto",
+ "nonce": "myb7gsbo84wz8",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "panjul_0111",
+ "display": "panjul",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 1301 → 801",
+ "balance": 801,
+ "nick": "panjul",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "panjul_0111",
+ "to_nick": "panjul",
+ "shots": [
+  "auto_01_cari_panjul_0111.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:53:48.225087+00:00"
+}
