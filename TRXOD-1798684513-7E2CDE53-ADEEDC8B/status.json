@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798684513-7E2CDE53-ADEEDC8B",
+ "action": "auto",
+ "nonce": "myaybyfgkevu4",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 800,
+ "user": "erikaaaaa_202",
+ "display": "Erikaaaaa_202",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5000 → 4200",
+ "balance": 4200,
+ "nick": "erikaaaaa_202",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "erikaaaaa_202",
+ "to_nick": "erikaaaaa_202",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_erikaaaaa_202.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T02:38:36.028458+00:00"
+}
