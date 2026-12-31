@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798699105-5169E724-C764B88A",
+ "action": "auto",
+ "nonce": "myb78fy1uiuec",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 400,
+ "user": "adam11223494",
+ "display": "adam11223494",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 2201 → 1801",
+ "balance": 1801,
+ "nick": "adam11223494",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "adam11223494",
+ "to_nick": "adam11223494",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_adam11223494.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:48:13.578068+00:00"
+}
