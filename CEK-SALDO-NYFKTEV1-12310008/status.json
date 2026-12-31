@@ -1,0 +1,17 @@
+{
+ "order": "CEK-SALDO-NYFKTEV1-12310008",
+ "action": "saldo_all",
+ "nonce": "cekmyat32pw",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "tpafiw40",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "saldo_all_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-31T00:09:47.307271+00:00"
+}
