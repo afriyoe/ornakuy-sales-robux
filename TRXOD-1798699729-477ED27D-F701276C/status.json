@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1798699729-477ED27D-F701276C",
- "action": "auto",
- "nonce": "mybf8pzosz3tu",
- "pad": "ACP6C3A0GKFZ4EBI",
- "account": "tamquanlech04",
- "robux": 2000,
- "user": "krinaan17",
- "display": "キラナ",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
- "shots": [
-  "auto_01_gagal_beranda.jpg"
- ],
- "at": "2026-12-31T10:30:53.024960+00:00"
-}
+{"order":"TRXOD-1798699729-477ED27D-F701276C","state":"terkirim","bukti":"bukti_tim.png","account":"tamquanlech03 (borrow)","pad":"MANUAL HP","manual":true,"by":"yori","at":"2026-12-31T11:03:26.989Z","to_user":"krinaan17","user":"krinaan17","display":"キラナ","amount":2000,"msg":"Dikirim manual oleh tim (yori) ke @krinaan17"}
