@@ -1797,7 +1797,15 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   const remoteEmpty = d => TABLE_KEYS.every(k => !(d[k] || []).length);
   const tablesJson = d => JSON.stringify(TABLE_KEYS.map(k => d[k] || []));
 
-  function applyRemote(d){
+  // 🛡 PENGAMAN DATA SALES: jangan pernah menyusutkan Sales besar-besaran secara otomatis.
+  // (31 Des: Sales tinggal 260 baris — spreadsheet sempat terbaca/tergabung kosong lalu ikut tersimpan.)
+  const salesShrinkBad = (from, to) => { const a = (from || []).length, b = (to || []).length; return a - b > 30 && b < a * 0.8; };
+  class SalesGuard extends Error {}
+  function applyRemote(d, force){
+    if (!force && salesShrinkBad(db.sales, d.sales)){
+      setSync('error', `Dibatalkan: data penjualan akan berkurang dari ${db.sales.length} jadi ${(d.sales || []).length} baris — tidak disimpan otomatis. Cek spreadsheet / hubungi admin.`);
+      throw new SalesGuard('sales menyusut');
+    }
     autoBackup(d);
     db = { ...blank(), ...db, sales: d.sales || [], payouts: d.payouts || [], accounts: d.accounts || [],
       snapshots: (d.snapshots && d.snapshots.length) ? d.snapshots : db.snapshots, settings: mergeSettings(db.settings, d.settings || {}) };
@@ -1820,7 +1828,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       const phJ = x => JSON.stringify(['vsPhones', 'timHooks', 'ownHooks'].map(k => ((x.settings || {})[k]) || []));
       if (tablesJson(d) !== tablesJson(db) || phJ(mergeRemote(d)) !== phJ(db)) applyRemote(d);
       rememberIds(d); setSync('ok');
-    } catch(e){ setSync('error', netErr(e)); }
+    } catch(e){ if (!(e instanceof SalesGuard)) setSync('error', netErr(e)); }
   }
   async function push(){
     if (!connected()) return;
@@ -1828,11 +1836,13 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     const v = dirty.ver;
     try {
       const d = await apiGet();
+      // spreadsheet terbaca tanpa Sales padahal di browser ada banyak → anggap gagal baca, JANGAN timpa
+      if (!(d.sales || []).length && db.sales.length > 30){ st.pending = false; setSync('error', 'Dibatalkan: tab Sales di spreadsheet terbaca kosong — data tidak disimpan supaya tidak tertimpa. Coba lagi nanti.'); return; }
       if (!remoteEmpty(d)){ const m = mergeRemote(d); if (tablesJson(m) !== tablesJson(db)) applyRemote(m); }
       const rs = (d.sales || []).length, ls = db.sales.length;
       if (rs - ls > 30 && ls < rs * 0.8){ st.pending = false; setSync('error', `Dibatalkan: data penjualan di browser ini (${ls}) jauh lebih sedikit dari spreadsheet (${rs}) — refresh halaman (Ctrl+Shift+R)`); return; }
       await apiSave(); rememberIds(db); st.at = new Date(); st.trusted = true; st.pending = false; clearDirty(v); setSync('ok'); if (isDirty()) schedulePush(); }
-    catch(e){ st.pending = false; setSync('error', netErr(e)); }
+    catch(e){ st.pending = false; if (!(e instanceof SalesGuard)) setSync('error', netErr(e)); }
   }
   // setiap perubahan lokal → kirim otomatis (hanya setelah data spreadsheet pernah dimuat / dikirim di sesi ini)
   function schedulePush(){
@@ -1877,7 +1887,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
       $('#cfGo').onclick = async () => { $('#cfGo').disabled = true; $('#cfGo').textContent = 'Memproses…'; await fn(); openSync(); };
     };
     $('#syncLoad').onclick = () => confirmThen('Muat dari spreadsheet?', 'Data di halaman ini akan <b>diganti</b> dengan isi spreadsheet.',
-      async () => { try { const d = await apiGet(); st.trusted = true; st.at = new Date(); applyRemote(d); setSync('ok'); toast('Data dimuat dari spreadsheet'); } catch(e){ setSync('error', netErr(e)); } });
+      async () => { try { const d = await apiGet(); st.trusted = true; st.at = new Date(); applyRemote(d, true); setSync('ok'); toast('Data dimuat dari spreadsheet'); } catch(e){ setSync('error', netErr(e)); } });
     $('#syncSend').onclick = () => confirmThen('Kirim semua data?', 'Isi spreadsheet akan <b>ditimpa</b> dengan semua data di halaman ini.',
       async () => { await push(); if (st.state === 'ok') toast('Semua data terkirim'); });
     $('#syncCopy').onclick = async () => {
