@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1798702148-C2612341-488E9D4C",
- "action": "auto",
- "nonce": "mybfdyqnnlea2",
- "pad": "ACP6C3A0GKFZ4EBI",
- "account": "tamquanlech04",
- "robux": 400,
- "user": "zenKAGEN0U",
- "display": "Chito",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
- "shots": [
-  "auto_01_gagal_beranda.jpg"
- ],
- "at": "2026-12-31T10:34:55.654240+00:00"
-}
+{"order":"TRXOD-1798702148-C2612341-488E9D4C","state":"terkirim","bukti":"bukti_tim.png","account":"tamquanlech03 (borrow)","pad":"MANUAL HP","manual":true,"by":"yori","at":"2026-12-31T11:09:41.513Z","to_user":"zenKAGEN0U","user":"zenKAGEN0U","display":"Chito","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @zenKAGEN0U"}
