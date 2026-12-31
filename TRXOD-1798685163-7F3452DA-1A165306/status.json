@@ -1,0 +1,29 @@
+{
+ "order": "TRXOD-1798685163-7F3452DA-1A165306",
+ "action": "auto",
+ "nonce": "myaytyr19ex58",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 800,
+ "user": "garenaff12353",
+ "display": "V2NOM",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5000 → 5000",
+ "balance": 5000,
+ "nick": "V2NOM",
+ "bukti": "auto_08_bukti.jpg",
+ "retry": false,
+ "to_user": "garenaff12353",
+ "to_nick": "V2NOM",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_garenaff12353.jpg",
+  "auto_03_cari_garenaff1235.jpg",
+  "auto_04_cari_arenaff12353.jpg",
+  "auto_05_hasil_cari.jpg",
+  "auto_06_konfirmasi.jpg",
+  "auto_07_setelah_kirim.jpg",
+  "auto_08_bukti.jpg"
+ ],
+ "at": "2026-12-31T02:54:41.863411+00:00"
+}
