@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798700015-D7B8F676-3FDA443F",
+ "action": "auto",
+ "nonce": "myb7lasi4ave8",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 400,
+ "user": "LXLANCE7",
+ "display": "yupsssz",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 801 → 401",
+ "balance": 401,
+ "nick": "yupsssz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "LXLANCE7",
+ "to_nick": "yupsssz",
+ "shots": [
+  "auto_01_cari_LXLANCE7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:57:01.331561+00:00"
+}
