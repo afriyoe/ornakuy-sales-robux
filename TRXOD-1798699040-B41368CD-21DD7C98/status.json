@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798699040-B41368CD-21DD7C98",
+ "action": "auto",
+ "nonce": "myb73x661xz21",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 500,
+ "user": "pluviy0w",
+ "display": "leyshaa",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 699 → 199",
+ "balance": 199,
+ "nick": "leyshaa",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "pluviy0w",
+ "to_nick": "leyshaa",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_pluviy0w.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:44:33.377039+00:00"
+}
