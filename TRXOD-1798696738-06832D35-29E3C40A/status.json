@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798696738-06832D35-29E3C40A",
+ "action": "auto",
+ "nonce": "myb5n8ptv96b3",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 400,
+ "user": "Xz_BUILDERVBHYPERZBL",
+ "display": "yey_ava",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2799 → 2399",
+ "balance": 2399,
+ "nick": "yey_ava",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Xz_BUILDERVBHYPERZBL",
+ "to_nick": "yey_ava",
+ "shots": [
+  "auto_01_cari_Xz_BUILDERVBHYPERZBL.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:02:58.182388+00:00"
+}
