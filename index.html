@@ -2609,7 +2609,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
   // 🔍 CEK SALDO HP MANUAL — hanya lewat tombol (tidak pernah otomatis). Robot cuma membaca saldo, tidak mengirim Robux.
   const cekManualRun = {};
   async function cekSaldoManual(pad){
-    if (!pad) return toast('Isi kode pad HP ini dulu');
+    if (!isPadCode(pad)) return toast('HP ini bukan VSPhone (dipakai lewat browser) — saldonya tidak bisa dicek robot');
     if (!kcfg.token) return toast('Token GitHub belum diisi di perangkat ini');
     if (cekManualRun[pad]) return toast('Cek saldo HP ini sedang berjalan…');
     if (padBusy(pad)) return toast('HP sedang dipakai robot, coba lagi nanti');
@@ -2636,7 +2636,8 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
     } catch(e){ toast('Cek saldo gagal: ' + e.message); }
     finally { delete cekManualRun[pad]; renderAll(); }
   }
-  const cekManualBtn = p => p.manual && p.pad ? `<button class="btn sm" style="padding:2px 8px;margin-top:3px" data-cekman="${esc(p.pad)}" ${cekManualRun[p.pad] ? 'disabled' : ''}>${cekManualRun[p.pad] ? '⏳ Mengecek…' : '🔍 Cek saldo'}</button>` : '';
+  const isPadCode = pad => /^[A-Z0-9]{12,24}$/.test(String(pad || '').trim());   // kode VSPhone asli (bukan "MANUAL BROWSER")
+  const cekManualBtn = p => p.manual && isPadCode(p.pad) ? `<button class="btn sm" style="padding:2px 8px;margin-top:3px" data-cekman="${esc(p.pad)}" ${cekManualRun[p.pad] ? 'disabled' : ''}>${cekManualRun[p.pad] ? '⏳ Mengecek…' : '🔍 Cek saldo'}</button>` : '';
   document.addEventListener('click', e => { const b = e.target.closest('[data-cekman]'); if (b) cekSaldoManual(b.dataset.cekman); });
   async function reconTick(){
     if (!isLeader || !kcfg.token) return;
