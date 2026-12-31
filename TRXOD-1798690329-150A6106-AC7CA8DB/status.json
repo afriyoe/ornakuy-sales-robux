@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798690329-150A6106-AC7CA8DB",
+ "action": "auto",
+ "nonce": "myb1swuc8e5l7",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 2000,
+ "user": "DeonnBahtera",
+ "display": "deon",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 3100 → 1100",
+ "balance": 1100,
+ "nick": "deon",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "DeonnBahtera",
+ "to_nick": "deon",
+ "shots": [
+  "auto_01_cari_DeonnBahtera.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T04:14:54.647422+00:00"
+}
