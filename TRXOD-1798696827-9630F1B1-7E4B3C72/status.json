@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798696827-9630F1B1-7E4B3C72",
+ "action": "auto",
+ "nonce": "myb5qu4m5btnb",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 500,
+ "user": "Ahmad_15231",
+ "display": "Afhad_102938",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2399 → 1899",
+ "balance": 1899,
+ "nick": "Afhad_102938",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ahmad_15231",
+ "to_nick": "Afhad_102938",
+ "shots": [
+  "auto_01_cari_Ahmad_15231.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:05:45.248200+00:00"
+}
