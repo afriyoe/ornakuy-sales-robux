@@ -1,0 +1,18 @@
+{
+ "order": "TRXOD-1798696940-81686464-7B7F8A9D",
+ "action": "auto",
+ "nonce": "myb5ulucddh8d",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 400,
+ "user": "GEN",
+ "display": "Yt_Nasszhh",
+ "state": "konfirmasi",
+ "msg": "Username @Gen ADA di Roblox, tapi display name-nya 'Gen' — di pesanan 'Yt_Nasszhh'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 250373,
+ "rbx_name": "Gen",
+ "rbx_display": "Gen",
+ "retry": false,
+ "shots": [],
+ "at": "2026-12-31T06:06:46.043630+00:00"
+}
