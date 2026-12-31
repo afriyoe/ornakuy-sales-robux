@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798688280-5E8FBADB-934D539D",
+ "action": "auto",
+ "nonce": "myb0kk21z062b",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "GKRGR_Vegetto",
+ "display": "GKRGR_Vegetto",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1800 → 1300",
+ "balance": 1300,
+ "nick": "GKRGR_Vegetto",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "GKRGR_Vegetto",
+ "to_nick": "GKRGR_Vegetto",
+ "shots": [
+  "auto_01_cari_GKRGR_Vegetto.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T03:41:12.168436+00:00"
+}
