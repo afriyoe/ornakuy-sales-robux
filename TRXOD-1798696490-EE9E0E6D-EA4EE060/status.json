@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798696490-EE9E0E6D-EA4EE060",
+ "action": "auto",
+ "nonce": "myb5gru3gm5cm",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 400,
+ "user": "Elzioo_9",
+ "display": "zyO",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @Elzioo_9 (terbaca: , KirimRobux, Bergabungpada2025, (® Kirim Robux, © 3.799, zyO, @EIZi00_9)",
+ "balance": 3799,
+ "retry": false,
+ "to_user": "Elzioo_9",
+ "to_nick": "zyO",
+ "shots": [
+  "auto_01_cari_Elzioo_9.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_cek_username.jpg"
+ ],
+ "at": "2026-12-31T05:57:19.036253+00:00"
+}
