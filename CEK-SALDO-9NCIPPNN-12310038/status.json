@@ -1,0 +1,17 @@
+{
+ "order": "CEK-SALDO-9NCIPPNN-12310038",
+ "action": "saldo_all",
+ "nonce": "cekmyau5pe6",
+ "pad": "ACP67C7Y9NCIPPNN",
+ "account": "nelson529996",
+ "robux": 1,
+ "user": "",
+ "display": "",
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
+ "shots": [
+  "saldo_all_01_gagal_beranda.jpg"
+ ],
+ "at": "2026-12-31T00:39:43.395367+00:00"
+}
