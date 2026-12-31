@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798701312-B41B8E48-3E414C99",
+ "action": "auto",
+ "nonce": "myb8cahekd59r",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 400,
+ "user": "SIGANTENG_KALEM74",
+ "display": "Kvicha_Kvaratskhelia",
+ "state": "akun_limit",
+ "msg": "Akun binned9264 melampaui batas harian kirim Robux (popup Roblox) · saldo 401 → 401",
+ "balance": 401,
+ "nick": "Kvicha_Kvaratskhelia",
+ "retry": false,
+ "to_user": "SIGANTENG_KALEM74",
+ "to_nick": "Kvicha_Kvaratskhelia",
+ "shots": [
+  "auto_01_cari_SIGANTENG_KALEM74.jpg",
+  "auto_02_cari_SIGANTENG_KALEM7.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_limit_harian.jpg",
+  "auto_07_cek_saldo.jpg"
+ ],
+ "at": "2026-12-31T07:19:24.882447+00:00"
+}
