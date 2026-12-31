@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798684849-46150858-0B2AEDEC",
+ "action": "auto",
+ "nonce": "myayjvnxpi1xs",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 2000,
+ "user": "Trunks_0224",
+ "display": "Trunks",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 2.000 Robux · saldo 4200 → 2200",
+ "balance": 2200,
+ "nick": "Trunks",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Trunks_0224",
+ "to_nick": "Trunks",
+ "shots": [
+  "auto_01_cari_Trunks_0224.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T02:43:53.572688+00:00"
+}
