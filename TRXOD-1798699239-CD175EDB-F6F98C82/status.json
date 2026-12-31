@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798699239-CD175EDB-F6F98C82",
+ "action": "auto",
+ "nonce": "myb7d59ij1a7u",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 500,
+ "user": "judannn_7",
+ "display": "TejanoBlue",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 500 Robux · saldo 1801 → 1301",
+ "balance": 1301,
+ "nick": "TejanoBlue",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "judannn_7",
+ "to_nick": "TejanoBlue",
+ "shots": [
+  "auto_01_cari_judannn_7.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T06:51:01.646214+00:00"
+}
