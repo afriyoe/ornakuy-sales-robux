@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798695878-810282CE-6D7CDCC7",
+ "action": "auto",
+ "nonce": "myb55ubkptjwq",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Tedking825",
+ "robux": 400,
+ "user": "Yanbee08",
+ "display": "Jlamprong",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 4999 → 4599",
+ "balance": 4599,
+ "nick": "Jlamprong",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "Yanbee08",
+ "to_nick": "Jlamprong",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_Yanbee08.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2026-12-31T05:50:06.690013+00:00"
+}
