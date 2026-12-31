@@ -1,17 +1,1 @@
-{
- "order": "TRXOD-1798673650-F674C624-3CC5B5A0",
- "action": "auto",
- "nonce": "myarw8yphiknm",
- "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
- "robux": 500,
- "user": "denpy23",
- "display": "denpy23",
- "state": "gagal",
- "msg": "Beranda Roblox tidak terbuka",
- "retry": true,
- "shots": [
-  "auto_01_gagal_beranda.jpg"
- ],
- "at": "2026-12-30T23:37:21.200450+00:00"
-}
+{"order":"TRXOD-1798673650-F674C624-3CC5B5A0","state":"terkirim","bukti":"bukti_tim.jpg","account":"gonoma118","pad":"MANUAL BROWSER","manual":true,"by":"yori","at":"2026-12-31T02:22:25.136Z","to_user":"denpy23","user":"denpy23","display":"denpy23","amount":500,"msg":"Dikirim manual oleh tim (yori) ke @denpy23"}
