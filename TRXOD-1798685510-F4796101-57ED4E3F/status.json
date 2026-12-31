@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798685510-F4796101-57ED4E3F",
+ "action": "auto",
+ "nonce": "myaz48mjtzalr",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 800,
+ "user": "GKRGR_Vegetto",
+ "display": "GKRGR_Vegetto",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 4000 → 4000",
+ "balance": 4000,
+ "nick": "GKRGR_Vegetto",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "GKRGR_Vegetto",
+ "to_nick": "GKRGR_Vegetto",
+ "shots": [
+  "auto_01_cari_GKRGR_Vegetto.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2026-12-31T03:00:53.064204+00:00"
+}
