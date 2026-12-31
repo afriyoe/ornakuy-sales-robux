@@ -1,0 +1,22 @@
+{
+ "order": "TRXOD-1798688916-A45A8491-7385D1BB",
+ "action": "auto",
+ "nonce": "myb0yh60kf79u",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 1000,
+ "user": "Unknowplayer_134",
+ "display": "SNOWMAN",
+ "state": "tidak_ketemu",
+ "msg": "Layar konfirmasi tidak menunjukkan @unknowplayer_134 (terbaca: , KirimRobux, Bergabungpada2025, (® Kirim Robux, © 1.300, SNOWMAN, as 0 Teman bersama @ Bergabung pada 2025)",
+ "balance": 1300,
+ "retry": false,
+ "to_user": "unknowplayer_134",
+ "to_nick": "SNOWMAN",
+ "shots": [
+  "auto_01_cari_unknowplayer_134.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_cek_username.jpg"
+ ],
+ "at": "2026-12-31T03:51:04.965686+00:00"
+}
