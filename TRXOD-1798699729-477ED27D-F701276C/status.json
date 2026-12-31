@@ -1,23 +1,17 @@
 {
  "order": "TRXOD-1798699729-477ED27D-F701276C",
  "action": "auto",
- "nonce": "mybd9k969vmvq",
- "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew325",
+ "nonce": "mybf66awrokji",
+ "pad": "ACP6C3A0GKFZ4EBI",
+ "account": "tamquanlech03",
  "robux": 2000,
  "user": "krinaan17",
  "display": "キラナ",
- "state": "tidak_ketemu",
- "msg": "Tidak ada pengguna yang @username & nickname-nya cocok (krinaan17 / キラナ)",
- "balance": 5199,
- "retry": false,
+ "state": "gagal",
+ "msg": "Beranda Roblox tidak terbuka",
+ "retry": true,
  "shots": [
-  "auto_01_daftar_akun.jpg",
-  "auto_02_cari_krinaan17.jpg",
-  "auto_03_cari_krinaan1.jpg",
-  "auto_04_cari_rinaan17.jpg",
-  "auto_05_cari_キラナ.jpg",
-  "auto_06_tidak_ketemu.jpg"
+  "auto_01_gagal_beranda.jpg"
  ],
- "at": "2026-12-31T09:40:48.861979+00:00"
+ "at": "2026-12-31T10:28:52.042945+00:00"
 }
