@@ -1,18 +1,27 @@
 {
  "order": "TRXOD-1798684179-BD77B076-0FC625E0",
  "action": "auto",
- "nonce": "myay5382e6k80",
+ "nonce": "myay6zy5frxl1",
  "pad": "ACP6BC9PNYFKTEV1",
- "account": "tpafiw40",
+ "account": "fhsae21",
  "robux": 400,
- "user": "Kyouru_chan14",
+ "user": "Kyouru_Chan14",
  "display": "Lamiloey",
- "state": "akun_salah",
- "msg": "HP ini login sebagai @tpa, bukan tpafiw40",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · saldo 800 → 400",
+ "balance": 400,
+ "nick": "Lamiloey",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
+ "to_user": "Kyouru_Chan14",
+ "to_nick": "Lamiloey",
  "shots": [
   "auto_01_daftar_akun.jpg",
-  "auto_02_akun_salah.jpg"
+  "auto_02_cari_Kyouru_Chan14.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2026-12-31T02:31:36.650550+00:00"
+ "at": "2026-12-31T02:35:40.655446+00:00"
 }
