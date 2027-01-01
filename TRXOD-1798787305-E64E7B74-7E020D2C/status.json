@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798787305-E64E7B74-7E020D2C",
+ "action": "auto",
+ "nonce": "mycnrhtemi7ya",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 500,
+ "user": "nolepzzzs",
+ "display": "nolepzzzs",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1399 → 899",
+ "balance": 899,
+ "nick": "nolepzzzs",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "nolepzzzs",
+ "to_nick": "nolepzzzs",
+ "shots": [
+  "auto_01_cari_nolepzzzs.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:17:37.365258+00:00"
+}
