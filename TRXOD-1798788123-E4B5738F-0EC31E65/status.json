@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798788123-E4B5738F-0EC31E65",
+ "action": "auto",
+ "nonce": "mycodepyi0an2",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 1500,
+ "user": "chibiiz4",
+ "display": "imut",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.500 Robux · saldo 4300 → 2800",
+ "balance": 2800,
+ "nick": "imut",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "chibiiz4",
+ "to_nick": "imut",
+ "shots": [
+  "auto_01_cari_chibiiz4.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:34:28.601789+00:00"
+}
