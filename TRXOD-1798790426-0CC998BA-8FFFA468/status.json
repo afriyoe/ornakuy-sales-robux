@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798790426-0CC998BA-8FFFA468",
+ "action": "auto",
+ "nonce": "mycpfofgsig40",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "kucing_12345970",
+ "display": "ikyy",
+ "state": "akun_limit",
+ "msg": "Akun Uafiew329 melampaui batas harian kirim Robux (popup Roblox) · saldo 600 → 600",
+ "balance": 600,
+ "nick": "ikyy",
+ "retry": false,
+ "to_user": "kucing_12345970",
+ "to_nick": "ikyy",
+ "shots": [
+  "auto_01_cari_kucing_12345970.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_limit_harian.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2027-01-01T08:04:46.761047+00:00"
+}
