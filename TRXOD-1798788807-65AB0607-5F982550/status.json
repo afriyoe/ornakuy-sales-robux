@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798788807-65AB0607-5F982550",
+ "action": "auto",
+ "nonce": "mycoqnx0ni3uu",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "KetombeFiraun",
+ "display": "JhonXman",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 2000 → 1500",
+ "balance": 1500,
+ "nick": "JhonXman",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "KetombeFiraun",
+ "to_nick": "JhonXman",
+ "shots": [
+  "auto_01_cari_KetombeFiraun.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:44:39.271845+00:00"
+}
