@@ -1,0 +1,20 @@
+{
+ "order": "TRXOD-1798785962-F8BA4B47-F7A2149F",
+ "action": "auto",
+ "nonce": "mycmqx6453s7l",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 400,
+ "user": "The_safiya",
+ "display": "Tai_kambing123",
+ "state": "konfirmasi",
+ "msg": "Username @the_safiya ADA di Roblox, tapi display name-nya 'the_safiya' — di pesanan 'Tai_kambing123'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
+ "rbx_id": 2674004231,
+ "rbx_name": "the_safiya",
+ "rbx_display": "the_safiya",
+ "retry": false,
+ "shots": [
+  "auto_01_daftar_akun.jpg"
+ ],
+ "at": "2027-01-01T06:48:08.852961+00:00"
+}
