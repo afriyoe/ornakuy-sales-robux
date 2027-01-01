@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798781717-35B0E988-5B9BD078",
+ "action": "auto",
+ "nonce": "myck7pcdzc56v",
+ "pad": "ACP6BC9PNYFKTEV1",
+ "account": "respinedekos",
+ "robux": 400,
+ "user": "nakamiyo84",
+ "display": "DEXTERxMIGUEL",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux (saldo belum terbaca, dihitung 409 → 9)",
+ "balance": 9,
+ "nick": "DEXTERxMIGUEL",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "nakamiyo84",
+ "to_nick": "DEXTERxMIGUEL",
+ "shots": [
+  "auto_01_cari_nakamiyo84.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2027-01-01T05:39:28.344364+00:00"
+}
