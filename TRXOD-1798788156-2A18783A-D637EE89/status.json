@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798788156-2A18783A-D637EE89",
+ "action": "auto",
+ "nonce": "mycohe48k4x7l",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 400,
+ "user": "fandi125912",
+ "display": "fandi125912",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2800 → 2400",
+ "balance": 2400,
+ "nick": "fandi125912",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "fandi125912",
+ "to_nick": "fandi125912",
+ "shots": [
+  "auto_01_cari_fandi125912.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:37:36.508243+00:00"
+}
