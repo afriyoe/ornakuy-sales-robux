@@ -1,18 +1,1 @@
-{
- "order": "TRXOD-1798783398-098F6AFC-9ABCCC18",
- "action": "auto",
- "nonce": "mycldu2c3rgj8",
- "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew330",
- "robux": 400,
- "user": "Wan_er",
- "display": "@hinatachan1992",
- "state": "konfirmasi",
- "msg": "Username @wan_er ADA di Roblox, tapi display name-nya 'wan_er' — di pesanan '@hinatachan1992'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 763870072,
- "rbx_name": "wan_er",
- "rbx_display": "wan_er",
- "retry": false,
- "shots": [],
- "at": "2027-01-01T06:09:23.034548+00:00"
-}
+{"order":"TRXOD-1798783398-098F6AFC-9ABCCC18","state":"terkirim","bukti":"bukti_tim.png","account":"tamquanlech04 (borrow)","pad":"MANUAL HP","manual":true,"by":"yori","at":"2027-01-01T06:35:09.750Z","to_user":"hinatachan1992","user":"Wan_er","display":"@hinatachan1992","amount":400,"msg":"Dikirim manual oleh tim (yori) ke @hinatachan1992"}
