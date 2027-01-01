@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798787296-D5FC9996-64BB7F37",
+ "action": "auto",
+ "nonce": "mycnjqpww0efp",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 400,
+ "user": "Yanz44224",
+ "display": "Prince_Yanz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2299 → 1899",
+ "balance": 1899,
+ "nick": "Prince_Yanz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Yanz44224",
+ "to_nick": "Prince_Yanz",
+ "shots": [
+  "auto_01_cari_Yanz44224.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:11:23.611880+00:00"
+}
