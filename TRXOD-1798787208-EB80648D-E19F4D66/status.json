@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798787208-EB80648D-E19F4D66",
+ "action": "auto",
+ "nonce": "mycnnyybu5jul",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 500,
+ "user": "OOMMUDA95",
+ "display": "HAA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1899 → 1399",
+ "balance": 1399,
+ "nick": "HAA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "OOMMUDA95",
+ "to_nick": "HAA",
+ "shots": [
+  "auto_01_cari_OOMMUDA95.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:14:38.343247+00:00"
+}
