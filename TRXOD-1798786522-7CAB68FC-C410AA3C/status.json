@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798786522-7CAB68FC-C410AA3C",
+ "action": "auto",
+ "nonce": "mycn61qzbiqkg",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 400,
+ "user": "nadeem12509",
+ "display": "NADEEM_INDO",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2699 → 2299",
+ "balance": 2299,
+ "nick": "NADEEM_INDO",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "nadeem12509",
+ "to_nick": "NADEEM_INDO",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_nadeem12509.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:01:29.632157+00:00"
+}
