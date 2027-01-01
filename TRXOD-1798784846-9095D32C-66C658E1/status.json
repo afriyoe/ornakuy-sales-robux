@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798784846-9095D32C-66C658E1",
+ "action": "auto",
+ "nonce": "mycm2hbamduxx",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 800,
+ "user": "Hans_aan21",
+ "display": "LeonNescaffe",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 1400 → 600",
+ "balance": 600,
+ "nick": "LeonNescaffe",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Hans_aan21",
+ "to_nick": "LeonNescaffe",
+ "shots": [
+  "auto_01_cari_Hans_aan21.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:29:55.747240+00:00"
+}
