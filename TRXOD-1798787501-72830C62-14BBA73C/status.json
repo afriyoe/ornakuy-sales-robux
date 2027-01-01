@@ -1,26 +1,27 @@
 {
  "order": "TRXOD-1798787501-72830C62-14BBA73C",
  "action": "auto",
- "nonce": "mycnvhx2vv0ma",
+ "nonce": "myco07k5tz8sd",
  "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew325",
+ "account": "Uafiew329",
  "robux": 800,
  "user": "putribunga_070",
  "display": "Flowhispers",
- "state": "akun_limit",
- "msg": "Akun Uafiew325 melampaui batas harian kirim Robux (popup Roblox) · saldo 899 → 899",
- "balance": 899,
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5300 → 5300",
+ "balance": 5300,
  "nick": "Flowhispers",
+ "bukti": "auto_06_bukti.jpg",
  "retry": false,
  "to_user": "putribunga_070",
  "to_nick": "Flowhispers",
  "shots": [
-  "auto_01_cari_putribunga_070.jpg",
-  "auto_02_hasil_cari.jpg",
-  "auto_03_konfirmasi.jpg",
-  "auto_04_setelah_kirim.jpg",
-  "auto_05_limit_harian.jpg",
-  "auto_06_cek_saldo.jpg"
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_putribunga_070.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
  ],
- "at": "2027-01-01T07:21:03.081742+00:00"
+ "at": "2027-01-01T07:25:12.211235+00:00"
 }
