@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798787640-28199491-87AACECC",
+ "action": "auto",
+ "nonce": "myco9nkbwynq3",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "MATTSUN100086",
+ "display": "Vinz",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 4800 → 4300",
+ "balance": 4300,
+ "nick": "Vinz",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "MATTSUN100086",
+ "to_nick": "Vinz",
+ "shots": [
+  "auto_01_cari_MATTSUN100086.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:31:28.341045+00:00"
+}
