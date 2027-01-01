@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798789963-8BEC5A3F-444E75A4",
+ "action": "auto",
+ "nonce": "mycp848f8kwc1",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 400,
+ "user": "Ryvan_042",
+ "display": "Ryvan_042",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1000 → 600",
+ "balance": 600,
+ "nick": "Ryvan_042",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Ryvan_042",
+ "to_nick": "Ryvan_042",
+ "shots": [
+  "auto_01_cari_Ryvan_042.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:58:28.905836+00:00"
+}
