@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798788253-41F492FE-6A61F55A",
+ "action": "auto",
+ "nonce": "mycol2wx5y0wq",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 400,
+ "user": "erereaioncom",
+ "display": "V1NSS23",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2400 → 2000",
+ "balance": 2000,
+ "nick": "V1NSS23",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "erereaioncom",
+ "to_nick": "V1NSS23",
+ "shots": [
+  "auto_01_cari_erereaioncom.jpg",
+  "auto_02_cari_erereaionco.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:41:38.024896+00:00"
+}
