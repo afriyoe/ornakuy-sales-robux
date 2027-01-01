@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798785789-80F0518D-8147CE3F",
+ "action": "auto",
+ "nonce": "mycmnhyxhnmje",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 1700,
+ "user": "sayangadek0",
+ "display": "chillguy",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 1.700 Robux · saldo 4399 → 2699",
+ "balance": 2699,
+ "nick": "chillguy",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "sayangadek0",
+ "to_nick": "chillguy",
+ "shots": [
+  "auto_01_cari_sayangadek0.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:46:10.393070+00:00"
+}
