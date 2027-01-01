@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798786992-8892B208-0387D7E0",
  "action": "auto",
- "nonce": "mycnd45xe5nb2",
+ "nonce": "myco5qbfmakq7",
  "pad": "ACP6C3A0GKFF57H7",
- "account": "Uafiew325",
+ "account": "Uafiew329",
  "robux": 500,
  "user": "Haise0882",
  "display": "Nero_yoshhimura",
- "state": "konfirmasi",
- "msg": "Username @Haise0882 ADA di Roblox, tapi display name-nya 'Nero_yoshimura' — di pesanan 'Nero_yoshhimura'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 10454308436,
- "rbx_name": "Haise0882",
- "rbx_display": "Nero_yoshimura",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 5300 → 4800",
+ "balance": 4800,
+ "nick": "Nero_yoshimura",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2027-01-01T07:04:31.967102+00:00"
+ "to_user": "Haise0882",
+ "to_nick": "Nero_yoshimura",
+ "shots": [
+  "auto_01_cari_Haise0882.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:28:25.199170+00:00"
 }
