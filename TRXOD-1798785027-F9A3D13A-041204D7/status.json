@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798785027-F9A3D13A-041204D7",
+ "action": "auto",
+ "nonce": "mycmavqtuyyry",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew325",
+ "robux": 800,
+ "user": "aliarsya123",
+ "display": "Aliarsya123",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 800 Robux · saldo 5199 → 4399",
+ "balance": 4399,
+ "nick": "aliarsya123",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "aliarsya123",
+ "to_nick": "aliarsya123",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_aliarsya123.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:37:07.479767+00:00"
+}
