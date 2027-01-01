@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T07:31:50.096Z",
+ "at": "2027-01-01T07:34:45.008Z",
  "orders": [
   {
    "order": "TRXOD-1798788253-41F492FE-6A61F55A",
@@ -15,14 +15,6 @@
    "display": "fandi125912",
    "robux": 400,
    "pendapatan": 51456,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1798788123-E4B5738F-0EC31E65",
-   "user": "chibiiz4",
-   "display": "imut",
-   "robux": 1500,
-   "pendapatan": 192192,
    "deadline": 0
   },
   {
