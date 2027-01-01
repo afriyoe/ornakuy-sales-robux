@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798783938-D5BA016E-06B91EC2",
+ "action": "auto",
+ "nonce": "myclj7q5fxf2g",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 400,
+ "user": "Kayoko070",
+ "display": "Kayoo",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 2200 → 1800",
+ "balance": 1800,
+ "nick": "Kayoo",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "Kayoko070",
+ "to_nick": "Kayoo",
+ "shots": [
+  "auto_01_cari_Kayoko070.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:14:52.409114+00:00"
+}
