@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798784410-D54A47CF-A2533049",
+ "action": "auto",
+ "nonce": "myclt9sefvxcy",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 400,
+ "user": "ALFAN28448",
+ "display": "ALFAN28448",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 1800 → 1400",
+ "balance": 1400,
+ "nick": "ALFAN28448",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ALFAN28448",
+ "to_nick": "ALFAN28448",
+ "shots": [
+  "auto_01_cari_ALFAN28448.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:22:38.411551+00:00"
+}
