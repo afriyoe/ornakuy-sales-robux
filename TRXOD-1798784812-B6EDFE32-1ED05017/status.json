@@ -1,18 +1,26 @@
 {
  "order": "TRXOD-1798784812-B6EDFE32-1ED05017",
  "action": "auto",
- "nonce": "mycm1uiwetg2s",
+ "nonce": "mycm7mvnza0js",
  "pad": "ACP6C3A0GKFF57H7",
  "account": "Uafiew330",
  "robux": 400,
  "user": "adtyamldni",
  "display": "adtyamldni",
- "state": "konfirmasi",
- "msg": "Username @adtyamldni ADA di Roblox, tapi display name-nya 'ditt' — di pesanan 'adtyamldni'. Cek akunnya: kalau benar klik Sesuai (robot kirim otomatis)",
- "rbx_id": 11085622108,
- "rbx_name": "adtyamldni",
- "rbx_display": "ditt",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 600 → 600",
+ "balance": 600,
+ "nick": "ditt",
+ "bukti": "auto_05_bukti.jpg",
  "retry": false,
- "shots": [],
- "at": "2027-01-01T06:27:45.069990+00:00"
+ "to_user": "adtyamldni",
+ "to_nick": "ditt",
+ "shots": [
+  "auto_01_cari_adtyamldni.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:33:51.166202+00:00"
 }
