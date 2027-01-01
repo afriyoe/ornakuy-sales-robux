@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798789189-11321C22-B23EC48B",
+ "action": "auto",
+ "nonce": "mycou2ncc9o6n",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew329",
+ "robux": 500,
+ "user": "rajarawil",
+ "display": "JR_ARRA",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 500 Robux · saldo 1500 → 1000",
+ "balance": 1000,
+ "nick": "JR_ARRA",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "rajarawil",
+ "to_nick": "JR_ARRA",
+ "shots": [
+  "auto_01_cari_rajarawil.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T07:47:16.535067+00:00"
+}
