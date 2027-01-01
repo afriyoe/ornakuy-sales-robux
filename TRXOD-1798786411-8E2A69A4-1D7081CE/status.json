@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798786411-8E2A69A4-1D7081CE",
+ "action": "auto",
+ "nonce": "mycn1tg8zi8of",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 400,
+ "user": "tsani088",
+ "display": "ben_kikir",
+ "state": "terkirim",
+ "msg": "Terkirim — Kamu mengirim 400 Robux · saldo 600 → 200",
+ "balance": 200,
+ "nick": "ben_kikir",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "tsani088",
+ "to_nick": "ben_kikir",
+ "shots": [
+  "auto_01_cari_tsani088.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:57:20.448846+00:00"
+}
