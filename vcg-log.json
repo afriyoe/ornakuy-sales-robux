@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-31T05:50:24.401Z",
-  "order": "TRXOD-1798695878-810282CE-6D7CDCC7",
-  "step": "chat",
-  "ok": true,
-  "msg": "bukti + pesan terkirim"
- },
- {
   "at": "2026-12-31T05:52:59.167Z",
   "order": "TRXOD-1798696029-955BEC23-887D53CA",
   "step": "proses",
@@ -418,5 +411,12 @@
   "step": "chat-lim",
   "ok": true,
   "msg": "kirim ulang: bukti + pesan terkirim"
+ },
+ {
+  "at": "2027-01-01T06:01:18.822Z",
+  "order": "TRXOD-1798783078-B8560999-2B507A97",
+  "step": "proses",
+  "ok": true,
+  "msg": "pembeli limit, chat limit & arahan komplain/refund sudah dikirim → diproses (API)"
  }
 ]
