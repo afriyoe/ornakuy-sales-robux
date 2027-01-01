@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798781573-AE2BBE72-362A28BF",
+ "action": "auto",
+ "nonce": "myck6jdxc3pd2",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 1000,
+ "user": "fahmiii_aku",
+ "display": "ZLFH",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 5100 → 5100",
+ "balance": 5100,
+ "nick": "ZLFH",
+ "bukti": "auto_06_bukti.jpg",
+ "retry": false,
+ "to_user": "fahmiii_aku",
+ "to_nick": "ZLFH",
+ "shots": [
+  "auto_01_daftar_akun.jpg",
+  "auto_02_cari_fahmiii_aku.jpg",
+  "auto_03_hasil_cari.jpg",
+  "auto_04_konfirmasi.jpg",
+  "auto_05_setelah_kirim.jpg",
+  "auto_06_bukti.jpg"
+ ],
+ "at": "2027-01-01T05:38:05.165565+00:00"
+}
