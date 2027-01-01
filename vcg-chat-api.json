@@ -67,7 +67,7 @@
     "total": "number"
    }
   },
-  "at": "2026-12-31T05:17:15.268Z"
+  "at": "2027-01-01T06:53:34.618Z"
  },
  "GET apis.vcgamers.com/api/chat/seller/template": {
   "method": "GET",
@@ -2105,6 +2105,6 @@
    },
    "visitor_can_end": "boolean"
   },
-  "at": "2027-01-01T06:53:26.340Z"
+  "at": "2027-01-01T06:53:36.857Z"
  }
 }
