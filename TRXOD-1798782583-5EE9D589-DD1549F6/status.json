@@ -1,0 +1,27 @@
+{
+ "order": "TRXOD-1798782583-5EE9D589-DD1549F6",
+ "action": "auto",
+ "nonce": "myckqnizf57r9",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "binned9264",
+ "robux": 400,
+ "user": "boysmalik13",
+ "display": "zayn",
+ "state": "terkirim",
+ "msg": "Terkirim — You sent 400 Robux · dicek ulang: saldo 401 → 1",
+ "balance": 1,
+ "nick": "zayn",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "boysmalik13",
+ "to_nick": "zayn",
+ "shots": [
+  "auto_01_cari_boysmalik13.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg",
+  "auto_06_cek_saldo.jpg"
+ ],
+ "at": "2027-01-01T05:53:25.344551+00:00"
+}
