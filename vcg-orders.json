@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T05:35:41.135Z",
+ "at": "2027-01-01T05:38:35.849Z",
  "orders": [
   {
    "order": "TRXOD-1798781717-35B0E988-5B9BD078",
@@ -7,14 +7,6 @@
    "display": "DEXTERxMIGUEL",
    "robux": 400,
    "pendapatan": 51648,
-   "deadline": 0
-  },
-  {
-   "order": "TRXOD-1798781573-AE2BBE72-362A28BF",
-   "user": "fahmiii_aku",
-   "display": "ZLFH",
-   "robux": 1000,
-   "pendapatan": 128928,
    "deadline": 0
   },
   {
