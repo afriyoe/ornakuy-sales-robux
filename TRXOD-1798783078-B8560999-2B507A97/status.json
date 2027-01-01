@@ -1,0 +1,26 @@
+{
+ "order": "TRXOD-1798783078-B8560999-2B507A97",
+ "action": "auto",
+ "nonce": "mycl0sawvhjwf",
+ "pad": "ACP6C3A0GKFF57H7",
+ "account": "Uafiew330",
+ "robux": 800,
+ "user": "ohmagaaaaaaa12345",
+ "display": "Ohmagaaaaaaa12345",
+ "state": "tertahan",
+ "msg": "Penerima tidak bisa menerima: Pengguna ini tidak dapat menerima jumlah ini · saldo 4600 → 4600",
+ "balance": 4600,
+ "nick": "ohmagaaaaaaa12345",
+ "bukti": "auto_05_bukti.jpg",
+ "retry": false,
+ "to_user": "ohmagaaaaaaa12345",
+ "to_nick": "ohmagaaaaaaa12345",
+ "shots": [
+  "auto_01_cari_ohmagaaaaaaa12345.jpg",
+  "auto_02_hasil_cari.jpg",
+  "auto_03_konfirmasi.jpg",
+  "auto_04_setelah_kirim.jpg",
+  "auto_05_bukti.jpg"
+ ],
+ "at": "2027-01-01T06:00:42.577637+00:00"
+}
