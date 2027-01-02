@@ -1,11 +1,17 @@
 {
- "at": "2027-01-02T09:36:34.571Z",
+ "at": "2027-01-02T10:09:23.727Z",
  "ver": "2.8",
  "rooms": [
   {
    "id": "89e6875a-3d1e-4baf-97f8-f2a3602cf66b",
-   "unread": 1,
-   "last": "2027-01-02 16:36:30",
+   "unread": 2,
+   "last": "2027-01-02 17:09:21",
+   "type": "TEXT"
+  },
+  {
+   "id": "8f4a4537-71d7-4cf4-a3ab-6dbe9fe51106",
+   "unread": 0,
+   "last": "2026-12-23 22:29:07",
    "type": "TEXT"
   },
   {
@@ -55,18 +61,12 @@
    "unread": 0,
    "last": "2026-12-01 16:03:54",
    "type": "TEXT"
-  },
-  {
-   "id": "6fe76fa5-3532-4997-88f3-5c80f47b8cc2",
-   "unread": 0,
-   "last": "2026-12-18 11:26:17",
-   "type": "TEXT"
   }
  ],
  "diag": [
   {
    "room": "89e6875a-3d1e-4baf-97f8-f2a3602cf66b",
-   "unread": 1,
+   "unread": 2,
    "buyer": "d0fb8413-695c-439c-a9a3-93e0b8cf184f",
    "seller": null,
    "last": {
